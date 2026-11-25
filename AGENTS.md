@@ -20,11 +20,21 @@ El enunciado lo aprueban personas; la prueba puede escribirla un agente.
 
 ## Flujo de un resultado
 
-1. Issue con el enunciado informal, la fuente y las hipótesis.
+1. Issue con el enunciado informal, la fuente y las hipótesis. Etiqueta
+   `enunciado en discusión`.
 2. Pull request que agrega el enunciado en `Enunciados/`. Lo aprueban las dos
-   personas del proyecto.
+   personas del proyecto. Al integrarse, etiqueta `enunciado aprobado`.
 3. Pull request con la prueba en `Pruebas/`. Lo revisa quien no la escribió.
-4. Se integra sólo si la compilación automática pasa.
+   Mientras está abierto, etiqueta `en prueba`.
+4. Se integra sólo si la compilación automática pasa. Etiqueta `probado` y se
+   cierra el issue.
+
+Si el enunciado resulta falso o mal planteado, etiqueta `bloqueado` y se
+discute en el issue.
+
+Nada va directo a `main`: una rama por intento, nombrada con el número del
+issue (`3-softmax-permutacion`), y un pull request. Los agentes abren pull
+requests; no los aprueban ni los integran.
 
 ## Reglas
 
