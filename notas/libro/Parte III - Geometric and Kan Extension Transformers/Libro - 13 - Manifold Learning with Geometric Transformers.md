@@ -38,7 +38,7 @@ Distingue qué información relacional recibe un modelo y qué operador la proce
 - **Typed instance y testigos (fig. 30, p. 185).** Un *sketch* finito declara $A\xrightarrow{R}B$, $B\xrightarrow{S}C$ y $A\xrightarrow{T}C$. Una instancia asigna conjuntos a tipos y funciones o relaciones a flechas. Se pueden registrar triples $(a,b,c)$ donde se cumplen $R(a,b), S(b,c), T(a,c)$; tras elegir orientaciones, esos 2-símplices determinan las incidencias junto con las aristas. La figura enlaza vértices tipados, aristas tipadas y triángulos seleccionados; los tres alimentan una realización espectral, UMAP o neuronal. Un *simplicial set* o una construcción de eventos tipados puede retener testigos distintos con igual frontera, a diferencia de un complejo simplicial.
 - **Capa triangle-aware (p. 185).** Una realización posible es
   $$
-  h_v^{(\ell+1)}=h_v^{(\ell)}+\sum_{e\ni v}\phi_\ell(h_e^{(\ell)},\operatorname{type}(e))+\sum_{\tau\ni v}\psi_\ell(h_\tau^{(\ell)},\operatorname{type}(\tau)).
+  h_v^{(\ell+1)}=h_v^{(\ell)}+\sum_{e\ni v}\phi_\ell(h_e^{(\ell)},\mathrm{type}(e))+\sum_{\tau\ni v}\psi_\ell(h_\tau^{(\ell)},\mathrm{type}(\tau)).
   $$
   La ablación *edge-only* elimina la última suma. Para *Diagrammatic Backpropagation* el capítulo propone registrar y medir residuos de caminos, por ejemplo $r_\triangle(a)=T(a)-(S\circ R)(a)$, en vez de identificar mensajes triangulares con penalizaciones de conmutatividad.
 

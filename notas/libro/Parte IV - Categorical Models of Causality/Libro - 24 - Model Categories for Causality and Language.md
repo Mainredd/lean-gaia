@@ -34,7 +34,7 @@ No construye una estructura de modelos sobre texto crudo: el objetivo es precisa
 
 **Def. 78 (p. 359) — Weak equivalence.** $f:u\to v$ de $\mathcal S_{\mathrm{causal}}$ es una *weak equivalence* si $E(f)$ es isomorfismo de $\mathcal C_{\mathrm{causal}}$. $W_E$ denota la clase de tales flechas.
 
-**Def. 79 (p. 359) — Homotopy category of causal mentions.** Si la localización existe, $\operatorname{Ho}(\mathcal S_{\mathrm{causal}}):=\mathcal S_{\mathrm{causal}}[W_E^{-1}]$ es la categoría obtenida invirtiendo formalmente las flechas de $W_E$.
+**Def. 79 (p. 359) — Homotopy category of causal mentions.** Si la localización existe, $\mathrm{Ho}(\mathcal S_{\mathrm{causal}}):=\mathcal S_{\mathrm{causal}}[W_E^{-1}]$ es la categoría obtenida invirtiendo formalmente las flechas de $W_E$.
 
 **Def. 80 (p. 360) — Lifting problem.** En una categoría $\mathcal C$, es un cuadrado conmutativo con $\mu:A\to X$ arriba, $\nu:B\to Y$ abajo, $f:A\to B$ a la izquierda y $p:X\to Y$ a la derecha. Una solución es un morfismo $h:B\to X$ con
 
@@ -66,7 +66,7 @@ $$
 
 ## Resultados
 
-**Proposición 5 (p. 359) — Zig-zag de weak equivalences.** Si $u,v\in\mathcal S_{\mathrm{causal}}$ están conectados por un zig-zag de flechas de $W_E$, se vuelven isomorfos en $\operatorname{Ho}(\mathcal S_{\mathrm{causal}})$.
+**Proposición 5 (p. 359) — Zig-zag de weak equivalences.** Si $u,v\in\mathcal S_{\mathrm{causal}}$ están conectados por un zig-zag de flechas de $W_E$, se vuelven isomorfos en $\mathrm{Ho}(\mathcal S_{\mathrm{causal}})$.
 
 **Prueba en el libro:** completa. Al localizar, cada flecha de $W_E$ se vuelve invertible y el zig-zag determina un isomorfismo.
 

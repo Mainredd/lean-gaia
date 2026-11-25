@@ -45,9 +45,9 @@ Especializa Universal Decision Models al aprendizaje por refuerzo. Usa coálgebr
 - **MDP estocástico finito con conjunto de acciones común $A$ (p. 423):** $\alpha:S\longrightarrow(\mathcal D(\mathbb R\times S))^A$, con $\mathcal D$ un funtor de distribuciones finitas elegido. Codifica las leyes conjuntas de recompensa y sucesor indexadas por acción, no el criterio de optimalidad, el descuento, la política ni el algoritmo.
 - **Probes y *backup* (pp. 423–424):** $\mathcal P$ es discreta con un objeto $q_{s,a}$ por par admisible. $\mathcal C$ contiene esos objetos, los estados $s$ y flechas $s\to q_{s,a}$ para $a\in A_s$; $R:\mathcal P\hookrightarrow\mathcal C$ es la inclusión. $\mathcal E$ es la categoría delgada de reales extendidos con orden numérico inverso (el límite de una familia finita no vacía es su máximo). Para $V$ acotada se define $F_V:\mathcal P\to\mathcal E$ por $F_V(q_{s,a})=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')$. Como $(s\downarrow R)$ es discreta con un objeto por acción,
   $$
-  (\operatorname{Ran}_R F_V)(s)=\lim_{(s\to Rq)\in(s\downarrow R)}F_V(q)=\max_{a\in A_s}\left\{r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\right\}=T(V)(s).
+  (\mathrm{Ran}_R F_V)(s)=\lim_{(s\to Rq)\in(s\downarrow R)}F_V(q)=\max_{a\in A_s}\left\{r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\right\}=T(V)(s).
   $$
-  La optimalidad añade la ecuación $V^*=T(V^*)=\operatorname{Ran}_R F_{V^*}|_S$; no es parte de la propiedad universal del *backup*.
+  La optimalidad añade la ecuación $V^*=T(V^*)=\mathrm{Ran}_R F_{V^*}|_S$; no es parte de la propiedad universal del *backup*.
 - **Cómputo (pp. 424–425):** *value iteration* exacta itera $T$; *policy iteration* exacta alcanza una política estacionaria óptima con las hipótesis finitas usuales y desempate apropiado. Ambas tienen el mismo $V^*$ por resultados clásicos. *Monte Carlo* de retornos completos puede ser insesgado para una política fija con muestreo adecuado; los blancos TD con *bootstrapping* no necesariamente. La convergencia tabular de Q-learning requiere hipótesis de visitas y tamaños de paso; la aproximación no lineal puede invalidarla.
 
 ## Afirmaciones programáticas y evidencia empírica

@@ -33,7 +33,7 @@ La capa posterior examina compatibilidad entre afirmaciones; el capítulo distin
 
 **(sin número, p. 213) — Finite Causal Presentation.** Para un documento $D$ y una configuración $\theta$ (prompts, modelo, decodificación y revisión de software), el compilador devuelve $T_\theta(D)=\{(s_i,r_i,o_i,t_i)\}_{i=1}^N$. $s_i,o_i$ son entidades extraídas, $r_i$ es la frase relacional y $t_i$ registra el tema o la pregunta que motivó la afirmación. En producción se debe conservar, además, el fragmento fuente, el tipo de obtención (cita, recuperación o generación) y la procedencia completa.
 
-**(sin número, pp. 213–214) — Bounded directed ego neighborhood.** Sea $Q(T)$ el grafo dirigido que se obtiene de las triples. El vecindario con foco $v$, radio $\rho$ y tope de nodos $m$ es $L_{v,\rho,m}=\operatorname{cap}_m(\operatorname{Ego}^{\to}_\rho(Q(T),v))$. Formalmente es un subgrafo del grafo de afirmaciones lingüísticas.
+**(sin número, pp. 213–214) — Bounded directed ego neighborhood.** Sea $Q(T)$ el grafo dirigido que se obtiene de las triples. El vecindario con foco $v$, radio $\rho$ y tope de nodos $m$ es $L_{v,\rho,m}=\mathrm{cap}_m(\mathrm{Ego}^{\to}_\rho(Q(T),v))$. Formalmente es un subgrafo del grafo de afirmaciones lingüísticas.
 
 **(sin número, p. 215) — Neighborhood score y weighted overlap.** Para $L=(V_L,E_L)$,
 $$

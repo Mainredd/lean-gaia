@@ -42,12 +42,12 @@ Distingue el *nerve* ideal de un grupoide de paráfrasis del complejo finito de 
 **Def. 66 (p. 347) — Homotopy category of causal mentions.** Cuando existe la localización,
 
 $$
-\operatorname{Ho}(\mathcal S_{\mathrm{causal}}):=\mathcal S_{\mathrm{causal}}[W_E^{-1}],
+\mathrm{Ho}(\mathcal S_{\mathrm{causal}}):=\mathcal S_{\mathrm{causal}}[W_E^{-1}],
 $$
 
 obtenida invirtiendo formalmente las flechas de $W_E$.
 
-**(sin número, p. 348) — Corpus realization, compositionality y homotopy repair.** En el *sketch* finito $\mathbb S_{\mathrm{Dem}}=(S,\mathcal D,\mathcal L,\mathcal K)$, los generadores representan menciones, afirmaciones, documentos, regímenes, solapamientos y ensamblajes del corpus; $\mathcal D$ expresa acuerdos entre rutas, $\mathcal L$ da conos locales sobre interfaces comunes y $\mathcal K$ da coconos que preservan procedencia. Sea $J=\operatorname{Path}(S)$ y sea $q_{\mathcal D}:J\to J/{\sim_{\mathcal D}}$ el cociente por las ecuaciones de caminos. Una realización es $D:J\to\mathcal S_{\mathrm{causal}}$. Composicionalidad estricta pide factorizar $D$ por $q_{\mathcal D}$ realizando los conos y coconos distinguidos; composicionalidad homotópica pide
+**(sin número, p. 348) — Corpus realization, compositionality y homotopy repair.** En el *sketch* finito $\mathbb S_{\mathrm{Dem}}=(S,\mathcal D,\mathcal L,\mathcal K)$, los generadores representan menciones, afirmaciones, documentos, regímenes, solapamientos y ensamblajes del corpus; $\mathcal D$ expresa acuerdos entre rutas, $\mathcal L$ da conos locales sobre interfaces comunes y $\mathcal K$ da coconos que preservan procedencia. Sea $J=\mathrm{Path}(S)$ y sea $q_{\mathcal D}:J\to J/{\sim_{\mathcal D}}$ el cociente por las ecuaciones de caminos. Una realización es $D:J\to\mathcal S_{\mathrm{causal}}$. Composicionalidad estricta pide factorizar $D$ por $q_{\mathcal D}$ realizando los conos y coconos distinguidos; composicionalidad homotópica pide
 
 $$
 \bar D:J/{\sim_{\mathcal D}}\longrightarrow\mathcal S_{\mathrm{causal}}[W_E^{-1}]\qquad\text{y}\qquad QD\cong\bar Dq_{\mathcal D}.
@@ -77,7 +77,7 @@ Un *homotopy repair* reemplaza o amplía el diagrama observado con datos débilm
 
 **Prueba en el libro:** completa. $E$ preserva identidades y composición, por lo que $W_E$ es una subcategoría con todos los objetos; si dos de $E(f),E(g),E(gf)=E(g)E(f)$ son isomorfismos, también lo es el tercero.
 
-**Proposición 4 (p. 347) — Zig-zag de weak equivalences.** Si $u,v\in\mathcal S_{\mathrm{causal}}$ están conectados por un zig-zag de flechas de $W_E$, se vuelven isomorfos en $\operatorname{Ho}(\mathcal S_{\mathrm{causal}})$.
+**Proposición 4 (p. 347) — Zig-zag de weak equivalences.** Si $u,v\in\mathcal S_{\mathrm{causal}}$ están conectados por un zig-zag de flechas de $W_E$, se vuelven isomorfos en $\mathrm{Ho}(\mathcal S_{\mathrm{causal}})$.
 
 **Prueba en el libro:** completa. Cada flecha del zig-zag se vuelve invertible; el zig-zag da un isomorfismo.
 

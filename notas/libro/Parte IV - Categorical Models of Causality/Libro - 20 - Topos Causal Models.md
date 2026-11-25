@@ -42,12 +42,12 @@ El resultado universal es la extensión por Yoneda a un blanco cocompleto. El ca
 **Def. 50 (p. 263) — Sieve.** Sobre $x$ en una categoría pequeña $\mathcal C$, es un subobjeto de $\text{よ}(x)=\mathcal C(-,x)$. Para un *sieve* $S$ sobre $x$ y $h:y\to x$, el libro imprime
 
 $$
-h^*(S)=\{g\mid \operatorname{cod}(g)=D,\ hg\in S\}.
+h^*(S)=\{g\mid \mathrm{cod}(g)=D,\ hg\in S\}.
 $$
 
 **Def. 51 (p. 263) — Grothendieck topology.** $J$ asigna a cada $x$ una colección $J(x)$ de *sieves* sobre $x$, con los siguientes axiomas tal como están enunciados:
 
-1. $t_x=\{f\mid\operatorname{cod}(f)=x\}\in J(x)$.
+1. $t_x=\{f\mid\mathrm{cod}(f)=x\}\in J(x)$.
 2. Si $S\in J(x)$, entonces $h^*(S)\in J(y)$ para toda $h:y\to x$.
 3. Si $S\in J(x)$ y $R$ es un *sieve* sobre $x$ tal que $h^*(R)\in J(y)$ para toda $h:y\to x$, entonces $R\in J(\mathcal C)$.
 
@@ -63,11 +63,11 @@ $$
 
 **(sin número, pp. 266–267) — Causal Mitchell-Bénabou language (CMBL).** Teoría local de conjuntos tipada cuya sintaxis y semántica usan las flechas del topos $\mathcal C_{\mathcal{TCM}}$. Los tipos son objetos $M$, y la variable $x_M$ se interpreta por $\mathbf 1:M\to M$. Términos $\sigma:A\to C$ y $\tau:B\to D$ dan $\langle\sigma p,\tau q\rangle:X\to C\times D$ con $p:X\to A$, $q:X\to B$; una intervención $f:X\to Y$ se compone con un término $\sigma:U\to X$ para dar $f\circ\sigma:U\to Y$. Las fórmulas son términos de tipo $\Omega$, con conectivos $\wedge,\vee,\Rightarrow,\neg$ y cuantificadores $\forall,\exists$. En $\forall x\,\psi(x,y)$ solo queda libre $y$, por lo que se interpreta como $Y\to\Omega$. Validez universal de $\psi(x,y):X\times Y\to\Omega$ significa que factoriza por $\mathbf{true}:1\to\Omega$; sin variables libres, $\psi:1\to\Omega$ debe coincidir con $\mathbf{true}$.
 
-**(sin número, p. 267) — Generalized element y Kripke-Joyal semantics.** Un elemento es $x:1\to M$; uno generalizado $\alpha:N\to M$ tiene etapa $N$. El *forcing* $N\Vdash\phi(\alpha)$ equivale a $\operatorname{Im}\alpha\le\{x\mid\phi(x)\}$, o a que $\alpha$ factorice por ese subobjeto. En el cuadrado, $\{x\mid\phi(x)\}\to1$ está arriba, $\phi(x):M\to\Omega$ abajo, inclusión a la izquierda y $\mathbf{true}$ a la derecha. Una flecha punteada desde $N$ al subobjeto da la factorización.
+**(sin número, p. 267) — Generalized element y Kripke-Joyal semantics.** Un elemento es $x:1\to M$; uno generalizado $\alpha:N\to M$ tiene etapa $N$. El *forcing* $N\Vdash\phi(\alpha)$ equivale a $\mathrm{Im}\alpha\le\{x\mid\phi(x)\}$, o a que $\alpha$ factorice por ese subobjeto. En el cuadrado, $\{x\mid\phi(x)\}\to1$ está arriba, $\phi(x):M\to\Omega$ abajo, inclusión a la izquierda y $\mathbf{true}$ a la derecha. Una flecha punteada desde $N$ al subobjeto da la factorización.
 
 ## Resultados
 
-**Lema 2 (p. 260) — Yoneda lemma.** Para $F:\mathcal C\to\mathbf{Set}$, con $\mathcal C$ localmente pequeña, y $c\in\mathcal C$, se enuncia la biyección $\operatorname{Hom}(\mathcal C(-,c),F)\simeq Fc$, natural en $c$ y $F$, que envía $\alpha:\mathcal C(-,c)\Rightarrow F$ a $\alpha_c(1_c)\in Fc$.
+**Lema 2 (p. 260) — Yoneda lemma.** Para $F:\mathcal C\to\mathbf{Set}$, con $\mathcal C$ localmente pequeña, y $c\in\mathcal C$, se enuncia la biyección $\mathrm{Hom}(\mathcal C(-,c),F)\simeq Fc$, natural en $c$ y $F$, que envía $\alpha:\mathcal C(-,c)\Rightarrow F$ a $\alpha_c(1_c)\in Fc$.
 
 **Prueba en el libro:** ausente.
 
@@ -75,7 +75,7 @@ $$
 
 **Prueba en el libro:** ausente.
 
-**Teorema 7 (p. 261) — Causal Reproducing Property.** Para $c,d$ de la categoría causal $\mathcal C$, $\operatorname{Hom}_{\mathcal C}(c,d)\simeq\operatorname{Nat}(\operatorname{Hom}_{\mathcal C}(-,c),\operatorname{Hom}_{\mathcal C}(-,d))$.
+**Teorema 7 (p. 261) — Causal Reproducing Property.** Para $c,d$ de la categoría causal $\mathcal C$, $\mathrm{Hom}_{\mathcal C}(c,d)\simeq\mathrm{Nat}(\mathrm{Hom}_{\mathcal C}(-,c),\mathrm{Hom}_{\mathcal C}(-,d))$.
 
 **Prueba en el libro:** ausente; el texto introductorio remite en general a resultados categóricos básicos.
 
@@ -83,15 +83,15 @@ $$
 
 **Prueba en el libro:** completa. Identifica $\mathbf{Set}^{[1]}$ como el topos de *presheaves* sobre la categoría pequeña $[1]^{op}$; límites y colímites se calculan punto a punto.
 
-**Teorema 9 (p. 264) — Adjunción para un causal functor.** Sea $A:\mathcal C\to\mathcal E$ un funtor causal con $\mathcal C$ pequeña y $\mathcal E$ cocompleta. El funtor $R:\mathcal E\to\mathbf{Sets}^{\mathcal C^{op}}$, con $R(E):c\mapsto\operatorname{Hom}_{\mathcal E}(A(c),E)$, tiene adjunto izquierdo $L:\mathbf{Sets}^{\mathcal C^{op}}\to\mathcal E$ dado por
+**Teorema 9 (p. 264) — Adjunción para un causal functor.** Sea $A:\mathcal C\to\mathcal E$ un funtor causal con $\mathcal C$ pequeña y $\mathcal E$ cocompleta. El funtor $R:\mathcal E\to\mathbf{Sets}^{\mathcal C^{op}}$, con $R(E):c\mapsto\mathrm{Hom}_{\mathcal E}(A(c),E)$, tiene adjunto izquierdo $L:\mathbf{Sets}^{\mathcal C^{op}}\to\mathcal E$ dado por
 
 $$
-L(P)=\operatorname{Colim}\left(\int_{\mathcal C}P\xrightarrow{\pi_P}\mathcal C\xrightarrow{A}\mathcal E\right).
+L(P)=\mathrm{Colim}\left(\int_{\mathcal C}P\xrightarrow{\pi_P}\mathcal C\xrightarrow{A}\mathcal E\right).
 $$
 
-**Prueba en el libro:** esbozo. Lee $\tau:P\to R(E)$ como la familia $\{\tau_c(p):A(c)\to E\}_{(c,p)}$ y obtiene la biyección natural $\operatorname{Nat}(P,R(E))\simeq\operatorname{Hom}_{\mathcal E}(LP,E)$ por el colímite.
+**Prueba en el libro:** esbozo. Lee $\tau:P\to R(E)$ como la familia $\{\tau_c(p):A(c)\to E\}_{(c,p)}$ y obtiene la biyección natural $\mathrm{Nat}(P,R(E))\simeq\mathrm{Hom}_{\mathcal E}(LP,E)$ por el colímite.
 
-**Teorema 10 (p. 265) — Left Kan extension y free cocompletion.** Para todo $A:\mathcal C\to\mathcal E$ con $\mathcal C$ pequeña y $\mathcal E$ cocompleta, $L=\operatorname{Lan}_{\text{よ}}A$ existe, preserva colímites pequeños y viene con $A\cong L\circ\text{よ}$. Es única hasta único isomorfismo natural entre extensiones que preservan colímites con esa propiedad.
+**Teorema 10 (p. 265) — Left Kan extension y free cocompletion.** Para todo $A:\mathcal C\to\mathcal E$ con $\mathcal C$ pequeña y $\mathcal E$ cocompleta, $L=\mathrm{Lan}_{\text{よ}}A$ existe, preserva colímites pequeños y viene con $A\cong L\circ\text{よ}$. Es única hasta único isomorfismo natural entre extensiones que preservan colímites con esa propiedad.
 
 **Prueba en el libro:** esbozo. Invoca la fórmula del Teorema 9, Yoneda en los representables y la generación canónica de los *presheaves* por colímites de representables.
 
@@ -99,13 +99,13 @@ $$
 
 **Prueba en el libro:** remite a van Belle (2024) para coproductos y coigualadores. Señala que no hay espacio de probabilidad inicial.
 
-**Teorema 12 (p. 265) — Propiedad universal de TCM.** Todo funtor causal $F:\mathcal C\to\mathcal E$ de una categoría estructural pequeña a una semántica cocompleta se extiende por Yoneda a $\operatorname{Lan}_{\text{よ}}F$; la factorización es única hasta isomorfismo natural entre extensiones que preservan colímites.
+**Teorema 12 (p. 265) — Propiedad universal de TCM.** Todo funtor causal $F:\mathcal C\to\mathcal E$ de una categoría estructural pequeña a una semántica cocompleta se extiende por Yoneda a $\mathrm{Lan}_{\text{よ}}F$; la factorización es única hasta isomorfismo natural entre extensiones que preservan colímites.
 
 **Prueba en el libro:** completa. Aplica el Teorema 10; «causal» añade la interpretación, no otra hipótesis matemática.
 
-**Teorema 13 (p. 266) — Heyting algebra de intervenciones.** Para una categoría TCM $\widehat{\mathcal C}=\mathbf{Sets}^{\mathcal C^{op}}$ dada por el Yoneda embedding de una categoría causal pequeña, el poset $\operatorname{Sub}_{\widehat{\mathcal C}}(P)$ de subobjetos generados por intervenciones causales sobre un funtor presentado por el *presheaf* $P$ es una *Heyting algebra*.
+**Teorema 13 (p. 266) — Heyting algebra de intervenciones.** Para una categoría TCM $\widehat{\mathcal C}=\mathbf{Sets}^{\mathcal C^{op}}$ dada por el Yoneda embedding de una categoría causal pequeña, el poset $\mathrm{Sub}_{\widehat{\mathcal C}}(P)$ de subobjetos generados por intervenciones causales sobre un funtor presentado por el *presheaf* $P$ es una *Heyting algebra*.
 
-**Prueba en el libro:** esbozo. Invoca el resultado para *presheaves* y el retículo completo $\operatorname{Sub}(P)$ de todos los subobjetos, construido punto a punto y sujeto a distributividad infinita.
+**Prueba en el libro:** esbozo. Invoca el resultado para *presheaves* y el retículo completo $\mathrm{Sub}(P)$ de todos los subobjetos, construido punto a punto y sujeto a distributividad infinita.
 
 ## Construcciones y ejemplos clave
 

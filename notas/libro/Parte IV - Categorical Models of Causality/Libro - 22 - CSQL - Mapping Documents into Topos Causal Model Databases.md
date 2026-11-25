@@ -36,7 +36,7 @@ CSQL compila afirmaciones causales extraídas de documentos en tablas Parquet co
 
 **(sin número, p. 328) — Local causal model.** Multigrafo dirigido etiquetado $M=(V_M,E_M)$, con cadena de foco y metadatos opcionales. Cada $e=(\mathtt{src},\mathtt{rel},\mathtt{dst})$ tiene etiquetas de origen y destino textuales y una frase de relación libre.
 
-**(sin número, pp. 329–330) — Canonicalization and keying.** Con hash estable de 64 bits $H$, $\mathtt{node\_id}=H(\operatorname{canon}(x))$; $\operatorname{canon}$ normaliza caja, espacios, puntuación y guiones. $\operatorname{reltype}$ reduce la frase a un vocabulario como `CAUSES`, `INFLUENCES`, `INCREASES`, `REDUCES`, `AFFECTS`, `LEADS_TO`, con polaridad `inc`, `dec` o `unk`. La arista canónica se identifica por $\mathtt{edge\_id}=H(\mathtt{src\_id}\mathbin{\|}\mathtt{rel\_type}\mathbin{\|}\mathtt{dst\_id})$.
+**(sin número, pp. 329–330) — Canonicalization and keying.** Con hash estable de 64 bits $H$, $\mathtt{node\_id}=H(\mathrm{canon}(x))$; $\mathrm{canon}$ normaliza caja, espacios, puntuación y guiones. $\mathrm{reltype}$ reduce la frase a un vocabulario como `CAUSES`, `INFLUENCES`, `INCREASES`, `REDUCES`, `AFFECTS`, `LEADS_TO`, con polaridad `inc`, `dec` o `unk`. La arista canónica se identifica por $\mathtt{edge\_id}=H(\mathtt{src\_id}\mathbin{\|}\mathtt{rel\_type}\mathbin{\|}\mathtt{dst\_id})$.
 
 **(sin número, pp. 330–331) — Polarity mass and controversy.** Si $w_i$ es la masa que el LCM $i$ aporta a la arista (ajustada, si está disponible),
 
