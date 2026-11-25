@@ -41,21 +41,21 @@ Relaciona flechas universales, elementos universales y funtores representables. 
 
 **Prueba en el libro:** completa. La factorización universal da la biyección $\Phi_d(h)=Sh\circ u$. Para $k:d\to d'$, la functorialidad da $\Phi_{d'}(k\circ h)=S(k\circ h)\circ u=Sk\circ\Phi_d(h)$.
 
-**Lema 1 (p. 45) — Yoneda lemma.** Para $F:\mathcal C\to\mathbf{Set}$ con $\mathcal C$ localmente pequeña y todo $c\in\mathcal C$, la aplicación $\alpha\mapsto\alpha_c(1_c)$ da una biyección $\operatorname{Nat}(\mathcal C(c,-),F)\simeq Fc$, natural en $c$ y en $F$.
+**Lema 1 (p. 45) — Yoneda lemma.** Para $F:\mathcal C\to\mathbf{Set}$ con $\mathcal C$ localmente pequeña y todo $c\in\mathcal C$, la aplicación $\alpha\mapsto\alpha_c(1_c)$ da una biyección $\mathrm{Nat}(\mathcal C(c,-),F)\simeq Fc$, natural en $c$ y en $F$.
 
 **Prueba en el libro:** completa, con naturalidad final abreviada. La inversa envía $x\in Fc$ a $\alpha^x$ con $\alpha_d^x(f)=Ff(x)$ para $f:c\to d$. La functorialidad da naturalidad de $\alpha^x$; el cuadrado de $\alpha$ para $f$, aplicado a $1_c$, da $\alpha_d(f)=Ff(\alpha_c(1_c))$. La naturalidad en $c,F$ se indica por sustitución.
 
-**Resultado (sin número, pp. 45, 48) — forma dual y Yoneda embedding.** Para $P:\mathcal C^{op}\to\mathbf{Set}$, $\operatorname{Nat}(\mathcal C(-,c),P)\cong P(c)$. En particular, $\operatorname{Nat}(\mathcal C(-,c),\mathcal C(-,d))\simeq\mathcal C(c,d)$. Si $\mathcal C$ es localmente pequeña, $d\mapsto\mathcal C(-,d)$ define la inmersión plenamente fiel $\text{よ}:\mathcal C\to\mathbf{Set}^{\mathcal C^{op}}$. Si $\mathcal C$ es pequeña, el codominio es un *Grothendieck topos*.
+**Resultado (sin número, pp. 45, 48) — forma dual y Yoneda embedding.** Para $P:\mathcal C^{op}\to\mathbf{Set}$, $\mathrm{Nat}(\mathcal C(-,c),P)\cong P(c)$. En particular, $\mathrm{Nat}(\mathcal C(-,c),\mathcal C(-,d))\simeq\mathcal C(c,d)$. Si $\mathcal C$ es localmente pequeña, $d\mapsto\mathcal C(-,d)$ define la inmersión plenamente fiel $\text{よ}:\mathcal C\to\mathbf{Set}^{\mathcal C^{op}}$. Si $\mathcal C$ es pequeña, el codominio es un *Grothendieck topos*.
 
 **Prueba en el libro:** la forma dual se enuncia por dualidad; la plena fidelidad se expresa mediante la biyección entre representables, sin prueba separada. La afirmación sobre el topos se enuncia sin prueba en este capítulo.
 
 ## Construcciones y ejemplos clave
 
 - **Cuadrados (p. 45).** Para $u:x\to y$, el cuadrado con horizontales $\alpha_x:\mathcal C(c,x)\to Fx$ y $\alpha_y:\mathcal C(c,y)\to Fy$ tiene verticales $\mathcal C(c,u)$ y $Fu$. Para una flecha universal, otro cuadrado tiene horizontales $\phi_r:\mathcal D(r,r)\to\mathcal C(c,Sr)$ y $\phi_d:\mathcal D(r,d)\to\mathcal C(c,Sd)$, y verticales $\mathcal D(r,f')$ y $\mathcal C(c,Sf')$. El texto identifica la flecha universal con una representación $\mathcal D(r,-)\cong\mathcal C(c,S-)$.
-- **Perfil relacional de un token (p. 46).** Para una posición $A$, la categoría de secuencias de juguete usa $h_A(-)=\operatorname{Hom}(A,-)$; *self-attention*, en cambio, calcula un perfil ponderado:
+- **Perfil relacional de un token (p. 46).** Para una posición $A$, la categoría de secuencias de juguete usa $h_A(-)=\mathrm{Hom}(A,-)$; *self-attention*, en cambio, calcula un perfil ponderado:
 
 $$
-\alpha_{A\to j}=\operatorname{softmax}_j\!\left(\frac{\langle q_A,k_j\rangle}{\sqrt d}\right),\qquad y_A=\sum_j\alpha_{A\to j}v_j .
+\alpha_{A\to j}=\mathrm{softmax}_j\!\left(\frac{\langle q_A,k_j\rangle}{\sqrt d}\right),\qquad y_A=\sum_j\alpha_{A\to j}v_j .
 $$
 
 Aquí $q_A$ es el *query* de $A$, $k_j$ el *key* y $v_j$ el *value* de $j$.

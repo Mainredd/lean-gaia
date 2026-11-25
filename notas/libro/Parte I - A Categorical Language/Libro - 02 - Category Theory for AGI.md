@@ -24,7 +24,7 @@ Introduce categorías y propiedades universales hasta la definición de *element
 
 **Def. 1 (p. 25) — category.** Una categoría $\mathcal C$ tiene objetos, una colección $\mathcal C(c,d)$ de morfismos para cada par ordenado de objetos, una identidad $1_c\in\mathcal C(c,c)$ para cada objeto y composiciones $\mathcal C(c,d)\times\mathcal C(d,e)\to\mathcal C(c,e)$. La composición es asociativa y las identidades son unidades por ambos lados.
 
-**(sin número, p. 25) — initial object, terminal object, isomorphism.** Desde un objeto inicial sale una única flecha a cada objeto; hacia un terminal $\mathbf 1$ llega una única flecha desde cada objeto. Se escribe $c\simeq d$ si existen $f:c\to d$, $g:d\to c$ con $g\circ f=1_c$ y $f\circ g=1_d$. El libro usa $\mathcal C(a,b)$ o $\operatorname{Hom}_{\mathcal C}(a,b)$; los hom son conjuntos si la categoría es localmente pequeña. En una *enriched category*, los hom pueden ser objetos de una categoría monoidal especificada.
+**(sin número, p. 25) — initial object, terminal object, isomorphism.** Desde un objeto inicial sale una única flecha a cada objeto; hacia un terminal $\mathbf 1$ llega una única flecha desde cada objeto. Se escribe $c\simeq d$ si existen $f:c\to d$, $g:d\to c$ con $g\circ f=1_c$ y $f\circ g=1_d$. El libro usa $\mathcal C(a,b)$ o $\mathrm{Hom}_{\mathcal C}(a,b)$; los hom son conjuntos si la categoría es localmente pequeña. En una *enriched category*, los hom pueden ser objetos de una categoría monoidal especificada.
 
 **(sin número, pp. 26–27) — arrow category de conjuntos.** Los objetos de $\mathbf{Set}^{[1]}$ son funciones. Un morfismo de $f:A\to B$ a $f':A'\to B'$ consta de $h:A\to A'$ y $g:B\to B'$ con $g\circ f=f'\circ h$.
 

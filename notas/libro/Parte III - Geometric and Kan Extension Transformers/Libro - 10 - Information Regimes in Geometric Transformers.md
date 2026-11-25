@@ -48,7 +48,7 @@ $$
 - **GT-Lite y predictive carriers (pp. 128–129, 132).** Las posiciones $1,\ldots,L$ son 0-simplices y los pares adyacentes $(i,i+1)$ son 1-simplices. El operador global es *causal self-attention*; el local, una *depthwise Conv1D* con padding izquierdo o simétrico. Se predice una distribución, se la lleva al espacio de *embeddings* y se aplica el mixer registrado. La fuente escribe
 
 $$
-\tilde u_s\in\{h_s,\operatorname{detach}(p_sE),\operatorname{detach}(p_{s-1}E)\},\qquad p_s=\operatorname{softmax}(W_{\mathrm{out}}h_s/\tau).
+\tilde u_s\in\{h_s,\mathrm{detach}(p_sE),\mathrm{detach}(p_{s-1}E)\},\qquad p_s=\mathrm{softmax}(W_{\mathrm{out}}h_s/\tau).
 $$
 
 - **Clasificación de implementaciones (pp. 128, 131–133, Figs. 21–23).** C: `transformer_causal` sin canal auxiliar y `gt_causal` con mixer de padding izquierdo. E: `gt_pred_prev_causal_detach` con predicción desplazada y padding izquierdo. A: `gt_noncausal` con mezcla simétrica, `transformer_future_hint` con un camino futuro explícito y `gt_pred_next_detach` con predicciones del mismo índice y convolución simétrica de kernel 3. En esta última, el update en $t$ lee el *carrier* de $t+1$, calculado desde un estado que contiene $x_{t+1}$ por *teacher forcing*. Un *carrier* predictivo del mismo índice seguido solo de mezcla causal quedaría en E.

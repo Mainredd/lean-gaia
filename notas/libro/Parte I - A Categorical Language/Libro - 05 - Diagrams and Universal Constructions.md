@@ -31,7 +31,7 @@ Define diagramas como funtores y expresa límites y colímites mediante represen
 
 **Def. 16 (p. 52) — cone y cocone.** Un cono sobre $F:J\to C$ con ápice $c$ es $\lambda:\Delta c\Rightarrow F$, con patas $\lambda_j:c\to Fj$. Un cocono bajo $F$ con nadir $c$ es $\lambda:F\Rightarrow\Delta c$, con patas $\lambda_j:Fj\to c$. Para $f:j\to k$, los triángulos dibujados expresan $Ff\circ\lambda_j=\lambda_k$ para el cono y $\lambda_k\circ Ff=\lambda_j$ para el cocono.
 
-**Def. 17 (p. 52) — limit y colimit.** El funtor $\mathit{Cone}(-,F):C^{op}\to\mathbf{Set}$ manda $c$ al conjunto de conos sobre $F$ con ápice $c$. Un límite es un objeto $\lim F\in C$ y un cono universal $\lambda:\Delta(\lim F)\Rightarrow F$ que induce un isomorfismo natural $C(-,\lim F)\simeq\mathit{Cone}(-,F)$. Dualmente, $\mathit{Cocone}(F,-):C\to\mathbf{Set}$ asigna a $c$ los coconos bajo $F$ con nadir $c$. Un colímite es un objeto $\operatorname{colim}F$ y un cocono universal $\lambda:F\Rightarrow\Delta(\operatorname{colim}F)$ con isomorfismo natural $C(\operatorname{colim}F,-)\simeq\mathit{Cocone}(F,-)$. El resumen los describe como cono terminal y cocono inicial (p. 55).
+**Def. 17 (p. 52) — limit y colimit.** El funtor $\mathit{Cone}(-,F):C^{op}\to\mathbf{Set}$ manda $c$ al conjunto de conos sobre $F$ con ápice $c$. Un límite es un objeto $\lim F\in C$ y un cono universal $\lambda:\Delta(\lim F)\Rightarrow F$ que induce un isomorfismo natural $C(-,\lim F)\simeq\mathit{Cone}(-,F)$. Dualmente, $\mathit{Cocone}(F,-):C\to\mathbf{Set}$ asigna a $c$ los coconos bajo $F$ con nadir $c$. Un colímite es un objeto $\mathrm{colim}F$ y un cocono universal $\lambda:F\Rightarrow\Delta(\mathrm{colim}F)$ con isomorfismo natural $C(\mathrm{colim}F,-)\simeq\mathit{Cocone}(F,-)$. El resumen los describe como cono terminal y cocono inicial (p. 55).
 
 **Def. 18 (p. 53) — preserves, reflects, creates limits.** Para una clase de diagramas $K:J\to C$, un funtor $F:C\to D$:
 
@@ -41,14 +41,14 @@ Define diagramas como funtores y expresa límites y colímites mediante represen
 
 **Def. 19 (p. 53) — comma category.** Para $F:\mathcal D\to\mathcal C$ y $C\in\mathcal C$, los objetos de $(F\downarrow C)$ son $(D,f)$ con $D\in\mathcal D$ y $f:F(D)\to C$. Una flecha $(D,f)\to(D',f')$ es $g:D\to D'$ con $f'\circ Fg=f$, el triángulo con vértices $F(D),F(D'),C$.
 
-**Def. 20 (p. 54) — dense functor.** Sean $\mathcal D$ pequeña, $\mathcal C$ localmente pequeña y $F:\mathcal D\to\mathcal C$. $F$ es denso si cada $C$ de $\mathcal C$ es canónicamente colímite del diagrama de objetos de la forma $F(D)$ que apuntan a $C$. Equivalentemente, el *nerve* $\mathcal C(F-,-):\mathcal C\to\mathbf{Set}^{\mathcal D^{op}}$ es plenamente fiel. Sea $U:(F\downarrow C)\to\mathcal D$ la proyección $U(D,f)=D$. El cocono canónico $\psi_F^C:F\circ U\to\Delta_C$, con $(\psi_F^C)_{(\mathcal D,f)}=f$, es universal e induce $\operatorname{colim}_{(F\downarrow C)}F\circ U\cong C$.
+**Def. 20 (p. 54) — dense functor.** Sean $\mathcal D$ pequeña, $\mathcal C$ localmente pequeña y $F:\mathcal D\to\mathcal C$. $F$ es denso si cada $C$ de $\mathcal C$ es canónicamente colímite del diagrama de objetos de la forma $F(D)$ que apuntan a $C$. Equivalentemente, el *nerve* $\mathcal C(F-,-):\mathcal C\to\mathbf{Set}^{\mathcal D^{op}}$ es plenamente fiel. Sea $U:(F\downarrow C)\to\mathcal D$ la proyección $U(D,f)=D$. El cocono canónico $\psi_F^C:F\circ U\to\Delta_C$, con $(\psi_F^C)_{(\mathcal D,f)}=f$, es universal e induce $\mathrm{colim}_{(F\downarrow C)}F\circ U\cong C$.
 
 **Def. 21 (pp. 54–55) — universal element.** Si $D$ es una categoría y $H:D\to\mathbf{Set}$ un funtor, un elemento universal es $\langle r,e\rangle$ con $r\in D$ y $e\in Hr$, tal que para cada $\langle d,x\rangle$ con $x\in Hd$ hay una única $f:r\to d$ en $D$ con $(Hf)e=x$.
 
-**Def. 22 (p. 55) — category of elements covariante.** Dado $\delta:\mathcal C\to\mathbf{Set}$ covariante, su categoría de elementos $\int\delta$ lleva una proyección $\pi_\delta:\int\delta\to\mathcal C$. Sus objetos son $\operatorname{Ob}(\int\delta)=\{(s,x)\mid s\in\operatorname{Ob}(\mathcal C),\ x\in\delta(s)\}$ y
+**Def. 22 (p. 55) — category of elements covariante.** Dado $\delta:\mathcal C\to\mathbf{Set}$ covariante, su categoría de elementos $\int\delta$ lleva una proyección $\pi_\delta:\int\delta\to\mathcal C$. Sus objetos son $\mathrm{Ob}(\int\delta)=\{(s,x)\mid s\in\mathrm{Ob}(\mathcal C),\ x\in\delta(s)\}$ y
 
 $$
-\operatorname{Hom}_{\int\delta}((s,x),(s',x'))=\{f:s\to s'\mid\delta f(x)=x'\}.
+\mathrm{Hom}_{\int\delta}((s,x),(s',x'))=\{f:s\to s'\mid\delta f(x)=x'\}.
 $$
 
 ## Resultados
@@ -56,7 +56,7 @@ $$
 **Teorema 2 (p. 54) — density theorem for presheaves.** Si $\mathcal C$ es pequeña, todo $P:\mathcal C^{op}\to\mathbf{Set}$ es canónicamente un colímite de representables:
 
 $$
-P\cong\operatorname{colim}_{(c,x)\in\int P}\mathcal C(-,c).
+P\cong\mathrm{colim}_{(c,x)\in\int P}\mathcal C(-,c).
 $$
 
 Aquí $\int P$ tiene objetos $(c,x)$, $x\in P(c)$, y flechas $(c,x)\to(d,y)$ dadas por $f:c\to d$ con $P(f)(y)=x$. La proyección $\int P\to\mathcal C$ es covariante.

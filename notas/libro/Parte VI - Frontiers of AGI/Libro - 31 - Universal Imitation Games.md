@@ -31,7 +31,7 @@ Formula el juego de imitación de Turing como una evaluación por interacción o
 - **(sin número, p. 441) — Embedding de Yoneda.** Para una categoría localmente pequeña $\mathcal C$, el funtor
   $$y:\mathcal C\longrightarrow[\mathcal C^{op},\mathbf{Set}],\qquad X\longmapsto\mathcal C(-,X)$$
   es pleno y fiel. Por tanto $X\cong Y$ si y sólo si sus funtores representables completos son naturalmente isomorfos. **Prueba en el libro:** ausente en este capítulo.
-- **(sin número, p. 442) — Extensión de Kan izquierda.** Dados $J:\mathcal J\to\mathcal O$, que incluye los contextos con comparaciones humanas, y $R_0:\mathcal J\to\mathcal D$, que registra los juicios, si $\mathcal D$ tiene los colímites requeridos, $\operatorname{Lan}_J R_0$ está caracterizada por su propiedad universal entre extensiones provistas de una comparación natural desde $R_0$. **Prueba en el libro:** ausente en este capítulo.
+- **(sin número, p. 442) — Extensión de Kan izquierda.** Dados $J:\mathcal J\to\mathcal O$, que incluye los contextos con comparaciones humanas, y $R_0:\mathcal J\to\mathcal D$, que registra los juicios, si $\mathcal D$ tiene los colímites requeridos, $\mathrm{Lan}_J R_0$ está caracterizada por su propiedad universal entre extensiones provistas de una comparación natural desde $R_0$. **Prueba en el libro:** ausente en este capítulo.
 
 ## Construcciones y ejemplos clave
 
@@ -42,7 +42,7 @@ Formula el juego de imitación de Turing como una evaluación por interacción o
 
 - Un buen resultado bajo un conjunto de *prompts* no implica equivalencia en contextos no observados, inteligencia general ni conciencia (pp. 441–443).
 - Los tres regímenes de prueba no demuestran que el entrenamiento reproduzca la evolución biológica: hacen falta espacio de estados, operador de variación, funcional de *fitness* y dinámica poblacional (p. 442).
-- Formular un problema de extensión no demuestra que un modelo neuronal de recompensa calcule $\operatorname{Lan}_J R_0$: faltan categorías, enriquecimiento, comparaciones y pérdida que vinculen el modelo con la construcción. La recolección, el modelado de preferencias y la optimización de políticas de RLHF introducen aproximación y cambio de distribución. Preferencia no equivale a verdad, seguridad, comportamiento humano ni alineación (pp. 442–443).
+- Formular un problema de extensión no demuestra que un modelo neuronal de recompensa calcule $\mathrm{Lan}_J R_0$: faltan categorías, enriquecimiento, comparaciones y pérdida que vinculen el modelo con la construcción. La recolección, el modelado de preferencias y la optimización de políticas de RLHF introducen aproximación y cambio de distribución. Preferencia no equivale a verdad, seguridad, comportamiento humano ni alineación (pp. 442–443).
 
 ## Referencias a trabajos previos
 

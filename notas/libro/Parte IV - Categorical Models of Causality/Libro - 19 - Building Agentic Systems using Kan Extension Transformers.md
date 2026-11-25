@@ -31,8 +31,8 @@ La discusión enlaza este modelo de planes con las extensiones de Kan y prepara 
 
 **(sin número, p. 247) — Left Kan extension y right Kan extension de la representación de fragmentos.** Sea $i:\mathcal O\hookrightarrow\mathcal P$ la inclusión de fragmentos observados en los planes completos, y $F:\mathcal O\to\mathbf{Vect}$ el funtor de embeddings de fragmentos. Una vez especificados categorías, funtores y los límites o colímites requeridos, se dan las fórmulas puntuales para $p\in\mathcal P$:
 $$
-(\operatorname{Lan}_i F)(p)=\operatorname*{colim}_{(i\downarrow p)} F,\qquad
-(\operatorname{Ran}_i F)(p)=\lim_{(p\downarrow i)} F.
+(\mathrm{Lan}_i F)(p)=\mathrm{colim}_{(i\downarrow p)} F,\qquad
+(\mathrm{Ran}_i F)(p)=\lim_{(p\downarrow i)} F.
 $$
 La categoría $(i\downarrow p)$ organiza las formas en que los fragmentos observados se mapean hacia $p$, para ensamblar el plan. La categoría $(p\downarrow i)$ organiza las formas en que $p$ se mapea hacia fragmentos observados, imponiendo compatibilidad con etapas posteriores. La primera señal es constructiva; la segunda está guiada por el objetivo.
 
@@ -47,7 +47,7 @@ con $R$ definida a partir de resultados financieros observados.
 - **Plan agregado (p. 244, fig. 37).** `price` y `expand` alimentan `optimize`. Este alcanza `realize_revenue` directamente o pasando por `market` o `hedge`; también se dibuja un arco directo desde `price` hacia `realize_revenue`, y `innovate` queda aislado en la figura. `forecast` sigue a `realize_revenue`. La figura muestra precedencias, bifurcaciones y uniones. En el ejemplo $(\texttt{digitize}\otimes\texttt{optimize})\to\texttt{expand}\to\texttt{realize\_revenue}$, las dos primeras acciones son paralelas (p. 245).
 - **BASKET y PLAN-KET (pp. 244–248).** BASKET lee párrafos de los 10-K con su sección, extrae DAG de acciones normalizadas, reúne los fragmentos por firma y año en $P(C,y)$ y mina *macro-skills* recurrentes, como `optimize → realize_revenue`. PLAN-KET usa bloques para entrenamiento de reparación y embebe el grafo anual como $Z(C,y)=\Phi_{\mathrm{PLAN\text{-}KET}}(P(C,y))$. Para cada nodo $v$, fusiona la representación local, un canal de ensamblaje por predecesores y otro de restricciones por sucesores:
   $$
-  z_v^{\mathrm{Lan}}\approx(\operatorname{Lan}_i F)(v),\quad z_v^{\mathrm{Ran}}\approx(\operatorname{Ran}_i F)(v),\qquad h_v=\operatorname{Fuse}(z_v^{\mathrm{local}},z_v^{\mathrm{Lan}},z_v^{\mathrm{Ran}}).
+  z_v^{\mathrm{Lan}}\approx(\mathrm{Lan}_i F)(v),\quad z_v^{\mathrm{Ran}}\approx(\mathrm{Ran}_i F)(v),\qquad h_v=\mathrm{Fuse}(z_v^{\mathrm{local}},z_v^{\mathrm{Lan}},z_v^{\mathrm{Ran}}).
   $$
 - **Completar o reordenar (p. 248).** En `optimize → ? → realize_revenue`, el prefijo sugiere `expand`, `market`, `distribute`; el destino acepta `expand`, `market`, `price`. Coinciden `expand` y `market`. El libro usa el ejemplo para explicar la complementariedad de los canales al proponer pasos faltantes o reparar un orden inválido.
 - **Reranking financiero (pp. 249–253).** Se puntúan crecimiento de ingresos, margen operativo, margen de flujo de caja libre, retorno sobre activos y deuda sobre activos, principalmente al año siguiente; la recompensa se interpola con PLAN-KET con peso $\lambda=0.20$. Predominan `macro_completion`, `macro_merge`, `local_insert` y `local_merge`. Para Microsoft 2017 y Adobe 2018 se inserta `realize_revenue` entre `optimize` y `forecast`. En los agregados cambia sobre todo la incomparabilidad, no el número de nodos.

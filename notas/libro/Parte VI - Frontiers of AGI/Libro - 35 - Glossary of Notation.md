@@ -27,8 +27,8 @@ El apéndice reúne las convenciones principales del libro para categorías, con
 | Símbolo | Significado y uso en el libro |
 |---|---|
 | $\mathcal C,\mathcal D$ | Categorías: colecciones ambientes de objetos y morfismos tipados. La negrita, como en $\mathbf{Set}$, distingue categorías con nombre. |
-| $\operatorname{Ob}(\mathcal C)$ | Objetos de $\mathcal C$: clase de objetos de la categoría. |
-| $\mathcal C(X,Y)$, $\operatorname{Hom}_{\mathcal C}(X,Y)$ | Morfismos de $X$ a $Y$; forman un *hom-set* si la categoría es localmente pequeña. |
+| $\mathrm{Ob}(\mathcal C)$ | Objetos de $\mathcal C$: clase de objetos de la categoría. |
+| $\mathcal C(X,Y)$, $\mathrm{Hom}_{\mathcal C}(X,Y)$ | Morfismos de $X$ a $Y$; forman un *hom-set* si la categoría es localmente pequeña. |
 | $f:X\to Y$ | Morfismo con dominio $X$ y codominio $Y$: aplicación tipada, cómputo, traducción o proceso. |
 | $g\circ f$ | Compuesto de $f:X\to Y$ y $g:Y\to Z$: primero $f$, después $g$. |
 | $\mathrm{id}_X$ | Morfismo identidad de $X$; unidad para la composición en $X$. |
@@ -46,14 +46,14 @@ El apéndice reúne las convenciones principales del libro para categorías, con
 | $yX=\mathcal C(-,X)$ | *Yoneda embedding* de $X$: representa el objeto por la familia de morfismos con destino en él. |
 | $\widehat{\mathcal C}=[\mathcal C^{\mathrm{op}},\mathbf{Set}]$ | Categoría de prehaces sobre $\mathcal C$; ambiente para sondas relacionales, contextos y datos locales. |
 | $\lim D$ | Límite de $D$: ensamblaje compatible universal; incluye productos, ecualizadores y *pullbacks*. |
-| $\operatorname{colim} D$ | Colímite de $D$: pegado o agregación universal; incluye coproductos, coecualizadores y *pushouts*. |
+| $\mathrm{colim} D$ | Colímite de $D$: pegado o agregación universal; incluye coproductos, coecualizadores y *pushouts*. |
 | $X\times_Z Y$ | *Pullback*: objeto universal para dos morfismos con codominio común. |
 | $X\amalg_Z Y$ | *Pushout*: pegado universal de $X$ e $Y$ a lo largo de $Z$. |
 | $F\dashv G$ | $F$ es adjunto izquierdo de $G$; correspondencia natural $\mathcal D(FX,Y)\cong\mathcal C(X,GY)$. |
 | $\eta:\mathrm{Id}\Rightarrow GF$ | Unidad de una adjunción: aplicación canónica de un objeto al compuesto derecho después de izquierdo. |
 | $\varepsilon:FG\Rightarrow\mathrm{Id}$ | Counidad de una adjunción: aplicación canónica desde el compuesto izquierdo después de derecho. |
-| $\operatorname{Lan}_K F$ | Extensión de Kan izquierda de $F$ a lo largo de $K$: universal para morfismos salientes, a menudo realizada por colímites. |
-| $\operatorname{Ran}_K F$ | Extensión de Kan derecha de $F$ a lo largo de $K$: universal para morfismos entrantes, a menudo realizada por límites. |
+| $\mathrm{Lan}_K F$ | Extensión de Kan izquierda de $F$ a lo largo de $K$: universal para morfismos salientes, a menudo realizada por colímites. |
+| $\mathrm{Ran}_K F$ | Extensión de Kan derecha de $F$ a lo largo de $K$: universal para morfismos entrantes, a menudo realizada por límites. |
 | $\int^c P(c,c)$ | *Coend*: agregación universal de tipo cociente usada en *attention* y en construcciones de *coends* topológicos. |
 | $\int_c P(c,c)$ | *End*: objeto universal de compatibilidad dual de un *coend*. |
 
@@ -73,7 +73,7 @@ El apéndice reúne las convenciones principales del libro para categorías, con
 | $a_j$ | $j$-*sheafification*: refleja un prehaz en la categoría de $j$-haces. |
 | $U\Vdash_j\varphi$ | *Forcing* $j$-local: $\varphi$ vale en el estadio $U$ con la topología elegida. |
 | $X\simeq Y$ | Equivalencia o equivalencia débil, según el contexto homotópico o de categorías de modelos. |
-| $\operatorname{Ho}(\mathcal C)$ | Categoría homotópica: localización de $\mathcal C$ en sus equivalencias débiles. |
+| $\mathrm{Ho}(\mathcal C)$ | Categoría homotópica: localización de $\mathcal C$ en sus equivalencias débiles. |
 
 ### Probability and causality (p. 475)
 
@@ -106,7 +106,7 @@ El apéndice reúne las convenciones principales del libro para categorías, con
 | $V^\pi,Q^\pi$ | Funciones de valor de estado y de acción: retorno esperado bajo $\pi$. |
 | $T^\pi,T^*$ | Operadores de Bellman: actualizaciones de evaluación de política y de optimalidad. |
 | $\mathrm{UDM}$ | *Universal decision model*: construcción de decisión organizada mediante extensión universal. |
-| $\operatorname{Lan}_J F,\operatorname{Ran}_J F$ | Extensiones de decisión izquierda y derecha: construcciones universales de agregación y consistencia de los capítulos sobre decisión. |
+| $\mathrm{Lan}_J F,\mathrm{Ran}_J F$ | Extensiones de decisión izquierda y derecha: construcciones universales de agregación y consistencia de los capítulos sobre decisión. |
 
 ## Cautelas del propio autor
 

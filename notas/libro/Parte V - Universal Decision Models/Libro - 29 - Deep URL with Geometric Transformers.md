@@ -43,7 +43,7 @@ entonces $\mathcal H_{GT+DB}\subseteq\mathcal H_{GT}$. La inclusión es estricta
   $$
   \mathcal L_{\mathrm{struct}}=\frac{1}{|E|}\sum_{(i,j)\in E}\|h_i-h_j\|_2^2,\qquad E=\{(i,j):A_{ij}=1\}.
   $$
-  La fuente presenta como forma laplaciana equivalente $\mathcal L_{\mathrm{struct}}=|E|^{-1}\operatorname{tr}(H^\top LH)$, $L=D-A$. La pérdida implementada es $\mathcal L_{\mathrm{total}}=\mathcal L_{\mathrm{TD}}+\lambda_{\mathrm{struct}}\mathcal L_{\mathrm{struct}}$: GT usa $\lambda_{\mathrm{struct}}=0$ y GT+DB usa $\lambda_{\mathrm{struct}}>0$.
+  La fuente presenta como forma laplaciana equivalente $\mathcal L_{\mathrm{struct}}=|E|^{-1}\mathrm{tr}(H^\top LH)$, $L=D-A$. La pérdida implementada es $\mathcal L_{\mathrm{total}}=\mathcal L_{\mathrm{TD}}+\lambda_{\mathrm{struct}}\mathcal L_{\mathrm{struct}}$: GT usa $\lambda_{\mathrm{struct}}=0$ y GT+DB usa $\lambda_{\mathrm{struct}}>0$.
 - **Figura 69 (p. 430).** *Line-world* sintético: estados 0 a 31, flechas left/right entre vecinos y recompensa de meta en 31; inicio aleatorio, *action slip* de probabilidad 0.10, ruido gaussiano en recompensas ($\sigma=0.05$). MLP es la referencia state-to-Q sin geometría explícita; GT y GT+DB comparten la arquitectura sensible a transiciones.
 
 ## Afirmaciones programáticas y evidencia empírica

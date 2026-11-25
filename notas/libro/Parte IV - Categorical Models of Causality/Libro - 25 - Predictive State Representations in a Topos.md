@@ -30,12 +30,12 @@ Extiende Topos Causal Models a Predictive State Representations (PSRs) locales: 
 - **(sin número, pp. 376–377) — Intuitionistic Predictive Semantics.** Se propone interpretar cada test como $\chi_U(\tau)\in\Omega(U)$, con $\Omega$ el clasificador de subobjetos. El libro atribuye a $\Omega(U)$ operaciones de álgebra de Heyting: conjunción, disyunción e implicación de pruebas. Las asignaciones se comparan por restricción en los solapamientos.
 - **Def. 86 (p. 380) — Predictive mismatch diagnostic.** Familia $\delta=\{\delta_{ij}\}$ de diferencias de restricciones inducidas por los estados locales (fórmula en Def. 87). En un haz, las secciones dadas pegan si y solo si $\delta=0$. Su norma es una estadística de compatibilidad aproximada, no una clase cohomológica no trivial.
 - **Def. 87 (p. 387) — Predictive obstruction index.** Sea $\{U_i\}_{i\in I}$ un recubrimiento finito, $s_i\in\mathcal F(U_i)$, $E$ el conjunto de pares con solapamiento y $\|\cdot\|_{ij}$ una norma sobre $\mathcal F(U_i\cap U_j)$. Se define
-  $$\delta_{ij}=\rho_{U_i,U_i\cap U_j}(s_i)-\rho_{U_j,U_i\cap U_j}(s_j),\qquad \operatorname{POI}(\{s_i\})=\left(\frac1{|E|}\sum_{(i,j)\in E}\|\delta_{ij}\|_{ij}^2\right)^{1/2}.$$
-- **Def. 88 (p. 388) — Stable aggregation hypothesis.** Para toda familia admitida, el esquema construye un candidato global $\bar s$ con $|I|^{-1}\sum_{i\in I}\|\rho_i(\bar s)-s_i\|_i\le C\operatorname{POI}(\{s_i\})$. Es una hipótesis analítica sobre recubrimiento, normas, restricciones y reconstrucción; no se deduce de discrepancias pequeñas en un prehaz arbitrario.
-- **Def. 89 (p. 389) — Empirical predictive obstruction index.** Para una empresa-año, $\Delta_{ij}$ es el máximo desajuste absoluto de probabilidades compartidas entre $U_i$ y $U_j$. Se define $\operatorname{POI}_{\mathrm{emp}}=|E|^{-1}\sum_{(i,j)\in E}\Delta_{ij}$ o $\operatorname{POI}^{\max}_{\mathrm{emp}}=\max_{(i,j)\in E}\Delta_{ij}$.
-- **Def. 90 (p. 389) — Empirical glueability threshold.** Se etiqueta una empresa-año como empíricamente pegable si $\operatorname{POI}^{\max}_{\mathrm{emp}}\le\tau$ para la tolerancia elegida. No implica aumento monótono del error global esperado por encima de $\tau$.
-- **Def. 91 (p. 390) — Panel obstruction distribution.** En el conjunto $\mathcal Z$ de empresas-año, con distribución empírica $\mathbb P_{\mathrm{panel}}$ e índice $\operatorname{POI}(z)$, se define el *pushforward* $\mu_{\mathrm{POI}}=(\operatorname{POI})_\#\mathbb P_{\mathrm{panel}}$.
-- **Def. 92 (p. 390) — Panel obstruction summary statistics.** Para esa distribución, $\bar O=\mathbb E[\operatorname{POI}]$, $\sigma_O^2=\operatorname{Var}(\operatorname{POI})$, $G_\tau=\mathbb P(\operatorname{POI}\le\tau)$, tasa de pegabilidad a tolerancia $\tau$.
+  $$\delta_{ij}=\rho_{U_i,U_i\cap U_j}(s_i)-\rho_{U_j,U_i\cap U_j}(s_j),\qquad \mathrm{POI}(\{s_i\})=\left(\frac1{|E|}\sum_{(i,j)\in E}\|\delta_{ij}\|_{ij}^2\right)^{1/2}.$$
+- **Def. 88 (p. 388) — Stable aggregation hypothesis.** Para toda familia admitida, el esquema construye un candidato global $\bar s$ con $|I|^{-1}\sum_{i\in I}\|\rho_i(\bar s)-s_i\|_i\le C\mathrm{POI}(\{s_i\})$. Es una hipótesis analítica sobre recubrimiento, normas, restricciones y reconstrucción; no se deduce de discrepancias pequeñas en un prehaz arbitrario.
+- **Def. 89 (p. 389) — Empirical predictive obstruction index.** Para una empresa-año, $\Delta_{ij}$ es el máximo desajuste absoluto de probabilidades compartidas entre $U_i$ y $U_j$. Se define $\mathrm{POI}_{\mathrm{emp}}=|E|^{-1}\sum_{(i,j)\in E}\Delta_{ij}$ o $\mathrm{POI}^{\max}_{\mathrm{emp}}=\max_{(i,j)\in E}\Delta_{ij}$.
+- **Def. 90 (p. 389) — Empirical glueability threshold.** Se etiqueta una empresa-año como empíricamente pegable si $\mathrm{POI}^{\max}_{\mathrm{emp}}\le\tau$ para la tolerancia elegida. No implica aumento monótono del error global esperado por encima de $\tau$.
+- **Def. 91 (p. 390) — Panel obstruction distribution.** En el conjunto $\mathcal Z$ de empresas-año, con distribución empírica $\mathbb P_{\mathrm{panel}}$ e índice $\mathrm{POI}(z)$, se define el *pushforward* $\mu_{\mathrm{POI}}=(\mathrm{POI})_\#\mathbb P_{\mathrm{panel}}$.
+- **Def. 92 (p. 390) — Panel obstruction summary statistics.** Para esa distribución, $\bar O=\mathbb E[\mathrm{POI}]$, $\sigma_O^2=\mathrm{Var}(\mathrm{POI})$, $G_\tau=\mathbb P(\mathrm{POI}\le\tau)$, tasa de pegabilidad a tolerancia $\tau$.
 - **Def. 93 (p. 393) — Catalog-complexity saturation.** $\mathcal R(m)$ es el riesgo predictivo de panel de un PSR con longitud máxima de prueba $m$; $\widehat d(m)$ es un proxy declarado de complejidad, llamado rango solo si se calcula del operador de Hankel. Hay saturación más allá de $m_0$ cuando $\widehat d(m)$ sigue creciendo y $|\mathcal R(m+1)-\mathcal R(m)|\le\varepsilon$ para todo $m\ge m_0$ y alguna tolerancia pequeña $\varepsilon>0$.
 - **Def. 94 (p. 393) — Metric saturation.** Para una métrica predictiva $M(m)$ (p. ej., AUC o Brier negativo), hay saturación más allá de $m_0$ si $\widehat d(m)$ sigue creciendo y $|M(m+1)-M(m)|\le\varepsilon$ para todo $m\ge m_0$.
 
@@ -56,20 +56,20 @@ Entonces (a) el estado oculto local se recupera hasta equivalencia predictiva a 
 **Prueba en el libro:** ausente como prueba separada; el enunciado remite al caso de un contexto del Teorema 21.
 
 **Teorema 23 (p. 388) — Predictive error bound under stable aggregation.** Dados recubrimiento finito, secciones $s_i$ y pérdidas $|\mathcal L_i(f)-\mathcal L_i(g)|\le L_i\|f-g\|_i$, si $\bar s$ se obtiene por agregación estable con constante $C$, entonces
-$$\mathcal L(\bar s)\le\frac1{|I|}\sum_{i\in I}\mathcal L_i(s_i)+LC\operatorname{POI}(\{s_i\}),\qquad L=\max_i L_i,$$
+$$\mathcal L(\bar s)\le\frac1{|I|}\sum_{i\in I}\mathcal L_i(s_i)+LC\mathrm{POI}(\{s_i\}),\qquad L=\max_i L_i,$$
 con $C$ dependiente del recubrimiento y del esquema de pegado.
 
 **Prueba en el libro:** esbozo. Promedia las desigualdades de Lipschitz aplicadas a $\rho_i(\bar s)$ y $s_i$, y usa agregación estable para controlar el segundo término.
 
-**Teorema 24 (pp. 390–391) — Panel error bound via obstruction distribution.** Para cada $z\sim\mathbb P_{\mathrm{panel}}$ se dan secciones $s_i^{(z)}$ en un recubrimiento finito (índices $I_z$), candidato $\bar s^{(z)}$ y $\operatorname{POI}(z)$. Supone $|\mathcal L_i(f)-\mathcal L_i(g)|\le L\|f-g\|_i$ uniformemente y $\|\rho_i(\bar s^{(z)})-s_i^{(z)}\|_i\le C\operatorname{POI}(z)$. Define
+**Teorema 24 (pp. 390–391) — Panel error bound via obstruction distribution.** Para cada $z\sim\mathbb P_{\mathrm{panel}}$ se dan secciones $s_i^{(z)}$ en un recubrimiento finito (índices $I_z$), candidato $\bar s^{(z)}$ y $\mathrm{POI}(z)$. Supone $|\mathcal L_i(f)-\mathcal L_i(g)|\le L\|f-g\|_i$ uniformemente y $\|\rho_i(\bar s^{(z)})-s_i^{(z)}\|_i\le C\mathrm{POI}(z)$. Define
 $$\mathcal R(\bar s)=\mathbb E_{z\sim\mathbb P_{\mathrm{panel}}}\left[\frac1{|I_z|}\sum_{i\in I_z}\mathcal L_i(\rho_i(\bar s^{(z)}))\right].$$
 Entonces
-$$\mathcal R(\bar s)\le\mathbb E_{z\sim\mathbb P_{\mathrm{panel}}}\left[\frac1{|I_z|}\sum_{i\in I_z}\mathcal L_i(s_i^{(z)})\right]+LC\,\mathbb E_{z\sim\mathbb P_{\mathrm{panel}}}[\operatorname{POI}(z)]=\mathcal R_{\mathrm{local}}+LC\bar O.$$
+$$\mathcal R(\bar s)\le\mathbb E_{z\sim\mathbb P_{\mathrm{panel}}}\left[\frac1{|I_z|}\sum_{i\in I_z}\mathcal L_i(s_i^{(z)})\right]+LC\,\mathbb E_{z\sim\mathbb P_{\mathrm{panel}}}[\mathrm{POI}(z)]=\mathcal R_{\mathrm{local}}+LC\bar O.$$
 
 **Prueba en el libro:** esbozo. Aplica la cota instancia por instancia y toma esperanza sobre el panel.
 
 **Corolario 1 (p. 392) — Tail-sensitive panel bound.** Bajo el marco del Teorema 24, para todo $\tau>0$,
-$$\mathcal R(\bar s)\le\mathcal R_{\mathrm{local}}+LC\tau+LC\,\mathbb E[\operatorname{POI}\mathbf 1_{\{\operatorname{POI}>\tau\}}].$$
+$$\mathcal R(\bar s)\le\mathcal R_{\mathrm{local}}+LC\tau+LC\,\mathbb E[\mathrm{POI}\mathbf 1_{\{\mathrm{POI}>\tau\}}].$$
 **Prueba en el libro:** ausente. La fuente interpreta los términos como contribución pegable y penalización de cola.
 
 **Proposición 6 (p. 392) — Comparison of obstruction upper bounds.** Para variantes $v_1,v_2$ de selección de workflows con riesgos locales $\mathcal R_{\mathrm{local}}^{(v_j)}$ y desajustes medios $\bar O^{(v_j)}$, si $B(v)=\mathcal R_{\mathrm{local}}^{(v)}+LC\bar O^{(v)}$, entonces

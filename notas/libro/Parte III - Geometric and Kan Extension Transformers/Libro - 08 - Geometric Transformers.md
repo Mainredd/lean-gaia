@@ -56,7 +56,7 @@ Es la unión de las caras de $\Delta^n$ salvo la opuesta al vértice $i$: se qui
 
 ## Resultados
 
-**Lema de Yoneda (sin número, pp. 79–81, ec. 1; p. 85).** $\mathcal C(x,y)\cong\operatorname{Nat}(\mathcal C(-,x),\mathcal C(-,y))=\operatorname{Nat}(h_x,h_y)$. En $\mathbf{sSet}$, $X_n\cong\mathbf{sSet}(\Delta[n],X)$.
+**Lema de Yoneda (sin número, pp. 79–81, ec. 1; p. 85).** $\mathcal C(x,y)\cong\mathrm{Nat}(\mathcal C(-,x),\mathcal C(-,y))=\mathrm{Nat}(h_x,h_y)$. En $\mathbf{sSet}$, $X_n\cong\mathbf{sSet}(\Delta[n],X)$.
 
 **Prueba en el libro:** ausente; se enuncian las instancias.
 

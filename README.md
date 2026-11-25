@@ -45,7 +45,7 @@ está integrado en `Enunciados/`.
 ### Primera etapa: $\mathcal C_T$, el Transformer como categoría
 
 1. El softmax por filas es compatible con permutaciones:
-   $\operatorname{softmax}(PAP^{\top})=P\operatorname{softmax}(A)P^{\top}$.
+   $\mathrm{softmax}(PAP^{\top})=P\mathrm{softmax}(A)P^{\top}$.
 2. La autoatención es equivariante: $\mathrm{Att}(PX)=P\,\mathrm{Att}(X)$.
 3. El bloque sin codificación posicional es equivariante.
 4. $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos.

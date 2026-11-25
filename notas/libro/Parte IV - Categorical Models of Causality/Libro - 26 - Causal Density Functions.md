@@ -44,7 +44,7 @@ $$
 **(sin número, p. 400) — Exploratory directed score.** Para el par ordenado $X_i\to X_j$, el experimento usa
 
 $$
-s_{ij}=\mathbb E_0\!\left[\widehat\rho_i(Z)\frac{(X_j-\widehat{\mathbb E}[X_j\mid X_i])^2}{\operatorname{Var}(X_j)}\right].
+s_{ij}=\mathbb E_0\!\left[\widehat\rho_i(Z)\frac{(X_j-\widehat{\mathbb E}[X_j\mid X_i])^2}{\mathrm{Var}(X_j)}\right].
 $$
 
 Menor puntaje indica mejor ajuste según ese criterio ponderado, no identificación causal de la flecha.
@@ -65,7 +65,7 @@ $$
 
 ## Construcciones y ejemplos clave
 
-- **Ejemplo finito (sin número, p. 398).** En un conjunto finito $X$, con distribuciones empíricas $p_0(x)$ y $p_1(x)$ de los entornos $e_0$ (observacional) y $e_1$ (intervencional), $\rho(x)=p_1(x)/p_0(x)$ y $s_{ij}=-\sum_x\rho(x)(x_j-\widehat x_j)^2/\operatorname{Var}(X_j)$. El primero es cambio de medida; el segundo es una elección de modelado.
+- **Ejemplo finito (sin número, p. 398).** En un conjunto finito $X$, con distribuciones empíricas $p_0(x)$ y $p_1(x)$ de los entornos $e_0$ (observacional) y $e_1$ (intervencional), $\rho(x)=p_1(x)/p_0(x)$ y $s_{ij}=-\sum_x\rho(x)(x_j-\widehat x_j)^2/\mathrm{Var}(X_j)$. El primero es cambio de medida; el segundo es una elección de modelado.
 - **Algoritmo 17 — Causal Density Estimation and Scoring (p. 400).** Ajusta ambas densidades por régimen, calcula el cociente y evalúa ambas brechas en datos reservados. Opcionalmente ajusta $\widehat{\mathbb E}[X_j\mid X_i]$ para cada par ordenado y devuelve los puntajes junto con cocientes, diagnósticos y curvas de respuesta. El libro recomienda reportar incertidumbre con particiones repetidas o *bootstrap* (p. 399).
 - **Multi-regime chain (pp. 403–404).** Cadena sintética $X_1\to\cdots\to X_8$ con $r\in\{1,\ldots,4\}$, $X_j^{(r)}=0.8X_{j-1}^{(r)}+\epsilon_j^{(r)}$, $\epsilon_j^{(r)}\sim\mathcal N(0,0.4^2)$ y perturbaciones de media como $X_1+0.8$ (régimen 2) y $X_2-0.6$ (régimen 3).
 

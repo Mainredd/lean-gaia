@@ -48,7 +48,7 @@ La propuesta separa cuatro preguntas comprobables por separado: qué procesos re
 ## Cautelas del propio autor
 
 - Ni la existencia de una coálgebra final ni sus propiedades son automáticas: dependen de $F$ y de la categoría ambiente. Resolver una ecuación numérica de punto fijo no equivale en general a construir una coálgebra final (p. 438).
-- $\operatorname{Coalg}(F)$ no es un topos por el solo hecho de que $F$ sea un endofuntor. La herencia de límites, colímites, exponenciales o clasificador exige hipótesis separadas de preservación (p. 438).
+- $\mathrm{Coalg}(F)$ no es un topos por el solo hecho de que $F$ sea un endofuntor. La herencia de límites, colímites, exponenciales o clasificador exige hipótesis separadas de preservación (p. 438).
 - Ni el lenguaje interno ni la funtorialidad de $C$ implican conciencia biológica, conciencia de máquina o una caracterización de la conciencia por una propiedad universal (pp. 437–439).
 - La analogía de asignación no garantiza existencia ni convergencia. La convergencia asíncrona requiere hipótesis como retardos acotados, actualizaciones reiteradas de componentes y un operador contractivo o monótono apropiado; prescindir del reloj global no las reemplaza (p. 439).
 

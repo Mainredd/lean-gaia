@@ -39,9 +39,9 @@ con los axiomas de coherencia del pentágono y del triángulo.
 **(sin número, p. 61) — Permutation equivariance.** Fijado $n$, $f:\mathbb R^{n\times d}\to\mathbb R^{n\times e}$ es equivariante si $f(PX)=Pf(X)$ para toda matriz de permutación $P$ de tamaño $n\times n$.
 
 **Def. 26 (pp. 61–62) — Position-free Transformer block.** Envía $X\in\mathbb R^{n\times d}$ a un array de igual forma. Por cabeza $i$:
-$$Q_i=XW_Q^i,\qquad K_i=XW_K^i,\qquad V_i=XW_V^i,\qquad H_i=\operatorname{softmax}\!\left(\frac{Q_iK_i^{\mathrm T}}{\sqrt{d_h}}\right)V_i.$$
+$$Q_i=XW_Q^i,\qquad K_i=XW_K^i,\qquad V_i=XW_V^i,\qquad H_i=\mathrm{softmax}\!\left(\frac{Q_iK_i^{\mathrm T}}{\sqrt{d_h}}\right)V_i.$$
 Con *softmax* por filas, la *multi-head attention* y la actualización *feed-forward* se escriben esquemáticamente
-$$Y=X+\operatorname{Concat}(H_1,\ldots,H_h)W_O,\qquad Z=Y+\sigma(YW_1+b_1)W_2+b_2.$$
+$$Y=X+\mathrm{Concat}(H_1,\ldots,H_h)W_O,\qquad Z=Y+\sigma(YW_1+b_1)W_2+b_2.$$
 Se omiten normalización y *dropout*. Las operaciones compartidas por fila y la atención hacen equivariante al bloque en ausencia de términos dependientes de la posición.
 
 **Def. 27 (p. 62) — Category $\mathcal C_T$ of Transformer models.** Objetos $\mathbb R^{n\times d}$ para $d$ admisibles y
@@ -81,7 +81,7 @@ donde $f_a$ aplica por componente la inversa de $\frac{\partial e}{\partial x}(a
 
 ## Construcciones y ejemplos clave
 
-- **Atención y tabla 1 (pp. 60–61).** $A(q,K,V)=\sum_i\operatorname{softmax}_i(a(q,k_i))v_i$ normaliza sobre el índice de las keys. La tabla escribe $a(k_i,q)$ y da, en orden: *similarity* $\mathrm{sim}(k_i,q)$; *dot product* $q^{\mathrm T}k_i$; *scaled dot product* $q^{\mathrm T}k_i/\sqrt{d_k}$; *general* $q^{\mathrm T}Wk_i$; *biased general* $k_i(Wq+b)$; *activated general* $\mathrm{act}(q^{\mathrm T}Wk_i+b)$; *generalized kernel* $\phi(q)^{\mathrm T}\phi(k_i)$.
+- **Atención y tabla 1 (pp. 60–61).** $A(q,K,V)=\sum_i\mathrm{softmax}_i(a(q,k_i))v_i$ normaliza sobre el índice de las keys. La tabla escribe $a(k_i,q)$ y da, en orden: *similarity* $\mathrm{sim}(k_i,q)$; *dot product* $q^{\mathrm T}k_i$; *scaled dot product* $q^{\mathrm T}k_i/\sqrt{d_k}$; *general* $q^{\mathrm T}Wk_i$; *biased general* $k_i(Wq+b)$; *activated general* $\mathrm{act}(q^{\mathrm T}Wk_i+b)$; *generalized kernel* $\phi(q)^{\mathrm T}\phi(k_i)$.
 - **Diagrama de equivarianza (p. 61).** Arriba $X\xrightarrow{f}Y\xrightarrow{g}Z$, abajo $PX\xrightarrow{f}PY\xrightarrow{g}PZ$; tres flechas verticales descendentes $P$. Los cuadrados registran equivarianza de $f$ y $g$; el rectángulo, la de $g\circ f$.
 - **Datastore (pp. 63–64).** $\langle K,V\rangle=\{(f(c_i),w_i)\mid(c_i,w_i)\in\mathcal D\}$; $c_i$ es un contexto, $w_i$ el token y $f(c_i)$ una representación de dimensión fija de un Transformer preentrenado.
 - **Composición en `Learn` (pp. 65–66).** Para $A\xrightarrow{(P,I,U,r)}B\xrightarrow{(Q,J,V,s)}C$, el compuesto es $(P\times Q,I\cdot J,U\cdot V,r\cdot s)$:

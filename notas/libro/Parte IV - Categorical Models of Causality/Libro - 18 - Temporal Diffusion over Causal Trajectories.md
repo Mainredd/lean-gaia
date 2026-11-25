@@ -45,16 +45,16 @@ $$
 $$
 $M$ marca coordenadas perturbadas sintéticamente. El código no añade penalizaciones de consistencia del grafo, preservación de motivos ni suavidad temporal.
 
-**(sin número, p. 231) — Schrödinger bridge.** Dado un proceso estocástico de referencia $P$ en $\mathcal X$ y restricciones de extremos, por ejemplo marginales inicial y terminal prescritas, el puente es $Q^\star=\arg\min_Q\operatorname{KL}(Q\|P)$ sobre los procesos admisibles $Q$ que satisfacen las restricciones.
+**(sin número, p. 231) — Schrödinger bridge.** Dado un proceso estocástico de referencia $P$ en $\mathcal X$ y restricciones de extremos, por ejemplo marginales inicial y terminal prescritas, el puente es $Q^\star=\arg\min_Q\mathrm{KL}(Q\|P)$ sobre los procesos admisibles $Q$ que satisfacen las restricciones.
 
 **(sin número, pp. 227, 235) — Alignment y naturality defect.** El capítulo propone comparar estados por año y, para los reparados, usa $\eta_{C,D,y}:\widehat X(C,y)\longrightarrow\widehat X(D,y)$ como componentes de un candidato $\eta_{C,D}:\widehat F_C\Rightarrow\widehat F_D$. En el cuadrado, arriba y abajo están los pasos $y\to y+1$ de $C$ y $D$, con flechas $T_{C,y}$ y $T_{D,y}$; las verticales son $\eta_{C,D,y}$ y $\eta_{C,D,y+1}$. Para naturalidad deben conmutar estos cuadrados. El prototipo ajusta mapas lineales en un espacio de bajo rango compartido y calcula
 $$
 \Delta_{C,D,y}=\eta_{C,D,y+1}\circ T_{C,y}-T_{D,y}\circ\eta_{C,D,y}.
 $$
 
-**(sin número, p. 235) — State distance.** $d_X(C,D)=\frac{1}{|\mathbf{Year}|}\sum_y\operatorname{dist}(\widehat X(C,y),\widehat X(D,y))$; se sugieren distancia coseno, distancias tipo Wasserstein para perfiles de pesos o divergencias entre distribuciones de motivos.
+**(sin número, p. 235) — State distance.** $d_X(C,D)=\frac{1}{|\mathbf{Year}|}\sum_y\mathrm{dist}(\widehat X(C,y),\widehat X(D,y))$; se sugieren distancia coseno, distancias tipo Wasserstein para perfiles de pesos o divergencias entre distribuciones de motivos.
 
-**(sin número, pp. 235–236) — Transition distance.** $d_T(C,D)=\frac{1}{|\mathbf{Year}|}\sum_y\operatorname{dist}(T_{C,y},T_{D,y})$ compara las dinámicas interanuales.
+**(sin número, pp. 235–236) — Transition distance.** $d_T(C,D)=\frac{1}{|\mathbf{Year}|}\sum_y\mathrm{dist}(T_{C,y},T_{D,y})$ compara las dinámicas interanuales.
 
 **(sin número, p. 236) — Naturality distance.** $d_\eta(C,D)=\frac{1}{|\mathbf{Year}|}\sum_y\|\Delta_{C,D,y}\|$ mide cuánto respeta la dinámica el alineamiento propuesto.
 
@@ -64,11 +64,11 @@ $$
 
 ## Construcciones y ejemplos clave
 
-- **Pipeline y encoder (pp. 222, 228–231, 233; fig. 35).** De los 10-K se extraen estados anuales y se reparan en ventanas superpuestas; la trayectoria resultante permite comparación y diagnóstico. Se codifica cada año con un vector normalizado con signo en una base canónica de aristas o motivos, con masa, conteo no nulo, coordenadas latentes, transiciones, año, posición y paso de corrupción. Se calcula $H=\operatorname{Encoder}_\theta(\widetilde B(C,y))$ y $\widehat B(C,y)=g_\theta(H)$ con Transformer temporal de ancho 192, cuatro cabezas, tres capas y ventanas de tres años. El operador de reparación se escribe $\Phi:F_C\mapsto\widehat F_C$ (p. 230) o $\Phi:\widetilde F_C\mapsto\widehat F_C$ (p. 233), distinguiendo la entrada perturbada. Se guardan vectores, diferencias, resúmenes y manifiestos. La Phase 1.5 anterior reparaba triples dentro de un documento, no estados interanuales.
+- **Pipeline y encoder (pp. 222, 228–231, 233; fig. 35).** De los 10-K se extraen estados anuales y se reparan en ventanas superpuestas; la trayectoria resultante permite comparación y diagnóstico. Se codifica cada año con un vector normalizado con signo en una base canónica de aristas o motivos, con masa, conteo no nulo, coordenadas latentes, transiciones, año, posición y paso de corrupción. Se calcula $H=\mathrm{Encoder}_\theta(\widetilde B(C,y))$ y $\widehat B(C,y)=g_\theta(H)$ con Transformer temporal de ancho 192, cuatro cabezas, tres capas y ventanas de tres años. El operador de reparación se escribe $\Phi:F_C\mapsto\widehat F_C$ (p. 230) o $\Phi:\widetilde F_C\mapsto\widehat F_C$ (p. 233), distinguiendo la entrada perturbada. Se guardan vectores, diferencias, resúmenes y manifiestos. La Phase 1.5 anterior reparaba triples dentro de un documento, no estados interanuales.
 
 ## Afirmaciones programáticas y evidencia empírica
 
-- **Programa (pp. 226–227, 230–234, 236, 240–241).** La analogía con right Kan exige compatibilidad simultánea con restricciones temporales; contrasta con la agregación left-Kan. En la analogía con Schrödinger bridge, $Q^\star\approx\arg\min_Q\operatorname{KL}(Q\|P)$ sujeto a compatibilidad con el bloque corrupto observado (p. 232). Preservar cambios genuinos, reducir artefactos y validar agrupación, recuperación o detección de regímenes quedan abiertos.
+- **Programa (pp. 226–227, 230–234, 236, 240–241).** La analogía con right Kan exige compatibilidad simultánea con restricciones temporales; contrasta con la agregación left-Kan. En la analogía con Schrödinger bridge, $Q^\star\approx\arg\min_Q\mathrm{KL}(Q\|P)$ sujeto a compatibilidad con el bloque corrupto observado (p. 232). Preservar cambios genuinos, reducir artefactos y validar agrupación, recuperación o detección de regímenes quedan abiertos.
 - **Panel y holdout (pp. 238–239, tabla 18).** 26 firmas, 597 observaciones 2002–2026 (650 filas en la grilla densa); solo cuatro firmas llegan a 2026. Se ocultan vector y contexto del año medio. En 545 blancos, baseline local vs. pooled: L2 0.2194 vs. 0.3004; coseno 0.5313 vs. 0.0282; recall de aristas principales 0.4220 vs. 0.3540. En Adobe (23 blancos), baseline vs. KET-local: 0.2183 vs. 0.3199; 0.5464 vs. 0.0350; 0.4203 vs. 0.4094, respectivamente.
 - **Radar (pp. 239–242; tablas 19–20, fig. 36).** En 202 predicciones *walk-forward* del próximo valor del mismo score, el MAE pasa de 10.5595 a 10.9197 al añadir pares. En 2024 la media del radar es 62.8, con 17 de 26 firmas en 60 o más; en 2025, 58.0 y 12 de 26. Último valor de Adobe: 41.8 (2026); de Nike: 52.0 (2025).
 
