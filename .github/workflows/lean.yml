@@ -1,0 +1,19 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sin sorry ni axiomas
+        run: |
+          if grep -rnE '\bsorry\b|^\s*axiom\b|\bnative_decide\b' LeanGaia LeanGaia.lean; then
+            echo "Hay sorry, axiom o native_decide en el código."
+            exit 1
+          fi
+      - uses: leanprover/lean-action@v1
