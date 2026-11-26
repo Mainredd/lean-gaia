@@ -292,6 +292,7 @@ depende = ["Q1.1"]
 [[objetivo]]
 id = "Q6.1"
 issue = 90
+lean = "LeanGaia.Coalgebras.ColimitesDeCoalgebras"
 pregunta = "P6"
 titulo = "Colímites de coálgebras"
 titulo_en = "Colimits of coalgebras"
