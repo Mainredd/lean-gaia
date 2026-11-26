@@ -305,6 +305,7 @@ depende = []
 [[objetivo]]
 id = "Q6.2"
 issue = 91
+lean = "LeanGaia.Coalgebras.CoalgebraPorGrado"
 pregunta = "P6"
 titulo = "De una coálgebra por símplice a una por grado"
 titulo_en = "From one coalgebra per simplex to one per degree"
