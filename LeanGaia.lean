@@ -14,6 +14,7 @@ import LeanGaia.Enunciados.CompatibilidadSimplicial
 import LeanGaia.Enunciados.Control
 import LeanGaia.Enunciados.ConvergenciaCompatible
 import LeanGaia.Enunciados.DinamicasSobreLimites
+import LeanGaia.Enunciados.EnsamblajeSym2
 import LeanGaia.Enunciados.EstabilidadAproximada
 import LeanGaia.Enunciados.HornInternoLineal
 import LeanGaia.Enunciados.HornsInternosNervios

@@ -446,6 +446,7 @@ depende = ["Q1.1", "T5"]
 [[objetivo]]
 id = "Q15.3"
 issue = 135
+lean = "LeanGaia.EnsamblajeSym2.EnsamblajeNoUnicoSinPreservacion"
 pregunta = "P15"
 titulo = "Sin preservar el pullback, el ensamblaje no es único"
 titulo_en = "Without pullback preservation, assembly is not unique"
