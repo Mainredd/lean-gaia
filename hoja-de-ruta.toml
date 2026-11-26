@@ -266,6 +266,7 @@ depende = []
 [[objetivo]]
 id = "Q1.2"
 issue = 79
+lean = "LeanGaia.CoalgebraActualizacion.CoalgebraActualizacionPierde"
 pregunta = "P1"
 titulo = "La coálgebra de actualización y lo que pierde"
 titulo_en = "The update coalgebra and what it forgets"
