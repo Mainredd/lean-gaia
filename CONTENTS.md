@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**20 probados y 5 enunciados sin prueba, de 31 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**20 probados y 6 enunciados sin prueba, de 31 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -156,6 +156,7 @@ Sea $e(x, y) = (x - y)^2/2$ el error cuadrático y $\varepsilon \in \mathbb R$. 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`ReglaDelta.ReglaDeltaEsRetropropagacion`](LeanGaia/Enunciados/ReglaDelta.lean)
 - **Prueba en Lean:** [`ReglaDelta.reglaDeltaEsRetropropagacion`](LeanGaia/Pruebas/ReglaDelta.lean)
+- **En el paper:** [`paper/resultados/Q10.1.tex`](paper/resultados/Q10.1.tex)
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 (los horns internos son la composición de `Learn` de Fong et al.); Fong–Spivak–Tuyéras, Teorema III.2; Informe §5.4 («construir un ejemplo concreto de aprendizaje en el que el filler pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida»). Reconstrucción propia: la regla delta es Widrow y Hoff (1960)
 - **Mathlib:** `gradient` (`∇`) en `EuclideanSpace`, `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`, `finProdFinEquiv` para codificar $\mathbb R^{m \times n}$ en $\mathbb R^{mn}$. `Aprendiz`, `Aprendiz.Equivalentes`, `ParaMor` y `retropropagacion` están en `LeanGaia.Retropropagacion` (A5): reusarlos.
 - **Depende de:** A5
@@ -319,12 +320,12 @@ Sean $F : C \to C$ un endofuntor, $U : \mathrm{Coalg}(F) \to C$ el olvido y, en 
 - **Depende de:** T1
 - **Issue:** [#120](https://github.com/Mainredd/lean-gaia/issues/120)
 
-### 💬 Q13.2. Horns internos de nervios con dinámica
+### 📝 Q13.2. Horns internos de nervios con dinámica
 
 Con $F = \mathrm{id}$ sobre $\mathrm{SSet}$ (un sistema dinámico es un conjunto simplicial con un endomorfismo, como en T9). (1) Sean $X$ e $Y$ conjuntos simpliciales de Segal estrictos (por ejemplo nervios de categorías), con dinámicas $t_X$, $t_Y$, y $p : (X, t_X) \to (Y, t_Y)$ un morfismo de coálgebras. Para todo horn interno $\Lambda^n_k \subseteq \Delta^n$ ($0 < k < n$) con dinámicas $a$, $b$ que hacen de la inclusión $i$ un morfismo de coálgebras, todo cuadrado conmutativo de $i$ contra $p$ en $\mathrm{Coalg}(\mathrm{id})$ tiene un único levantamiento de coálgebras $(\Delta^n, b) \to (X, t_X)$, y es el filler simplicial. (2) La condición «interno» no se puede quitar, aun con nervios: hay una categoría $D$, un endofuntor de $D$ cuyo nervio da la dinámica $t$ de $N(D)$ y dinámicas $a$, $b$ sobre $\Lambda^2_0 \subseteq \Delta^2$ tales que un morfismo de coálgebras $(\Lambda^2_0, a) \to (N(D), t)$ se extiende a $\Delta^2$ como morfismo simplicial pero no como morfismo de coálgebras (con $Y = \Delta^0$). Interpretación (GAIA, p. 7): los horns internos son la composición de aprendices y su filler respeta siempre la dinámica; la obstrucción de T9 vive en los horns externos.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`HornsInternosNervios.HornsInternosDeNerviosConDinamica`](LeanGaia/Enunciados/HornsInternosNervios.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.4 («el nervio de una categoría ordinaria tiene fillers únicos para horns internos»; «un contraejemplo en el que exista un filler simplicial, pero no un filler compatible con la dinámica») y §5.5; GAIA (Mahadevan 2024), p. 7. Reconstrucción propia: la aplicación de Q13.1 a los nervios. Testigo posible de (2): $D$ con objetos $0, 1, 2$, flechas $f : 0 \to 1$, $h : 0 \to 2$ y $g_1, g_2 : 1 \to 2$ con $g_1 f = g_2 f = h$; el endofuntor intercambia $g_1$ y $g_2$; $a$ y $b$ son identidades
 - **Mathlib:** `SSet.StrictSegal`, `SSet.IsStrictSegal`, `spine_injective`, `nerve`, `Nerve.strictSegal` (el nervio es de Segal estricto), `SSet.StrictSegal.quasicategory` (existencia de fillers internos; la unicidad sale de `spine_injective`), `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra`. Q13.1 da el paso de unicidad a compatibilidad; T9 es el contraejemplo con un horn de dimensión 1.

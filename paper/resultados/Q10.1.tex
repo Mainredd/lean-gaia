@@ -1,0 +1,93 @@
+\subsection{Q10.1. The delta rule is backpropagation on a linear layer}
+\label{res:Q10.1}
+
+\begin{theorem}[The delta rule is backpropagation on a linear layer]
+Let $e(x, y) = (x - y)^2/2$ be the squared error, $\varepsilon \in \mathbb R$
+and $n, m \in \mathbb N$. Let $F = (\mathbb R^{mn}, I) \colon \mathbb R^n \to
+\mathbb R^m$ be the linear layer of $\mathbf{Para}$: a parameter
+$p \in \mathbb R^{mn}$ encodes the matrix $W(p) \in \mathbb R^{m \times n}$
+with $W(p)_{ij} = p_{(i,j)}$ (row-major order), and $I(p, a) = W(p)\, a$. Then
+the backpropagation learner $L_{\varepsilon,e}(F)$ of~\cite[Thm.~III.2]{fst}
+is equivalent, as a learner~\cite[Obs.~II.3]{fst}, to the delta-rule learner
+with parameters $\mathbb R^{m \times n}$, implementation $I(W, a) = W a$,
+update
+\[
+  U(W, a, b) = W - \varepsilon\, (W a - b)\, a^{\top}
+\]
+and request $r(W, a, b) = a - W^{\top} (W a - b)$.
+\end{theorem}
+
+\noindent\emph{Interpretation.} With squared error, backpropagation on a
+single linear layer is exactly the Widrow--Hoff (LMS) rule, and the request it
+sends upstream is the backpropagated target $a - W^{\top}(W a - b)$.
+
+GAIA~\cite[p.~7]{gaia} fills the inner horns of the nerve of $\mathbf{Learn}$
+with the composition of learners of Fong--Spivak--Tuyéras, and the working
+report (\S5.4) asks for a concrete learning example where the filler can be
+computed explicitly and shown to be a known update. The computation and its
+identification with the delta rule (Widrow and Hoff, 1960) are our own
+reconstruction; neither GAIA nor Fong--Spivak--Tuyéras carries them out.
+
+\begin{proof}
+Recall that $L_{\varepsilon,e}(F) = (\mathbb R^{mn}, I, U_I, r_I)$ with
+$U_I(p, a, b) = p - \varepsilon \nabla_p E(p, a, b)$ and
+$r_I(p, a, b)_i = \bigl(\partial_x e(a_i, -)\bigr)^{-1}
+\bigl(\nabla_a E(p, a, b)_i\bigr)$, where
+$E(p, a, b) = \sum_j e\bigl(I_j(p, a), b_j\bigr)$. The equivalence is the
+reorganisation $p \mapsto W(p)$, a bijection
+$\mathbb R^{mn} \to \mathbb R^{m \times n}$ whose inverse sends $W$ to the
+vector with coordinate $W_{ij}$ at the index encoding $(i, j)$. It remains to
+check the three components at every $(p, a, b)$; write $W = W(p)$.
+
+\emph{Implementation.} Both sides are $W a$, by definition.
+
+\emph{A derivative.} For maps $\Phi_j \colon \mathbb R^K \to \mathbb R$
+differentiable at $x$ with derivatives $D_j$ and constants $c_j$, the map
+$x \mapsto \sum_j (\Phi_j(x) - c_j)^2/2$ has derivative
+$\sum_j (\Phi_j(x) - c_j)\, D_j$ at $x$, term by term. If this derivative is
+$v \mapsto \sum_i w_i v_i$, the gradient is $w$, since the gradient is
+characterised by $\langle \nabla g(x), v \rangle = g'(x)\, v$.
+
+\emph{Update.} In coordinates,
+$E(p, a, b) = \sum_j e\bigl(\sum_k p_{(j,k)} a_k,\, b_j\bigr)$. As a function
+of $p$, $\Phi_j(p) = \sum_k p_{(j,k)} a_k$ is linear with derivative
+$v \mapsto \sum_k a_k v_{(j,k)}$. By the previous paragraph, the derivative of
+$E$ in $p$ is $v \mapsto \sum_j \sum_k \bigl((W a)_j - b_j\bigr) a_k\,
+v_{(j,k)}$; reindexing the sum over $\mathbb R^{mn}$ by pairs $(j, k)$ gives
+$(\nabla_p E)_{(j,k)} = \bigl((W a)_j - b_j\bigr) a_k$, which is
+$(W a - b)\, a^{\top}$ flattened row by row. Hence
+$W\bigl(p - \varepsilon \nabla_p E\bigr) = W - \varepsilon (W a - b)\, a^{\top}$.
+
+\emph{Request.} As a function of $a$, $\Phi_j(a) = \sum_k W_{jk} a_k$ has
+derivative $v \mapsto \sum_k W_{jk} v_k$, so in the same way
+$(\nabla_a E)_k = \sum_j W_{jk} \bigl((W a)_j - b_j\bigr)$, that is,
+$\nabla_a E = W^{\top}(W a - b)$. Moreover
+$\partial_x e(x_0, y) = x_0 - y$, an injective function of $y$, so its
+inverse, taken with $\mathrm{invFun}$, is $z \mapsto x_0 - z$. Therefore
+$r_I(p, a, b) = a - W^{\top}(W a - b)$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.ReglaDelta.ReglaDeltaEsRetropropagacion}{LeanGaia/Enunciados/ReglaDelta.lean};
+proof
+\leanref{LeanGaia.ReglaDelta.reglaDeltaEsRetropropagacion}{LeanGaia/Pruebas/ReglaDelta.lean}.
+Learners, their equivalence, representatives of $\mathbf{Para}$ and
+$L_{\varepsilon,e}$ are \lean{LeanGaia.Retropropagacion.Aprendiz},
+\lean{Aprendiz.Equivalentes}, \lean{LeanGaia.Retropropagacion.ParaMor} and
+\lean{LeanGaia.Retropropagacion.retropropagacion} from A5, with
+$\mathbb R^k$ the Euclidean space \lean{LeanGaia.Retropropagacion.Rn} and the
+gradient Mathlib's \lean{gradient}. The squared error, the layer and the
+delta-rule learner are \lean{LeanGaia.ReglaDelta.errorCuadratico},
+\lean{LeanGaia.ReglaDelta.capaLineal} and
+\lean{LeanGaia.ReglaDelta.reglaDelta}; the encoding of
+$\mathbb R^{m \times n}$ in $\mathbb R^{mn}$ is Mathlib's
+\lean{finProdFinEquiv}, and the delta rule's parameters are Mathlib matrices,
+with \lean{Matrix.mulVec}, \lean{Matrix.vecMulVec} for the outer product and
+\lean{Matrix.transpose}. The statement holds for every real $\varepsilon$,
+not only $\varepsilon > 0$, and for all sizes, including $n = 0$ or $m = 0$.
+The derivatives come from \lean{HasFDerivAt.fun_sum} and
+\lean{HasFDerivAt.pow}, the gradient from
+\lean{InnerProductSpace.toDual_symm_apply}, the reindexing from
+\lean{Equiv.sum_comp} applied to \lean{finProdFinEquiv}, and the inverse of
+$\partial_x e(x_0, -)$ from \lean{Function.leftInverse_invFun}.
+\unreviewed
