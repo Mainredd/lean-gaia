@@ -435,6 +435,7 @@ depende = ["Q1.1"]
 [[objetivo]]
 id = "Q15.2"
 issue = 134
+lean = "LeanGaia.EnsamblajeAprendices.EnsamblajeDeAprendicesPorPullback"
 pregunta = "P15"
 titulo = "Ensamblaje de aprendices por pullback"
 titulo_en = "Assembling learners by pullback"
