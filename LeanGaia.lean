@@ -51,6 +51,7 @@ import LeanGaia.Pruebas.HornsInternosNervios
 import LeanGaia.Pruebas.IsomorfismosLearn
 import LeanGaia.Pruebas.ObstruccionLevantamiento
 import LeanGaia.Pruebas.Practica
+import LeanGaia.Pruebas.PreservacionFuntorAprendiz
 import LeanGaia.Pruebas.ReglaDelta
 import LeanGaia.Pruebas.Retropropagacion
 import LeanGaia.Pruebas.SoftmaxPermutacion
