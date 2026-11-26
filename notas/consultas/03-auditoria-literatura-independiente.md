@@ -9,7 +9,9 @@ Fecha: 2026-11-26. Responde a la Fase 1 y §8 del informe interno
 etapa de Transformers (`E6`) contra la literatura matemática y de aprendizaje
 automático **independiente de GAIA** (teoría de categorías aplicada, coálgebras,
 homotopía categórica, haces celulares, sistemas dinámicos y aprendizaje
-profundo geométrico).
+profundo geométrico). **Nota metodológica:** es un relevamiento bibliográfico
+preliminar basado en búsquedas y referencias primarias, sin lectura completa ni
+cotejo teorema a teorema de los PDFs externos.
 
 ---
 
@@ -74,7 +76,25 @@ profundo geométrico).
 
 ---
 
-## 3. Balance y conclusiones
+## 3. Avances recientes del autor (2025–2026) y de la literatura independiente
+
+### 3.1. Hacia dónde se movió Sridhar Mahadevan (2025–2026)
+
+- En *Categories for AGI* (2026, pp. 87–89; ver [`01-libro-y-paper.md`](01-libro-y-paper.md)), el propio autor retira la identificación «backprop = horn filler» y la reemplaza por **Diagrammatic Backpropagation** (una función de pérdida que penaliza residuos de conmutatividad entre caminos) y variantes heurísticas (*Geometric Transformer* / `GT-Lite`, *Kan Extension Transformer*, *TopoCoend*).
+- Sus preprints de 2025–2026 desplazan el foco fuera del esquema de GAIA 2024 hacia **topos, causalidad y homotopía sobre categorías de Markov para LLMs**:
+  - *Topos Causal Models* (`arXiv:2508.08295`, ago. 2025),
+  - *A Rose by Any Other Name Would Smell as Sweet: Categorical Homotopy Theory for Large Language Models* (`arXiv:2508.10018`, ago. 2025),
+  - *Large Causal Models from Large Language Models* / **DEMOCRITUS** (`arXiv:2512.07796`, dic. 2025),
+  - *PROMETHEUS: Automating Deep Causal Research Integrating Text, Data and Models* (`arXiv:2605.12835`, may. 2026 — *Topos World Models* con mapas de restricción, *gluing diagnostics* y haces categóricos).
+
+### 3.2. Avances independientes por otro lado
+
+- **Gavranović, Lessard, Dudzik, von Glehn, Araújo y Veličković (ICML 2024)**, *Position: Categorical Deep Learning is an Algebraic Theory of All Architectures* (`arXiv:2402.15332`): continuando Cruttwell et al. (2021), formula las arquitecturas de aprendizaje profundo mediante la **2-categoría** $\mathbf{Para}(\mathcal C)$ y **mónadas** (con álgebras y coálgebras laxas), capturando equivarianza, *weight tying* y redes recurrentes sin los problemas del cociente 1-categórico.
+- **Haces celulares y difusión en haces** (Hansen & Ghrist 2019, 2021; Hansen & Gebhart 2020; Bodnar et al. 2022): reemplazan la conmutatividad estricta por energía de Dirichlet del haz $\|\delta^0 x\|^2$ y restricciones aprendidas.
+
+---
+
+## 4. Balance y conclusiones
 
 1. **Sobre la pregunta central del informe** (*«qué nuevos resultados sobre el aprendizaje permite demostrar la formulación de GAIA»*): la evidencia bibliográfica y formal apunta a que **el marco de GAIA (2024) no produce teoremas nuevos de aprendizaje automático**. Cuando sus afirmaciones se vuelven rigurosas, o bien coinciden con resultados ya establecidos en literatura independiente (haces celulares, coálgebras polinomiales, lentes paramétricos 2-categóricos, extensiones de McShane–Whitney, bisimulación aproximada), o bien fallan literalmente (`A5`, `T9`, `Q10.3`).
 2. **Valor real de lo ya formalizado en `lean-gaia`:** el repositorio constituye una **auditoría formal verificada en Lean 4** (sin `sorry` ni axiomas extra) de GAIA y de *Backprop as Functor*, con piezas ausentes en Mathlib y en `catagi`. Ese resultado ya está esencialmente completo con `T1–T9`, `A1–A5` y `P1, P6, P10, P13, P15, P16`.

@@ -18,18 +18,38 @@ si compila sin trampas. Diseño en
 | [`notas/libro/`](notas/README.md) | Una nota por capítulo del libro (extracción asistida, sin revisar) |
 | [`notas/consultas/`](notas/README.md) | Libro frente a paper; auditoría de `catagi` y Mathlib; auditoría bibliográfica independiente |
 
-## Conclusión: qué se rompe en la propuesta de GAIA y qué sigue
+## Conclusión: qué está probado, qué se rompe en GAIA y qué sigue
 
-Tras formalizar en Lean 4 los 34 módulos del repositorio y auditar la literatura independiente ([`03-auditoria-literatura-independiente.md`](notas/consultas/03-auditoria-literatura-independiente.md)), la conclusión es que **no conviene seguir profundizando el marco de GAIA (2024) buscando teoremas nuevos de aprendizaje automático**. La propuesta se rompe en cuatro puntos concretos:
+No existe una única prueba que refute *todo* GAIA como programa (es un marco programático amplio, no un solo teorema falsable). Lo que sí muestran las pruebas en Lean 4 de este repositorio —junto con la auditoría del libro de 2026 y la literatura independiente— es que **las afirmaciones literales del paper GAIA (2024) fallan tal como están escritas**, y que las piezas que sí cierran coinciden en gran medida con resultados ya conocidos bajo otros nombres.
 
-1. **Los horns no son un mecanismo de aprendizaje (`Q10.1–Q10.4`).** GAIA propone que el aprendizaje tradicional llena horns internos ($\Lambda^2_1$) y que un aprendizaje más general llena horns externos ($\Lambda^2_0$). Al formalizarlo en `Learn`, el horn interno es simplemente la composición usual de dos aprendices, y el horn externo exige una inversa a izquierda que **nunca existe si hay al menos un parámetro entrenable** (`Q10.3`). El propio Mahadevan retiró esta identificación en *Categories for AGI* (2026, pp. 87–89).
-2. **La dinámica coalgebraica obstruye el levantamiento simplicial (`T9`, `Q13.1–Q13.3`).** Que exista un relleno en el conjunto simplicial subyacente no garantiza un relleno compatible con la actualización: la dinámica bloquea el levantamiento salvo cuando el relleno ya era único o el destino es un espacio de trayectorias libre.
-3. **El funtor de retropropagación de 2019 falla con el cociente publicado (`A5`).** En Fong–Spivak–Tuyéras (2019), cocientar `Para`/`Learn` por difeomorfismos arbitrarios rompe el descenso por gradiente (sólo sobrevive bajo isometrías afines). La literatura ya resolvió esto en 2021 pasando a **2-categorías** ($\mathbf{Para}(\mathbf{Lens})$ sobre *Reverse Derivative Categories*, Cruttwell et al.).
-4. **Lo que sí funciona en GAIA ya existía bajo otros nombres.** Aprendices como coálgebras (`Q1`) es un caso particular de coálgebras polinomiales (Spivak 2021, `Poly`; Rutten 2000); el ensamblaje local–global (`T5`, `Q15–Q16`) y el modelo del 2-símplice cuadrático (`§6`) son casos de **haces celulares y optimización distribuida sobre haces** (Curry 2014; Hansen & Ghrist 2019, 2021; Bodnar et al. 2022); la estabilidad aproximada (`T8`) es bisimulación aproximada (Girard & Pappas 2007); y las extensiones de Kan métricas son las extensiones clásicas de McShane–Whitney (Lawvere 1973).
+### 1. Qué está probado directamente en Lean 4 *(sin `sorry`, pendiente de revisión humana de los enunciados `Q*` y `A5`)*
 
-**Qué sigue:**
-- **Cerrar `lean-gaia` como auditoría formal verificada:** lo ya probado en Lean 4 (sin `sorry` ni axiomas extra) responde con rigor qué sobrevive, qué falla y qué es folklore en GAIA y *Backprop as Functor*.
-- **Si se quiere investigación original conectada con ML**, salir del marco de GAIA y partir directo de la literatura viva: **haces celulares con dinámica no lineal / restricciones aprendidas** (Hansen–Ghrist, Bodnar et al.) o **aprendizaje categórico 2-categórico** (Cruttwell et al., `Poly`).
+- **Los horns en `Learn` no dan un mecanismo nuevo de aprendizaje (`Q10.1–Q10.4`):** en el nervio de `Learn`, llenar el horn interno $\Lambda^2_1$ es simplemente la composición usual de dos aprendices (`Q10.2`), y llenar el horn externo $\Lambda^2_0$ con la identidad exige una inversa a izquierda que **nunca existe si hay al menos un parámetro entrenable** ([`HornsExternosInversas.lean`](LeanGaia/Pruebas/Simplicial/HornsExternosInversas.lean), `Q10.3`).
+- **La dinámica coalgebraica obstruye el levantamiento simplicial (`T9`, `Q13.1–Q13.3`):** existen problemas de levantamiento (incluso en nervios de categorías) con solución simplicial pero **ninguna solución compatible con la actualización coalgebraica** ([`ObstruccionLevantamiento.lean`](LeanGaia/Pruebas/Lifting/ObstruccionLevantamiento.lean), [`HornsInternosNervios.lean`](LeanGaia/Pruebas/Simplicial/HornsInternosNervios.lean)). El levantamiento sólo pasa gratis cuando ya es único (`Q13.1`) o el destino es un espacio de trayectorias libre (`Q13.3`).
+- **El ensamblaje local–global ingenuo falla (`Q16.2`, `Q15.3`):** la compatibilidad por pares en todas las interfaces no garantiza que exista siquiera un estado global —contraejemplo explícito con un aprendiz de 1 bit oculto en un ciclo ([`TrianguloTorcido.lean`](LeanGaia/Pruebas/Gluing/TrianguloTorcido.lean))— y sin preservación de pullbacks del endofuntor el ensamblaje ni siquiera es único ([`EnsamblajeSym2.lean`](LeanGaia/Pruebas/Gluing/EnsamblajeSym2.lean)).
+- **Bug heredado en *Backprop as Functor* (`A5`):** el cociente por difeomorfismos arbitrarios de Fong–Spivak–Tuyéras (2019) rompe el descenso por gradiente; la versión formalizada en [`Retropropagacion.lean`](LeanGaia/Pruebas/Foundations/Retropropagacion.lean) exige restringirse a isometrías afines.
+
+### 2. Qué es relevamiento preliminar *(presunto, sin lectura completa de los PDFs externos)*
+
+La auditoría bibliográfica ([`03-auditoria-literatura-independiente.md`](notas/consultas/03-auditoria-literatura-independiente.md)) indica —a nivel de relevamiento web y referencias primarias, sin cotejo teorema a teorema de los PDFs completos— que lo que sí funciona en GAIA ya está cubierto en literatura independiente:
+- aprendices como coálgebras (`Q1`) → coálgebras polinomiales (**Spivak 2021**, `Poly`; **Rutten 2000**);
+- ensamblaje sobre complejos simpliciales (`T5`, `Q15–Q16`) y el 2-símplice cuadrático (`§6`, `P24–P28`) → **haces celulares** y optimización distribuida sobre haces (**Curry 2014**; **Hansen & Ghrist 2019, 2021**; **Bodnar et al. 2022**);
+- estabilidad aproximada (`T8`) → bisimulación aproximada (**Girard & Pappas 2007**);
+- extensiones de Kan métricas (`P22`) → extensiones clásicas de McShane–Whitney (**Lawvere 1973**).
+
+### 3. ¿Se podría continuar si uno pidiera menos?
+
+**Sí.** Las obstrucciones probadas acá (`Q10.3`, `T9`, `Q13.2`, `Q16.2`) aplican a la **versión estricta y 1-categórica** de GAIA 2024. Se podría continuar debilitando las exigencias:
+- **Compatibilidad laxa o aproximada (`P9`, `P18`):** en lugar de exigir conmutatividad exacta ($r T_X = T_Y r$) o existencia de secciones globales exactas, medir y penalizar la incompatibilidad (como la energía de Dirichlet del haz $\|\delta^0 x\|^2$).
+- **Pasar a 2-categorías (`P30`):** en vez de llenar horns externos en la 1-categoría `Learn` (donde falla `Q10.3`), estudiar rellenos «a menos de 2-celda» en $\mathbf{Para}(\mathbf{Lens})$.
+- **Verificar antes de descartar `L8` (`P24–P28`):** leer el PDF de Hansen & Ghrist (Allerton 2019) para comprobar si la condición exacta de semiconjugación de pasos de gradiente (`T6`) queda absorbida o deja un recorte propio.
+
+### 4. Qué propone el propio autor (2025–2026) y qué avances hay por otro lado
+
+- **El propio Mahadevan se corrió de GAIA 2024:** en *Categories for AGI* (2026, pp. 87–89; ver [`01-libro-y-paper.md`](notas/consultas/01-libro-y-paper.md)) retira «backprop = horn filler» y lo reemplaza por *Diagrammatic Backpropagation* (una pérdida que penaliza residuos entre caminos conmutativos) y arquitecturas heurísticas (*Geometric Transformer* / `GT-Lite`, *Kan Extension Transformer*, *TopoCoend*). Sus preprints recientes (2025–2026) desplazan el foco hacia **topos, causalidad y homotopía sobre categorías de Markov para LLMs**: *Topos Causal Models* (`arXiv:2508.08295`), *Categorical Homotopy Theory for LLMs* (`arXiv:2508.10018`), *DEMOCRITUS* (`arXiv:2512.07796`) y *PROMETHEUS* (`arXiv:2605.12835`, *Topos World Models* con mapas de restricción y *gluing diagnostics*).
+- **Avances independientes por otro lado:**
+  - **Categorical Deep Learning** (**Gavranović, Lessard, Dudzik, von Glehn, Araújo y Veličković**, ICML 2024, `arXiv:2402.15332`, continuando **Cruttwell et al. 2021**): resuelve los límites 1-categóricos pasando a la **2-categoría** $\mathbf{Para}(\mathcal C)$ junto con **mónadas** y (co)álgebras laxas (unificando equivarianza, *weight tying* y arquitecturas recurrentes).
+  - **Haces celulares y difusión en haces** (**Hansen & Ghrist 2019, 2021**; **Hansen & Gebhart 2020**; **Bodnar et al. 2022**, *Neural Sheaf Diffusion*): desarrollan el ensamblaje local–global con restricciones aprendidas y regularización vía Laplaciano del haz.
 
 ## De dónde partimos
 
@@ -47,6 +67,11 @@ Detalle en [`notas/consultas/`](notas/consultas/).
   iteradas, punto fijo de Banach, conjuntos simpliciales, horns, cuasicategorías,
   nervio y propiedades de levantamiento.
 - **Mathlib no tiene** softmax, atención, `Learn`/`Para` ni retropropagación.
+
+## Hoja de ruta y lista de enunciados
+
+<details>
+<summary>Desplegar hoja de ruta completa, diagrama y tablas de enunciados (T1–T10, A1–A5, Q*)</summary>
 
 <!-- hoja-de-ruta:inicio (generado por scripts/hoja_de_ruta.py; no editar a mano) -->
 
@@ -260,6 +285,8 @@ Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a 
 - ❓ **P25** ¿Puede reconstruirse una función de pérdida global a partir de pérdidas locales compatibles?
 
 <!-- hoja-de-ruta:fin -->
+
+</details>
 
 ## Uso
 
