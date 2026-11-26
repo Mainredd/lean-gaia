@@ -34,6 +34,7 @@ import LeanGaia.Enunciados.TrianguloTorcido
 import LeanGaia.Enunciados.UnicidadLevantamiento
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.AprendicesCoalgebras
+import LeanGaia.Pruebas.ArbolCompatibilidadPares
 import LeanGaia.Pruebas.AtencionEquivariante
 import LeanGaia.Pruebas.BisimilitudAprendices
 import LeanGaia.Pruebas.BloqueEquivariante
