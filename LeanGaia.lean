@@ -21,6 +21,7 @@ import LeanGaia.Enunciados.HornInternoLineal
 import LeanGaia.Enunciados.HornsInternosNervios
 import LeanGaia.Enunciados.HornsExternosInversas
 import LeanGaia.Enunciados.IsomorfismosLearn
+import LeanGaia.Enunciados.LimitesConexosFinitos
 import LeanGaia.Enunciados.ObstruccionLevantamiento
 import LeanGaia.Enunciados.Practica
 import LeanGaia.Enunciados.PreservacionFuntorAprendiz
