@@ -66,7 +66,7 @@ cola se vacía:
 1. **Auditor externo.** Un modelo de otro proveedor revisa cada enunciado con
    `enunciado sin revisar` contra su fuente: si es fiel, comenta y pone
    `auditado`; si no, comenta el problema, pone `auditoría: problema` y abre un
-   issue «Corregir enunciado de <ID>». La auditoría no reemplaza la revisión
+   issue «Corregir enunciado de <ID>» con la etiqueta `corregir`. La auditoría no reemplaza la revisión
    humana: `enunciado sin revisar` sólo lo saca una persona. Los issues
    «Corregir enunciado de <ID>» los toma una tarea propia, con el modelo más
    fuerte: primero decide si el auditor tiene razón (si no, cierra el issue y
@@ -91,6 +91,15 @@ cola se vacía:
    Puede **proponer** preguntas nuevas que encuentre en las fuentes (como mucho
    3 por noche) con `origen = "agente"` y `aprobada = false`: ésas no se
    trabajan hasta que una persona las aprueba.
+
+Disparo: cada tarea de T3 arranca con un aviso de GitHub y trabaja sólo sobre
+el issue o PR de ese aviso: `enunciado en discusión` → redactar; `corregir` →
+corregir; `enunciado aprobado` → probar; `trabado` → reintentar; PR «Enunciado
+#N» integrado → auditar; PR «Prueba #N» integrado → catálogo y paper; etiqueta
+`pedir investigador` en el issue #155 → investigador (la pone quien ve la cola
+por debajo de 4 o un objetivo `reintentado`). Los PR de prueba se titulan
+«Prueba #N: <ID> <título>». Un vigía corre una vez por hora y sólo vuelve a
+disparar lo que quedó varado.
 
 Modelos (se configuran en cada tarea de T3, no en el proyecto): Fable 5.2
 redacta enunciados (high), los corrige (xhigh), reintenta los trabados (high)
