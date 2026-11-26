@@ -416,3 +416,39 @@ enunciado = "Sea $C$ una categoría con productos indexados por $\\mathbb N$ y $
 fuente = "Informe §5.5 («Aquí aparecen posibles conexiones con sistemas de factorización débil, categorías de modelos y estructuras de fibración»). Reconstrucción propia: la coálgebra cofree de $\\mathrm{id}_C$ y el transporte de levantamientos por adjunción"
 mathlib = "`CategoryTheory.Adjunction.hasLiftingProperty_iff` (levantamientos y adjunciones), `Limits.HasProductsOfShape`, `Limits.Pi.lift`, `Endofunctor.Coalgebra`, `Coalgebra.forget`, `SSet.KanComplex`, `SSet.horn`. Mathlib no tiene la coálgebra cofree de un endofuntor (sólo cofree para comónadas). T1 da la categoría de coálgebras."
 depende = ["T1"]
+
+[[objetivo]]
+id = "Q15.1"
+issue = 133
+pregunta = "P15"
+titulo = "El funtor de aprendices preserva pullbacks"
+titulo_en = "The learner functor preserves pullbacks"
+etapa = "E4"
+enunciado = "Sea $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$ el endofuntor de tipos de Q1.1 (`funtorAprendiz A B`). (1) $F_{A,B}$ preserva pullbacks: para todo cospan $X_1 \\to X_{12} \\leftarrow X_2$ de tipos, la imagen por $F_{A,B}$ del pullback es un pullback (en Mathlib, `PreservesLimitsOfShape WalkingCospan`). (2) $F_{A,B}$ preserva el objeto terminal si y sólo si $A$ es vacío o $A$ y $B$ tienen exactamente un elemento cada uno. (3) Si $A$ y $B$ no son vacíos y alguno de los dos tiene al menos dos elementos, $F_{A,B}$ tampoco preserva productos binarios (ya falla con dos copias del terminal), así que T5 no da estructura de coálgebra sobre el producto de dos aprendices. Interpretación: los módulos que comparten una interfaz se ensamblan siempre (T5 vale para todo pullback de aprendices), pero la yuxtaposición independiente de dos aprendices no es un límite de coálgebras de $F_{A,B}$; para eso hace falta el producto monoidal de `Learn` (P2)."
+fuente = "Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «identificar cuándo las hipótesis son razonables») y §5.1 (el endofuntor $F_{A,B}$). Reconstrucción propia: la verificación para $F_{A,B}$ y el criterio para el terminal"
+mathlib = "`funtorAprendiz` (Q1.1), `Limits.PreservesLimitsOfShape`, `Limits.WalkingCospan`, `Limits.Types.pullbackLimitCone`, `Limits.Types.PullbackObj`, `Limits.prod_preservesConnectedLimits` (producto por un objeto fijo y límites conexos), `Limits.PreservesLimit`, `Limits.IsTerminal`. No está la preservación para este funtor."
+depende = ["Q1.1"]
+
+[[objetivo]]
+id = "Q15.2"
+issue = 134
+pregunta = "P15"
+titulo = "Ensamblaje de aprendices por pullback"
+titulo_en = "Assembling learners by pullback"
+etapa = "E4"
+enunciado = "Sean $L_1$, $L_2$, $L_{12}$ aprendices $A \\to B$ (A5) y $f_1 : P_1 \\to P_{12}$, $f_2 : P_2 \\to P_{12}$ funciones que preservan $I$, $U$ y $r$ (morfismos de coálgebras de $F_{A,B}$, Q1.1). Sea $P = \\{(p_1, p_2) : f_1(p_1) = f_2(p_2)\\}$. (1) Hay un único aprendiz con espacio de parámetros $P$ para el que las dos proyecciones preservan $I$, $U$ y $r$; es el que actualiza por componentes: $I((p_1,p_2), a) = I_1(p_1, a)$, $U((p_1,p_2), a, b) = (U_1(p_1,a,b), U_2(p_2,a,b))$ (que queda en $P$) y $r((p_1,p_2), a, b) = r_1(p_1,a,b)$. (2) Las interfaces de los módulos coinciden sobre $P$: $I_1(p_1, a) = I_2(p_2, a)$ y $r_1(p_1,a,b) = r_2(p_2,a,b)$ para todo $(p_1,p_2) \\in P$. (3) Es el pullback de aprendices: para todo aprendiz $L$ y funciones $g_1 : L.P \\to P_1$, $g_2 : L.P \\to P_2$ que preservan $I$, $U$ y $r$ con $f_1 \\circ g_1 = f_2 \\circ g_2$, hay una única $h : L.P \\to P$ que preserva $I$, $U$ y $r$ con $\\pi_1 \\circ h = g_1$ y $\\pi_2 \\circ h = g_2$. Interpretación: es T5 hecho explícito para aprendices; (2) muestra la limitación de usar un solo $F_{A,B}$: sólo se ensamblan módulos que, sobre los estados compatibles, implementan la misma función y piden lo mismo."
+fuente = "Informe §5.6 («Consideremos un diagrama de coalgebras $P_1 \\to P_{12} \\leftarrow P_2$. Un posible espacio de estados global es el pullback $P = P_1 \\times_{P_{12}} P_2$»; «aplicarlo a la composición de módulos de aprendizaje»). Fong–Spivak–Tuyéras, *Backprop as Functor*, Def. II.1. Reconstrucción propia: la descripción explícita y el punto (2)"
+mathlib = "`Aprendiz` (A5), `funtorAprendiz`, `estructuraDe`, `coalgebraDe` (Q1.1), `DinamicasSobreLimites` (T5) para el caso general, `Limits.Types.PullbackObj`. No está el ensamblaje de aprendices."
+depende = ["Q1.1", "T5"]
+
+[[objetivo]]
+id = "Q15.3"
+issue = 135
+pregunta = "P15"
+titulo = "Sin preservar el pullback, el ensamblaje no es único"
+titulo_en = "Without pullback preservation, assembly is not unique"
+etapa = "E4"
+enunciado = "Sea $F = \\mathrm{Sym}^2$ el endofuntor de tipos de pares no ordenados ($X \\mapsto \\mathrm{Sym2}\\,X$, con `Sym2.map` en funciones). Sean $X_1 = X_2 = \\mathrm{Bool}$ con la dinámica constante $c(x) = \\{\\mathrm{false}, \\mathrm{true}\\}$, $X_{12} = \\mathrm{Unit}$ con su única dinámica y $X_i \\to X_{12}$ las funciones constantes (morfismos de coálgebras), cuyo pullback en tipos es $P = \\mathrm{Bool} \\times \\mathrm{Bool}$. (1) $F$ no preserva ese pullback. (2) Hay dos estructuras distintas $c, c' : P \\to \\mathrm{Sym}^2 P$ compatibles con las dos proyecciones: $c(p) = \\{(\\mathrm{f},\\mathrm{f}), (\\mathrm{t},\\mathrm{t})\\}$ y $c'(p) = \\{(\\mathrm{f},\\mathrm{t}), (\\mathrm{t},\\mathrm{f})\\}$. (3) Con ninguna estructura compatible $(P, c)$ es un límite del cospan en $\\mathrm{Coalg}(\\mathrm{Sym}^2)$ en el sentido del punto 2 de T5: falla la existencia o la unicidad del morfismo inducido. Interpretación: si cada módulo propone un par no etiquetado de estados siguientes (actualización no determinista), el ensamblado no sabe qué candidato de un módulo va con cuál del otro; la hipótesis de preservación de T5 no se puede quitar."
+fuente = "Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente […]»; «identificar cuándo las hipótesis son razonables»). Reconstrucción propia: el contraejemplo con $\\mathrm{Sym}^2$"
+mathlib = "`Sym2`, `Sym2.map`, `Sym2.map_mk`, `Sym2.eq_iff`, `Endofunctor.Coalgebra`, `Limits.PreservesLimit`, `Limits.Types.pullbackLimitCone`; `DinamicasSobreLimites` (T5). Mathlib no empaqueta `Sym2` como funtor `Type ⥤ Type`: se arma con `Sym2.map` (`Sym2.map_id`, `Sym2.map_comp`)."
+depende = ["T1", "T5"]

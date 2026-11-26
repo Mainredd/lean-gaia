@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**19 probados y 5 enunciados sin prueba, de 28 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**20 probados y 5 enunciados sin prueba, de 31 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -149,13 +149,13 @@ Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) 
 - **Depende de:** T3
 - **Issue:** [#29](https://github.com/Mainredd/lean-gaia/issues/29)
 
-### 📝 Q10.1. La regla delta es la retropropagación de una capa lineal
+### ✅ Q10.1. La regla delta es la retropropagación de una capa lineal
 
 Sea $e(x, y) = (x - y)^2/2$ el error cuadrático y $\varepsilon \in \mathbb R$. Para la capa lineal $\mathbb R^n \to \mathbb R^m$ de `Para` (parámetros $W \in \mathbb R^{m \times n}$, codificados en $\mathbb R^{mn}$; implementación $I(W, a) = W a$), el aprendiz $L_{\varepsilon,e}$ de la retropropagación de A5 es equivalente, en `Learn`, al aprendiz de la regla delta de Widrow–Hoff: parámetros $\mathbb R^{m \times n}$, $I(W, a) = W a$, $U(W, a, b) = W - \varepsilon\,(W a - b)\,a^{\top}$ y $r(W, a, b) = a - W^{\top}(W a - b)$. Es decir, con error cuadrático la retropropagación de Fong–Spivak–Tuyéras en una capa lineal es exactamente la regla LMS, y su pedido es el objetivo retropropagado.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`ReglaDelta.ReglaDeltaEsRetropropagacion`](LeanGaia/Enunciados/ReglaDelta.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`ReglaDelta.reglaDeltaEsRetropropagacion`](LeanGaia/Pruebas/ReglaDelta.lean)
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 (los horns internos son la composición de `Learn` de Fong et al.); Fong–Spivak–Tuyéras, Teorema III.2; Informe §5.4 («construir un ejemplo concreto de aprendizaje en el que el filler pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida»). Reconstrucción propia: la regla delta es Widrow y Hoff (1960)
 - **Mathlib:** `gradient` (`∇`) en `EuclideanSpace`, `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`, `finProdFinEquiv` para codificar $\mathbb R^{m \times n}$ en $\mathbb R^{mn}$. `Aprendiz`, `Aprendiz.Equivalentes`, `ParaMor` y `retropropagacion` están en `LeanGaia.Retropropagacion` (A5): reusarlos.
 - **Depende de:** A5
@@ -216,6 +216,42 @@ Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante 
 - **Depende de:** T7
 - **Issue:** [#31](https://github.com/Mainredd/lean-gaia/issues/31)
 
+### 💬 Q15.1. El funtor de aprendices preserva pullbacks
+
+Sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$ el endofuntor de tipos de Q1.1 (`funtorAprendiz A B`). (1) $F_{A,B}$ preserva pullbacks: para todo cospan $X_1 \to X_{12} \leftarrow X_2$ de tipos, la imagen por $F_{A,B}$ del pullback es un pullback (en Mathlib, `PreservesLimitsOfShape WalkingCospan`). (2) $F_{A,B}$ preserva el objeto terminal si y sólo si $A$ es vacío o $A$ y $B$ tienen exactamente un elemento cada uno. (3) Si $A$ y $B$ no son vacíos y alguno de los dos tiene al menos dos elementos, $F_{A,B}$ tampoco preserva productos binarios (ya falla con dos copias del terminal), así que T5 no da estructura de coálgebra sobre el producto de dos aprendices. Interpretación: los módulos que comparten una interfaz se ensamblan siempre (T5 vale para todo pullback de aprendices), pero la yuxtaposición independiente de dos aprendices no es un límite de coálgebras de $F_{A,B}$; para eso hace falta el producto monoidal de `Learn` (P2).
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «identificar cuándo las hipótesis son razonables») y §5.1 (el endofuntor $F_{A,B}$). Reconstrucción propia: la verificación para $F_{A,B}$ y el criterio para el terminal
+- **Mathlib:** `funtorAprendiz` (Q1.1), `Limits.PreservesLimitsOfShape`, `Limits.WalkingCospan`, `Limits.Types.pullbackLimitCone`, `Limits.Types.PullbackObj`, `Limits.prod_preservesConnectedLimits` (producto por un objeto fijo y límites conexos), `Limits.PreservesLimit`, `Limits.IsTerminal`. No está la preservación para este funtor.
+- **Depende de:** Q1.1
+- **Issue:** [#133](https://github.com/Mainredd/lean-gaia/issues/133)
+
+### 💬 Q15.2. Ensamblaje de aprendices por pullback
+
+Sean $L_1$, $L_2$, $L_{12}$ aprendices $A \to B$ (A5) y $f_1 : P_1 \to P_{12}$, $f_2 : P_2 \to P_{12}$ funciones que preservan $I$, $U$ y $r$ (morfismos de coálgebras de $F_{A,B}$, Q1.1). Sea $P = \{(p_1, p_2) : f_1(p_1) = f_2(p_2)\}$. (1) Hay un único aprendiz con espacio de parámetros $P$ para el que las dos proyecciones preservan $I$, $U$ y $r$; es el que actualiza por componentes: $I((p_1,p_2), a) = I_1(p_1, a)$, $U((p_1,p_2), a, b) = (U_1(p_1,a,b), U_2(p_2,a,b))$ (que queda en $P$) y $r((p_1,p_2), a, b) = r_1(p_1,a,b)$. (2) Las interfaces de los módulos coinciden sobre $P$: $I_1(p_1, a) = I_2(p_2, a)$ y $r_1(p_1,a,b) = r_2(p_2,a,b)$ para todo $(p_1,p_2) \in P$. (3) Es el pullback de aprendices: para todo aprendiz $L$ y funciones $g_1 : L.P \to P_1$, $g_2 : L.P \to P_2$ que preservan $I$, $U$ y $r$ con $f_1 \circ g_1 = f_2 \circ g_2$, hay una única $h : L.P \to P$ que preserva $I$, $U$ y $r$ con $\pi_1 \circ h = g_1$ y $\pi_2 \circ h = g_2$. Interpretación: es T5 hecho explícito para aprendices; (2) muestra la limitación de usar un solo $F_{A,B}$: sólo se ensamblan módulos que, sobre los estados compatibles, implementan la misma función y piden lo mismo.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.6 («Consideremos un diagrama de coalgebras $P_1 \to P_{12} \leftarrow P_2$. Un posible espacio de estados global es el pullback $P = P_1 \times_{P_{12}} P_2$»; «aplicarlo a la composición de módulos de aprendizaje»). Fong–Spivak–Tuyéras, *Backprop as Functor*, Def. II.1. Reconstrucción propia: la descripción explícita y el punto (2)
+- **Mathlib:** `Aprendiz` (A5), `funtorAprendiz`, `estructuraDe`, `coalgebraDe` (Q1.1), `DinamicasSobreLimites` (T5) para el caso general, `Limits.Types.PullbackObj`. No está el ensamblaje de aprendices.
+- **Depende de:** Q1.1, T5
+- **Issue:** [#134](https://github.com/Mainredd/lean-gaia/issues/134)
+
+### 💬 Q15.3. Sin preservar el pullback, el ensamblaje no es único
+
+Sea $F = \mathrm{Sym}^2$ el endofuntor de tipos de pares no ordenados ($X \mapsto \mathrm{Sym2}\,X$, con `Sym2.map` en funciones). Sean $X_1 = X_2 = \mathrm{Bool}$ con la dinámica constante $c(x) = \{\mathrm{false}, \mathrm{true}\}$, $X_{12} = \mathrm{Unit}$ con su única dinámica y $X_i \to X_{12}$ las funciones constantes (morfismos de coálgebras), cuyo pullback en tipos es $P = \mathrm{Bool} \times \mathrm{Bool}$. (1) $F$ no preserva ese pullback. (2) Hay dos estructuras distintas $c, c' : P \to \mathrm{Sym}^2 P$ compatibles con las dos proyecciones: $c(p) = \{(\mathrm{f},\mathrm{f}), (\mathrm{t},\mathrm{t})\}$ y $c'(p) = \{(\mathrm{f},\mathrm{t}), (\mathrm{t},\mathrm{f})\}$. (3) Con ninguna estructura compatible $(P, c)$ es un límite del cospan en $\mathrm{Coalg}(\mathrm{Sym}^2)$ en el sentido del punto 2 de T5: falla la existencia o la unicidad del morfismo inducido. Interpretación: si cada módulo propone un par no etiquetado de estados siguientes (actualización no determinista), el ensamblado no sabe qué candidato de un módulo va con cuál del otro; la hipótesis de preservación de T5 no se puede quitar.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente […]»; «identificar cuándo las hipótesis son razonables»). Reconstrucción propia: el contraejemplo con $\mathrm{Sym}^2$
+- **Mathlib:** `Sym2`, `Sym2.map`, `Sym2.map_mk`, `Sym2.eq_iff`, `Endofunctor.Coalgebra`, `Limits.PreservesLimit`, `Limits.Types.pullbackLimitCone`; `DinamicasSobreLimites` (T5). Mathlib no empaqueta `Sym2` como funtor `Type ⥤ Type`: se arma con `Sym2.map` (`Sym2.map_id`, `Sym2.map_comp`).
+- **Depende de:** T1, T5
+- **Issue:** [#135](https://github.com/Mainredd/lean-gaia/issues/135)
+
 ## 5. Obstrucciones y homotopía
 
 Qué restricciones introduce la estructura superior.
@@ -266,17 +302,17 @@ Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A 
 - **Enunciado en Lean:** [`Isomorfismos.IsomorfismosLearn`](LeanGaia/Enunciados/IsomorfismosLearn.lean)
 - **Prueba en Lean:** [`Isomorfismos.isomorfismosLearn`](LeanGaia/Pruebas/IsomorfismosLearn.lean)
 - **En el paper:** [`paper/resultados/Q10.4.tex`](paper/resultados/Q10.4.tex)
-- **Fuente:** GAIA (Mahadevan 2024), p. 7 («we can solve the outer horn problem … by assuming that the morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem»); Informe §5.4. Reconstrucción propia: la caracterización de los isomorfismos de `Learn`
+- **Fuente:** GAIA (Mahadevan 2024), p. 8 («we can solve the outer horn problem … by assuming that the morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem»; el diagrama de los horns está en la p. 7); Informe §5.4 (distingue existencia y unicidad de fillers en general, sin mencionar `Learn`). Reconstrucción propia: la especialización al nervio ordinario de `Learn`, la caracterización de sus isomorfismos, el ejemplo y el criterio de relleno único
 - **Mathlib:** `Function.Bijective`, `Equiv.ofBijective`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `deBiyeccion`, `Aprendiz.Equivalentes` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`.
 - **Depende de:** A5
 - **Issue:** [#102](https://github.com/Mainredd/lean-gaia/issues/102)
 
-### 💬 Q13.1. La unicidad hace compatible el levantamiento
+### 📝 Q13.1. La unicidad hace compatible el levantamiento
 
 Sean $F : C \to C$ un endofuntor, $U : \mathrm{Coalg}(F) \to C$ el olvido y, en $\mathrm{Coalg}(F)$, morfismos $i : A \to B$, $p : X \to Y$ y un cuadrado conmutativo $u : A \to X$, $v : B \to Y$ con $u \cdot p = i \cdot v$ (composición en orden diagramático, como `≫`). Supongamos que $U i$ tiene levantamientos *a lo sumo únicos* contra $F(U p)$: si $m, m' : UB \to F(UX)$ cumplen $Ui \cdot m = Ui \cdot m'$ y $m \cdot F(Up) = m' \cdot F(Up)$, entonces $m = m'$. (1) Todo levantamiento subyacente $\ell : UB \to UX$ ($Ui \cdot \ell = Uu$, $\ell \cdot Up = Uv$) es un morfismo de coálgebras: $c_B \cdot F(\ell) = \ell \cdot c_X$. En particular el cuadrado tiene levantamiento en $\mathrm{Coalg}(F)$ si y sólo si su imagen por $U$ lo tiene. (2) Si además $Ui$ tiene levantamientos únicos contra $Up$ (existencia y unicidad), entonces todo cuadrado de $i$ contra $p$ en $\mathrm{Coalg}(F)$ tiene un único levantamiento de coálgebras. (3) Para $F = \mathrm{id}_C$ basta que $Ui$ tenga levantamientos únicos contra $Up$: la ortogonalidad en $C$ implica la ortogonalidad en $\mathrm{Coalg}(\mathrm{id}_C)$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`LevantamientosUnicos.UnicidadHaceCompatibleElLevantamiento`](LeanGaia/Enunciados/UnicidadLevantamiento.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.5 («¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que también preserve la estructura coalgebraica? […] debe verificarse adicionalmente $c_B \circ \ell = F(\ell) \circ c_A$»; «condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad»). Reconstrucción propia: la condición suficiente por unicidad. T9 muestra que sin unicidad la conclusión falla
 - **Mathlib:** `Endofunctor.Coalgebra`, `Coalgebra.forget`, `Coalgebra.Hom` (campo `h`), `CommSq`, `CommSq.HasLift`, `CommSq.LiftStruct`, `HasLiftingProperty`. No está el resultado de transferencia de levantamientos únicos a coálgebras. T1 da la categoría de coálgebras.

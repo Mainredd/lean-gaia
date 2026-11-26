@@ -241,8 +241,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "abierta"
+estado = "en curso"
 relacion = ["T5"]
+issue = 130
+notas = "Desarmada en Q15.1–Q15.3. El hecho general (T5) ya está probado; lo que falta es aplicarlo a aprendices y ver cuándo valen las hipótesis. Q15.1: $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$ preserva pullbacks, así que todo cospan de aprendices se ensambla; no preserva el terminal ni los productos binarios salvo casos triviales, así que la yuxtaposición independiente de dos aprendices no sale de T5 (es el producto monoidal de P2). Q15.2: el ensamblado explícito, que actualiza por componentes; con un solo $F_{A,B}$ los módulos ensamblados implementan la misma función y piden lo mismo sobre los estados compatibles, una limitación que apunta a P8 (endofuntores distintos por símplice). Q15.3: con pares no ordenados ($\\mathrm{Sym}^2$, actualización no determinista sin etiquetas) la estructura compatible existe pero no es única y no da el pullback en coálgebras: la hipótesis de preservación no se puede quitar."
 
 [[pregunta]]
 id = "P16"
