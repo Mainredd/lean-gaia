@@ -1,5 +1,5 @@
-# Todo cambio necesita la aprobación de la otra persona del proyecto,
-# salvo las pruebas: ésas se integran solas si la CI pasa (ver AGENTS.md).
+# Sólo pide revisión automáticamente; no bloquea la integración.
+# Las pruebas no piden revisión (se integran solas si la CI pasa, ver AGENTS.md).
 *                   @Mainredd @CariBoyallian
 /LeanGaia/Pruebas/
 /LeanGaia.lean

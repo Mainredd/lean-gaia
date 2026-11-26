@@ -23,9 +23,9 @@ El enunciado lo aprueban personas; la prueba puede escribirla un agente.
 1. Issue con el enunciado informal, la fuente y las hipótesis. Etiqueta
    `enunciado en discusión`.
 2. Pull request que agrega el enunciado en `Enunciados/`, en una rama que
-   empieza con el número del issue. Lo aprueba la persona que no lo abrió
-   (GitHub lo exige: ver `.github/CODEOWNERS`). Al integrarse, el issue pasa
-   solo a `enunciado aprobado`.
+   empieza con el número del issue. Integrarlo es aprobarlo: lo integra una
+   de las dos personas del proyecto, nunca un agente. Al integrarse, el issue
+   pasa solo a `enunciado aprobado`.
 3. Esa etiqueta avisa a T3 Code, que abre un agente para escribir la prueba
    (ver «Cómo trabaja el agente de pruebas»). Al abrir el pull request de la
    prueba, el issue pasa solo a `en prueba`.

@@ -10,7 +10,7 @@ en una prueba integrada o en un issue `bloqueado`/`trabado`.
 
 - No tocar `lean-toolchain`, `lake-manifest.json` ni `lakefile.toml`.
 - Axiomas permitidos: `propext`, `Classical.choice`, `Quot.sound`.
-- La protección de `main` con dueños se activa **después** de integrar este PR.
+- Sin aprobación obligatoria: integrar un enunciado es aprobarlo.
 
 ## Foco de revisión
 
@@ -29,10 +29,8 @@ en una prueba integrada o en un issue `bloqueado`/`trabado`.
    paso de separación (en PR: falla si el diff toca `LeanGaia/Enunciados/` y
    `LeanGaia/Pruebas/`). Verificación: el PR de este cambio pasa en GitHub.
 3. **Etiquetas** `.github/workflows/etiquetas.yml` + etiqueta `trabado`.
-4. **Dueños** `.github/CODEOWNERS`; ajustes del repositorio: integración
-   automática, borrar ramas al integrar, protección con revisión de dueños.
-   Verificación: un PR de prueba queda integrable sin revisión; uno que toca
-   `Enunciados/` pide revisión.
+4. **Dueños** `.github/CODEOWNERS` (sólo pide revisión); ajustes del
+   repositorio: integración automática, borrar ramas al integrar.
 5. **Reglas** `AGENTS.md`, `CLAUDE.md`, README.
 6. **T3 Code**: proyecto, scripts de worktree y compilación, tarea por webhook,
    webhook en GitHub con secreto. Verificación: entrega de prueba del webhook
