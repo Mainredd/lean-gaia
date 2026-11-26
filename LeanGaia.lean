@@ -18,6 +18,7 @@ import LeanGaia.Enunciados.SoftmaxPermutacion
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.AprendicesCoalgebras
 import LeanGaia.Pruebas.AtencionEquivariante
+import LeanGaia.Pruebas.BisimilitudAprendices
 import LeanGaia.Pruebas.BloqueEquivariante
 import LeanGaia.Pruebas.CategoriaCoalgebras
 import LeanGaia.Pruebas.CategoriaTransformer
