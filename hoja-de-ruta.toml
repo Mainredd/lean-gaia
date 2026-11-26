@@ -239,6 +239,7 @@ depende = ["A3"]
 [[objetivo]]
 id = "A5"
 issue = 37
+lean = "LeanGaia.Retropropagacion.RetropropagacionFuntorial"
 titulo = "Learn y retropropagación"
 titulo_en = "Learn and backpropagation"
 etapa = "E6"
