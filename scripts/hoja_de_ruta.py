@@ -121,6 +121,11 @@ def sin_latex(texto: str) -> str:
     return texto.replace("$", "").replace("\\", "").replace('"', "'")
 
 
+def nodo(i: str) -> str:
+    """Id válido para Mermaid (no admite puntos)."""
+    return re.sub(r"[^A-Za-z0-9_]", "_", i)
+
+
 def barra(hechos: int, total: int, ancho: int = 10) -> str:
     llenos = round(ancho * hechos / total) if total else 0
     return "█" * llenos + "░" * (ancho - llenos)
@@ -165,16 +170,16 @@ def generar_readme(datos: dict, objs: list[Objetivo]) -> str:
         if not de_etapa:
             l.append(f'    {et["id"]}x["{sin_latex(et["descripcion"])}"]')
         for o in de_etapa:
-            l.append(f'    {o["id"]}["{o["id"]} · {sin_latex(o["titulo"])}"]:::{o.estado}')
+            l.append(f'    {nodo(o["id"])}["{o["id"]} · {sin_latex(o["titulo"])}"]:::{o.estado}')
         l.append("  end")
     for o in objs:
         for d in o.get("depende", []):
-            l.append(f"  {d} --> {o['id']}")
+            l.append(f"  {nodo(d)} --> {nodo(o['id'])}")
     for clave, e in ESTADOS.items():
         l.append(f"  classDef {clave} {e[2]}")
     for o in objs:
         if o.get("issue"):
-            l.append(f'  click {o["id"]} "{REPO}/issues/{o["issue"]}"')
+            l.append(f'  click {nodo(o["id"])} "{REPO}/issues/{o["issue"]}"')
     l += ["```", ""]
     for et in etapas:
         de_etapa = [o for o in objs if o["etapa"] == et["id"]]
