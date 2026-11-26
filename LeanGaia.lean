@@ -49,3 +49,4 @@ import LeanGaia.Pruebas.Practica
 import LeanGaia.Pruebas.ReglaDelta
 import LeanGaia.Pruebas.Retropropagacion
 import LeanGaia.Pruebas.SoftmaxPermutacion
+import LeanGaia.Pruebas.UnicidadLevantamiento
