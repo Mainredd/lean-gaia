@@ -144,6 +144,7 @@ depende = ["T1"]
 [[objetivo]]
 id = "T7"
 issue = 30
+lean = "LeanGaia.Convergencia.ConvergenciaCompatible"
 titulo = "Convergencia compatible"
 titulo_en = "Compatible convergence"
 etapa = "E4"
