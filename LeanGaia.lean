@@ -16,6 +16,7 @@ import LeanGaia.Enunciados.ConvergenciaCompatible
 import LeanGaia.Enunciados.DinamicasSobreLimites
 import LeanGaia.Enunciados.EstabilidadAproximada
 import LeanGaia.Enunciados.HornInternoLineal
+import LeanGaia.Enunciados.HornsInternosNervios
 import LeanGaia.Enunciados.HornsExternosInversas
 import LeanGaia.Enunciados.IsomorfismosLearn
 import LeanGaia.Enunciados.ObstruccionLevantamiento
