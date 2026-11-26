@@ -332,7 +332,7 @@ def generar_paper(datos: dict, objs: list[Objetivo]) -> dict[str, str]:
         resultados += ["\\section*{Proved results awaiting a write-up}", "\\begin{itemize}"]
         resultados += [f"  \\item {o['id']}: \\leanref{{{o.prueba.nombre}}}{{{o.prueba.archivo}}}" for o in faltan]
         resultados += ["\\end{itemize}", ""]
-    estado = [AVISO_TEX, "", "{\\small", "\\begin{longtable}{@{}lp{5.6cm}ll@{}}", "\\toprule",
+    estado = [AVISO_TEX, "", "{\\small", "\\begin{longtable}{@{}lp{4.6cm}lp{5.4cm}@{}}", "\\toprule",
               "Id & Target & Status & Lean statement \\\\", "\\midrule", "\\endhead"]
     for o in objs:
         lean = (f"\\leanref{{{o.enunciado.nombre.removeprefix('LeanGaia.')}}}{{{o.enunciado.archivo}}}"

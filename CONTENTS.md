@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**5 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**6 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -79,12 +79,12 @@ Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) 
 
 Límites, puntos fijos y compatibilidad aproximada.
 
-### 💬 T5. Dinámicas sobre límites
+### 📝 T5. Dinámicas sobre límites
 
 Sea $D : J \to \mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Limites.DinamicasSobreLimites`](LeanGaia/Enunciados/DinamicasSobreLimites.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe, §7 T5
 - **Mathlib:** No está (hay límites para coálgebras de comónadas, otro objeto).
@@ -104,13 +104,13 @@ Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contra
 - **Depende de:** T4
 - **Issue:** [#30](https://github.com/Mainredd/lean-gaia/issues/30)
 
-### 📝 T8. Estabilidad ante incompatibilidad aproximada
+### ✅ T8. Estabilidad ante incompatibilidad aproximada
 
 Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Estabilidad.EstabilidadAproximada`](LeanGaia/Enunciados/EstabilidadAproximada.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Estabilidad.estabilidadAproximada`](LeanGaia/Pruebas/EstabilidadAproximada.lean)
 - **Fuente:** Informe, §7 T8 (prioridad muy alta)
 - **Mathlib:** Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`.
 - **Depende de:** T7

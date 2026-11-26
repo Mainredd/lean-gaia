@@ -6,6 +6,8 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #32: T5. Dinámicas sobre límites
+- Prueba #31: T8. Estabilidad ante incompatibilidad aproximada
 - Enunciado #31: T8. Estabilidad ante incompatibilidad aproximada
 - Prueba #30: T7. Convergencia compatible
 - Prueba #29: T6. Actualizaciones cuadráticas
