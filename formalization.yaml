@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 20 of 31 targets proved."
+  scope: "Partial progress: 22 of 31 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -137,6 +137,16 @@ status:
       statement: LeanGaia.Isomorfismos.IsomorfismosLearn
       file: LeanGaia/Pruebas/IsomorfismosLearn.lean
       target: Q10.4
+
+    - declaration: LeanGaia.HornsInternosNervios.hornsInternosDeNerviosConDinamica
+      statement: LeanGaia.HornsInternosNervios.HornsInternosDeNerviosConDinamica
+      file: LeanGaia/Pruebas/HornsInternosNervios.lean
+      target: Q13.2
+
+    - declaration: LeanGaia.Trayectorias.coalgebrasDeTrayectorias
+      statement: LeanGaia.Trayectorias.CoalgebrasDeTrayectorias
+      file: LeanGaia/Pruebas/CoalgebrasDeTrayectorias.lean
+      target: Q13.3
 
 automation:
   methods:

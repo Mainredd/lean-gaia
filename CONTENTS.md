@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**20 probados y 6 enunciados sin prueba, de 31 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**22 probados y 7 enunciados sin prueba, de 31 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -217,12 +217,12 @@ Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante 
 - **Depende de:** T7
 - **Issue:** [#31](https://github.com/Mainredd/lean-gaia/issues/31)
 
-### 💬 Q15.1. El funtor de aprendices preserva pullbacks
+### 📝 Q15.1. El funtor de aprendices preserva pullbacks
 
 Sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$ el endofuntor de tipos de Q1.1 (`funtorAprendiz A B`). (1) $F_{A,B}$ preserva pullbacks: para todo cospan $X_1 \to X_{12} \leftarrow X_2$ de tipos, la imagen por $F_{A,B}$ del pullback es un pullback (en Mathlib, `PreservesLimitsOfShape WalkingCospan`). (2) $F_{A,B}$ preserva el objeto terminal si y sólo si $A$ es vacío o $A$ y $B$ tienen exactamente un elemento cada uno. (3) Si $A$ y $B$ no son vacíos y alguno de los dos tiene al menos dos elementos, $F_{A,B}$ tampoco preserva productos binarios (ya falla con dos copias del terminal), así que T5 no da estructura de coálgebra sobre el producto de dos aprendices. Interpretación: los módulos que comparten una interfaz se ensamblan siempre (T5 vale para todo pullback de aprendices), pero la yuxtaposición independiente de dos aprendices no es un límite de coálgebras de $F_{A,B}$; para eso hace falta el producto monoidal de `Learn` (P2).
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks`](LeanGaia/Enunciados/PreservacionFuntorAprendiz.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «identificar cuándo las hipótesis son razonables») y §5.1 (el endofuntor $F_{A,B}$). Reconstrucción propia: la verificación para $F_{A,B}$ y el criterio para el terminal
 - **Mathlib:** `funtorAprendiz` (Q1.1), `Limits.PreservesLimitsOfShape`, `Limits.WalkingCospan`, `Limits.Types.pullbackLimitCone`, `Limits.Types.PullbackObj`, `Limits.prod_preservesConnectedLimits` (producto por un objeto fijo y límites conexos), `Limits.PreservesLimit`, `Limits.IsTerminal`. No está la preservación para este funtor.
@@ -241,12 +241,12 @@ Sean $L_1$, $L_2$, $L_{12}$ aprendices $A \to B$ (A5) y $f_1 : P_1 \to P_{12}$, 
 - **Depende de:** Q1.1, T5
 - **Issue:** [#134](https://github.com/Mainredd/lean-gaia/issues/134)
 
-### 💬 Q15.3. Sin preservar el pullback, el ensamblaje no es único
+### 📝 Q15.3. Sin preservar el pullback, el ensamblaje no es único
 
 Sea $F = \mathrm{Sym}^2$ el endofuntor de tipos de pares no ordenados ($X \mapsto \mathrm{Sym2}\,X$, con `Sym2.map` en funciones). Sean $X_1 = X_2 = \mathrm{Bool}$ con la dinámica constante $c(x) = \{\mathrm{false}, \mathrm{true}\}$, $X_{12} = \mathrm{Unit}$ con su única dinámica y $X_i \to X_{12}$ las funciones constantes (morfismos de coálgebras), cuyo pullback en tipos es $P = \mathrm{Bool} \times \mathrm{Bool}$. (1) $F$ no preserva ese pullback. (2) Hay dos estructuras distintas $c, c' : P \to \mathrm{Sym}^2 P$ compatibles con las dos proyecciones: $c(p) = \{(\mathrm{f},\mathrm{f}), (\mathrm{t},\mathrm{t})\}$ y $c'(p) = \{(\mathrm{f},\mathrm{t}), (\mathrm{t},\mathrm{f})\}$. (3) Con ninguna estructura compatible $(P, c)$ es un límite del cospan en $\mathrm{Coalg}(\mathrm{Sym}^2)$ en el sentido del punto 2 de T5: falla la existencia o la unicidad del morfismo inducido. Interpretación: si cada módulo propone un par no etiquetado de estados siguientes (actualización no determinista), el ensamblado no sabe qué candidato de un módulo va con cuál del otro; la hipótesis de preservación de T5 no se puede quitar.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`EnsamblajeSym2.EnsamblajeNoUnicoSinPreservacion`](LeanGaia/Enunciados/EnsamblajeSym2.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente […]»; «identificar cuándo las hipótesis son razonables»). Reconstrucción propia: el contraejemplo con $\mathrm{Sym}^2$
 - **Mathlib:** `Sym2`, `Sym2.map`, `Sym2.map_mk`, `Sym2.eq_iff`, `Endofunctor.Coalgebra`, `Limits.PreservesLimit`, `Limits.Types.pullbackLimitCone`; `DinamicasSobreLimites` (T5). Mathlib no empaqueta `Sym2` como funtor `Type ⥤ Type`: se arma con `Sym2.map` (`Sym2.map_id`, `Sym2.map_comp`).
@@ -320,25 +320,27 @@ Sean $F : C \to C$ un endofuntor, $U : \mathrm{Coalg}(F) \to C$ el olvido y, en 
 - **Depende de:** T1
 - **Issue:** [#120](https://github.com/Mainredd/lean-gaia/issues/120)
 
-### 📝 Q13.2. Horns internos de nervios con dinámica
+### ✅ Q13.2. Horns internos de nervios con dinámica
 
 Con $F = \mathrm{id}$ sobre $\mathrm{SSet}$ (un sistema dinámico es un conjunto simplicial con un endomorfismo, como en T9). (1) Sean $X$ e $Y$ conjuntos simpliciales de Segal estrictos (por ejemplo nervios de categorías), con dinámicas $t_X$, $t_Y$, y $p : (X, t_X) \to (Y, t_Y)$ un morfismo de coálgebras. Para todo horn interno $\Lambda^n_k \subseteq \Delta^n$ ($0 < k < n$) con dinámicas $a$, $b$ que hacen de la inclusión $i$ un morfismo de coálgebras, todo cuadrado conmutativo de $i$ contra $p$ en $\mathrm{Coalg}(\mathrm{id})$ tiene un único levantamiento de coálgebras $(\Delta^n, b) \to (X, t_X)$, y es el filler simplicial. (2) La condición «interno» no se puede quitar, aun con nervios: hay una categoría $D$, un endofuntor de $D$ cuyo nervio da la dinámica $t$ de $N(D)$ y dinámicas $a$, $b$ sobre $\Lambda^2_0 \subseteq \Delta^2$ tales que un morfismo de coálgebras $(\Lambda^2_0, a) \to (N(D), t)$ se extiende a $\Delta^2$ como morfismo simplicial pero no como morfismo de coálgebras (con $Y = \Delta^0$). Interpretación (GAIA, p. 7): los horns internos son la composición de aprendices y su filler respeta siempre la dinámica; la obstrucción de T9 vive en los horns externos.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`HornsInternosNervios.HornsInternosDeNerviosConDinamica`](LeanGaia/Enunciados/HornsInternosNervios.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`HornsInternosNervios.hornsInternosDeNerviosConDinamica`](LeanGaia/Pruebas/HornsInternosNervios.lean)
+- **En el paper:** [`paper/resultados/Q13.2.tex`](paper/resultados/Q13.2.tex)
 - **Fuente:** Informe §5.4 («el nervio de una categoría ordinaria tiene fillers únicos para horns internos»; «un contraejemplo en el que exista un filler simplicial, pero no un filler compatible con la dinámica») y §5.5; GAIA (Mahadevan 2024), p. 7. Reconstrucción propia: la aplicación de Q13.1 a los nervios. Testigo posible de (2): $D$ con objetos $0, 1, 2$, flechas $f : 0 \to 1$, $h : 0 \to 2$ y $g_1, g_2 : 1 \to 2$ con $g_1 f = g_2 f = h$; el endofuntor intercambia $g_1$ y $g_2$; $a$ y $b$ son identidades
 - **Mathlib:** `SSet.StrictSegal`, `SSet.IsStrictSegal`, `spine_injective`, `nerve`, `Nerve.strictSegal` (el nervio es de Segal estricto), `SSet.StrictSegal.quasicategory` (existencia de fillers internos; la unicidad sale de `spine_injective`), `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra`. Q13.1 da el paso de unicidad a compatibilidad; T9 es el contraejemplo con un horn de dimensión 1.
 - **Depende de:** Q13.1
 - **Issue:** [#121](https://github.com/Mainredd/lean-gaia/issues/121)
 
-### 💬 Q13.3. Coálgebras de trayectorias: levantar sin obstrucción
+### ✅ Q13.3. Coálgebras de trayectorias: levantar sin obstrucción
 
 Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id}_C$. Para $Z$ en $C$, la coálgebra de trayectorias es $R(Z) = (\prod_{n \in \mathbb N} Z, \mathrm{desplazamiento})$, con $(z_0, z_1, \dots) \mapsto (z_1, z_2, \dots)$. (1) $R$ es un funtor $C \to \mathrm{Coalg}(\mathrm{id}_C)$ adjunto a derecha del olvido $U$: un morfismo de coálgebras $(A, a) \to R(Z)$ es lo mismo que un morfismo $A \to Z$ (la trayectoria $n \mapsto a^n \cdot h$, en orden diagramático). (2) Para todo morfismo de coálgebras $i$ y todo $q : Z \to W$ en $C$, $i$ tiene la propiedad de levantamiento a izquierda contra $R(q)$ en $\mathrm{Coalg}(\mathrm{id}_C)$ si y sólo si $Ui$ la tiene contra $q$ en $C$. (3) En $\mathrm{SSet}$: si $Z$ es un complejo de Kan, para todo horn $\Lambda^n_k \subseteq \Delta^n$ (interno o externo) con dinámicas $a$, $b$ compatibles con la inclusión, todo morfismo de coálgebras $(\Lambda^n_k, a) \to R(Z)$ se extiende a un morfismo de coálgebras $(\Delta^n, b) \to R(Z)$. Interpretación: si el destino es un espacio de trayectorias libre, la dinámica no agrega restricciones; las obstrucciones (T9, Q13.2) vienen de una dinámica no libre en el destino.
 
-- **Estado:** Enunciado en discusión
+- **Estado:** Probado
 - **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Trayectorias.coalgebrasDeTrayectorias`](LeanGaia/Pruebas/CoalgebrasDeTrayectorias.lean)
+- **En el paper:** [`paper/resultados/Q13.3.tex`](paper/resultados/Q13.3.tex)
 - **Fuente:** Informe §5.5 («Aquí aparecen posibles conexiones con sistemas de factorización débil, categorías de modelos y estructuras de fibración»). Reconstrucción propia: la coálgebra cofree de $\mathrm{id}_C$ y el transporte de levantamientos por adjunción
 - **Mathlib:** `CategoryTheory.Adjunction.hasLiftingProperty_iff` (levantamientos y adjunciones), `Limits.HasProductsOfShape`, `Limits.Pi.lift`, `Endofunctor.Coalgebra`, `Coalgebra.forget`, `SSet.KanComplex`, `SSet.horn`. Mathlib no tiene la coálgebra cofree de un endofuntor (sólo cofree para comónadas). T1 da la categoría de coálgebras.
 - **Depende de:** T1

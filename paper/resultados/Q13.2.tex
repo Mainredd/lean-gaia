@@ -1,0 +1,114 @@
+\subsection{Q13.2. Inner horns of nerves with dynamics}
+\label{res:Q13.2}
+
+As in target~T9, we consider coalgebras of the identity endofunctor of
+simplicial sets: a coalgebra $(V, c)$ is a simplicial set $V$ with a
+simplicial map $c \colon V \to V$ (a dynamics), and a morphism
+$(V, c) \to (W, d)$ is a simplicial map $h$ with $d \circ h = h \circ c$. A
+simplicial set is \emph{strict Segal} if each of its simplices is determined
+by its spine; nerves of categories are strict Segal. For a horn
+$\iota \colon \Lambda^n_k \to \Delta^n$ and simplicial maps
+$a \colon \Lambda^n_k \to \Lambda^n_k$, $b \colon \Delta^n \to \Delta^n$ with
+$\iota \circ a = b \circ \iota$, we write
+$i \colon (\Lambda^n_k, a) \to (\Delta^n, b)$ for the coalgebra morphism
+with underlying map $\iota$.
+
+\begin{theorem}[Inner horns of nerves with dynamics]
+\leavevmode
+\begin{enumerate}
+  \item Let $(X, t_X)$ and $(Y, t_Y)$ be coalgebras whose underlying
+    simplicial sets are strict Segal, $p \colon (X, t_X) \to (Y, t_Y)$ a
+    coalgebra morphism, $0 < k < n$, and $a$, $b$ as above. Then every
+    commutative square $p \circ f = g \circ i$ of coalgebra morphisms has
+    exactly one coalgebra lift $L \colon (\Delta^n, b) \to (X, t_X)$, with
+    $L \circ i = f$ and $p \circ L = g$. Moreover, every simplicial map
+    $\ell \colon \Delta^n \to X$ with $\ell \circ \iota = f$ is the
+    underlying map of such a coalgebra lift.
+  \item The condition $0 < k < n$ cannot be dropped, even for nerves: there
+    are a small category $D$, a functor $T \colon D \to D$, maps $a$, $b$ as
+    above for the outer horn $\Lambda^2_0 \subseteq \Delta^2$ and a coalgebra
+    morphism $\varphi \colon (\Lambda^2_0, a) \to (N(D), N(T))$ such that
+    $\varphi$ extends to a simplicial map $\Delta^2 \to N(D)$, but there is no
+    coalgebra morphism $L \colon (\Delta^2, b) \to (N(D), N(T))$ with
+    $L \circ i = \varphi$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} Inner horns, which in GAIA~\cite[p.~7]{gaia}
+are the composition of learners, always have fillers that respect the
+dynamics; the obstruction of target~T9 lives in the outer horns. The working
+report (\S5.4) only states the classical fact without dynamics (nerves have
+unique inner horn fillers) and asks for a counterexample with a simplicial
+filler but no filler compatible with the dynamics; both items are our own
+reconstruction.
+
+\begin{proof}
+(1) First, if $X$ is strict Segal and $0 < k < n$, two maps
+$m_1, m_2 \colon \Delta^n \to X$ with $m_1 \circ \iota = m_2 \circ \iota$
+are equal. Indeed, $0 < k < n$ forces $n \ge 2$, and then every edge
+$j \to j + 1$ of the spine of $\Delta^n$ lies in $\Lambda^n_k$; so the
+$n$-simplices of $X$ that correspond to $m_1$ and $m_2$ have the same spine,
+and they are equal because $X$ is strict Segal.
+
+Next, $\iota$ has unique lifts against the underlying map $p$ of the
+coalgebra morphism. Let $s \colon \Lambda^n_k \to X$ and
+$u \colon \Delta^n \to Y$ satisfy $p \circ s = u \circ \iota$. A strict
+Segal simplicial set is a quasicategory, so $s$ extends to some
+$\ell \colon \Delta^n \to X$ with $\ell \circ \iota = s$. The maps
+$p \circ \ell$ and $u$ agree on $\Lambda^n_k$, so they are equal by the first
+step applied to $Y$. Any other $\ell'$ with $\ell' \circ \iota = s$ agrees
+with $\ell$ on $\Lambda^n_k$, so $\ell' = \ell$ by the first step applied
+to $X$.
+
+Item~3 of target~Q13.1 says that, for coalgebras of the identity
+endofunctor, if the underlying map of $i$ has unique lifts against the
+underlying map of $p$, then $i$ has unique lifts against $p$ among coalgebra
+morphisms. This gives the first claim. For the second, let $\ell$ satisfy
+$\ell \circ \iota = f$ and let $L$ be the coalgebra lift of the square. Then
+$L$ and $\ell$ agree on $\Lambda^n_k$, so the underlying map of $L$ is
+$\ell$ by the first step.
+
+(2) Let $D$ have a single object, and arrows $e$ (the identity), $f$, $g_1$,
+$g_2$, $h$ and $z$, where the composite ``first $f$, then $g_1$'' and the
+composite ``first $f$, then $g_2$'' are both $h$, and every other composite
+of two non-identity arrows is $z$; associativity is checked case by case.
+Let $T$ fix every arrow except $g_1$ and $g_2$, which it swaps, and let $a$
+and $b$ be identities. Let $x$ be the $2$-simplex $(f, g_1)$ of $N(D)$,
+$\ell \colon \Delta^2 \to N(D)$ the corresponding map and $\varphi$ its
+restriction to $\Lambda^2_0$. The horn $\Lambda^2_0$ is made of the faces
+$d_1$ and $d_2$ of $\Delta^2$, which $\ell$ sends to the edges $h$ and $f$;
+$T$ fixes both, so $N(T) \circ \varphi = \varphi$ and $\varphi$ is a
+coalgebra morphism, and $\ell$ extends it.
+
+Suppose $L$ is a coalgebra morphism with $L \circ i = \varphi$, and let
+$(f', c)$ be the $2$-simplex of $N(D)$ corresponding to $L$. Its faces
+$d_2$ and $d_1$ are those of $x$, so $f' = f$ and the composite of $f$ and
+$c$ is $h$. Since $b$ is the identity, $N(T) \circ L = L$; taking the face
+$d_0$, which commutes with $N(T)$, gives $T(c) = c$. But the only arrows
+$c$ such that $f$ followed by $c$ is $h$ are $g_1$ and $g_2$, and $T$ fixes
+neither: a contradiction.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.HornsInternosNervios.HornsInternosDeNerviosConDinamica}{LeanGaia/Enunciados/HornsInternosNervios.lean};
+proof
+\leanref{LeanGaia.HornsInternosNervios.hornsInternosDeNerviosConDinamica}{LeanGaia/Pruebas/HornsInternosNervios.lean}.
+Coalgebras are Mathlib's \lean{CategoryTheory.Endofunctor.Coalgebra} of the
+identity functor of \lean{SSet}, in an arbitrary universe; being strict Segal
+is \lean{SSet.IsStrictSegal}, which covers nerves through the instance
+\lean{CategoryTheory.Nerve.isStrictSegal}, and the nerve of a functor is
+\lean{CategoryTheory.nerveMap}. Inner horns are written as in
+\lean{SSet.Quasicategory.hornFilling}, with $0 < k$ and
+$k < \mathrm{last}\ n$; existence of fillers comes from that lemma, and the
+spine edges in the horn from \lean{SSet.horn.primitiveEdge}. ``Exactly one
+lift'' is \lean{LeanGaia.LevantamientosUnicos.LevantamientoUnico}, and the
+transfer to coalgebras is item~3 of
+\lean{LeanGaia.LevantamientosUnicos.unicidadHaceCompatibleElLevantamiento}
+(target~Q13.1). The last claim of item~1 is the strong reading of ``the lift
+is the simplicial filler'': $\ell$ is only required to extend $f$, not to
+satisfy $p \circ \ell = g$. Item~2 is stated as an extension problem, which
+is a lifting problem against $N(D) \to \Delta^0$ because $\Delta^0$ is
+terminal; its witness has a single object, while the issue suggested a
+category with three objects, since the statement only asks for some
+category $D$.
+\unreviewed

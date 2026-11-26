@@ -6,6 +6,9 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #142: Corregir enunciado de Q10.4
+- Enunciado #135: Q15.3. Sin preservar el pullback, el ensamblaje no es único
+- Enunciado #133: Q15.1. El funtor de aprendices preserva pullbacks
 - Enunciado #121: Q13.2. Horns internos de nervios con dinámica
 - Enunciado #122: Q13.3. Coálgebras de trayectorias: levantar sin obstrucción
 - Enunciado #125: Corregir enunciado de Q10.4

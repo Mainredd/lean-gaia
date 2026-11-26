@@ -1,0 +1,101 @@
+\subsection{Q13.3. Trajectory coalgebras: lifting without obstruction}
+\label{res:Q13.3}
+
+Let $C$ be a category with products indexed by $\mathbb N$. A coalgebra of
+the identity endofunctor of $C$ is an object $A$ with an endomorphism
+$a \colon A \to A$, and $U$ is the forgetful functor to $C$. For an object
+$Z$, the \emph{shift} $\sigma_Z \colon \prod_{n \in \mathbb N} Z \to
+\prod_{n \in \mathbb N} Z$ is the map with $\pi_n \circ \sigma_Z =
+\pi_{n+1}$, that is, $(z_0, z_1, \dots) \mapsto (z_1, z_2, \dots)$. The
+\emph{trajectory coalgebra} is $R(Z) = (\prod_{n} Z, \sigma_Z)$, and for
+$q \colon Z \to W$ the map $R(q) = \prod_n q$ commutes with the shifts, which
+makes $R$ a functor from $C$ to coalgebras. For a coalgebra $(A, a)$ and
+$h \colon A \to Z$, the \emph{trajectory}
+$\mathrm{tr}(h) \colon A \to \prod_n Z$ is the map with
+$\pi_n \circ \mathrm{tr}(h) = h \circ a^n$.
+
+\begin{theorem}[Trajectory coalgebras: lifting without obstruction]
+\leavevmode
+\begin{enumerate}
+  \item There is an adjunction $U \dashv R$ whose bijection sends
+    $h \colon A \to Z$ to the coalgebra morphism
+    $(A, a) \to R(Z)$ with underlying map $\mathrm{tr}(h)$.
+  \item For every coalgebra morphism $i$ and every $q \colon Z \to W$ in $C$,
+    $i$ has the left lifting property against $R(q)$ among coalgebras if and
+    only if $U i$ has it against $q$ in $C$.
+  \item Let $C$ be the category of simplicial sets and $Z$ a Kan complex. For
+    every horn $\iota \colon \Lambda^{n+1}_k \to \Delta^{n+1}$, inner or
+    outer, and simplicial maps $a$ on $\Lambda^{n+1}_k$ and $b$ on
+    $\Delta^{n+1}$ with $\iota \circ a = b \circ \iota$, every coalgebra
+    morphism $f \colon (\Lambda^{n+1}_k, a) \to R(Z)$ extends to a coalgebra
+    morphism $g \colon (\Delta^{n+1}, b) \to R(Z)$, with
+    $g \circ \iota = f$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} When the target is a free space of
+trajectories, the dynamics adds no constraint to a lifting problem: the
+obstructions of targets~T9 and~Q13.2 come from a non-free dynamics on the
+target. The working report (\S5.5) only asks for conditions that guarantee
+fillers compatible with the dynamics; this sufficient condition on the
+target is our own reconstruction.
+
+\begin{proof}
+(1) For $h \colon A \to Z$,
+$\pi_n \circ \mathrm{tr}(h) \circ a = h \circ a^{n+1}
+= \pi_{n+1} \circ \mathrm{tr}(h) = \pi_n \circ \sigma_Z \circ \mathrm{tr}(h)$
+for every $n$, so $\mathrm{tr}(h) \circ a = \sigma_Z \circ \mathrm{tr}(h)$
+and $\mathrm{tr}(h)$ is a coalgebra morphism. In the other direction send a
+coalgebra morphism $\varphi \colon (A, a) \to R(Z)$ to
+$\pi_0 \circ \varphi$. Since $a^0$ is the identity,
+$\pi_0 \circ \mathrm{tr}(h) = h$. Conversely, from
+$\varphi \circ a = \sigma_Z \circ \varphi$ and
+$\pi_n \circ \sigma_Z = \pi_{n+1}$, induction on $n$ gives
+$\pi_0 \circ \varphi \circ a^n = \pi_n \circ \varphi$, that is,
+$\varphi = \mathrm{tr}(\pi_0 \circ \varphi)$. So the two assignments are
+inverse bijections. They are natural: precomposing $\varphi$ with a coalgebra
+morphism $u$ precomposes $\pi_0 \circ \varphi$ with $U u$, and for
+$q \colon Z \to W$ both $\mathrm{tr}(q \circ h)$ and
+$\prod_n q \circ \mathrm{tr}(h)$ have $n$-th component $q \circ h \circ a^n$.
+A natural bijection of hom-sets defines the adjunction.
+
+(2) For any adjunction $L \dashv R$, a map $i$ has the left lifting property
+against $R(q)$ if and only if $L(i)$ has it against $q$; apply this to
+$U \dashv R$.
+
+(3) The map $\pi_0 \circ f \colon \Lambda^{n+1}_k \to Z$ extends, because
+$Z$ is a Kan complex, to some $s \colon \Delta^{n+1} \to Z$ with
+$s \circ \iota = \pi_0 \circ f$. Let $g \colon (\Delta^{n+1}, b) \to R(Z)$ be
+the coalgebra morphism that corresponds to $s$ under the adjunction of
+item~1. By naturality of the inverse bijection in the coalgebra, $g \circ i$
+corresponds to $s \circ \iota = \pi_0 \circ f$, which is what $f$
+corresponds to; since the correspondence is bijective, $g \circ i = f$. The
+maps $a$ and $b$ play no role.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Trayectorias.CoalgebrasDeTrayectorias}{LeanGaia/Enunciados/CoalgebrasDeTrayectorias.lean};
+proof
+\leanref{LeanGaia.Trayectorias.coalgebrasDeTrayectorias}{LeanGaia/Pruebas/CoalgebrasDeTrayectorias.lean}.
+Mathlib has no cofree coalgebra of an endofunctor, so the shift, the
+trajectory coalgebra, the trajectory and the functor $R$ are defined in the
+statement file as \lean{LeanGaia.Trayectorias.desplazamiento},
+\lean{LeanGaia.Trayectorias.coalgebraDeTrayectorias},
+\lean{LeanGaia.Trayectorias.trayectoria} and
+\lean{LeanGaia.Trayectorias.funtorDeTrayectorias}, with Mathlib's
+\lean{CategoryTheory.Limits.Pi.lift} and
+\lean{CategoryTheory.Limits.Pi.map}; the power $a^n$ is taken in the monoid
+\lean{CategoryTheory.End}. Coalgebras and $U$ are Mathlib's
+\lean{CategoryTheory.Endofunctor.Coalgebra} and
+\lean{CategoryTheory.Endofunctor.Coalgebra.forget}. The adjunction is built
+with \lean{CategoryTheory.Adjunction.mkOfHomEquiv}, item~2 is
+\lean{CategoryTheory.Adjunction.hasLiftingProperty_iff}, and the horn filler
+of item~3 is \lean{SSet.KanComplex.hornFilling}. Items~1 and~2 hold for any
+category with $\mathbb N$-indexed products, in arbitrary universes. Item~3
+is stated for horns of positive dimension $n + 1$, which is weaker than the
+informal ``every horn $\Lambda^n_k$'': for $n = 0$ the claim is false, since
+$\Lambda^0_0$ is empty in Mathlib, the empty simplicial set is a Kan complex,
+and there is no map from $\Delta^0$ to an empty product. Item~3 is an
+extension problem; the relative version against $R(q)$, for a Kan
+fibration $q$, is item~2.
+\unreviewed
