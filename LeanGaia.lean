@@ -29,6 +29,7 @@ import LeanGaia.Enunciados.PreservacionFuntorAprendiz
 import LeanGaia.Enunciados.ReglaDelta
 import LeanGaia.Enunciados.Retropropagacion
 import LeanGaia.Enunciados.SoftmaxPermutacion
+import LeanGaia.Enunciados.TrianguloTorcido
 import LeanGaia.Enunciados.UnicidadLevantamiento
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.AprendicesCoalgebras

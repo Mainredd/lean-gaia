@@ -473,6 +473,7 @@ depende = []
 [[objetivo]]
 id = "Q16.2"
 issue = 150
+lean = "LeanGaia.TrianguloTorcido.CompatiblesPorParesSinEstadoGlobal"
 pregunta = "P16"
 titulo = "El triángulo torcido: compatibles por pares, sin estado global"
 titulo_en = "The twisted triangle: pairwise compatible, no global state"
