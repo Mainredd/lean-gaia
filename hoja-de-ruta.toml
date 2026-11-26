@@ -497,6 +497,7 @@ depende = []
 [[objetivo]]
 id = "Q16.4"
 issue = 152
+lean = "LeanGaia.LimitesConexos.PullbacksAlcanzanParaLimitesConexosFinitos"
 pregunta = "P16"
 titulo = "Preservar pullbacks alcanza para ensamblar diagramas conexos finitos"
 titulo_en = "Preserving pullbacks suffices to assemble finite connected diagrams"
