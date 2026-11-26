@@ -1,5 +1,6 @@
 import LeanGaia.Enunciados.ActualizacionesCuadraticas
 import LeanGaia.Enunciados.CategoriaCoalgebras
+import LeanGaia.Enunciados.CompatibilidadSimplicial
 import LeanGaia.Enunciados.Control
 import LeanGaia.Enunciados.ConvergenciaCompatible
 import LeanGaia.Enunciados.DinamicasSobreLimites

@@ -88,6 +88,7 @@ depende = []
 [[objetivo]]
 id = "T2"
 issue = 33
+lean = "LeanGaia.Simplicial.CompatibilidadSimplicialCoalgebraica"
 titulo = "Compatibilidad simplicial–coalgebraica"
 titulo_en = "Simplicial–coalgebraic compatibility"
 etapa = "E2"
