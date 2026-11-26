@@ -253,6 +253,7 @@ depende = []
 [[objetivo]]
 id = "Q1.1"
 issue = 78
+lean = "LeanGaia.AprendicesCoalgebras.AprendicesComoCoalgebras"
 pregunta = "P1"
 titulo = "Aprendices como coálgebras"
 titulo_en = "Learners as coalgebras"
