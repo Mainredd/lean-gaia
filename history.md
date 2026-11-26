@@ -6,6 +6,14 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #71: Corregir enunciado de A5
+- Enunciado #67: Corregir enunciado de A2
+- Prueba #37: A5. Learn y retropropagación
+- Prueba #39: A4. 𝒞_T es una categoría
+- Prueba #38: T9. Obstrucciones al levantamiento
+- Enunciado #39: A4. 𝒞_T es una categoría
+- Enunciado #38: T9. Obstrucciones al levantamiento
+- Enunciado #37: A5. Learn y retropropagación
 - Prueba #36: A3. Bloque equivariante
 - Prueba #35: A2. Autoatención equivariante
 - Enunciado #36: A3. Bloque equivariante

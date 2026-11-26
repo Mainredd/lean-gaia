@@ -41,7 +41,7 @@ Detalle en [`notas/consultas/`](notas/consultas/).
 
 Los objetivos T1–T10 son los del informe «GAIA: estado del arte, problemas abiertos y programa de formalización» (`fuentes/`), agrupados por su orden de prioridades (§10). Los A1–A5 son propuestas de este repositorio a partir del libro. El estado se calcula solo a partir del código Lean; los datos están en [`hoja-de-ruta.toml`](hoja-de-ruta.toml). Resultados en detalle: [`CONTENTS.md`](CONTENTS.md); paper: [`paper/paper.pdf`](paper/paper.pdf).
 
-**Progreso: 10 de 15 objetivos probados** `█████████████░░░░░░░`
+**Progreso: 12 de 15 objetivos probados** `████████████████░░░░`
 
 ✅ Probado · 📝 Enunciado aprobado, falta la prueba · 💬 Enunciado en discusión · ⬜ Pendiente
 
@@ -65,15 +65,15 @@ flowchart LR
     T8["T8 · Estabilidad ante incompatibilidad aproximada"]:::probado
   end
   subgraph E5["5. Obstrucciones y homotopía"]
-    T9["T9 · Obstrucciones al levantamiento"]:::discusion
+    T9["T9 · Obstrucciones al levantamiento"]:::probado
     T10["T10 · Invariancia homotópica"]:::discusion
   end
   subgraph E6["6. Aplicación a Transformers"]
     A1["A1 · Softmax y permutaciones"]:::probado
     A2["A2 · Autoatención equivariante"]:::probado
     A3["A3 · Bloque equivariante"]:::probado
-    A4["A4 · C_T es una categoría"]:::discusion
-    A5["A5 · Learn y retropropagación"]:::discusion
+    A4["A4 · C_T es una categoría"]:::probado
+    A5["A5 · Learn y retropropagación"]:::aprobado
   end
   T1 --> T2
   T3 --> T6
@@ -137,16 +137,16 @@ Límites, puntos fijos y compatibilidad aproximada.
 | ✅ | **T7** Convergencia compatible | Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contracción y $r_{\sigma,\tau} T_\sigma = T_\tau r_{\sigma,\tau}$, los puntos fijos de Banach cumplen $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$. | Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`. | [#30](https://github.com/Mainredd/lean-gaia/issues/30) | `Convergencia.ConvergenciaCompatible` |
 | ✅ | **T8** Estabilidad ante incompatibilidad aproximada | Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$. | Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`. | [#31](https://github.com/Mainredd/lean-gaia/issues/31) | `Estabilidad.EstabilidadAproximada` |
 
-### 5. Obstrucciones y homotopía — 0/2 `░░░░░░░░░░`
+### 5. Obstrucciones y homotopía — 1/2 `█████░░░░░`
 
 Qué restricciones introduce la estructura superior.
 
 | | Objetivo | Enunciado | Mathlib | Issue | Lean |
 |---|---|---|---|---|---|
-| 💬 | **T9** Obstrucciones al levantamiento | Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras. | Sin relevar. | [#38](https://github.com/Mainredd/lean-gaia/issues/38) | — |
+| ✅ | **T9** Obstrucciones al levantamiento | Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras. | Hay `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra` y `CommSq.HasLift`; el contraejemplo no. | [#38](https://github.com/Mainredd/lean-gaia/issues/38) | `Levantamiento.ObstruccionAlLevantamiento` |
 | 💬 | **T10** Invariancia homotópica | Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudiar qué propiedades dinámicas son invariantes. El informe lo deja para una segunda etapa: faltan decisiones matemáticas. | Sin relevar. | [#40](https://github.com/Mainredd/lean-gaia/issues/40) | — |
 
-### 6. Aplicación a Transformers — 3/5 `██████░░░░`
+### 6. Aplicación a Transformers — 4/5 `████████░░`
 
 Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a partir del libro (no figuran en el informe).
 
@@ -155,8 +155,8 @@ Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a 
 | ✅ | **A1** Softmax y permutaciones | $\mathrm{softmax}(P A P^\top) = P\,\mathrm{softmax}(A)\,P^\top$ (softmax por filas, $P$ de permutación). | No hay softmax. | [#34](https://github.com/Mainredd/lean-gaia/issues/34) | `Transformer.SoftmaxPermutacion` |
 | ✅ | **A2** Autoatención equivariante | $\mathrm{Att}(P X) = P\,\mathrm{Att}(X)$. | No hay atención. | [#35](https://github.com/Mainredd/lean-gaia/issues/35) | `Transformer.AtencionEquivariante` |
 | ✅ | **A3** Bloque equivariante | El bloque Transformer sin codificación posicional es equivariante por permutaciones. | — | [#36](https://github.com/Mainredd/lean-gaia/issues/36) | `Transformer.BloqueEquivariante` |
-| 💬 | **A4** $\mathcal C_T$ es una categoría | $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos. | — | [#39](https://github.com/Mainredd/lean-gaia/issues/39) | — |
-| 💬 | **A5** Learn y retropropagación | `Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas. | No hay `Learn` ni `Para`. | [#37](https://github.com/Mainredd/lean-gaia/issues/37) | — |
+| ✅ | **A4** $\mathcal C_T$ es una categoría | $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos. | — | [#39](https://github.com/Mainredd/lean-gaia/issues/39) | `Transformer.CategoriaCT` |
+| 📝 | **A5** Learn y retropropagación | `Learn` con su relación de equivalencia completa, y las leyes de funtor monoidal simétrico fuerte de la retropropagación de Fong–Spivak–Tuyéras, con derivadas, sobre representantes euclídeos de `Para` módulo isometrías afines. No es el funtor publicado: con el cociente por biyecciones diferenciables la retropropagación no está bien definida. Sin fidelidad (falsa) ni inyectividad en objetos. | No hay `Learn` ni `Para`. | [#37](https://github.com/Mainredd/lean-gaia/issues/37) | `Retropropagacion.RetropropagacionFuntorial` |
 
 ### Preguntas abiertas
 

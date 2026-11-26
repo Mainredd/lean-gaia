@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**10 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**12 probados y 2 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -122,15 +122,16 @@ Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante 
 
 Qué restricciones introduce la estructura superior.
 
-### 💬 T9. Obstrucciones al levantamiento
+### ✅ T9. Obstrucciones al levantamiento
 
 Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Levantamiento.ObstruccionAlLevantamiento`](LeanGaia/Enunciados/ObstruccionLevantamiento.lean)
+- **Prueba en Lean:** [`Levantamiento.obstruccionAlLevantamiento`](LeanGaia/Pruebas/ObstruccionLevantamiento.lean)
+- **En el paper:** [`paper/resultados/T9.tex`](paper/resultados/T9.tex)
 - **Fuente:** Informe, §7 T9 (prioridad muy alta)
-- **Mathlib:** Sin relevar.
+- **Mathlib:** Hay `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra` y `CommSq.HasLift`; el contraejemplo no.
 - **Depende de:** T2
 - **Issue:** [#38](https://github.com/Mainredd/lean-gaia/issues/38)
 
@@ -188,24 +189,25 @@ El bloque Transformer sin codificación posicional es equivariante por permutaci
 - **Depende de:** A2
 - **Issue:** [#36](https://github.com/Mainredd/lean-gaia/issues/36)
 
-### 💬 A4. $\mathcal C_T$ es una categoría
+### ✅ A4. $\mathcal C_T$ es una categoría
 
 $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Transformer.CategoriaCT`](LeanGaia/Enunciados/CategoriaTransformer.lean)
+- **Prueba en Lean:** [`Transformer.categoriaCT`](LeanGaia/Pruebas/CategoriaTransformer.lean)
+- **En el paper:** [`paper/resultados/A4.tex`](paper/resultados/A4.tex)
 - **Fuente:** Libro, Def. 27
 - **Mathlib:** —
 - **Depende de:** A3
 - **Issue:** [#39](https://github.com/Mainredd/lean-gaia/issues/39)
 
-### 💬 A5. Learn y retropropagación
+### 📝 A5. Learn y retropropagación
 
-`Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas.
+`Learn` con su relación de equivalencia completa, y las leyes de funtor monoidal simétrico fuerte de la retropropagación de Fong–Spivak–Tuyéras, con derivadas, sobre representantes euclídeos de `Para` módulo isometrías afines. No es el funtor publicado: con el cociente por biyecciones diferenciables la retropropagación no está bien definida. Sin fidelidad (falsa) ni inyectividad en objetos.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Retropropagacion.RetropropagacionFuntorial`](LeanGaia/Enunciados/Retropropagacion.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Fong–Spivak–Tuyéras; libro
 - **Mathlib:** No hay `Learn` ni `Para`.
