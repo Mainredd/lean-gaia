@@ -76,6 +76,7 @@ descripcion = "Atención y arquitecturas concretas. Objetivos propuestos en este
 [[objetivo]]
 id = "T1"
 issue = 28
+lean = "LeanGaia.Coalgebras.CategoriaDeCoalgebras"
 titulo = "Categoría de sistemas dinámicos"
 titulo_en = "Category of dynamical systems"
 etapa = "E2"
