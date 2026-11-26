@@ -5,7 +5,7 @@ import Mathlib.Analysis.Normed.Affine.Isometry
 import Mathlib.Logic.Equiv.Prod
 
 /-!
-# A5. `Learn` y la retropropagación como funtor (enunciado)
+# A5. `Learn` y las leyes de la retropropagación sobre representantes (enunciado)
 
 Fuentes:
 
@@ -16,8 +16,11 @@ Fuentes:
   Obs. II.3 (aprendices y su equivalencia), Prop. II.4 (`Learn` es monoidal simétrica),
   Def. III.1 (`Para`) y Teorema III.2 (`L_{ε,e} : Para → Learn`).
 
-Objetivo A5 de `hoja-de-ruta.toml`: «`Learn` con su relación de equivalencia completa y el
-funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas». Mathlib no tiene `Learn`,
+Objetivo A5 de `hoja-de-ruta.toml`: `Learn` con su relación de equivalencia completa, y las
+leyes de funtor monoidal simétrico fuerte de la retropropagación de Fong–Spivak–Tuyéras, con
+derivadas, **sobre representantes euclídeos de `Para` módulo isometrías afines**. No es el
+funtor de la fuente sobre el cociente publicado de `Para`: ahí la retropropagación no está bien
+definida (ver «Reparametrización» abajo). Mathlib no tiene `Learn`,
 `Para` ni aprendices (ver `notas/consultas/02-auditoria-catagi-y-mathlib.md`); el repositorio
 `catagi` compara aprendices sólo por la implementación y no tiene derivadas. De Mathlib se usan
 `EuclideanSpace`, `gradient` (`∇`), `deriv`, `AffineIsometryEquiv` (`≃ᵃⁱ`),
@@ -68,18 +71,27 @@ funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas». Mathli
   `I(p, a) = p`, `I'(p', a) = p'/c` (`c > 0`, `c ≠ 1`) y `f(p) = c p`, los pares son
   equivalentes, pero la única biyección que respeta las implementaciones es `f`, y el paso
   `p - ε∇E` no conmuta con `f` (multiplica el gradiente por `c` de un lado y por `1/c` del otro;
-  ver `notas/libro/.../Libro - 06 - Categorical Deep Learning.md`, «POSIBLE ERROR»). El paso de
-  gradiente sí conmuta con las isometrías afines (`f(p) = A p + v` con `A` ortogonal), así que
-  `ParaMor.Equivalentes` usa `≃ᵃⁱ[ℝ]`. Es una relación más fina que la de la fuente: se prueba
-  que `L` respeta esta reparametrización, no la de la fuente (que es falso).
+  ver `notas/libro/.../Libro - 06 - Categorical Deep Learning.md`, «POSIBLE ERROR»). Ejemplo
+  concreto (issue #71): parámetro y salida reales, `e(x, y) = (x - y)²/2`, `ε = 1`,
+  `I(p, a) = p`, `I'(q, a) = q/2` y `f(p) = 2p`, un difeomorfismo. Con `p = 1` y objetivo
+  `b = 0`, el primer aprendiz actualiza a `U(1, a, 0) = 0`; el segundo, desde `q = f(1) = 2`,
+  actualiza a `2 - 1/2 = 3/2 ≠ f(0) = 0`. Representantes equivalentes según la fuente dan
+  aprendices inequivalentes. El paso de gradiente sí conmuta con las isometrías afines
+  (`f(p) = A p + v` con `A` ortogonal), así que `ParaMor.Equivalentes` usa `≃ᵃⁱ[ℝ]`. Es una
+  relación más fina que la de la fuente: se prueba que `L` respeta esta reparametrización, no la
+  de la fuente (que es falso). Por eso A5 enuncia leyes sobre representantes euclídeos módulo
+  isometrías afines y **no** el funtor `Para → Learn` del Teorema III.2 tal como está publicado.
+  El contraejemplo al cociente publicado no forma parte de esta `Prop`.
 * **Fidelidad: no se enuncia porque es falsa.** Con `k = 1`, `k' = 2` e `I(p, a) = I'(p', a) = a`
   (implementación que no depende de los parámetros), las imágenes por `L` son equivalentes en
   `Learn` (`U = id`, misma `r`, y `ℝ` y `ℝ²` están en biyección como conjuntos), pero los pares no
   son equivalentes en `Para` con ninguna de las tres relaciones (todas preservan la dimensión:
   no hay biyección diferenciable entre `ℝ` y `ℝ²`). Así que `L` no es fiel.
-* **Inyectividad en objetos: no se enuncia.** En Lean los objetos de `Learn` son tipos, y la
-  igualdad `EuclideanSpace ℝ (Fin n) = EuclideanSpace ℝ (Fin m)` entre tipos equipotentes no es
-  demostrable ni refutable; en teoría de conjuntos es inmediata y no tiene contenido.
+* **Inyectividad en objetos: se omite.** Es expresable en este modelo: en Lean los objetos de
+  `Learn` son tipos y la afirmación es `Function.Injective (fun n : ℕ => Rn n)`. Se deja fuera
+  porque dice algo sobre la igualdad de tipos (`EuclideanSpace ℝ (Fin n) = EuclideanSpace ℝ
+  (Fin m)` para tipos equipotentes), no sobre la retropropagación, y no está claro que se pueda
+  demostrar en Lean; en teoría de conjuntos es inmediata y no tiene contenido.
 * **Monoidal fuerte y simétrico.** Los isomorfismos de comparación `ℝⁿ × ℝᵐ ≅ ℝⁿ⁺ᵐ` son
   `deBiyeccion (comparacion n m)`. Se enuncia: `L` respeta identidades y composición; conmuta
   con el producto paralelo módulo la comparación; manda la simetría de `Para` a la de `Learn`
@@ -94,11 +106,17 @@ funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas». Mathli
 
 ## En qué difiere de la fuente
 
-Más débil: no dice que `L` sea fiel (es falso) ni inyectivo en objetos (no expresable), y la
-reparametrización de `Para` es por isometrías afines en vez de difeomorfismos (con éstos el
-enunciado es falso). No dice que `Para` sea una categoría. Todo lo demás (la relación completa
-en `Learn`, `Learn` monoidal simétrica, `L` funtor monoidal simétrico fuerte con las
-derivadas de la fuente) es lo que afirman el libro y Fong et al.
+Otra lectura, y más débil en lo que omite:
+
+* **Otro dominio.** La fuente afirma un funtor desde `Para` cociente por difeomorfismos (libro)
+  o por biyecciones diferenciables (Fong et al.). Ese enunciado es falso (contraejemplo arriba).
+  A5 enuncia las leyes de `L` sobre representantes euclídeos módulo isometrías afines, una
+  reparametrización más fina; no afirma nada sobre el cociente publicado.
+* **Omite** que `L` sea fiel (es falso) y que sea inyectivo en objetos (expresable, pero se deja
+  fuera; ver arriba). No dice que `Para` sea una categoría.
+
+Lo que sí coincide con la fuente: la relación completa en `Learn`, `Learn` monoidal simétrica, y
+las fórmulas de `U_I` y `r_I` con las derivadas de Fong et al.
 -/
 
 namespace LeanGaia.Retropropagacion
@@ -325,13 +343,17 @@ noncomputable def retropropagacion {n m : ℕ} (ε : ℝ) (e : ℝ → ℝ → �
   r p a b := WithLp.toLp 2 fun i =>
     inversaParcial e (a i) (∇ (fun a' => errorTotal e F p a' b) a i)
 
-/-- **La retropropagación es un funtor monoidal simétrico fuerte** `Para → Learn`
-(Fong–Spivak–Tuyéras, Teorema III.2; *Categories for AGI*, pp. 66–67), sin fidelidad ni
-inyectividad en objetos (ver el docstring del módulo). Para `ε > 0` y `e : ℝ × ℝ → ℝ`
+/-- **Leyes de la retropropagación sobre representantes euclídeos, módulo isometrías afines.**
+Son las leyes de funtor monoidal simétrico fuerte de `L_{ε,e}` (Fong–Spivak–Tuyéras,
+Teorema III.2; *Categories for AGI*, pp. 66–67), pero con la reparametrización de `Para` por
+isometrías afines y no por difeomorfismos o biyecciones diferenciables como en la fuente (con
+ésas `L` no está bien definido; ver el docstring del módulo). No afirma fidelidad ni
+inyectividad en objetos. Para `ε > 0` y `e : ℝ × ℝ → ℝ`
 diferenciable con `y ↦ ∂e/∂x (x₀, y)` biyectiva para todo `x₀`, y morfismos de `Para`
 diferenciables, `L = retropropagacion ε e` cumple, módulo la equivalencia completa de `Learn`:
 
-1. respeta la reparametrización por isometrías afines (está bien definido en el cociente);
+1. respeta la reparametrización por isometrías afines (está bien definido en el cociente por
+   isometrías afines, no en el de la fuente);
 2. `L(id) ≈ id`;
 3. `L(F·G) ≈ L(F)·L(G)` (la regla de la cadena: el pedido de `G` es lo que actualiza a `F`);
 4. `c · L(F ‖ G) ≈ (L F ⊗ L G) · c`, con `c` la comparación `ℝⁿ × ℝⁿ' ≅ ℝⁿ⁺ⁿ'`;
@@ -367,16 +389,21 @@ def RetropropagacionFuntor : Prop :=
 
 /-- **A5. `Learn` y la retropropagación.**
 
-Enunciado informal (objetivo A5 de `hoja-de-ruta.toml`; Fong–Spivak–Tuyéras, Prop. II.4 y
-Teorema III.2; Mahadevan, *Categories for AGI*, Defs. 31–32 y pp. 66–67): `Learn`, con la
-relación de equivalencia completa entre aprendices, es una categoría monoidal simétrica, y la
-retropropagación `L_{ε,e}`, definida con gradientes y con la inversa de `∂e/∂x`, es un funtor
-monoidal simétrico fuerte de `Para` en `Learn`.
+Enunciado informal (objetivo A5 de `hoja-de-ruta.toml`): `Learn`, con la relación de
+equivalencia completa entre aprendices, es una categoría monoidal simétrica, y la
+retropropagación `L_{ε,e}`, definida con gradientes y con la inversa de `∂e/∂x`, cumple las
+leyes de funtor monoidal simétrico fuerte sobre representantes euclídeos de `Para` módulo
+isometrías afines.
 
-Formalización: `LearnMonoidalSimetrica ∧ RetropropagacionFuntor`. Más débil que la fuente en
-tres puntos, explicados en el docstring del módulo: no afirma que `L` sea fiel (es falso), ni
-inyectivo en objetos (no es expresable para tipos), y la reparametrización de `Para` es por
-isometrías afines en lugar de difeomorfismos (con difeomorfismos `L` no está bien definido). -/
+Fuente: Fong–Spivak–Tuyéras, Prop. II.4 y Teorema III.2; Mahadevan, *Categories for AGI*,
+Defs. 31–32 y pp. 66–67. La primera mitad es la Prop. II.4. La segunda **no** es el Teorema III.2
+tal como está publicado: éste afirma un funtor desde `Para` cociente por biyecciones
+diferenciables (o difeomorfismos, en el libro), y con esa reparametrización `L` no está bien
+definido (contraejemplo en el docstring del módulo). Además se omiten la fidelidad (es falsa) y
+la inyectividad en objetos (expresable como `Function.Injective (fun n : ℕ => Rn n)`, pero se
+deja fuera).
+
+Formalización: `LearnMonoidalSimetrica ∧ RetropropagacionFuntor`. -/
 def RetropropagacionFuntorial : Prop :=
   LearnMonoidalSimetrica.{u} ∧ RetropropagacionFuntor
 
