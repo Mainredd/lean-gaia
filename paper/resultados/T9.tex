@@ -1,0 +1,71 @@
+\subsection{T9. Obstructions to lifting}
+\label{res:T9}
+
+\begin{theorem}[Obstructions to lifting]
+Consider coalgebras of the identity endofunctor of simplicial sets: a
+coalgebra is a simplicial set $V$ with a simplicial map $c \colon V \to V$
+(a discrete-time dynamics), and a morphism $(V, c) \to (W, d)$ is a
+simplicial map $h$ with $d \circ h = h \circ c$. There exist $n \in \mathbb N$,
+$k \in \{0, \dots, n\}$, simplicial maps
+$a \colon \Lambda^n_k \to \Lambda^n_k$ and $b \colon \Delta^n \to \Delta^n$
+such that the horn inclusion $\iota \colon \Lambda^n_k \to \Delta^n$
+satisfies $\iota \circ a = b \circ \iota$ (so it is a coalgebra morphism
+$i \colon (\Lambda^n_k, a) \to (\Delta^n, b)$), coalgebras $X$ and $Y$, and
+coalgebra morphisms $p \colon X \to Y$,
+$f \colon (\Lambda^n_k, a) \to X$ and $g \colon (\Delta^n, b) \to Y$ with
+$p \circ f = g \circ i$, such that
+\begin{enumerate}
+  \item there is a simplicial map $\ell \colon \Delta^n \to X$ with
+    $\ell \circ \iota = f$ and $p \circ \ell = g$ on underlying maps, but
+  \item there is no coalgebra morphism $L \colon (\Delta^n, b) \to X$ with
+    $L \circ i = f$ and $p \circ L = g$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} A lifting problem between dynamical systems
+can be solvable once the dynamics is forgotten and still have no solution
+compatible with the dynamics, as the working report asks to exhibit. Fixing
+the endofunctor to be the identity and the left map to be a horn inclusion is
+our own reading of the report; it makes the statement stronger than ``some
+lifting problem in some category of coalgebras''.
+
+\begin{proof}
+Take $n = k = 0$. A simplex of $\Lambda^0_0$ would be a simplex of
+$\Delta^0$ whose image together with the vertex $0$ does not cover
+$\{0\}$, which is impossible; so $\Lambda^0_0$ has no simplices, and any two
+maps out of it are equal. Let $a$ and $b$ be identities, so
+$\iota \circ a = b \circ \iota$. Let $Y$ be the constant simplicial set on a
+point with the identity dynamics, and $X$ the constant simplicial set on
+$\{\mathrm{false}, \mathrm{true}\}$ with the dynamics $v \mapsto \neg v$.
+Let $p$, $g$ be the unique maps to the point and $f$ the unique map out of
+$\Lambda^0_0$; these are coalgebra morphisms, and $p \circ f = g \circ i$
+because both are maps out of $\Lambda^0_0$.
+
+(1) Let $\ell \colon \Delta^0 \to X$ be the constant map with value
+$\mathrm{false}$. Then $\ell \circ \iota = f$, as both are maps out of
+$\Lambda^0_0$, and $p \circ \ell = g$, as both are maps to the point.
+
+(2) Suppose $L \colon (\Delta^0, \mathrm{id}) \to X$ is a coalgebra morphism,
+and let $x$ be the unique vertex of $\Delta^0$. Compatibility with the
+dynamics at $x$ gives $L(x) = \neg L(x)$, which fails for both values of
+$L(x)$. So no coalgebra morphism $\Delta^0 \to X$ exists at all, let alone a
+lift.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Levantamiento.ObstruccionAlLevantamiento}{LeanGaia/Enunciados/ObstruccionLevantamiento.lean};
+proof
+\leanref{LeanGaia.Levantamiento.obstruccionAlLevantamiento}{LeanGaia/Pruebas/ObstruccionLevantamiento.lean}.
+Simplicial sets, standard simplices and horns are Mathlib's
+\lean{SSet}, \lean{SSet.stdSimplex} and \lean{SSet.horn}; coalgebras are
+\lean{CategoryTheory.Endofunctor.Coalgebra} of the identity functor. Both
+liftings are written out explicitly rather than through \lean{CommSq.HasLift}.
+The statement does not require an inner horn ($0 < k < n$), and the witness
+used in the proof is the degenerate one above: the horn $\Lambda^0_0$ is
+empty, and the obstruction comes from $X$ having no fixed vertex, not from
+the shape of the horn. A counterexample with $n \ge 1$ or an inner horn is
+not formalized here. The constant simplicial sets are built with
+\lean{Functor.const}; the contradiction in item~2 evaluates the coalgebra
+condition of $L$ at the vertex \lean{SSet.stdSimplex.const} and checks both
+Boolean values.
+\unreviewed

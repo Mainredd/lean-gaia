@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 10 of 15 targets proved."
+  scope: "Partial progress: 12 of 15 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -73,6 +73,11 @@ status:
       file: LeanGaia/Pruebas/EstabilidadAproximada.lean
       target: T8
 
+    - declaration: LeanGaia.Levantamiento.obstruccionAlLevantamiento
+      statement: LeanGaia.Levantamiento.ObstruccionAlLevantamiento
+      file: LeanGaia/Pruebas/ObstruccionLevantamiento.lean
+      target: T9
+
     - declaration: LeanGaia.Transformer.softmaxPermutacion
       statement: LeanGaia.Transformer.SoftmaxPermutacion
       file: LeanGaia/Pruebas/SoftmaxPermutacion.lean
@@ -87,6 +92,11 @@ status:
       statement: LeanGaia.Transformer.BloqueEquivariante
       file: LeanGaia/Pruebas/BloqueEquivariante.lean
       target: A3
+
+    - declaration: LeanGaia.Transformer.categoriaCT
+      statement: LeanGaia.Transformer.CategoriaCT
+      file: LeanGaia/Pruebas/CategoriaTransformer.lean
+      target: A4
 
 automation:
   methods:

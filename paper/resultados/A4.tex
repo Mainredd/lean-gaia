@@ -1,0 +1,54 @@
+\subsection{A4. \texorpdfstring{$\mathcal C_T$}{C\_T} is a category}
+\label{res:A4}
+
+\begin{theorem}[$\mathcal C_T$ is a category]
+Fix a finite set of tokens $n$. Call a function
+$f \colon \mathbb R^{n \times d} \to \mathbb R^{n \times e}$
+\emph{permutation equivariant} if $f(PX) = P f(X)$ for every
+$X \in \mathbb R^{n \times d}$ and every permutation matrix $P$ of size
+$n \times n$. Then:
+\begin{enumerate}
+  \item the identity of each $\mathbb R^{n \times d}$ is permutation
+    equivariant, and the composite of two permutation equivariant functions
+    is permutation equivariant; hence the spaces $\mathbb R^{n \times d}$,
+    $d \in \mathbb N$, with the permutation equivariant functions, ordinary
+    composition and identities, form a category $\mathcal C_T$;
+  \item for every $d \in \mathbb N$, every position-free Transformer block
+    $\operatorname{Block} \colon \mathbb R^{n \times d} \to \mathbb R^{n \times d}$
+    of Theorem~A3 is a morphism $d \to d$ of $\mathcal C_T$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} This is the category of
+Transformers of~\cite[Ch.~6, Def.~27]{catagi}, with Transformer blocks as
+endomorphisms; the book asserts both items with a one-line argument. Its
+``admissible dimensions'' are read here as all $d \in \mathbb N$.
+
+\begin{proof}
+(1) The identity satisfies $\mathrm{id}(PX) = PX = P\,\mathrm{id}(X)$. If $f$
+and $g$ are permutation equivariant, then
+$g(f(PX)) = g(P f(X)) = P\, g(f(X))$. Associativity and the unit laws are
+those of function composition.
+(2) This is Theorem~A3 with model dimension $d$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Transformer.CategoriaCT}{LeanGaia/Enunciados/CategoriaTransformer.lean};
+proof
+\leanref{LeanGaia.Transformer.categoriaCT}{LeanGaia/Pruebas/CategoriaTransformer.lean}.
+The ambient category \lean{LeanGaia.Transformer.AmbienteCT} is Mathlib's
+\lean{CategoryTheory.InducedCategory} of \lean{Type} along
+$d \mapsto \mathbb R^{n \times d}$, so its morphisms are all functions. The
+equivariant morphisms form the class
+\lean{LeanGaia.Transformer.morfismosCT}, a
+\lean{CategoryTheory.MorphismProperty}, and item~1 is the instance
+\lean{MorphismProperty.IsMultiplicative} (it contains identities and is
+stable under composition); with it, Mathlib's
+\lean{CategoryTheory.WideSubcategory} is the category $\mathcal C_T$, and the
+associativity and unit laws come from \lean{Type}. Tokens form any finite type
+with decidable equality, and permutation matrices are
+\lean{Equiv.Perm.permMatrix}. The identity case holds by definition; the
+composite case rewrites with the two equivariance hypotheses; item~2 applies
+\lean{LeanGaia.Transformer.bloqueEquivariante} with feature type
+\lean{Fin} $d$.
+\unreviewed
