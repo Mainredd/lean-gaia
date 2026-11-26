@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**16 probados y 4 enunciados sin prueba, de 25 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**18 probados y 6 enunciados sin prueba, de 28 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -81,17 +81,17 @@ Sea $F : C \to C$ un endofuntor cualquiera y $U : \mathrm{Coalg}(F) \to C$ el fu
 - **Enunciado en Lean:** [`Coalgebras.ColimitesDeCoalgebras`](LeanGaia/Enunciados/ColimitesCoalgebras.lean)
 - **Prueba en Lean:** [`Coalgebras.colimitesDeCoalgebras`](LeanGaia/Pruebas/ColimitesCoalgebras.lean)
 - **En el paper:** [`paper/resultados/Q6.1.tex`](paper/resultados/Q6.1.tex)
-- **Fuente:** Informe §5.3 (paso previo para comparar las dos construcciones: la coálgebra de un grado se arma sumando las de sus símplices). Reconstrucción propia: es el resultado estándar de que los colímites de coálgebras se calculan en la categoría base (Rutten, *Universal coalgebra*, 2000), dual de que el olvido de las álgebras de un endofuntor crea límites
+- **Fuente:** Informe §5.3 (motiva el problema: la coálgebra de un grado se arma sumando las de sus símplices). Rutten, *Universal coalgebra*, 2000, Teorema 4.5 (§4.4, p. 29): el olvido de las coálgebras de un endofuntor de **Set** crea colímites. Reconstrucción propia: la extensión a una categoría base cualquiera, con el colímite subyacente dado; es dual de que el olvido de las álgebras de un endofuntor crea límites
 - **Mathlib:** `Endofunctor.Coalgebra` y `Coalgebra.forget` no tienen colímites en Mathlib. Análogos: `Monad.forgetCreatesLimits` (álgebras de una mónada) y `Comonad.forgetCreatesColimits` (coálgebras de una comónada, con una hipótesis de preservación que acá no hace falta). Usar `CreatesColimitsOfSize` y `hasColimit_of_created`.
 - **Issue:** [#90](https://github.com/Mainredd/lean-gaia/issues/90)
 
-### 📝 Q6.2. De una coálgebra por símplice a una por grado
+### ✅ Q6.2. De una coálgebra por símplice a una por grado
 
 Sea $X$ un conjunto simplicial, $\pi : \int X \to \Delta^{op}$ la proyección desde su categoría de elementos (objetos: pares $([n], \sigma)$ con $\sigma \in X_n$; es $(\Delta/X)^{op}$, así que los diagramas $M : (\Delta/X)^{op} \to \mathrm{Coalg}(F)$ del informe son funtores $\int X \to \mathrm{Coalg}(F)$), $C$ una categoría con coproductos indexados por los $X_n$ y $F : C \to C$. (1) Todo $M : \int X \to \mathrm{Coalg}(F)$ tiene extensión de Kan izquierda puntual $\mathrm{Lan}_\pi M$ a lo largo de $\pi$ (un objeto simplicial en $\mathrm{Coalg}(F)$), y en cada grado $n$ los morfismos $M([n], \sigma) \to (\mathrm{Lan}_\pi M)_n$ de la unidad, con $\sigma \in X_n$, forman un coproducto en $\mathrm{Coalg}(F)$: $(\mathrm{Lan}_\pi M)_n \cong \coprod_{\sigma \in X_n} M([n], \sigma)$. (2) En consecuencia $\mathrm{Lan}_\pi$ es adjunto a izquierda de la restricción $\pi^* : S \mapsto S \circ \pi$, de objetos simpliciales en $\mathrm{Coalg}(F)$ a diagramas $\int X \to \mathrm{Coalg}(F)$. (3) Si $X$ es terminal (cada $X_n$ tiene un único elemento: es $\Delta^0$), $\pi^*$ es una equivalencia de categorías: una coálgebra por grado es lo mismo que una coálgebra por símplice de $\Delta^0$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Coalgebras.CoalgebraPorGrado`](LeanGaia/Enunciados/CoalgebraPorGrado.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Coalgebras.coalgebraPorGrado`](LeanGaia/Pruebas/CoalgebraPorGrado.lean)
 - **Fuente:** Informe §5.3 («¿Bajo qué condiciones se relacionan ambas construcciones?» y la tabla «una coalgebra por grado / una coalgebra por símplice»). Reconstrucción propia: $\pi$ es una opfibración discreta, y la extensión de Kan izquierda a lo largo de una opfibración discreta es la suma sobre las fibras (Mac Lane, *Categories for the Working Mathematician*, X.3)
 - **Mathlib:** `CategoryOfElements.π` (`X.Elements` para `X : SSet`, que es `SimplicialObject (Type u)`), `Functor.HasPointwiseLeftKanExtension`, `Functor.lan` y `Functor.lanAdjunction`, `Limits.Cofan.IsColimit`. Los coproductos en `Coalgebra F` salen de Q6.1.
 - **Depende de:** Q6.1
@@ -148,24 +148,24 @@ Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) 
 - **Depende de:** T3
 - **Issue:** [#29](https://github.com/Mainredd/lean-gaia/issues/29)
 
-### 💬 Q10.1. La regla delta es la retropropagación de una capa lineal
+### 📝 Q10.1. La regla delta es la retropropagación de una capa lineal
 
 Sea $e(x, y) = (x - y)^2/2$ el error cuadrático y $\varepsilon \in \mathbb R$. Para la capa lineal $\mathbb R^n \to \mathbb R^m$ de `Para` (parámetros $W \in \mathbb R^{m \times n}$, codificados en $\mathbb R^{mn}$; implementación $I(W, a) = W a$), el aprendiz $L_{\varepsilon,e}$ de la retropropagación de A5 es equivalente, en `Learn`, al aprendiz de la regla delta de Widrow–Hoff: parámetros $\mathbb R^{m \times n}$, $I(W, a) = W a$, $U(W, a, b) = W - \varepsilon\,(W a - b)\,a^{\top}$ y $r(W, a, b) = a - W^{\top}(W a - b)$. Es decir, con error cuadrático la retropropagación de Fong–Spivak–Tuyéras en una capa lineal es exactamente la regla LMS, y su pedido es el objetivo retropropagado.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`ReglaDelta.ReglaDeltaEsRetropropagacion`](LeanGaia/Enunciados/ReglaDelta.lean)
 - **Prueba en Lean:** —
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 (los horns internos son la composición de `Learn` de Fong et al.); Fong–Spivak–Tuyéras, Teorema III.2; Informe §5.4 («construir un ejemplo concreto de aprendizaje en el que el filler pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida»). Reconstrucción propia: la regla delta es Widrow y Hoff (1960)
 - **Mathlib:** `gradient` (`∇`) en `EuclideanSpace`, `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`, `finProdFinEquiv` para codificar $\mathbb R^{m \times n}$ en $\mathbb R^{mn}$. `Aprendiz`, `Aprendiz.Equivalentes`, `ParaMor` y `retropropagacion` están en `LeanGaia.Retropropagacion` (A5): reusarlos.
 - **Depende de:** A5
 - **Issue:** [#99](https://github.com/Mainredd/lean-gaia/issues/99)
 
-### 💬 Q10.2. El horn interno de dos capas lineales
+### 📝 Q10.2. El horn interno de dos capas lineales
 
 En el nervio de `Learn`, el horn interno $\Lambda^2_1$ con aristas $f : \mathbb R^n \to \mathbb R^m$ y $g : \mathbb R^m \to \mathbb R^l$ se llena, de forma única a menos de equivalencia, con la composición $f \cdot g$. Sean $f$ y $g$ los aprendices de la regla delta de Q10.1 con la misma tasa $\varepsilon$. (1) $f \cdot g$ tiene parámetros $(W_1, W_2)$, implementación $W_2 W_1 a$, actualización $U((W_1, W_2), a, c) = (W_1 - \varepsilon\, W_2^{\top} \delta\, a^{\top},\ W_2 - \varepsilon\, \delta\, (W_1 a)^{\top})$ con $\delta = W_2 W_1 a - c$, y pedido $r((W_1, W_2), a, c) = a - W_1^{\top} W_2^{\top} \delta$: es el paso de descenso por gradiente de $\tfrac12 \lVert W_2 W_1 a - c \rVert^2$ en $(W_1, W_2)$, la retropropagación clásica de una red lineal de dos capas. (2) El filler no es la regla delta del producto: hay $\varepsilon$, $W_1$, $W_2$, $a$, $c$ (con $n = m = l = 1$) para los que $W_2' W_1' \neq W_2 W_1 - \varepsilon\, \delta\, a^{\top}$, donde $(W_1', W_2') = U((W_1, W_2), a, c)$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`HornInternoLineal.HornInternoDosCapasLinealesEnCoordenadas`](LeanGaia/Enunciados/HornInternoLineal.lean)
 - **Prueba en Lean:** —
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 («if f : A → B and g : B → C are two functions to be learned from a database of samples, their framework works out the updates to the composition g ∘ f»); Informe §5.4. Reconstrucción propia: la dinámica de redes lineales profundas (Saxe, McClelland y Ganguli 2014)
 - **Mathlib:** `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`. Nervios: `CategoryTheory.nerve`, `SSet.horn` y `CategoryTheory.Nerve.quasicategory` (los horns internos del nervio de una categoría se llenan), pero `Learn` no es una categoría de Mathlib: el horn se expresa sobre representantes, con `Aprendiz.comp` de A5. El aprendiz de la regla delta sale de Q10.1.
@@ -244,29 +244,65 @@ Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudi
 - **Depende de:** T2
 - **Issue:** [#40](https://github.com/Mainredd/lean-gaia/issues/40)
 
-### 💬 Q10.3. Horns externos de `Learn`: inversas a izquierda
+### ✅ Q10.3. Horns externos de `Learn`: inversas a izquierda
 
 Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A \to B$ y $h : A \to C$ es hallar $g : B \to C$ con $f \cdot g \simeq h$. (1) Para un aprendiz $f = (P, I, U, r) : A \to B$, existe $g : B \to A$ con $f \cdot g \simeq \mathrm{id}_A$ (el horn $\Lambda^2_0$ con $h = \mathrm{id}_A$ se llena) si y sólo si $P$ tiene exactamente un elemento $p_0$, $I(p_0, -) : A \to B$ es inyectiva, $r(p_0, a, -) : B \to A$ es sobreyectiva para todo $a$, y $A$ no es vacío o $B$ es vacío. (2) $f$ tiene inversa a izquierda si y sólo si todo horn $\Lambda^2_0$ con primera arista $f$ se llena: para todo $C$ y todo $h : A \to C$ hay $g$ con $f \cdot g \simeq h$. (3) Si hay aprendizaje no hay relleno: para todo $\varepsilon$, todo $e$ y todo $F : \mathbb R^n \to \mathbb R^m$ de `Para` con al menos un parámetro, ningún $g$ cumple $L_{\varepsilon,e}(F) \cdot g \simeq \mathrm{id}$. En particular el nervio de `Learn` es una cuasicategoría que no es un complejo de Kan.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`HornsExternos.HornsExternosInversasIzquierda`](LeanGaia/Enunciados/HornsExternosInversas.lean)
+- **Prueba en Lean:** [`HornsExternos.hornsExternosInversasIzquierda`](LeanGaia/Pruebas/HornsExternosInversas.lean)
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 y §4.3, p. 28 («filling the outer horn $\Lambda^2_0$ when the morphism between {0} and {1} is f and that between {0} and {2} is the identity 1 is tantamount to finding the left inverse of f up to homotopy»); Informe §5.4 (horns internos y externos). Reconstrucción propia: en `Learn`, una categoría ordinaria, la inversa es estricta, a menos de la equivalencia de aprendices
 - **Mathlib:** `Function.Injective`, `Function.Surjective`, `Function.invFun`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `Aprendiz.Equivalentes`, `retropropagacion` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`; `SSet.KanComplex` y `SSet.horn` dan el vocabulario.
 - **Depende de:** A5
 - **Issue:** [#101](https://github.com/Mainredd/lean-gaia/issues/101)
 
-### 💬 Q10.4. Isomorfismos de `Learn` y horns externos con solución única
+### 📝 Q10.4. Isomorfismos de `Learn` y horns externos con solución única
 
 (1) Un aprendiz $f = (P, I, U, r) : A \to B$ es un isomorfismo de `Learn` (hay $g$ con $f \cdot g \simeq \mathrm{id}_A$ y $g \cdot f \simeq \mathrm{id}_B$) si y sólo si $P$ tiene exactamente un elemento $p_0$, $I(p_0, -)$ es biyectiva y $r(p_0, a, -) : B \to A$ es biyectiva para todo $a \in A$. (2) Hay isomorfismos de `Learn` que no son aprendices de una biyección: el aprendiz sin parámetros $\mathrm{Bool} \to \mathrm{Bool}$ con $I = \mathrm{id}$ y $r(a, b) = \neg b$ es un isomorfismo y no es equivalente a ningún `deBiyeccion e`. (3) $f$ es un isomorfismo si y sólo si todo horn $\Lambda^2_0$ con primera arista $f$ se llena de forma única: para todo $C$ y todo $h : A \to C$ hay $g$ con $f \cdot g \simeq h$, y dos cualesquiera de esos $g$ son equivalentes. Es la versión precisa de la observación de GAIA de que, si $f$ es invertible, el horn externo se reduce a uno interno.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Isomorfismos.IsomorfismosLearn`](LeanGaia/Enunciados/IsomorfismosLearn.lean)
 - **Prueba en Lean:** —
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 («we can solve the outer horn problem … by assuming that the morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem»); Informe §5.4. Reconstrucción propia: la caracterización de los isomorfismos de `Learn`
 - **Mathlib:** `Function.Bijective`, `Equiv.ofBijective`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `deBiyeccion`, `Aprendiz.Equivalentes` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`.
 - **Depende de:** A5
 - **Issue:** [#102](https://github.com/Mainredd/lean-gaia/issues/102)
+
+### 💬 Q13.1. La unicidad hace compatible el levantamiento
+
+Sean $F : C \to C$ un endofuntor, $U : \mathrm{Coalg}(F) \to C$ el olvido y, en $\mathrm{Coalg}(F)$, morfismos $i : A \to B$, $p : X \to Y$ y un cuadrado conmutativo $u : A \to X$, $v : B \to Y$ con $u \cdot p = i \cdot v$ (composición en orden diagramático, como `≫`). Supongamos que $U i$ tiene levantamientos *a lo sumo únicos* contra $F(U p)$: si $m, m' : UB \to F(UX)$ cumplen $Ui \cdot m = Ui \cdot m'$ y $m \cdot F(Up) = m' \cdot F(Up)$, entonces $m = m'$. (1) Todo levantamiento subyacente $\ell : UB \to UX$ ($Ui \cdot \ell = Uu$, $\ell \cdot Up = Uv$) es un morfismo de coálgebras: $c_B \cdot F(\ell) = \ell \cdot c_X$. En particular el cuadrado tiene levantamiento en $\mathrm{Coalg}(F)$ si y sólo si su imagen por $U$ lo tiene. (2) Si además $Ui$ tiene levantamientos únicos contra $Up$ (existencia y unicidad), entonces todo cuadrado de $i$ contra $p$ en $\mathrm{Coalg}(F)$ tiene un único levantamiento de coálgebras. (3) Para $F = \mathrm{id}_C$ basta que $Ui$ tenga levantamientos únicos contra $Up$: la ortogonalidad en $C$ implica la ortogonalidad en $\mathrm{Coalg}(\mathrm{id}_C)$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.5 («¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que también preserve la estructura coalgebraica? […] debe verificarse adicionalmente $c_B \circ \ell = F(\ell) \circ c_A$»; «condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad»). Reconstrucción propia: la condición suficiente por unicidad. T9 muestra que sin unicidad la conclusión falla
+- **Mathlib:** `Endofunctor.Coalgebra`, `Coalgebra.forget`, `Coalgebra.Hom` (campo `h`), `CommSq`, `CommSq.HasLift`, `CommSq.LiftStruct`, `HasLiftingProperty`. No está el resultado de transferencia de levantamientos únicos a coálgebras. T1 da la categoría de coálgebras.
+- **Depende de:** T1
+- **Issue:** [#120](https://github.com/Mainredd/lean-gaia/issues/120)
+
+### 💬 Q13.2. Horns internos de nervios con dinámica
+
+Con $F = \mathrm{id}$ sobre $\mathrm{SSet}$ (un sistema dinámico es un conjunto simplicial con un endomorfismo, como en T9). (1) Sean $X$ e $Y$ conjuntos simpliciales de Segal estrictos (por ejemplo nervios de categorías), con dinámicas $t_X$, $t_Y$, y $p : (X, t_X) \to (Y, t_Y)$ un morfismo de coálgebras. Para todo horn interno $\Lambda^n_k \subseteq \Delta^n$ ($0 < k < n$) con dinámicas $a$, $b$ que hacen de la inclusión $i$ un morfismo de coálgebras, todo cuadrado conmutativo de $i$ contra $p$ en $\mathrm{Coalg}(\mathrm{id})$ tiene un único levantamiento de coálgebras $(\Delta^n, b) \to (X, t_X)$, y es el filler simplicial. (2) La condición «interno» no se puede quitar, aun con nervios: hay una categoría $D$, un endofuntor de $D$ cuyo nervio da la dinámica $t$ de $N(D)$ y dinámicas $a$, $b$ sobre $\Lambda^2_0 \subseteq \Delta^2$ tales que un morfismo de coálgebras $(\Lambda^2_0, a) \to (N(D), t)$ se extiende a $\Delta^2$ como morfismo simplicial pero no como morfismo de coálgebras (con $Y = \Delta^0$). Interpretación (GAIA, p. 7): los horns internos son la composición de aprendices y su filler respeta siempre la dinámica; la obstrucción de T9 vive en los horns externos.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.4 («el nervio de una categoría ordinaria tiene fillers únicos para horns internos»; «un contraejemplo en el que exista un filler simplicial, pero no un filler compatible con la dinámica») y §5.5; GAIA (Mahadevan 2024), p. 7. Reconstrucción propia: la aplicación de Q13.1 a los nervios. Testigo posible de (2): $D$ con objetos $0, 1, 2$, flechas $f : 0 \to 1$, $h : 0 \to 2$ y $g_1, g_2 : 1 \to 2$ con $g_1 f = g_2 f = h$; el endofuntor intercambia $g_1$ y $g_2$; $a$ y $b$ son identidades
+- **Mathlib:** `SSet.StrictSegal`, `SSet.IsStrictSegal`, `spine_injective`, `nerve`, `Nerve.strictSegal` (el nervio es de Segal estricto), `SSet.StrictSegal.quasicategory` (existencia de fillers internos; la unicidad sale de `spine_injective`), `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra`. Q13.1 da el paso de unicidad a compatibilidad; T9 es el contraejemplo con un horn de dimensión 1.
+- **Depende de:** Q13.1
+- **Issue:** [#121](https://github.com/Mainredd/lean-gaia/issues/121)
+
+### 💬 Q13.3. Coálgebras de trayectorias: levantar sin obstrucción
+
+Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id}_C$. Para $Z$ en $C$, la coálgebra de trayectorias es $R(Z) = (\prod_{n \in \mathbb N} Z, \mathrm{desplazamiento})$, con $(z_0, z_1, \dots) \mapsto (z_1, z_2, \dots)$. (1) $R$ es un funtor $C \to \mathrm{Coalg}(\mathrm{id}_C)$ adjunto a derecha del olvido $U$: un morfismo de coálgebras $(A, a) \to R(Z)$ es lo mismo que un morfismo $A \to Z$ (la trayectoria $n \mapsto a^n \cdot h$, en orden diagramático). (2) Para todo morfismo de coálgebras $i$ y todo $q : Z \to W$ en $C$, $i$ tiene la propiedad de levantamiento a izquierda contra $R(q)$ en $\mathrm{Coalg}(\mathrm{id}_C)$ si y sólo si $Ui$ la tiene contra $q$ en $C$. (3) En $\mathrm{SSet}$: si $Z$ es un complejo de Kan, para todo horn $\Lambda^n_k \subseteq \Delta^n$ (interno o externo) con dinámicas $a$, $b$ compatibles con la inclusión, todo morfismo de coálgebras $(\Lambda^n_k, a) \to R(Z)$ se extiende a un morfismo de coálgebras $(\Delta^n, b) \to R(Z)$. Interpretación: si el destino es un espacio de trayectorias libre, la dinámica no agrega restricciones; las obstrucciones (T9, Q13.2) vienen de una dinámica no libre en el destino.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.5 («Aquí aparecen posibles conexiones con sistemas de factorización débil, categorías de modelos y estructuras de fibración»). Reconstrucción propia: la coálgebra cofree de $\mathrm{id}_C$ y el transporte de levantamientos por adjunción
+- **Mathlib:** `CategoryTheory.Adjunction.hasLiftingProperty_iff` (levantamientos y adjunciones), `Limits.HasProductsOfShape`, `Limits.Pi.lift`, `Endofunctor.Coalgebra`, `Coalgebra.forget`, `SSet.KanComplex`, `SSet.horn`. Mathlib no tiene la coálgebra cofree de un endofuntor (sólo cofree para comónadas). T1 da la categoría de coálgebras.
+- **Depende de:** T1
+- **Issue:** [#122](https://github.com/Mainredd/lean-gaia/issues/122)
 
 ## 6. Aplicación a Transformers
 
