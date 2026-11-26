@@ -65,10 +65,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "construccion"
-estado = "en curso"
+estado = "resuelta"
 relacion = ["A5", "T1"]
 issue = 77
-notas = "Desarmada en Q1.1 (aprendices ↔ coálgebras de $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$: biyección, morfismos que preservan $I$, $U$, $r$, y equivalencia de Fong–Spivak–Tuyéras = isomorfismo de coálgebras), Q1.2 (coálgebra de actualización $X^{A \\times B}$: morfismos, y no determina ni $I$ ni $r$) y Q1.3 (bisimilitud = equivalencia de comportamiento bajo entrenamiento). Con las tres probadas, P1 queda respondida: la segunda construcción del informe es una correspondencia exacta y la primera pierde $I$ y $r$."
+notas = "Resuelta con Q1.1, Q1.2 y Q1.3, probados. Con $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$ (segunda construcción del informe) la correspondencia es exacta: los aprendices con parámetros $P$ son exactamente las coálgebras sobre $P$, los morfismos de coálgebras son las funciones que preservan $I$, $U$ y $r$, y la equivalencia de Fong–Spivak–Tuyéras es el isomorfismo de coálgebras (Q1.1). Con $X^{A \\times B}$ (primera construcción) los morfismos son las funciones que conmutan con $U$, la equivalencia da isomorfismo pero no al revés, y la coálgebra no determina ni $I$ ni $r$ en cuanto $A$ y $B$ no son triviales (Q1.2). La bisimilitud (la mayor bisimulación de Aczel–Mendler) es la igualdad de $I$ y $r$ después de cualquier lista finita de entrenamiento, y los morfismos de coálgebras la preservan (Q1.3)."
 
 [[pregunta]]
 id = "P2"
@@ -127,8 +127,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "abierta"
+estado = "en curso"
 relacion = ["T2"]
+issue = 89
+notas = "Desarmada en Q6.1 (el olvido $\\mathrm{Coalg}(F) \\to C$ crea colímites, sin hipótesis sobre $F$), Q6.2 (todo diagrama $M : (\\Delta/X)^{op} \\to \\mathrm{Coalg}(F)$ da un objeto simplicial en $\\mathrm{Coalg}(F)$ por extensión de Kan izquierda a lo largo de la proyección, con $\\coprod_{\\sigma \\in X_n} M(\\sigma)$ en grado $n$, adjunta a izquierda de la restricción; para $X = \\Delta^0$ las dos construcciones coinciden) y Q6.3 (en $\\mathrm{Type}$, un objeto simplicial en $\\mathrm{Coalg}(F)$ viene de un diagrama sobre $X$ si y sólo si se proyecta sobre $X$ con fibras que son subcoálgebras, y entonces el diagrama son las fibras). Q6.3 responde también la parte «mediante fibras» de P7."
 
 [[pregunta]]
 id = "P7"
