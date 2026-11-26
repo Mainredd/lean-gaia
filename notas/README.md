@@ -30,3 +30,6 @@ Respuestas a preguntas concretas surgidas durante el trabajo.
   libro y el paper GAIA; qué corrigió, qué retiró y qué reemplazó el autor.
 - [`02-auditoria-catagi-y-mathlib.md`](consultas/02-auditoria-catagi-y-mathlib.md):
   qué prueba de verdad el repositorio `catagi` y qué existe ya en Mathlib.
+- [`03-auditoria-literatura-independiente.md`](consultas/03-auditoria-literatura-independiente.md):
+  auditoría bibliográfica independiente de GAIA (§8 y Fase 1 del informe) sobre
+  las líneas `L1–L8` y `E6`.
