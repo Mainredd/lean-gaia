@@ -93,9 +93,9 @@ cola se vacía:
    trabajan hasta que una persona las aprueba.
 
 Modelos (se configuran en cada tarea de T3, no en el proyecto): Fable 5.2
-redacta enunciados (high), los corrige (xhigh) y reintenta los trabados (high);
-Opus 5.5 high prueba, investiga, coordina la auditoría y actualiza el catálogo;
-el auditor es GPT-6.2 Astra high, de otro proveedor.
+redacta enunciados (high), los corrige (xhigh), reintenta los trabados (high)
+e investiga (high); Opus 5.5 high prueba y actualiza el catálogo; Sonnet 5.5
+coordina la auditoría, y el auditor es GPT-6.2 Astra high, de otro proveedor.
 
 Los cambios a `hoja-de-ruta.toml` y `preguntas-abiertas.toml` van en su propio
 pull request (sin Lean), con integración automática.
