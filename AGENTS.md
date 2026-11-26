@@ -60,19 +60,26 @@ noche vale el paso 2: sólo una persona integra enunciados.
 ## Modo proactivo: preguntas abiertas, auditoría y descomposición
 
 `preguntas-abiertas.toml` (se ve en `PREGUNTAS.md`) es la lista de preguntas a
-resolver. Tres tareas de T3 Code mantienen el trabajo en movimiento cuando la
+resolver. Estas tareas de T3 Code mantienen el trabajo en movimiento cuando la
 cola se vacía:
 
 1. **Auditor externo.** Un modelo de otro proveedor revisa cada enunciado con
    `enunciado sin revisar` contra su fuente: si es fiel, comenta y pone
    `auditado`; si no, comenta el problema, pone `auditoría: problema` y abre un
    issue «Corregir enunciado de <ID>». La auditoría no reemplaza la revisión
-   humana: `enunciado sin revisar` sólo lo saca una persona.
-2. **Descomposición.** Un objetivo `trabado` se parte en lemas intermedios: cada
+   humana: `enunciado sin revisar` sólo lo saca una persona. Los issues
+   «Corregir enunciado de <ID>» los toma una tarea propia, con el modelo más
+   fuerte: primero decide si el auditor tiene razón (si no, cierra el issue y
+   lo explica) y, si la tiene, corrige el enunciado en un PR de enunciado.
+2. **Reintento.** Un objetivo `trabado` recibe primero un segundo intento de
+   prueba con un modelo más fuerte. Si tampoco sale, queda con `trabado` y
+   `reintentado`.
+3. **Descomposición.** Un objetivo con `trabado` y `reintentado` se parte en lemas intermedios: cada
    lema es un objetivo nuevo en `hoja-de-ruta.toml` (id `<ID>.<n>`, misma
    etapa, `depende` entre ellos) con su issue en `enunciado en discusión`; el
-   objetivo original pasa a depender de sus lemas y se le saca `trabado`.
-3. **Investigador.** Si no hay objetivos esperando enunciado ni prueba, toma la
+   objetivo original pasa a depender de sus lemas y se le sacan `trabado` y
+   `reintentado`.
+4. **Investigador.** Si no hay objetivos esperando enunciado ni prueba, toma la
    pregunta **aprobada** de mayor prioridad (después, la de número más bajo),
    la pasa a `en curso` con un issue de seguimiento (etiqueta
    `pregunta abierta`) y la desarma en 1 a 4 objetivos concretos con
@@ -84,6 +91,11 @@ cola se vacía:
    Puede **proponer** preguntas nuevas que encuentre en las fuentes (como mucho
    3 por noche) con `origen = "agente"` y `aprobada = false`: ésas no se
    trabajan hasta que una persona las aprueba.
+
+Modelos (se configuran en cada tarea de T3, no en el proyecto): Fable 5.2
+redacta enunciados (high), los corrige (xhigh) y reintenta los trabados (high);
+Opus 5.5 high prueba, investiga, coordina la auditoría y actualiza el catálogo;
+el auditor es GPT-6.2 Astra high, de otro proveedor.
 
 Los cambios a `hoja-de-ruta.toml` y `preguntas-abiertas.toml` van en su propio
 pull request (sin Lean), con integración automática.
