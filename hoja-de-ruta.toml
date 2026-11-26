@@ -121,6 +121,7 @@ lean = "LeanGaia.Control.SemiconjPuntoFijo"
 [[objetivo]]
 id = "T6"
 issue = 29
+lean = "LeanGaia.Cuadraticas.ActualizacionesCuadraticas"
 titulo = "Actualizaciones cuadráticas"
 titulo_en = "Quadratic updates"
 etapa = "E3"
