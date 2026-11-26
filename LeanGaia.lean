@@ -2,6 +2,7 @@ import LeanGaia.Enunciados.ActualizacionesCuadraticas
 import LeanGaia.Enunciados.AtencionEquivariante
 import LeanGaia.Enunciados.BloqueEquivariante
 import LeanGaia.Enunciados.CategoriaCoalgebras
+import LeanGaia.Enunciados.CategoriaTransformer
 import LeanGaia.Enunciados.CompatibilidadSimplicial
 import LeanGaia.Enunciados.Control
 import LeanGaia.Enunciados.ConvergenciaCompatible

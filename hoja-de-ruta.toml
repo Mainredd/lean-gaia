@@ -229,6 +229,7 @@ depende = ["A2"]
 [[objetivo]]
 id = "A4"
 issue = 39
+lean = "LeanGaia.Transformer.CategoriaCT"
 titulo = "$\\mathcal C_T$ es una categoría"
 titulo_en = "$\\mathcal C_T$ is a category"
 etapa = "E6"
