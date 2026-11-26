@@ -61,4 +61,5 @@ import LeanGaia.Pruebas.PreservacionFuntorAprendiz
 import LeanGaia.Pruebas.ReglaDelta
 import LeanGaia.Pruebas.Retropropagacion
 import LeanGaia.Pruebas.SoftmaxPermutacion
+import LeanGaia.Pruebas.TrianguloTorcido
 import LeanGaia.Pruebas.UnicidadLevantamiento
