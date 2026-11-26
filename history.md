@@ -6,6 +6,9 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #125: Corregir enunciado de Q10.4
+- Enunciado #120: Q13.1. La unicidad hace compatible el levantamiento
+- Prueba #99: la regla delta es la retropropagación de una capa lineal (Q10.1)
 - Enunciado #118: Corregir enunciado de Q10.3
 - Prueba #102: Q10.4 Isomorfismos de Learn y horns externos con solución única
 - Enunciado #111: Corregir enunciado de Q10.2
