@@ -89,19 +89,19 @@ flowchart LR
   classDef aprobado fill:#0969da,stroke:#0969da,color:#ffffff
   classDef discusion fill:#bf8700,stroke:#bf8700,color:#ffffff
   classDef pendiente fill:#f6f8fa,stroke:#8c959f,color:#24292f
-  click T1 "https://github.com/Mainredd/lean-gaia/issues/13"
-  click T2 "https://github.com/Mainredd/lean-gaia/issues/18"
-  click T6 "https://github.com/Mainredd/lean-gaia/issues/14"
-  click T5 "https://github.com/Mainredd/lean-gaia/issues/17"
-  click T7 "https://github.com/Mainredd/lean-gaia/issues/15"
-  click T8 "https://github.com/Mainredd/lean-gaia/issues/16"
-  click T9 "https://github.com/Mainredd/lean-gaia/issues/23"
-  click T10 "https://github.com/Mainredd/lean-gaia/issues/25"
-  click A1 "https://github.com/Mainredd/lean-gaia/issues/19"
-  click A2 "https://github.com/Mainredd/lean-gaia/issues/20"
-  click A3 "https://github.com/Mainredd/lean-gaia/issues/21"
-  click A4 "https://github.com/Mainredd/lean-gaia/issues/24"
-  click A5 "https://github.com/Mainredd/lean-gaia/issues/22"
+  click T1 "https://github.com/Mainredd/lean-gaia/issues/28"
+  click T2 "https://github.com/Mainredd/lean-gaia/issues/33"
+  click T6 "https://github.com/Mainredd/lean-gaia/issues/29"
+  click T5 "https://github.com/Mainredd/lean-gaia/issues/32"
+  click T7 "https://github.com/Mainredd/lean-gaia/issues/30"
+  click T8 "https://github.com/Mainredd/lean-gaia/issues/31"
+  click T9 "https://github.com/Mainredd/lean-gaia/issues/38"
+  click T10 "https://github.com/Mainredd/lean-gaia/issues/40"
+  click A1 "https://github.com/Mainredd/lean-gaia/issues/34"
+  click A2 "https://github.com/Mainredd/lean-gaia/issues/35"
+  click A3 "https://github.com/Mainredd/lean-gaia/issues/36"
+  click A4 "https://github.com/Mainredd/lean-gaia/issues/39"
+  click A5 "https://github.com/Mainredd/lean-gaia/issues/37"
 ```
 
 ### 1. Auditoría bibliográfica y de Lean ✅
@@ -114,8 +114,8 @@ Objetos simpliciales coalgebraicos y correspondencia con transformaciones natura
 
 | | Objetivo | Enunciado | Mathlib | Issue | Lean |
 |---|---|---|---|---|---|
-| 💬 | **T1** Categoría de sistemas dinámicos | Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición). | Ya está: `CategoryTheory.Endofunctor.Coalgebra`. | [#13](https://github.com/Mainredd/lean-gaia/issues/13) | — |
-| 💬 | **T2** Compatibilidad simplicial–coalgebraica | Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$. | `SimplicialObject` existe; la correspondencia no. | [#18](https://github.com/Mainredd/lean-gaia/issues/18) | — |
+| 💬 | **T1** Categoría de sistemas dinámicos | Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición). | Ya está: `CategoryTheory.Endofunctor.Coalgebra`. | [#28](https://github.com/Mainredd/lean-gaia/issues/28) | — |
+| 💬 | **T2** Compatibilidad simplicial–coalgebraica | Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$. | `SimplicialObject` existe; la correspondencia no. | [#33](https://github.com/Mainredd/lean-gaia/issues/33) | — |
 
 ### 3. Modelo concreto de aprendizaje — 2/3 `███████░░░`
 
@@ -125,7 +125,7 @@ Objetos simpliciales coalgebraicos y correspondencia con transformaciones natura
 |---|---|---|---|---|---|
 | ✅ | **T3** Compatibilidad de iteraciones | Si $r\,T_X = T_Y\,r$, entonces $r\,T_X^n = T_Y^n\,r$ para todo $n \in \mathbb N$. | Ya está: `Function.Semiconj.iterate_right`. | — | `Control.SemiconjIterado` |
 | ✅ | **T4** Preservación de puntos fijos | Si $r\,T_X = T_Y\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$. | Ya está: `Function.IsFixedPt.map`. | — | `Control.SemiconjPuntoFijo` |
-| 💬 | **T6** Actualizaciones cuadráticas | Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$. | Sin relevar. | [#14](https://github.com/Mainredd/lean-gaia/issues/14) | — |
+| 💬 | **T6** Actualizaciones cuadráticas | Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$. | Sin relevar. | [#29](https://github.com/Mainredd/lean-gaia/issues/29) | — |
 
 ### 4. Existencia, convergencia y estabilidad — 0/3 `░░░░░░░░░░`
 
@@ -133,9 +133,9 @@ Límites, puntos fijos y compatibilidad aproximada.
 
 | | Objetivo | Enunciado | Mathlib | Issue | Lean |
 |---|---|---|---|---|---|
-| 💬 | **T5** Dinámicas sobre límites | Sea $D : J \to \mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones. | No está (hay límites para coálgebras de comónadas, otro objeto). | [#17](https://github.com/Mainredd/lean-gaia/issues/17) | — |
-| 💬 | **T7** Convergencia compatible | Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contracción y $r_{\sigma,\tau} T_\sigma = T_\tau r_{\sigma,\tau}$, los puntos fijos de Banach cumplen $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$. | Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`. | [#15](https://github.com/Mainredd/lean-gaia/issues/15) | — |
-| 💬 | **T8** Estabilidad ante incompatibilidad aproximada | Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$. | Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`. | [#16](https://github.com/Mainredd/lean-gaia/issues/16) | — |
+| 💬 | **T5** Dinámicas sobre límites | Sea $D : J \to \mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones. | No está (hay límites para coálgebras de comónadas, otro objeto). | [#32](https://github.com/Mainredd/lean-gaia/issues/32) | — |
+| 💬 | **T7** Convergencia compatible | Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contracción y $r_{\sigma,\tau} T_\sigma = T_\tau r_{\sigma,\tau}$, los puntos fijos de Banach cumplen $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$. | Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`. | [#30](https://github.com/Mainredd/lean-gaia/issues/30) | — |
+| 💬 | **T8** Estabilidad ante incompatibilidad aproximada | Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$. | Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`. | [#31](https://github.com/Mainredd/lean-gaia/issues/31) | — |
 
 ### 5. Obstrucciones y homotopía — 0/2 `░░░░░░░░░░`
 
@@ -143,8 +143,8 @@ Qué restricciones introduce la estructura superior.
 
 | | Objetivo | Enunciado | Mathlib | Issue | Lean |
 |---|---|---|---|---|---|
-| 💬 | **T9** Obstrucciones al levantamiento | Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras. | Sin relevar. | [#23](https://github.com/Mainredd/lean-gaia/issues/23) | — |
-| 💬 | **T10** Invariancia homotópica | Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudiar qué propiedades dinámicas son invariantes. El informe lo deja para una segunda etapa: faltan decisiones matemáticas. | Sin relevar. | [#25](https://github.com/Mainredd/lean-gaia/issues/25) | — |
+| 💬 | **T9** Obstrucciones al levantamiento | Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras. | Sin relevar. | [#38](https://github.com/Mainredd/lean-gaia/issues/38) | — |
+| 💬 | **T10** Invariancia homotópica | Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudiar qué propiedades dinámicas son invariantes. El informe lo deja para una segunda etapa: faltan decisiones matemáticas. | Sin relevar. | [#40](https://github.com/Mainredd/lean-gaia/issues/40) | — |
 
 ### 6. Aplicación a Transformers — 0/5 `░░░░░░░░░░`
 
@@ -152,11 +152,11 @@ Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a 
 
 | | Objetivo | Enunciado | Mathlib | Issue | Lean |
 |---|---|---|---|---|---|
-| 💬 | **A1** Softmax y permutaciones | $\mathrm{softmax}(P A P^\top) = P\,\mathrm{softmax}(A)\,P^\top$ (softmax por filas, $P$ de permutación). | No hay softmax. | [#19](https://github.com/Mainredd/lean-gaia/issues/19) | — |
-| 💬 | **A2** Autoatención equivariante | $\mathrm{Att}(P X) = P\,\mathrm{Att}(X)$. | No hay atención. | [#20](https://github.com/Mainredd/lean-gaia/issues/20) | — |
-| 💬 | **A3** Bloque equivariante | El bloque Transformer sin codificación posicional es equivariante por permutaciones. | — | [#21](https://github.com/Mainredd/lean-gaia/issues/21) | — |
-| 💬 | **A4** $\mathcal C_T$ es una categoría | $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos. | — | [#24](https://github.com/Mainredd/lean-gaia/issues/24) | — |
-| 💬 | **A5** Learn y retropropagación | `Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas. | No hay `Learn` ni `Para`. | [#22](https://github.com/Mainredd/lean-gaia/issues/22) | — |
+| 💬 | **A1** Softmax y permutaciones | $\mathrm{softmax}(P A P^\top) = P\,\mathrm{softmax}(A)\,P^\top$ (softmax por filas, $P$ de permutación). | No hay softmax. | [#34](https://github.com/Mainredd/lean-gaia/issues/34) | — |
+| 💬 | **A2** Autoatención equivariante | $\mathrm{Att}(P X) = P\,\mathrm{Att}(X)$. | No hay atención. | [#35](https://github.com/Mainredd/lean-gaia/issues/35) | — |
+| 💬 | **A3** Bloque equivariante | El bloque Transformer sin codificación posicional es equivariante por permutaciones. | — | [#36](https://github.com/Mainredd/lean-gaia/issues/36) | — |
+| 💬 | **A4** $\mathcal C_T$ es una categoría | $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos. | — | [#39](https://github.com/Mainredd/lean-gaia/issues/39) | — |
+| 💬 | **A5** Learn y retropropagación | `Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas. | No hay `Learn` ni `Para`. | [#37](https://github.com/Mainredd/lean-gaia/issues/37) | — |
 
 <!-- hoja-de-ruta:fin -->
 
