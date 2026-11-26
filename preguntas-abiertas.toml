@@ -177,8 +177,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "construccion"
-estado = "abierta"
-relacion = []
+estado = "en curso"
+relacion = ["A5"]
+issue = 96
+notas = "Desarmada en Q10.1–Q10.4, sobre `Learn` de A5 (GAIA, p. 7: los horns internos $\\Lambda^2_1$ son la composición de aprendices de Fong–Spivak–Tuyéras; los externos piden inversas). Q10.1: con error cuadrático, la retropropagación de una capa lineal es la regla delta de Widrow–Hoff. Q10.2: el filler del horn interno de dos capas lineales es la composición, cuya actualización es explícitamente la retropropagación de una red lineal de dos capas, y no es la regla delta del producto. Q10.3: el horn externo $\\Lambda^2_0$ con la identidad se llena sólo si el aprendiz no tiene parámetros que aprender (un único parámetro, implementación inyectiva, pedidos sobreyectivos); con aprendizaje real nunca, así que el nervio de `Learn` no es de Kan. Q10.4: los isomorfismos de `Learn` (que incluyen pedidos exóticos, no sólo biyecciones) son exactamente las aristas con las que todo horn $\\Lambda^2_0$ se llena de forma única, la versión precisa de «si f es invertible, el horn externo se vuelve interno». Con los cuatro probados, P10 queda respondida: el ejemplo explícito es Q10.2."
 
 [[pregunta]]
 id = "P11"
@@ -405,5 +407,17 @@ origen = "agente"
 aprobada = false
 prioridad = 2
 tipo = "bibliografica"
+estado = "abierta"
+relacion = ["A5"]
+
+[[pregunta]]
+id = "P30"
+linea = "L3"
+pregunta = "GAIA dice que llenar el horn externo $\\Lambda^2_0$ con $f$ y la identidad es hallar una inversa a izquierda de $f$ «a menos de homotopía». En `Learn`, una categoría ordinaria, esas inversas casi nunca existen (Q10.3). Si se considera la 2-categoría de aprendices (2-celdas: funciones entre parámetros compatibles con $I$, $U$ y $r$, como en `Para` de Fong–Spivak–Tuyéras) o una versión laxa, ¿qué horns externos se llenan a menos de 2-celda, y corresponden a algún mecanismo de aprendizaje (por ejemplo, aprender una inversa)?"
+fuente = "GAIA (Mahadevan 2024), p. 7 y §4.3, p. 28 («tantamount to finding the left inverse of f up to homotopy»; «does that imply a solution to the problem of inferring an inverse function f⁻¹ : B → A?»)"
+origen = "agente"
+aprobada = false
+prioridad = 2
+tipo = "formal"
 estado = "abierta"
 relacion = ["A5"]

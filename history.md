@@ -6,6 +6,7 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #90: Q6.1. Colímites de coálgebras
 - Prueba #80: Q1.3 Bisimilitud de aprendices
 - Prueba #79: Q1.2 La coálgebra de actualización y lo que pierde
 - Enunciado #80: Q1.3 Bisimilitud de aprendices
