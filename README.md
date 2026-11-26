@@ -4,6 +4,10 @@ Formalización en Lean 4 de resultados vinculados a *GAIA* (Mahadevan 2024), al
 libro *Categories for AGI* (Mahadevan 2026) y al Transformer, trabajando con
 agentes. Las reglas, para personas y agentes, están en [AGENTS.md](AGENTS.md).
 
+Ciclo: se aprueba un enunciado → un agente escribe la prueba → se integra sola
+si compila sin trampas. Diseño en
+[`docs/superpowers/specs/`](docs/superpowers/specs/2026-11-25-ciclo-automatico-design.md).
+
 ## Estado
 
 Al 2026-11-25 no hay ningún resultado propio probado. `LeanGaia/` contiene sólo

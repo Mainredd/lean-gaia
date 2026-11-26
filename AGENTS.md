@@ -22,19 +22,41 @@ El enunciado lo aprueban personas; la prueba puede escribirla un agente.
 
 1. Issue con el enunciado informal, la fuente y las hipótesis. Etiqueta
    `enunciado en discusión`.
-2. Pull request que agrega el enunciado en `Enunciados/`. Lo aprueban las dos
-   personas del proyecto. Al integrarse, etiqueta `enunciado aprobado`.
-3. Pull request con la prueba en `Pruebas/`. Lo revisa quien no la escribió.
-   Mientras está abierto, etiqueta `en prueba`.
-4. Se integra sólo si la compilación automática pasa. Etiqueta `probado` y se
-   cierra el issue.
+2. Pull request que agrega el enunciado en `Enunciados/`, en una rama que
+   empieza con el número del issue. Lo aprueba la persona que no lo abrió
+   (GitHub lo exige: ver `.github/CODEOWNERS`). Al integrarse, el issue pasa
+   solo a `enunciado aprobado`.
+3. Esa etiqueta avisa a T3 Code, que abre un agente para escribir la prueba
+   (ver «Cómo trabaja el agente de pruebas»). Al abrir el pull request de la
+   prueba, el issue pasa solo a `en prueba`.
+4. El pull request de la prueba se integra solo si la compilación automática
+   pasa: compila, sin `sorry` ni axiomas fuera de los estándar, y cada teorema
+   prueba un enunciado de `Enunciados/`. No necesita revisión humana. Al
+   integrarse, el issue pasa a `probado` y se cierra.
 
 Si el enunciado resulta falso o mal planteado, etiqueta `bloqueado` y se
-discute en el issue.
+discute en el issue. Si el agente no logra cerrar la prueba, etiqueta
+`trabado`; para reintentar, sacar `trabado` y volver a poner
+`enunciado aprobado`.
 
 Nada va directo a `main`: una rama por intento, nombrada con el número del
-issue (`3-softmax-permutacion`), y un pull request. Los agentes abren pull
-requests; no los aprueban ni los integran.
+issue (`3-softmax-permutacion`), y un pull request. Un pull request es de
+enunciado o de prueba, nunca de las dos cosas (la compilación lo rechaza).
+
+## Cómo trabaja el agente de pruebas
+
+1. Leer el issue y el enunciado aprobado en `Enunciados/`.
+2. Rama `N-prueba-<nombre>` desde `main` actualizado. Escribir la prueba en
+   `LeanGaia/Pruebas/`, como `theorem nombre : Nombre := ...`, y agregar el
+   `import` en `LeanGaia.lean` si el archivo es nuevo.
+3. Antes de abrir el pull request, correr `lake build` y
+   `lake env lean scripts/Verificar.lean`; las dos tienen que pasar.
+4. Abrir el pull request con `Closes #N`, la salida de `lake build` y, si lo
+   probado es más débil que la fuente, la diferencia exacta. Activar la
+   integración automática: `gh pr merge --auto --merge`.
+5. Si el enunciado es falso: comentar el contraejemplo en el issue, etiqueta
+   `bloqueado`, sin pull request. Si después de intentarlo en serio no cierra:
+   comentar qué se intentó y dónde se traba, etiqueta `trabado`.
 
 ## Reglas
 
@@ -43,6 +65,8 @@ requests; no los aprueban ni los integran.
   contraejemplo o el obstáculo; no debilitarlo, no agregar hipótesis y no
   cambiar definiciones para que cierre.
 - Sin `sorry`, `axiom` ni `native_decide` en `main`.
+- En `Pruebas/`, todo lema auxiliar es `private`: los teoremas públicos son sólo
+  los que prueban un enunciado (`scripts/Verificar.lean` lo exige).
 - Antes de definir algo, buscarlo en Mathlib y usarlo si existe. Si se define
   igual, justificar por qué en el docstring.
 - Un enunciado debe tener contenido: no reemplazar una estructura por un tipo
@@ -54,11 +78,12 @@ requests; no los aprueban ni los integran.
   reconstrucción propia.
 - «Probado» significa que `lake build` pasó; pegar la salida en el pull request.
 - No hacer `git push --force` sobre `main` ni cambiar la configuración del
-  repositorio.
+  repositorio, la compilación automática ni `scripts/`.
 
 ## Comandos
 
 ```
 lake exe cache get   # baja Mathlib ya compilado
 lake build
+lake env lean scripts/Verificar.lean   # axiomas y enunciados de cada prueba
 ```
