@@ -34,7 +34,11 @@ izquierda (cláusula 1) y el hecho de que la retropropagación con parámetros n
   `∃ g, f · g ≈ h`, y `TieneInversaIzquierda f` es `LlenaHornExterno f (id A)`.
 * **«`P` tiene exactamente un elemento»** es `∃ p₀ : f.P, ∀ p, p = p₀`. «`A` no es vacío o `B`
   es vacío» es `Nonempty A ∨ IsEmpty B`: hace falta para que exista `J(q₀, -) : B → A`, la
-  implementación de la inversa (si `A` es vacío y `B` no, ningún aprendiz `B → A` existe).
+  implementación de la inversa. Si `A` es vacío y `B` está habitado, todo aprendiz
+  `g : Aprendiz B A` tiene parámetros vacíos (un `q : g.P` y un `b : B` darían `g.I q b : A`).
+  Aprendices así existen (con `g.P` vacío, los tres campos se definen por eliminación), pero
+  ninguno es inversa: `f · g ≈ id_A` exige una biyección `f.P × g.P ≃ PUnit`, que en particular
+  daría un parámetro de `g`.
 * **Universos.** Las cláusulas 1, 2 y 4 son para tipos de un universo `u` cualquiera (el de A5);
   en la cláusula 2, `C` recorre el mismo universo. La cláusula 3 está en `Type`, donde viven los
   espacios euclídeos `ℝⁿ`.
