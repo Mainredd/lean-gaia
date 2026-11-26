@@ -1,0 +1,66 @@
+\subsection{T6. Quadratic updates}
+\label{res:T6}
+
+\begin{theorem}[Quadratic updates]
+For a finite index type $\iota$, $Q \in \mathbb R^{\iota \times \iota}$,
+$b \in \mathbb R^{\iota}$ and $\eta \in \mathbb R$, let
+$L(p) = \tfrac12\, p^\top Q p - b^\top p$ and
+$T(p) = (I - \eta Q)\,p + \eta\, b$.
+\begin{enumerate}
+  \item If $Q$ is symmetric, then $L$ is differentiable, its gradient at $p$
+    (with respect to the standard dot product) is $Q p - b$, and
+    $T(p) = p - \eta\,(Q p - b)$.
+  \item Let $T_\sigma$ and $T_\tau$ be built in this way from
+    $(Q_\sigma, b_\sigma, \eta_\sigma)$ on $\mathbb R^{\iota}$ and
+    $(Q_\tau, b_\tau, \eta_\tau)$ on $\mathbb R^{\kappa}$, and let
+    $r \in \mathbb R^{\kappa \times \iota}$. Then $r\,T_\sigma = T_\tau\,r$
+    if and only if
+    \[
+      \eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r
+      \qquad\text{and}\qquad
+      \eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau .
+    \]
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} For quadratic losses trained by gradient
+descent, compatibility of a linear restriction with training reduces to two
+matrix identities. Item~2 holds for arbitrary (not necessarily symmetric)
+$Q_\sigma, Q_\tau$ and arbitrary real step sizes, so it is stronger than the
+statement in the source; symmetry is only needed in item~1.
+
+\begin{proof}
+(1) In coordinates,
+$L(p) = \tfrac12 \sum_i \sum_j p_i Q_{ij} p_j - \sum_i b_i p_i$.
+Differentiating term by term with the product rule, the derivative at $p$ in
+the direction $w$ is
+$\tfrac12 \sum_{i,j} \bigl(p_i Q_{ij} w_j + Q_{ij} p_j w_i\bigr)
+- \sum_i b_i w_i$.
+Swapping the order of summation in the first term and using
+$Q_{ij} = Q_{ji}$, the two halves coincide, so the derivative equals
+$\sum_i \bigl((Qp)_i - b_i\bigr) w_i = (Qp - b) \cdot w$. The formula for
+$T$ is a rearrangement of $(I - \eta Q)p + \eta b$.
+
+(2) Expanding,
+$r\,T_\sigma(p) = r p - (\eta_\sigma r Q_\sigma)\,p + \eta_\sigma r b_\sigma$
+and
+$T_\tau(r p) = r p - (\eta_\tau Q_\tau r)\,p + \eta_\tau b_\tau$.
+If the two agree for all $p$, taking $p = 0$ gives
+$\eta_\sigma r b_\sigma = \eta_\tau b_\tau$. Cancelling this term and $r p$,
+we get $(\eta_\sigma r Q_\sigma)\,p = (\eta_\tau Q_\tau r)\,p$ for every
+standard basis vector $p = e_j$, so the two matrices have the same columns
+and are equal. Conversely, if both identities hold, the two expansions are
+equal for every $p$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Cuadraticas.ActualizacionesCuadraticas}{LeanGaia/Enunciados/ActualizacionesCuadraticas.lean};
+proof
+\leanref{LeanGaia.Cuadraticas.actualizacionesCuadraticas}{LeanGaia/Pruebas/ActualizacionesCuadraticas.lean}.
+Parameter spaces are $\iota \to \mathbb R$, restrictions act by
+\texttt{Matrix.mulVec}, compatibility is stated as
+\texttt{Function.Semiconj}, and ``the gradient is $g$'' is stated as
+$\mathrm{fderiv}\,L\,p\,(w) = g \cdot w$ for all $w$. Item~1 uses
+\texttt{HasFDerivAt.fun\_sum} and \texttt{HasFDerivAt.mul}; item~2 uses
+\texttt{Matrix.ext\_of\_mulVec\_single}.
+\unreviewed

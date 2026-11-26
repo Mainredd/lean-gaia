@@ -6,6 +6,10 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #31: T8. Estabilidad ante incompatibilidad aproximada
+- Prueba #30: T7. Convergencia compatible
+- Prueba #29: T6. Actualizaciones cuadráticas
+- Enunciado #30: T7. Convergencia compatible
 - Enunciado #29: T6. Actualizaciones cuadráticas
 - Prueba #28: T1. Categoría de sistemas dinámicos
 - Enunciado #28: T1. Categoría de sistemas dinámicos

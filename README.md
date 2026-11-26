@@ -41,7 +41,7 @@ Detalle en [`notas/consultas/`](notas/consultas/).
 
 Los objetivos T1–T10 son los del informe «GAIA: estado del arte, problemas abiertos y programa de formalización» (`fuentes/`), agrupados por su orden de prioridades (§10). Los A1–A5 son propuestas de este repositorio a partir del libro. El estado se calcula solo a partir del código Lean; los datos están en [`hoja-de-ruta.toml`](hoja-de-ruta.toml). Resultados en detalle: [`CONTENTS.md`](CONTENTS.md); paper: [`paper/paper.pdf`](paper/paper.pdf).
 
-**Progreso: 3 de 15 objetivos probados** `████░░░░░░░░░░░░░░░░`
+**Progreso: 5 de 15 objetivos probados** `███████░░░░░░░░░░░░░`
 
 ✅ Probado · 📝 Enunciado aprobado, falta la prueba · 💬 Enunciado en discusión · ⬜ Pendiente
 
@@ -57,12 +57,12 @@ flowchart LR
   subgraph E3["3. Modelo concreto de aprendizaje"]
     T3["T3 · Compatibilidad de iteraciones"]:::probado
     T4["T4 · Preservación de puntos fijos"]:::probado
-    T6["T6 · Actualizaciones cuadráticas"]:::aprobado
+    T6["T6 · Actualizaciones cuadráticas"]:::probado
   end
   subgraph E4["4. Existencia, convergencia y estabilidad"]
     T5["T5 · Dinámicas sobre límites"]:::discusion
-    T7["T7 · Convergencia compatible"]:::discusion
-    T8["T8 · Estabilidad ante incompatibilidad aproximada"]:::discusion
+    T7["T7 · Convergencia compatible"]:::probado
+    T8["T8 · Estabilidad ante incompatibilidad aproximada"]:::aprobado
   end
   subgraph E5["5. Obstrucciones y homotopía"]
     T9["T9 · Obstrucciones al levantamiento"]:::discusion
@@ -117,7 +117,7 @@ Objetos simpliciales coalgebraicos y correspondencia con transformaciones natura
 | ✅ | **T1** Categoría de sistemas dinámicos | Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición). | Ya está: `CategoryTheory.Endofunctor.Coalgebra`. | [#28](https://github.com/Mainredd/lean-gaia/issues/28) | `Coalgebras.CategoriaDeCoalgebras` |
 | 💬 | **T2** Compatibilidad simplicial–coalgebraica | Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$. | `SimplicialObject` existe; la correspondencia no. | [#33](https://github.com/Mainredd/lean-gaia/issues/33) | — |
 
-### 3. Modelo concreto de aprendizaje — 2/3 `███████░░░`
+### 3. Modelo concreto de aprendizaje — 3/3 `██████████`
 
 2-símplice de sistemas dinámicos con pérdidas cuadráticas.
 
@@ -125,17 +125,17 @@ Objetos simpliciales coalgebraicos y correspondencia con transformaciones natura
 |---|---|---|---|---|---|
 | ✅ | **T3** Compatibilidad de iteraciones | Si $r\,T_X = T_Y\,r$, entonces $r\,T_X^n = T_Y^n\,r$ para todo $n \in \mathbb N$. | Ya está: `Function.Semiconj.iterate_right`. | — | `Control.SemiconjIterado` |
 | ✅ | **T4** Preservación de puntos fijos | Si $r\,T_X = T_Y\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$. | Ya está: `Function.IsFixedPt.map`. | — | `Control.SemiconjPuntoFijo` |
-| 📝 | **T6** Actualizaciones cuadráticas | Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$. | Sin relevar. | [#29](https://github.com/Mainredd/lean-gaia/issues/29) | `Cuadraticas.ActualizacionesCuadraticas` |
+| ✅ | **T6** Actualizaciones cuadráticas | Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$. | Sin relevar. | [#29](https://github.com/Mainredd/lean-gaia/issues/29) | `Cuadraticas.ActualizacionesCuadraticas` |
 
-### 4. Existencia, convergencia y estabilidad — 0/3 `░░░░░░░░░░`
+### 4. Existencia, convergencia y estabilidad — 1/3 `███░░░░░░░`
 
 Límites, puntos fijos y compatibilidad aproximada.
 
 | | Objetivo | Enunciado | Mathlib | Issue | Lean |
 |---|---|---|---|---|---|
 | 💬 | **T5** Dinámicas sobre límites | Sea $D : J \to \mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones. | No está (hay límites para coálgebras de comónadas, otro objeto). | [#32](https://github.com/Mainredd/lean-gaia/issues/32) | — |
-| 💬 | **T7** Convergencia compatible | Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contracción y $r_{\sigma,\tau} T_\sigma = T_\tau r_{\sigma,\tau}$, los puntos fijos de Banach cumplen $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$. | Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`. | [#30](https://github.com/Mainredd/lean-gaia/issues/30) | — |
-| 💬 | **T8** Estabilidad ante incompatibilidad aproximada | Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$. | Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`. | [#31](https://github.com/Mainredd/lean-gaia/issues/31) | — |
+| ✅ | **T7** Convergencia compatible | Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contracción y $r_{\sigma,\tau} T_\sigma = T_\tau r_{\sigma,\tau}$, los puntos fijos de Banach cumplen $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$. | Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`. | [#30](https://github.com/Mainredd/lean-gaia/issues/30) | `Convergencia.ConvergenciaCompatible` |
+| 📝 | **T8** Estabilidad ante incompatibilidad aproximada | Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$. | Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`. | [#31](https://github.com/Mainredd/lean-gaia/issues/31) | `Estabilidad.EstabilidadAproximada` |
 
 ### 5. Obstrucciones y homotopía — 0/2 `░░░░░░░░░░`
 

@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 3 of 15 targets proved."
+  scope: "Partial progress: 5 of 15 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -52,6 +52,16 @@ status:
       statement: LeanGaia.Control.SemiconjPuntoFijo
       file: LeanGaia/Pruebas/Control.lean
       target: T4
+
+    - declaration: LeanGaia.Cuadraticas.actualizacionesCuadraticas
+      statement: LeanGaia.Cuadraticas.ActualizacionesCuadraticas
+      file: LeanGaia/Pruebas/ActualizacionesCuadraticas.lean
+      target: T6
+
+    - declaration: LeanGaia.Convergencia.convergenciaCompatible
+      statement: LeanGaia.Convergencia.ConvergenciaCompatible
+      file: LeanGaia/Pruebas/ConvergenciaCompatible.lean
+      target: T7
 
 automation:
   methods:
