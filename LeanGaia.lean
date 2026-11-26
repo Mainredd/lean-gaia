@@ -21,6 +21,7 @@ import LeanGaia.Enunciados.HornsExternosInversas
 import LeanGaia.Enunciados.IsomorfismosLearn
 import LeanGaia.Enunciados.ObstruccionLevantamiento
 import LeanGaia.Enunciados.Practica
+import LeanGaia.Enunciados.PreservacionFuntorAprendiz
 import LeanGaia.Enunciados.ReglaDelta
 import LeanGaia.Enunciados.Retropropagacion
 import LeanGaia.Enunciados.SoftmaxPermutacion

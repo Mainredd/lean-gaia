@@ -422,6 +422,7 @@ depende = ["T1"]
 [[objetivo]]
 id = "Q15.1"
 issue = 133
+lean = "LeanGaia.PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks"
 pregunta = "P15"
 titulo = "El funtor de aprendices preserva pullbacks"
 titulo_en = "The learner functor preserves pullbacks"
