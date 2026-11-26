@@ -1,4 +1,5 @@
 import LeanGaia.Enunciados.ActualizacionesCuadraticas
+import LeanGaia.Enunciados.AprendicesCoalgebras
 import LeanGaia.Enunciados.AtencionEquivariante
 import LeanGaia.Enunciados.BloqueEquivariante
 import LeanGaia.Enunciados.CategoriaCoalgebras
