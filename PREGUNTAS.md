@@ -2,7 +2,7 @@
 
 # Preguntas abiertas
 
-**28 preguntas** · ❓ 28 abierta · 🔄 0 en curso · ✅ 0 resuelta · ✖️ 0 descartada.
+**29 preguntas** · ❓ 28 abierta · 🔄 1 en curso · ✅ 0 resuelta · ✖️ 0 descartada.
 
 Salen de [`preguntas-abiertas.toml`](preguntas-abiertas.toml). Las de origen *informe* las formularon Leonardo y Carina (reconstruidas en el informe de `fuentes/`); las de origen *agente* las propuso un agente y no se trabajan hasta que una persona las aprueba. Cuando la cola de objetivos se vacía, el agente investigador toma la pregunta aprobada de mayor prioridad y la desarma en objetivos (los «pasos»), que entran al ciclo normal.
 
@@ -10,11 +10,12 @@ Salen de [`preguntas-abiertas.toml`](preguntas-abiertas.toml). Las de origen *in
 
 | | Id | Pregunta | Prioridad | Tipo | Origen | Pasos | Issue |
 |---|---|---|---|---|---|---|---|
-| ❓ | **P1** | Establecer una correspondencia precisa entre sistemas de aprendizaje (Fong–Spivak–Tuyéras) y coalgebras de un endofuntor adecuado, por ejemplo $F(X) = X^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$, identificando qué noción de morfismo corresponde a cada lado. | alta | construccion | informe | — | — |
+| 🔄 | **P1** | Establecer una correspondencia precisa entre sistemas de aprendizaje (Fong–Spivak–Tuyéras) y coalgebras de un endofuntor adecuado, por ejemplo $F(X) = X^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$, identificando qué noción de morfismo corresponde a cada lado.<br>*Desarmada en Q1.1 (aprendices ↔ coálgebras de $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$: biyección, morfismos que preservan $I$, $U$, $r$, y equivalencia de Fong–Spivak–Tuyéras = isomorfismo de coálgebras), Q1.2 (coálgebra de actualización $X^{A \times B}$: morfismos, y no determina ni $I$ ni $r$) y Q1.3 (bisimilitud = equivalencia de comportamiento bajo entrenamiento). Con las tres probadas, P1 queda respondida: la segunda construcción del informe es una correspondencia exacta y la primera pierde $I$ y $r$.* | alta | construccion | informe | 💬 Q1.1, 💬 Q1.2, 💬 Q1.3 | [#77](https://github.com/Mainredd/lean-gaia/issues/77) |
 | ❓ | **P2** | ¿La traducción de learners a coalgebras preserva composición, productos o estructura monoidal? | media | formal | informe | — | — |
 | ❓ | **P3** | ¿Existe una construcción inversa (de coalgebras a learners), aunque sea bajo hipótesis restrictivas? | media | formal | informe | — | — |
 | ❓ | **P4** | ¿Qué información se pierde al representar un learner como coalgebra? Con $F(X) = (A \to B) \times (X \times A)^{A \times B}$, ¿una coalgebra codifica exactamente implementación, actualización y solicitud? | media | formal | informe | — | — |
 | ❓ | **P5** | ¿Qué hipótesis son necesarias para obtener un funtor de retropropagación? | baja | bibliografica | informe | — | — |
+| ❓ | **P29** | Contrastar la traducción de aprendices a coálgebras con la literatura sobre máquinas de Mealy, lentes y coálgebras de interfaz: ¿los morfismos de coálgebras de $F(X) = (A \to B) \times (X \times A)^{A \times B}$ y la equivalencia de Fong–Spivak–Tuyéras coinciden con nociones ya estudiadas (por ejemplo, aprendices como lentes parametrizadas, Fong–Johnson 2019)? | media | bibliografica | agente (sin aprobar) | — | — |
 
 ## Simplicial y coalgebraico (§5.2–5.3)
 

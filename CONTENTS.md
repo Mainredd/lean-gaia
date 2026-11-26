@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**12 probados y 2 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**12 probados y 2 enunciados sin prueba, de 18 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -35,6 +35,40 @@ Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simplicia
 - **Mathlib:** `SimplicialObject` existe; la correspondencia no.
 - **Depende de:** T1
 - **Issue:** [#33](https://github.com/Mainredd/lean-gaia/issues/33)
+
+### 💬 Q1.1. Aprendices como coálgebras
+
+Para tipos $A$, $B$ sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$, endofuntor de tipos que actúa sobre funciones en el factor $X$. (1) $c_L(p) = \bigl(I(p,-),\ (a,b) \mapsto (U(p,a,b),\ r(p,a,b))\bigr)$ da una biyección entre los aprendices $L = (P, I, U, r) : A \to B$ con espacio de parámetros $P$ y las estructuras de $F_{A,B}$-coálgebra $P \to F_{A,B}(P)$. (2) Una función $f : P \to P'$ es un morfismo de coálgebras $c_L \to c_{L'}$ si y sólo si $I'(f(p), a) = I(p, a)$, $U'(f(p), a, b) = f(U(p, a, b))$ y $r'(f(p), a, b) = r(p, a, b)$ para todos $p, a, b$. (3) Dos aprendices son equivalentes (biyección compatible con $I$, $U$ y $r$) si y sólo si $c_L$ y $c_{L'}$ son isomorfas en $\mathrm{Coalg}(F_{A,B})$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.1 (segunda construcción y «Primer objetivo en Lean»); Fong–Spivak–Tuyéras, Def. II.1 y Obs. II.3
+- **Mathlib:** `CategoryTheory.Endofunctor.Coalgebra` (con `Coalgebra.isoMk`). `Aprendiz` y `Aprendiz.Equivalentes` ya están en `LeanGaia.Retropropagacion` (A5): reusarlos.
+- **Issue:** [#78](https://github.com/Mainredd/lean-gaia/issues/78)
+
+### 💬 Q1.2. La coálgebra de actualización y lo que pierde
+
+Sea $F_D(X) = X^{A \times B}$ y, para un aprendiz $L = (P, I, U, r) : A \to B$, $c_U : P \to P^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$. (1) Una función $f : P \to P'$ es un morfismo de coálgebras $c_U \to c_{U'}$ si y sólo si $U'(f(p), a, b) = f(U(p, a, b))$ para todos $p, a, b$. (2) Si $L$ y $L'$ son equivalentes, $c_U$ y $c_{U'}$ son isomorfas en $\mathrm{Coalg}(F_D)$. (3) La recíproca es falsa, y $c_U$ no determina ni $I$ ni $r$: hay aprendices con el mismo $P$ y la misma $U$ que difieren sólo en $I$ y no son equivalentes, y otros que difieren sólo en $r$ y no son equivalentes.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.1 (primera construcción: «representa la dinámica de actualización, pero no recupera automáticamente las funciones de implementación y solicitud»); Fong–Spivak–Tuyéras, Obs. II.3
+- **Mathlib:** `CategoryTheory.Endofunctor.Coalgebra`; el funtor $X \mapsto X^{A \times B}$ sobre tipos no tiene nombre propio. `Aprendiz` y `Aprendiz.Equivalentes` ya están en `LeanGaia.Retropropagacion` (A5): reusarlos.
+- **Issue:** [#79](https://github.com/Mainredd/lean-gaia/issues/79)
+
+### 💬 Q1.3. Bisimilitud de aprendices
+
+Con $F_{A,B}$ y $c_L$ como en Q1.1, para aprendices $L$ (parámetros $P$) y $L'$ (parámetros $P'$) de $A$ en $B$, sea $p \sim p'$ si para toda lista finita $w$ de pares de entrenamiento $(a_i, b_i)$, los parámetros $p_w$ y $p'_w$ que resultan de actualizar en orden con $w$ cumplen $I(p_w, a) = I'(p'_w, a)$ y $r(p_w, a, b) = r'(p'_w, a, b)$ para todos $a$, $b$. Entonces: (1) $\sim$ es una bisimulación de Aczel–Mendler (hay una estructura de $F_{A,B}$-coálgebra sobre $\{(p, p') \mid p \sim p'\}$ que hace de las dos proyecciones morfismos de coálgebras hacia $c_L$ y $c_{L'}$); (2) toda bisimulación $R \subseteq P \times P'$ está contenida en $\sim$; (3) si $f : P \to P'$ es un morfismo de coálgebras $c_L \to c_{L'}$, entonces $p \sim f(p)$ para todo $p$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe §5.1 (contrastar con máquinas de Mealy y coálgebras) y §5.7 (bisimulación). Reconstrucción propia: es «bisimilitud = equivalencia de comportamiento» de la coálgebra universal (Rutten, *Universal coalgebra*, 2000) para este funtor
+- **Mathlib:** No hay bisimulaciones para `Endofunctor.Coalgebra`. Referencia: `PFunctor.M` (coálgebra final de un funtor polinomial) y `PFunctor.M.bisim`; $F_{A,B}$ es polinomial.
+- **Depende de:** Q1.1
+- **Issue:** [#80](https://github.com/Mainredd/lean-gaia/issues/80)
 
 ## 3. Modelo concreto de aprendizaje
 
