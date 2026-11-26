@@ -36,8 +36,13 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 2 of 15 targets proved."
+  scope: "Partial progress: 3 of 15 targets proved."
   main_results:
+    - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
+      statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
+      file: LeanGaia/Pruebas/CategoriaCoalgebras.lean
+      target: T1
+
     - declaration: LeanGaia.Control.semiconjIterado
       statement: LeanGaia.Control.SemiconjIterado
       file: LeanGaia/Pruebas/Control.lean

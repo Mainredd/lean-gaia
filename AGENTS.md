@@ -57,6 +57,37 @@ y sacan la etiqueta. Si un enunciado resulta mal planteado, se corrige en un
 pull request nuevo (y la prueba, si ya existe, se rehace). Fuera del modo
 noche vale el paso 2: sólo una persona integra enunciados.
 
+## Modo proactivo: preguntas abiertas, auditoría y descomposición
+
+`preguntas-abiertas.toml` (se ve en `PREGUNTAS.md`) es la lista de preguntas a
+resolver. Tres tareas de T3 Code mantienen el trabajo en movimiento cuando la
+cola se vacía:
+
+1. **Auditor externo.** Un modelo de otro proveedor revisa cada enunciado con
+   `enunciado sin revisar` contra su fuente: si es fiel, comenta y pone
+   `auditado`; si no, comenta el problema, pone `auditoría: problema` y abre un
+   issue «Corregir enunciado de <ID>». La auditoría no reemplaza la revisión
+   humana: `enunciado sin revisar` sólo lo saca una persona.
+2. **Descomposición.** Un objetivo `trabado` se parte en lemas intermedios: cada
+   lema es un objetivo nuevo en `hoja-de-ruta.toml` (id `<ID>.<n>`, misma
+   etapa, `depende` entre ellos) con su issue en `enunciado en discusión`; el
+   objetivo original pasa a depender de sus lemas y se le saca `trabado`.
+3. **Investigador.** Si no hay objetivos esperando enunciado ni prueba, toma la
+   pregunta **aprobada** de mayor prioridad (después, la de número más bajo),
+   la pasa a `en curso` con un issue de seguimiento (etiqueta
+   `pregunta abierta`) y la desarma en 1 a 4 objetivos concretos con
+   `pregunta = "P<n>"` (ids `Q<n>.<m>`, etapa de la pregunta más cercana), cada
+   uno con su issue en `enunciado en discusión`. Si la pregunta no cabe en un
+   teorema (bibliográfica o conceptual), escribe lo encontrado en
+   `notas/preguntas/P<n>.md` y lo resume en `notas`. Cuando todos sus pasos
+   están probados, o la nota responde la pregunta, la marca `resuelta`.
+   Puede **proponer** preguntas nuevas que encuentre en las fuentes (como mucho
+   3 por noche) con `origen = "agente"` y `aprobada = false`: ésas no se
+   trabajan hasta que una persona las aprueba.
+
+Los cambios a `hoja-de-ruta.toml` y `preguntas-abiertas.toml` van en su propio
+pull request (sin Lean), con integración automática.
+
 ## Cómo trabaja el agente de pruebas
 
 1. Leer el issue y el enunciado aprobado en `Enunciados/`.

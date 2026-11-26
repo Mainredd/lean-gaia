@@ -1,0 +1,393 @@
+# Preguntas abiertas del proyecto. De acá salen PREGUNTAS.md y la sección del
+# README (python3 scripts/hoja_de_ruta.py).
+#
+# Campos:
+#   id          P<n>
+#   linea       sección del informe o tema
+#   pregunta    la pregunta, en Markdown con $…$
+#   fuente      de dónde sale (sección, página)
+#   origen      "informe" (formulada por Leonardo y Carina, reconstruida en el
+#               informe), "personas" (agregada por ellos después) o "agente"
+#   aprobada    true: se puede trabajar sola. Las de origen "agente" empiezan
+#               en false y sólo una persona la cambia a true.
+#   prioridad   1 alta, 2 media, 3 baja (§12 del informe: las líneas 1 y 3 son
+#               para empezar; la 2, obstrucciones al levantamiento, la más
+#               interesante como investigación original)
+#   tipo        formal (cabe en un teorema), construccion (definiciones o
+#               ejemplos), bibliografica, conceptual
+#   estado      abierta | en curso | resuelta | descartada
+#   relacion    ids de objetivos de hoja-de-ruta.toml con los que se relaciona
+#   issue       issue de seguimiento (lo crea el agente investigador)
+#   notas       resultado del trabajo: qué se probó, qué se encontró, por qué se
+#               descartó (lo completa quien trabaja la pregunta)
+#
+# Los objetivos que salen de una pregunta llevan `pregunta = "P<n>"` en
+# hoja-de-ruta.toml.
+
+[[linea]]
+id = "L1"
+titulo = "Learners como coalgebras (§5.1)"
+
+[[linea]]
+id = "L2"
+titulo = "Simplicial y coalgebraico (§5.2–5.3)"
+
+[[linea]]
+id = "L3"
+titulo = "Horn filling y aprendizaje (§5.4)"
+
+[[linea]]
+id = "L4"
+titulo = "Levantamientos compatibles con coalgebras (§5.5)"
+
+[[linea]]
+id = "L5"
+titulo = "Compatibilidad local y ensamblaje global (§5.6)"
+
+[[linea]]
+id = "L6"
+titulo = "Homotopía y equivalencia de modelos (§5.7)"
+
+[[linea]]
+id = "L7"
+titulo = "Extensiones de Kan y generalización (§5.8)"
+
+[[linea]]
+id = "L8"
+titulo = "El 2-símplice con pérdidas cuadráticas (§6–§7)"
+
+[[pregunta]]
+id = "P1"
+linea = "L1"
+pregunta = "Establecer una correspondencia precisa entre sistemas de aprendizaje (Fong–Spivak–Tuyéras) y coalgebras de un endofuntor adecuado, por ejemplo $F(X) = X^{A \\times B}$ con $c_U(p)(a,b) = U(p,a,b)$, identificando qué noción de morfismo corresponde a cada lado."
+fuente = "Informe §5.1 («Primer objetivo en Lean»)"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "construccion"
+estado = "abierta"
+relacion = ["A5", "T1"]
+
+[[pregunta]]
+id = "P2"
+linea = "L1"
+pregunta = "¿La traducción de learners a coalgebras preserva composición, productos o estructura monoidal?"
+fuente = "Informe §5.1, punto 3"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = ["A5"]
+
+[[pregunta]]
+id = "P3"
+linea = "L1"
+pregunta = "¿Existe una construcción inversa (de coalgebras a learners), aunque sea bajo hipótesis restrictivas?"
+fuente = "Informe §5.1, punto 4"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = ["A5"]
+
+[[pregunta]]
+id = "P4"
+linea = "L1"
+pregunta = "¿Qué información se pierde al representar un learner como coalgebra? Con $F(X) = (A \\to B) \\times (X \\times A)^{A \\times B}$, ¿una coalgebra codifica exactamente implementación, actualización y solicitud?"
+fuente = "Informe §5.1, punto 5"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = ["A5"]
+
+[[pregunta]]
+id = "P5"
+linea = "L1"
+pregunta = "¿Qué hipótesis son necesarias para obtener un funtor de retropropagación?"
+fuente = "Informe §5.1, punto 1"
+origen = "informe"
+aprobada = true
+prioridad = 3
+tipo = "bibliografica"
+estado = "abierta"
+relacion = ["A5"]
+
+[[pregunta]]
+id = "P6"
+linea = "L2"
+pregunta = "¿Bajo qué condiciones se relacionan los objetos simpliciales en $\\mathrm{Coalg}(F)$ y los diagramas $M : (\\Delta/X)^{op} \\to \\mathrm{Coalg}(F)$ (una coalgebra por grado frente a una por símplice)?"
+fuente = "Informe §5.3"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T2"]
+
+[[pregunta]]
+id = "P7"
+linea = "L2"
+pregunta = "¿Puede la construcción por símplices reconstruirse a partir de la de objetos simpliciales mediante fibras? ¿Hay una formulación natural mediante fibraciones de Grothendieck?"
+fuente = "Informe §5.3"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = ["T2"]
+
+[[pregunta]]
+id = "P8"
+linea = "L2"
+pregunta = "¿Qué ocurre si diferentes símplices requieren diferentes endofuntores? ¿Cómo se representan las actualizaciones descendentes y ascendentes?"
+fuente = "Informe §5.3"
+origen = "informe"
+aprobada = true
+prioridad = 3
+tipo = "conceptual"
+estado = "abierta"
+relacion = []
+
+[[pregunta]]
+id = "P9"
+linea = "L2"
+pregunta = "¿Es demasiado restrictiva la conmutatividad estricta para sistemas reales? Formular una compatibilidad laxa, enriquecida o aproximada."
+fuente = "Informe §5.3 y §7 T8"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "conceptual"
+estado = "abierta"
+relacion = ["T8"]
+
+[[pregunta]]
+id = "P10"
+linea = "L3"
+pregunta = "Construir un ejemplo concreto de aprendizaje en el que el filler de un horn pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida."
+fuente = "Informe §5.4"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "construccion"
+estado = "abierta"
+relacion = []
+
+[[pregunta]]
+id = "P11"
+linea = "L3"
+pregunta = "Separar existencia, unicidad, selección, computabilidad y optimización de fillers: ¿qué hipótesis dan cada una en un problema de aprendizaje?"
+fuente = "Informe §5.4 (tabla de cinco problemas)"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = []
+
+[[pregunta]]
+id = "P12"
+linea = "L3"
+pregunta = "¿Existe un teorema que relacione horns internos con mecanismos tradicionales de aprendizaje y horns externos con mecanismos más generales, o es una interpretación conceptual?"
+fuente = "Informe §5.4"
+origen = "informe"
+aprobada = true
+prioridad = 3
+tipo = "bibliografica"
+estado = "abierta"
+relacion = []
+
+[[pregunta]]
+id = "P13"
+linea = "L4"
+pregunta = "¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que preserve la estructura coalgebraica ($c_B \\circ \\ell = F(\\ell) \\circ c_A$)? Condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad."
+fuente = "Informe §5.5 y §12 (segunda línea, «la más interesante como investigación original»)"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T9", "T2"]
+
+[[pregunta]]
+id = "P14"
+linea = "L4"
+pregunta = "¿Existen ya resultados de levantamiento compatibles con coalgebras (sistemas de factorización débil, categorías de modelos, fibraciones en categorías de coalgebras o de diagramas)?"
+fuente = "Informe §5.5"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "bibliografica"
+estado = "abierta"
+relacion = ["T9"]
+
+[[pregunta]]
+id = "P15"
+linea = "L5"
+pregunta = "Aplicar el levantamiento a límites al ensamblaje de módulos: para $P_1 \\to P_{12} \\leftarrow P_2$ y $F$ que preserva el pullback, la estructura coalgebraica en $P_1 \\times_{P_{12}} P_2$ compatible con las proyecciones; identificar cuándo las hipótesis son razonables para aprendizaje."
+fuente = "Informe §5.6"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T5"]
+
+[[pregunta]]
+id = "P16"
+linea = "L5"
+pregunta = "¿La compatibilidad por pares es suficiente para la compatibilidad global? Si no, construir un contraejemplo."
+fuente = "Informe §5.6"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T5", "T9"]
+
+[[pregunta]]
+id = "P17"
+linea = "L5"
+pregunta = "¿Qué obstrucciones al ensamblaje aparecen en dimensiones superiores, y qué papel juegan los ciclos del complejo simplicial?"
+fuente = "Informe §5.6"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = ["T9"]
+
+[[pregunta]]
+id = "P18"
+linea = "L5"
+pregunta = "¿Puede medirse la incompatibilidad mediante cohomología de Čech? ¿Puede usarse esa medida como regularización durante el entrenamiento?"
+fuente = "Informe §5.6"
+origen = "informe"
+aprobada = true
+prioridad = 3
+tipo = "conceptual"
+estado = "abierta"
+relacion = []
+
+[[pregunta]]
+id = "P19"
+linea = "L6"
+pregunta = "¿Dos parametrizaciones que implementan la misma función son bisimilares?"
+fuente = "Informe §5.7"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = ["T10"]
+
+[[pregunta]]
+id = "P20"
+linea = "L6"
+pregunta = "¿Dos modelos bisimilares determinan objetos simpliciales homotópicamente equivalentes? ¿Puede construirse una homotopía compatible con las estructuras coalgebraicas?"
+fuente = "Informe §5.7"
+origen = "informe"
+aprobada = true
+prioridad = 3
+tipo = "formal"
+estado = "abierta"
+relacion = ["T10"]
+
+[[pregunta]]
+id = "P21"
+linea = "L6"
+pregunta = "¿Puede interpretarse una trayectoria de entrenamiento como una homotopía simplicial? (No asumirlo: construir el objeto y demostrar la relación.)"
+fuente = "Informe §5.7"
+origen = "informe"
+aprobada = true
+prioridad = 3
+tipo = "conceptual"
+estado = "abierta"
+relacion = ["T10"]
+
+[[pregunta]]
+id = "P22"
+linea = "L7"
+pregunta = "¿Bajo qué condiciones es estable una extensión de Kan en categorías enriquecidas métricas? ¿Preserva condiciones de Lipschitz?"
+fuente = "Informe §5.8"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = []
+
+[[pregunta]]
+id = "P23"
+linea = "L7"
+pregunta = "¿Existe una relación cuantitativa entre la propiedad universal de una extensión de Kan y el riesgo de predicción?"
+fuente = "Informe §5.8"
+origen = "informe"
+aprobada = true
+prioridad = 3
+tipo = "conceptual"
+estado = "abierta"
+relacion = []
+
+[[pregunta]]
+id = "P24"
+linea = "L8"
+pregunta = "En el 2-símplice con pérdidas cuadráticas: ¿cuándo existen funciones de pérdida locales compatibles con las restricciones?"
+fuente = "Informe §6"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T6"]
+
+[[pregunta]]
+id = "P25"
+linea = "L8"
+pregunta = "¿Puede reconstruirse una función de pérdida global a partir de pérdidas locales compatibles?"
+fuente = "Informe §6"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T6"]
+
+[[pregunta]]
+id = "P26"
+linea = "L8"
+pregunta = "Recíproco de T4: ¿bajo qué hipótesis de compatibilidad y reconstrucción los equilibrios locales provienen de un equilibrio global?"
+fuente = "Informe §7 T4 («El recíproco requerirá hipótesis adicionales»)"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T4", "T5"]
+
+[[pregunta]]
+id = "P27"
+linea = "L8"
+pregunta = "A partir de puntos fijos locales compatibles (T7), ¿existe un estado global? ¿Con qué límite o hipótesis de ensamblaje?"
+fuente = "Informe §7 T7"
+origen = "informe"
+aprobada = true
+prioridad = 1
+tipo = "formal"
+estado = "abierta"
+relacion = ["T7", "T5"]
+
+[[pregunta]]
+id = "P28"
+linea = "L8"
+pregunta = "Convergencia simultánea de los módulos del 2-símplice y estabilidad bajo perturbaciones de las restricciones."
+fuente = "Informe §6"
+origen = "informe"
+aprobada = true
+prioridad = 2
+tipo = "formal"
+estado = "abierta"
+relacion = ["T7", "T8"]
