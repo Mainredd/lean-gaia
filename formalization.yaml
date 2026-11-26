@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 12 of 15 targets proved."
+  scope: "Partial progress: 12 of 18 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras

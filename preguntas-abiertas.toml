@@ -65,8 +65,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "construccion"
-estado = "abierta"
+estado = "en curso"
 relacion = ["A5", "T1"]
+issue = 77
+notas = "Desarmada en Q1.1 (aprendices ↔ coálgebras de $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$: biyección, morfismos que preservan $I$, $U$, $r$, y equivalencia de Fong–Spivak–Tuyéras = isomorfismo de coálgebras), Q1.2 (coálgebra de actualización $X^{A \\times B}$: morfismos, y no determina ni $I$ ni $r$) y Q1.3 (bisimilitud = equivalencia de comportamiento bajo entrenamiento). Con las tres probadas, P1 queda respondida: la segunda construcción del informe es una correspondencia exacta y la primera pierde $I$ y $r$."
 
 [[pregunta]]
 id = "P2"
@@ -391,3 +393,15 @@ prioridad = 2
 tipo = "formal"
 estado = "abierta"
 relacion = ["T7", "T8"]
+
+[[pregunta]]
+id = "P29"
+linea = "L1"
+pregunta = "Contrastar la traducción de aprendices a coálgebras con la literatura sobre máquinas de Mealy, lentes y coálgebras de interfaz: ¿los morfismos de coálgebras de $F(X) = (A \\to B) \\times (X \\times A)^{A \\times B}$ y la equivalencia de Fong–Spivak–Tuyéras coinciden con nociones ya estudiadas (por ejemplo, aprendices como lentes parametrizadas, Fong–Johnson 2019)?"
+fuente = "Informe §5.1 («Esto deberá contrastarse con la literatura sobre máquinas de Mealy, lentes, coalgebras de interfaz y aprendizaje composicional»)"
+origen = "agente"
+aprobada = false
+prioridad = 2
+tipo = "bibliografica"
+estado = "abierta"
+relacion = ["A5"]

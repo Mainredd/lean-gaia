@@ -41,7 +41,7 @@ Detalle en [`notas/consultas/`](notas/consultas/).
 
 Los objetivos T1–T10 son los del informe «GAIA: estado del arte, problemas abiertos y programa de formalización» (`fuentes/`), agrupados por su orden de prioridades (§10). Los A1–A5 son propuestas de este repositorio a partir del libro. El estado se calcula solo a partir del código Lean; los datos están en [`hoja-de-ruta.toml`](hoja-de-ruta.toml). Resultados en detalle: [`CONTENTS.md`](CONTENTS.md); paper: [`paper/paper.pdf`](paper/paper.pdf).
 
-**Progreso: 12 de 15 objetivos probados** `████████████████░░░░`
+**Progreso: 12 de 18 objetivos probados** `█████████████░░░░░░░`
 
 ✅ Probado · 📝 Enunciado aprobado, falta la prueba · 💬 Enunciado en discusión · ⬜ Pendiente
 
@@ -53,6 +53,9 @@ flowchart LR
   subgraph E2["2. Definiciones y compatibilidad"]
     T1["T1 · Categoría de sistemas dinámicos"]:::probado
     T2["T2 · Compatibilidad simplicial–coalgebraica"]:::aprobado
+    Q1_1["Q1.1 · Aprendices como coálgebras"]:::discusion
+    Q1_2["Q1.2 · La coálgebra de actualización y lo que pierde"]:::discusion
+    Q1_3["Q1.3 · Bisimilitud de aprendices"]:::discusion
   end
   subgraph E3["3. Modelo concreto de aprendizaje"]
     T3["T3 · Compatibilidad de iteraciones"]:::probado
@@ -85,6 +88,7 @@ flowchart LR
   A1 --> A2
   A2 --> A3
   A3 --> A4
+  Q1_1 --> Q1_3
   classDef probado fill:#1a7f37,stroke:#1a7f37,color:#ffffff
   classDef aprobado fill:#0969da,stroke:#0969da,color:#ffffff
   classDef discusion fill:#bf8700,stroke:#bf8700,color:#ffffff
@@ -102,13 +106,16 @@ flowchart LR
   click A3 "https://github.com/Mainredd/lean-gaia/issues/36"
   click A4 "https://github.com/Mainredd/lean-gaia/issues/39"
   click A5 "https://github.com/Mainredd/lean-gaia/issues/37"
+  click Q1_1 "https://github.com/Mainredd/lean-gaia/issues/78"
+  click Q1_2 "https://github.com/Mainredd/lean-gaia/issues/79"
+  click Q1_3 "https://github.com/Mainredd/lean-gaia/issues/80"
 ```
 
 ### 1. Auditoría bibliográfica y de Lean ✅
 
 GAIA 2024, libro 2026, Mathlib y catagi. Hecha: ver notas/consultas/.
 
-### 2. Definiciones y compatibilidad — 1/2 `█████░░░░░`
+### 2. Definiciones y compatibilidad — 1/5 `██░░░░░░░░`
 
 Objetos simpliciales coalgebraicos y correspondencia con transformaciones naturales.
 
@@ -116,6 +123,9 @@ Objetos simpliciales coalgebraicos y correspondencia con transformaciones natura
 |---|---|---|---|---|---|
 | ✅ | **T1** Categoría de sistemas dinámicos | Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición). | Ya está: `CategoryTheory.Endofunctor.Coalgebra`. | [#28](https://github.com/Mainredd/lean-gaia/issues/28) | `Coalgebras.CategoriaDeCoalgebras` |
 | 📝 | **T2** Compatibilidad simplicial–coalgebraica | Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$. | `SimplicialObject` existe; la correspondencia no. | [#33](https://github.com/Mainredd/lean-gaia/issues/33) | `Simplicial.CompatibilidadSimplicialCoalgebraica` |
+| 💬 | **Q1.1** Aprendices como coálgebras | Para tipos $A$, $B$ sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$, endofuntor de tipos que actúa sobre funciones en el factor $X$. (1) $c_L(p) = \bigl(I(p,-),\ (a,b) \mapsto (U(p,a,b),\ r(p,a,b))\bigr)$ da una biyección entre los aprendices $L = (P, I, U, r) : A \to B$ con espacio de parámetros $P$ y las estructuras de $F_{A,B}$-coálgebra $P \to F_{A,B}(P)$. (2) Una función $f : P \to P'$ es un morfismo de coálgebras $c_L \to c_{L'}$ si y sólo si $I'(f(p), a) = I(p, a)$, $U'(f(p), a, b) = f(U(p, a, b))$ y $r'(f(p), a, b) = r(p, a, b)$ para todos $p, a, b$. (3) Dos aprendices son equivalentes (biyección compatible con $I$, $U$ y $r$) si y sólo si $c_L$ y $c_{L'}$ son isomorfas en $\mathrm{Coalg}(F_{A,B})$. | `CategoryTheory.Endofunctor.Coalgebra` (con `Coalgebra.isoMk`). `Aprendiz` y `Aprendiz.Equivalentes` ya están en `LeanGaia.Retropropagacion` (A5): reusarlos. | [#78](https://github.com/Mainredd/lean-gaia/issues/78) | — |
+| 💬 | **Q1.2** La coálgebra de actualización y lo que pierde | Sea $F_D(X) = X^{A \times B}$ y, para un aprendiz $L = (P, I, U, r) : A \to B$, $c_U : P \to P^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$. (1) Una función $f : P \to P'$ es un morfismo de coálgebras $c_U \to c_{U'}$ si y sólo si $U'(f(p), a, b) = f(U(p, a, b))$ para todos $p, a, b$. (2) Si $L$ y $L'$ son equivalentes, $c_U$ y $c_{U'}$ son isomorfas en $\mathrm{Coalg}(F_D)$. (3) La recíproca es falsa, y $c_U$ no determina ni $I$ ni $r$: hay aprendices con el mismo $P$ y la misma $U$ que difieren sólo en $I$ y no son equivalentes, y otros que difieren sólo en $r$ y no son equivalentes. | `CategoryTheory.Endofunctor.Coalgebra`; el funtor $X \mapsto X^{A \times B}$ sobre tipos no tiene nombre propio. `Aprendiz` y `Aprendiz.Equivalentes` ya están en `LeanGaia.Retropropagacion` (A5): reusarlos. | [#79](https://github.com/Mainredd/lean-gaia/issues/79) | — |
+| 💬 | **Q1.3** Bisimilitud de aprendices | Con $F_{A,B}$ y $c_L$ como en Q1.1, para aprendices $L$ (parámetros $P$) y $L'$ (parámetros $P'$) de $A$ en $B$, sea $p \sim p'$ si para toda lista finita $w$ de pares de entrenamiento $(a_i, b_i)$, los parámetros $p_w$ y $p'_w$ que resultan de actualizar en orden con $w$ cumplen $I(p_w, a) = I'(p'_w, a)$ y $r(p_w, a, b) = r'(p'_w, a, b)$ para todos $a$, $b$. Entonces: (1) $\sim$ es una bisimulación de Aczel–Mendler (hay una estructura de $F_{A,B}$-coálgebra sobre $\{(p, p') \mid p \sim p'\}$ que hace de las dos proyecciones morfismos de coálgebras hacia $c_L$ y $c_{L'}$); (2) toda bisimulación $R \subseteq P \times P'$ está contenida en $\sim$; (3) si $f : P \to P'$ es un morfismo de coálgebras $c_L \to c_{L'}$, entonces $p \sim f(p)$ para todo $p$. | No hay bisimulaciones para `Endofunctor.Coalgebra`. Referencia: `PFunctor.M` (coálgebra final de un funtor polinomial) y `PFunctor.M.bisim`; $F_{A,B}$ es polinomial. | [#80](https://github.com/Mainredd/lean-gaia/issues/80) | — |
 
 ### 3. Modelo concreto de aprendizaje — 3/3 `██████████`
 
@@ -160,9 +170,9 @@ Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a 
 
 ### Preguntas abiertas
 
-28 preguntas en [`PREGUNTAS.md`](PREGUNTAS.md) · ❓ 28 abierta · 🔄 0 en curso · ✅ 0 resuelta · ✖️ 0 descartada. Las próximas que toma el agente investigador:
+29 preguntas en [`PREGUNTAS.md`](PREGUNTAS.md) · ❓ 28 abierta · 🔄 1 en curso · ✅ 0 resuelta · ✖️ 0 descartada. Las próximas que toma el agente investigador:
 
-- ❓ **P1** Establecer una correspondencia precisa entre sistemas de aprendizaje (Fong–Spivak–Tuyéras) y coalgebras de un endofuntor adecuado, por ejemplo $F(X) = X^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$, identificando qué noción de morfismo corresponde a cada lado.
+- 🔄 **P1** Establecer una correspondencia precisa entre sistemas de aprendizaje (Fong–Spivak–Tuyéras) y coalgebras de un endofuntor adecuado, por ejemplo $F(X) = X^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$, identificando qué noción de morfismo corresponde a cada lado.
 - ❓ **P6** ¿Bajo qué condiciones se relacionan los objetos simpliciales en $\mathrm{Coalg}(F)$ y los diagramas $M : (\Delta/X)^{op} \to \mathrm{Coalg}(F)$ (una coalgebra por grado frente a una por símplice)?
 - ❓ **P10** Construir un ejemplo concreto de aprendizaje en el que el filler de un horn pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida.
 - ❓ **P13** ¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que preserve la estructura coalgebraica ($c_B \circ \ell = F(\ell) \circ c_A$)? Condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad.
