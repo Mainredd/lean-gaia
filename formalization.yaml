@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 12 of 18 targets proved."
+  scope: "Partial progress: 14 of 18 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -97,6 +97,16 @@ status:
       statement: LeanGaia.Transformer.CategoriaCT
       file: LeanGaia/Pruebas/CategoriaTransformer.lean
       target: A4
+
+    - declaration: LeanGaia.AprendicesCoalgebras.aprendicesComoCoalgebras
+      statement: LeanGaia.AprendicesCoalgebras.AprendicesComoCoalgebras
+      file: LeanGaia/Pruebas/AprendicesCoalgebras.lean
+      target: Q1.1
+
+    - declaration: LeanGaia.CoalgebraActualizacion.coalgebraActualizacionPierde
+      statement: LeanGaia.CoalgebraActualizacion.CoalgebraActualizacionPierde
+      file: LeanGaia/Pruebas/CoalgebraActualizacion.lean
+      target: Q1.2
 
 automation:
   methods:

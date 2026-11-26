@@ -1,0 +1,75 @@
+\subsection{Q1.2. The update coalgebra and what it forgets}
+\label{res:Q1.2}
+
+\begin{theorem}[The update coalgebra and what it forgets]
+For types $A$ and $B$, let $F_D(X) = X^{A \times B}$ be the endofunctor of
+types $X \mapsto (A \times B \to X)$, acting on functions by composition. For a
+learner $L = (P, I, U, r)$ from $A$ to $B$~\cite[Def.~II.1]{fst}, let
+$c_U \colon P \to P^{A \times B}$ be $c_U(p)(a, b) = U(p, a, b)$. Then:
+\begin{enumerate}
+  \item a function $f \colon P \to P'$ underlies a morphism of coalgebras
+    $c_U \to c_{U'}$ if and only if $U'(f p, a, b) = f\bigl(U(p, a, b)\bigr)$
+    for all $p$, $a$, $b$;
+  \item if $L$ and $L'$ are equivalent~\cite[Obs.~II.3]{fst}, then $c_U$ and
+    $c_{U'}$ are isomorphic in $\mathrm{Coalg}(F_D)$;
+  \item the converse fails, and $c_U$ determines neither $I$ nor $r$:
+    \begin{enumerate}
+      \item if $A$ is nonempty and $B$ has two distinct elements, or $A$ has
+        two distinct elements and $B$ is nonempty, there are learners with
+        isomorphic update coalgebras that are not equivalent;
+      \item if $A$ is nonempty and $B$ has two distinct elements, there are
+        learners with the same $P$, $U$ and $r$, differing only in $I$, that
+        are not equivalent;
+      \item if $A$ has two distinct elements and $B$ is nonempty, there are
+        learners with the same $P$, $U$ and $I$, differing only in $r$, that
+        are not equivalent.
+    \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} The coalgebra $c_U$ of the working report's
+first construction (\S5.1) captures the update dynamics exactly but forgets
+implementation and request, in contrast with Theorem~Q1.1. The report says
+this in one sentence; the precise items, and the hypotheses of item~3, are
+our own. Without those hypotheses item~3 is false: if $B$ has at most one
+element, $I$ is determined, and if $A$ has at most one element, so is $r$.
+
+\begin{proof}
+(1) Since $F_D(f)$ is composition with $f$, the coalgebra morphism equation
+$F_D(f) \circ c_U = c_{U'} \circ f$, evaluated at $p$ and at $(a, b)$, reads
+$f\bigl(U(p, a, b)\bigr) = U'(f p, a, b)$; conversely these equations give the
+morphism equation by extensionality.
+(2) An equivalence $e$ of learners commutes with the updates, so by item~1 it
+is a coalgebra morphism whose underlying map is a bijection; this gives an
+isomorphism of coalgebras.
+(3) Fix $a_0 \in A$ and $b_0 \in B$, and let $K$ be the learner with a
+one-point parameter space, trivial update, constant implementation $b_0$ and
+constant request $a_0$.
+(b) Given $b_1 \neq b_0$, let $K_I$ be $K$ with implementation replaced by the
+constant $b_1$. Its update coalgebra is that of $K$, since it depends only on
+$P$ and $U$. An equivalence $K \to K_I$ would force $b_1 = b_0$ at the input
+$a_0$, so none exists.
+(c) Given $a_1 \neq a_0$, let $K_r$ be $K$ with request replaced by the
+constant $a_1$. Again the update coalgebras coincide, and an equivalence would
+force $a_1 = a_0$ at $(a_0, b_0)$.
+(a) In the first case take $K$ and $K_I$, in the second $K$ and $K_r$; their
+update coalgebras are equal, hence isomorphic through the identity.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.CoalgebraActualizacion.CoalgebraActualizacionPierde}{LeanGaia/Enunciados/CoalgebraActualizacion.lean};
+proof
+\leanref{LeanGaia.CoalgebraActualizacion.coalgebraActualizacionPierde}{LeanGaia/Pruebas/CoalgebraActualizacion.lean}.
+The functor $F_D$ is Mathlib's corepresentable functor of $A \times B$,
+\lean{CategoryTheory.coyoneda} applied to $A \times B$, abbreviated as
+\lean{LeanGaia.CoalgebraActualizacion.funtorActualizacion}, and coalgebras
+live in \lean{CategoryTheory.Endofunctor.Coalgebra}, as in Theorem~T1.
+``Two distinct elements'' is Mathlib's \lean{Nontrivial} and ``nonempty'' is
+\lean{Nonempty}. As in Theorem~Q1.1, a private lemma unfolds the coalgebra
+morphism equation; item~2 builds the isomorphism with \lean{Coalgebra.isoMk}
+and \lean{Equiv.toIso}. In item~3 the learner $K$ has parameter space
+\lean{PUnit}, and the isomorphism of item~(a) is \lean{Iso.refl}. Item~3
+quantifies over all $A$, $B$ satisfying the hypotheses, which is stronger than
+the report's sentence; that the converse of item~2 holds outside those
+hypotheses is not stated.
+\unreviewed
