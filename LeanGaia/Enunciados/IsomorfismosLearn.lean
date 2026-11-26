@@ -8,19 +8,32 @@ Paso de la pregunta abierta P10 (seguimiento en el issue #96). Objetivo Q10.4 de
 
 ## Lo que dice la fuente
 
-GAIA (Mahadevan 2024), p. 7: «we can solve the outer horn problem … by assuming that the
-morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an
-inner horn problem». El «Reporte sobre GAIA», §5.4, pide precisar qué horns de `Learn` se
-llenan. Q10.3 caracterizó las inversas a izquierda; este paso caracteriza las inversas de los
-dos lados.
+GAIA (Mahadevan 2024, arXiv:2402.18732v1), pp. 7–8. La p. 7 trae el diagrama de los tres horns
+de `Δ²` y el ejemplo de la inversa a izquierda (llenar `Λ²₀` cuando la arista de 0 a 2 es la
+identidad). La frase que este paso precisa está en la p. 8, en el párrafo que empieza «If we
+assume that the simplicial complex is a Kan complex»: «we can solve the outer horn problem
+defined by the first diagram on the left above by assuming that the morphism f : [0] → [1] has
+an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem».
+
+El «Reporte sobre GAIA», §5.4, separa cinco problemas sobre los fillers, entre ellos existencia
+(«¿Hay algún filler?») y unicidad («¿Está determinado por los datos?»); recuerda que el nervio
+de una categoría ordinaria tiene fillers únicos para horns internos y que un complejo de Kan los
+tiene para todos los horns; y pregunta si la relación que GAIA propone entre horns y aprendizaje
+es un teorema o una interpretación conceptual. Esa sección no menciona `Learn` ni pide
+clasificar sus horns.
+
+Tomar el nervio ordinario de `Learn` (A5) y decidir qué horns externos se llenan, y cuándo de
+forma única, es una elección de este proyecto, hecha al desarmar la pregunta P10. Q10.3
+caracterizó las inversas a izquierda; este paso caracteriza las inversas de los dos lados.
 
 ## Reconstrucción propia
 
-La caracterización de los isomorfismos de `Learn` (cláusula 1), el ejemplo de la cláusula 2 y
-la equivalencia de la cláusula 3 son reconstrucción propia: ni GAIA ni Fong–Spivak–Tuyéras los
-enuncian. La cláusula 3 es la versión precisa de la frase de GAIA: si `f` es invertible, el horn
-`Λ²₀` con primera arista `f` se llena (con `g = f⁻¹ · h`) y de forma única, como un horn
-interno; y recíprocamente, si todos esos horns se llenan de forma única, `f` es invertible.
+La especialización al nervio ordinario de `Learn`, la caracterización de sus isomorfismos
+(cláusula 1), el ejemplo de la cláusula 2 y la equivalencia de la cláusula 3 son reconstrucción
+propia: ni GAIA, ni el reporte, ni Fong–Spivak–Tuyéras los enuncian. La cláusula 3 es la
+versión precisa de la frase de GAIA: si `f` es invertible, el horn `Λ²₀` con primera arista `f`
+se llena (con `g = f⁻¹ · h`) y de forma única, como un horn interno; y recíprocamente, si todos
+esos horns se llenan de forma única, `f` es invertible.
 
 ## Decisiones de formalización
 
@@ -44,11 +57,11 @@ interno; y recíprocamente, si todos esos horns se llenan de forma única, `f` e
 
 ## En qué difiere de la fuente
 
-GAIA sólo dice que suponer la inversa convierte el horn externo en uno interno. Acá se afirma
-más: la equivalencia exacta entre ser invertible y que todo horn `Λ²₀` con primera arista `f`
-se llene de forma única, la descripción explícita de los isomorfismos y un ejemplo de que no son
-sólo las biyecciones. Todo a menos de la equivalencia de aprendices, en el cociente de A5, no en
-un conjunto simplicial de Mathlib (el nervio de `Learn` no está construido).
+GAIA (p. 8) sólo dice que suponer la inversa convierte el horn externo en uno interno. Acá se
+afirma más: la equivalencia exacta entre ser invertible y que todo horn `Λ²₀` con primera
+arista `f` se llene de forma única, la descripción explícita de los isomorfismos y un ejemplo de
+que no son sólo las biyecciones. Todo a menos de la equivalencia de aprendices, en el cociente
+de A5, no en un conjunto simplicial de Mathlib (el nervio de `Learn` no está construido).
 
 ## Qué se usa de Mathlib
 
@@ -92,8 +105,10 @@ todo `C` y todo `h : A → C` hay `g` con `f · g ≃ h`, y dos cualesquiera de 
 equivalentes. Es la versión precisa de la observación de GAIA de que, si `f` es invertible, el
 horn externo se reduce a uno interno.
 
-Fuente: GAIA (Mahadevan 2024), p. 7; «Reporte sobre GAIA», §5.4. Reconstrucción propia: la
-caracterización (1), el ejemplo (2) y la equivalencia (3).
+Fuente: GAIA (Mahadevan 2024), p. 8 (la frase sobre suponer una inversa; el diagrama de los
+horns está en la p. 7); «Reporte sobre GAIA», §5.4 (existencia y unicidad de fillers en general,
+sin mencionar `Learn`). Reconstrucción propia: la especialización al nervio ordinario de
+`Learn`, la caracterización (1), el ejemplo (2) y la equivalencia (3).
 
 Formalización:
 
