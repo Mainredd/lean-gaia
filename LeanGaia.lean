@@ -14,6 +14,7 @@ import LeanGaia.Enunciados.Practica
 import LeanGaia.Enunciados.Retropropagacion
 import LeanGaia.Enunciados.SoftmaxPermutacion
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
+import LeanGaia.Pruebas.AprendicesCoalgebras
 import LeanGaia.Pruebas.AtencionEquivariante
 import LeanGaia.Pruebas.BloqueEquivariante
 import LeanGaia.Pruebas.CategoriaCoalgebras
