@@ -461,6 +461,7 @@ depende = ["T1", "T5"]
 [[objetivo]]
 id = "Q16.1"
 issue = 149
+lean = "LeanGaia.CompatibilidadPorPares.FamiliaCompatiblePorParesEsEstadoGlobal"
 pregunta = "P16"
 titulo = "Una familia compatible por pares es un estado global"
 titulo_en = "A pairwise compatible family is a global state"

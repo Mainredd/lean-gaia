@@ -10,6 +10,7 @@ import LeanGaia.Enunciados.CoalgebraPorGrado
 import LeanGaia.Enunciados.CoalgebraPorGradoDesdeFibras
 import LeanGaia.Enunciados.CoalgebrasDeTrayectorias
 import LeanGaia.Enunciados.ColimitesCoalgebras
+import LeanGaia.Enunciados.CompatibilidadPorPares
 import LeanGaia.Enunciados.CompatibilidadSimplicial
 import LeanGaia.Enunciados.Control
 import LeanGaia.Enunciados.ConvergenciaCompatible
