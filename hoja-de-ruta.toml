@@ -331,6 +331,7 @@ depende = ["Q6.2"]
 [[objetivo]]
 id = "Q10.1"
 issue = 99
+lean = "LeanGaia.ReglaDelta.ReglaDeltaEsRetropropagacion"
 pregunta = "P10"
 titulo = "La regla delta es la retropropagación de una capa lineal"
 titulo_en = "The delta rule is backpropagation on a linear layer"

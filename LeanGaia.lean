@@ -16,6 +16,7 @@ import LeanGaia.Enunciados.DinamicasSobreLimites
 import LeanGaia.Enunciados.EstabilidadAproximada
 import LeanGaia.Enunciados.ObstruccionLevantamiento
 import LeanGaia.Enunciados.Practica
+import LeanGaia.Enunciados.ReglaDelta
 import LeanGaia.Enunciados.Retropropagacion
 import LeanGaia.Enunciados.SoftmaxPermutacion
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
