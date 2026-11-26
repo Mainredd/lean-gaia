@@ -8,6 +8,7 @@ import LeanGaia.Enunciados.EstabilidadAproximada
 import LeanGaia.Enunciados.Practica
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.CategoriaCoalgebras
+import LeanGaia.Pruebas.CompatibilidadSimplicial
 import LeanGaia.Pruebas.Control
 import LeanGaia.Pruebas.ConvergenciaCompatible
 import LeanGaia.Pruebas.DinamicasSobreLimites
