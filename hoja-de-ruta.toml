@@ -133,6 +133,7 @@ depende = ["T3"]
 [[objetivo]]
 id = "T5"
 issue = 32
+lean = "LeanGaia.Limites.DinamicasSobreLimites"
 titulo = "Dinámicas sobre límites"
 titulo_en = "Lifting dynamics to limits"
 etapa = "E4"
