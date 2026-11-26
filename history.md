@@ -6,6 +6,16 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #111: Corregir enunciado de Q10.2
+- Prueba #101: Q10.3 Horns externos de Learn: inversas a izquierda
+- Enunciado #102: Q10.4 Isomorfismos de Learn y horns externos con solución única
+- Prueba #100: Q10.2 El horn interno de dos capas lineales
+- Enunciado #101: Horns externos de `Learn`: inversas a izquierda
+- Enunciado #97: Corregir enunciado de Q6.1
+- Enunciado #100: Q10.2 El horn interno de dos capas lineales
+- Prueba #92: Q6.3 Cuándo una coálgebra por grado viene de una por símplice
+- Enunciado #99: Q10.1 La regla delta es la retropropagación de una capa lineal
+- Prueba #91: Q6.2 De una coálgebra por símplice a una por grado
 - Enunciado #92: Q6.3 Cuándo una coálgebra por grado viene de una por símplice
 - Prueba #90: Q6.1 Colímites de coálgebras
 - Enunciado #91: Q6.2 De una coálgebra por símplice a una por grado

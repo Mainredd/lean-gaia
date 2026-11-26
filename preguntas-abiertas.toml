@@ -127,10 +127,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "en curso"
+estado = "resuelta"
 relacion = ["T2"]
 issue = 89
-notas = "Desarmada en Q6.1 (el olvido $\\mathrm{Coalg}(F) \\to C$ crea colímites, sin hipótesis sobre $F$), Q6.2 (todo diagrama $M : (\\Delta/X)^{op} \\to \\mathrm{Coalg}(F)$ da un objeto simplicial en $\\mathrm{Coalg}(F)$ por extensión de Kan izquierda a lo largo de la proyección, con $\\coprod_{\\sigma \\in X_n} M(\\sigma)$ en grado $n$, adjunta a izquierda de la restricción; para $X = \\Delta^0$ las dos construcciones coinciden) y Q6.3 (en $\\mathrm{Type}$, un objeto simplicial en $\\mathrm{Coalg}(F)$ viene de un diagrama sobre $X$ si y sólo si se proyecta sobre $X$ con fibras que son subcoálgebras, y entonces el diagrama son las fibras). Q6.3 responde también la parte «mediante fibras» de P7."
+notas = "Resuelta con Q6.1, Q6.2 y Q6.3, probados. Pasos: Q6.1 (el olvido $\\mathrm{Coalg}(F) \\to C$ crea colímites, sin hipótesis sobre $F$), Q6.2 (todo diagrama $M : (\\Delta/X)^{op} \\to \\mathrm{Coalg}(F)$ da un objeto simplicial en $\\mathrm{Coalg}(F)$ por extensión de Kan izquierda a lo largo de la proyección, con $\\coprod_{\\sigma \\in X_n} M(\\sigma)$ en grado $n$, adjunta a izquierda de la restricción; para $X = \\Delta^0$ las dos construcciones coinciden) y Q6.3 (en $\\mathrm{Type}$, un objeto simplicial en $\\mathrm{Coalg}(F)$ viene de un diagrama sobre $X$ si y sólo si se proyecta sobre $X$ con fibras que son subcoálgebras, y entonces el diagrama son las fibras). Q6.3 responde también la parte «mediante fibras» de P7. Respuesta: las dos construcciones se relacionan siempre, sin hipótesis sobre $F$, por la adjunción $\\mathrm{Lan}_\\pi \\dashv \\pi^*$ entre diagramas sobre $X$ y objetos simpliciales en $\\mathrm{Coalg}(F)$ (basta que $C$ tenga los coproductos $\\coprod_{\\sigma \\in X_n}$); la construcción por grado es el caso $X = \\Delta^0$, donde $\\pi^*$ es una equivalencia; y en $\\mathrm{Type}$ la imagen de $\\mathrm{Lan}_\\pi$ son exactamente los objetos simpliciales que se proyectan sobre $X$ con fibras que son subcoálgebras, con el diagrama de fibras como preimagen. Queda abierto, y la pregunta no lo pide: si $\\mathrm{Lan}_\\pi$ da una equivalencia con los objetos simpliciales sobre $X$ con fibras subcoálgebras (la parte de fibraciones de Grothendieck de P7) y qué pasa fuera de $\\mathrm{Type}$."
 
 [[pregunta]]
 id = "P7"
@@ -215,8 +215,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "abierta"
+estado = "en curso"
 relacion = ["T9", "T2"]
+issue = 117
+notas = "Desarmada en Q13.1–Q13.3. Q13.1 (unicidad): si $Ui$ tiene levantamientos a lo sumo únicos contra $F(Up)$, todo levantamiento subyacente es morfismo de coálgebras; para $F = \\mathrm{id}$, la ortogonalidad en $C$ pasa a $\\mathrm{Coalg}(\\mathrm{id})$. Q13.2 (aplicación): con $F = \\mathrm{id}$ sobre $\\mathrm{SSet}$ y nervios (Segal estrictos), todo horn interno con dinámica tiene un único filler de coálgebras, el simplicial; con el horn externo $\\Lambda^2_0$ puede no haberlo aun entre nervios. Q13.3 (existencia): la coálgebra de trayectorias $R(Z) = (\\prod_{\\mathbb N} Z, \\text{desplazamiento})$ es adjunta a derecha del olvido, así que levantar contra $R(q)$ en coálgebras equivale a levantar contra $q$ en $C$; en $\\mathrm{SSet}$, todo horn con dinámica se llena en $R(Z)$ si $Z$ es de Kan. Junto con T9: la dinámica obstruye sólo cuando el filler no es único y el destino no es libre."
 
 [[pregunta]]
 id = "P14"
