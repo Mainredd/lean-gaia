@@ -1,0 +1,142 @@
+\subsection{Q13.3. Trajectory coalgebras: lifting without obstruction}
+\label{res:Q13.3}
+
+Let $\mathcal C$ be a category with products indexed by $\mathbb N$, and
+consider coalgebras of the identity endofunctor of $\mathcal C$, as in
+T1~(\S\ref{res:T1}): a coalgebra $(A, a)$ is an object $A$ with an
+endomorphism $a \colon A \to A$, and a morphism $(A, a) \to (B, b)$ is a
+morphism $h$ of $\mathcal C$ with $h \circ a = b \circ h$. Write
+$U \colon \mathrm{Coalg}(\mathrm{id}_{\mathcal C}) \to \mathcal C$ for the
+forgetful functor. For an object $Z$, let $\pi_n \colon \prod_{m \in \mathbb N} Z
+\to Z$ be the projections and let the \emph{shift}
+$s_Z \colon \prod_{m} Z \to \prod_{m} Z$ be the morphism with
+$\pi_n \circ s_Z = \pi_{n+1}$, that is,
+$(z_0, z_1, z_2, \dots) \mapsto (z_1, z_2, z_3, \dots)$. The
+\emph{trajectory coalgebra} of $Z$ is $R(Z) = (\prod_{m} Z, s_Z)$, and for
+$q \colon Z \to W$ the morphism $R(q)$ applies $q$ termwise
+($\pi_n \circ R(q) = q \circ \pi_n$); it commutes with the shifts, and $R$ is
+a functor $\mathcal C \to \mathrm{Coalg}(\mathrm{id}_{\mathcal C})$. For a
+coalgebra $(A, a)$ and $h \colon A \to Z$, the \emph{trajectory} of $h$ is
+the morphism $\tau_h \colon A \to \prod_{m} Z$ with
+$\pi_n \circ \tau_h = h \circ a^n$; on elements,
+$x \mapsto (h(x), h(a x), h(a^2 x), \dots)$.
+
+\begin{theorem}[Trajectory coalgebras: lifting without obstruction]
+\leavevmode
+\begin{enumerate}
+  \item There is an adjunction $U \dashv R$ whose bijection
+    $\mathcal C(A, Z) \cong \mathrm{Coalg}(\mathrm{id}_{\mathcal C})\bigl((A,
+    a), R(Z)\bigr)$ sends each $h \colon A \to Z$ to the coalgebra morphism
+    with underlying morphism $\tau_h$. In other words, a coalgebra morphism
+    $(A, a) \to R(Z)$ is the same as a morphism $A \to Z$.
+  \item For every coalgebra morphism $i \colon (A, a) \to (B, b)$ and every
+    $q \colon Z \to W$ in $\mathcal C$, $i$ has the left lifting property
+    with respect to $R(q)$ in $\mathrm{Coalg}(\mathrm{id}_{\mathcal C})$ if
+    and only if $U i$ has the left lifting property with respect to $q$ in
+    $\mathcal C$.
+  \item Let $\mathcal C$ be the category of simplicial sets and let $Z$ be a
+    Kan complex. Let $n \ge 1$, $0 \le k \le n$, let
+    $\iota \colon \Lambda^n_k \to \Delta^n$ be the horn inclusion (inner or
+    outer), and let $a \colon \Lambda^n_k \to \Lambda^n_k$ and
+    $b \colon \Delta^n \to \Delta^n$ satisfy $\iota \circ a = b \circ \iota$,
+    so that $\iota$ is a coalgebra morphism
+    $i \colon (\Lambda^n_k, a) \to (\Delta^n, b)$. Then every coalgebra
+    morphism $f \colon (\Lambda^n_k, a) \to R(Z)$ extends to a coalgebra
+    morphism $g \colon (\Delta^n, b) \to R(Z)$ with $g \circ i = f$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} When the target is a free space of
+trajectories, the dynamics adds no constraint to a lifting problem; the
+obstructions of T9~(\S\ref{res:T9}) and target~Q13.2 come from a non-free
+dynamics on the target.
+
+\begin{proof}
+(1) Fix a coalgebra $(A, a)$ and an object $Z$. For $h \colon A \to Z$,
+$\tau_h$ is a coalgebra morphism $(A, a) \to R(Z)$: by extensionality of
+morphisms into a product it suffices to compare $n$-th components, and
+$\pi_n \circ \tau_h \circ a = h \circ a^n \circ a = h \circ a^{n+1}$, while
+$\pi_n \circ s_Z \circ \tau_h = \pi_{n+1} \circ \tau_h = h \circ a^{n+1}$.
+In the other direction send a coalgebra morphism
+$\varphi \colon (A, a) \to R(Z)$ to $\pi_0 \circ \varphi \colon A \to Z$.
+These maps are mutually inverse. First, $\pi_0 \circ \tau_h = h \circ a^0 = h$.
+Second, for $\varphi$ we show $\pi_0 \circ \varphi \circ a^n =
+\pi_n \circ \varphi$ by induction on $n$: for $n = 0$ it is trivial, and
+\[
+  \pi_0 \circ \varphi \circ a^{n+1}
+  = (\pi_0 \circ \varphi \circ a^n) \circ a
+  = \pi_n \circ \varphi \circ a
+  = \pi_n \circ s_Z \circ \varphi
+  = \pi_{n+1} \circ \varphi,
+\]
+using the induction hypothesis and $\varphi \circ a = s_Z \circ \varphi$.
+Hence $\tau_{\pi_0 \circ \varphi}$ and $\varphi$ have the same components,
+so they are equal, and so are the coalgebra morphisms (which are determined
+by their underlying morphisms). The bijection is natural: in the coalgebra,
+for a coalgebra morphism $e \colon (A', a') \to (A, a)$ the inverse sends
+$\varphi \circ e$ to $\pi_0 \circ \varphi \circ e$, which is associativity;
+in the object, for $g \colon Z \to W$ one has
+$\tau_{g \circ h} = R(g) \circ \tau_h$, because both have $n$-th component
+$g \circ h \circ a^n$. A natural bijection of hom-sets determines an
+adjunction $U \dashv R$, and its bijection is the one above by construction.
+
+(2) An adjunction $U \dashv R$ transports lifting properties: $U i$ has the
+left lifting property with respect to $q$ if and only if $i$ has it with
+respect to $R(q)$. This is a general fact about adjunctions, applied to the
+adjunction of item~1.
+
+(3) Let $f \colon (\Lambda^n_k, a) \to R(Z)$ be a coalgebra morphism. The
+map $\pi_0 \circ f \colon \Lambda^n_k \to Z$ is a horn in $Z$; since $Z$ is a
+Kan complex and $n \ge 1$, it has a filler
+$\sigma \colon \Delta^n \to Z$ with $\sigma \circ \iota = \pi_0 \circ f$.
+Let $g \colon (\Delta^n, b) \to R(Z)$ be the coalgebra morphism that
+corresponds to $\sigma$ under the bijection of item~1 (its underlying map is
+$\tau_\sigma$). Since the inverse bijection $\varphi \mapsto \pi_0 \circ
+\varphi$ is injective, it is enough to show that it takes the same value on
+$g \circ i$ and on $f$. By naturality in the coalgebra, it sends
+$g \circ i$ to $(\pi_0 \circ g) \circ \iota = \sigma \circ \iota$, and this
+equals $\pi_0 \circ f$, its value on $f$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Trayectorias.CoalgebrasDeTrayectorias}{LeanGaia/Enunciados/CoalgebrasDeTrayectorias.lean};
+proof
+\leanref{LeanGaia.Trayectorias.coalgebrasDeTrayectorias}{LeanGaia/Pruebas/CoalgebrasDeTrayectorias.lean}.
+Coalgebras are Mathlib's \lean{CategoryTheory.Endofunctor.Coalgebra} of the
+identity functor, with forgetful functor \lean{Coalgebra.forget}; the
+products are given by \lean{Limits.HasProductsOfShape} over $\mathbb N$.
+Mathlib has cofree coalgebras only for comonads (\lean{Comonad.cofree}), not
+a right adjoint to the forgetful functor of coalgebras of an endofunctor, so
+the shift, the trajectory coalgebra, the trajectory and the functor $R$ are
+defined in the statement file as
+\lean{LeanGaia.Trayectorias.desplazamiento},
+\lean{LeanGaia.Trayectorias.coalgebraDeTrayectorias},
+\lean{LeanGaia.Trayectorias.trayectoria} and
+\lean{LeanGaia.Trayectorias.funtorDeTrayectorias} (with
+\lean{Limits.Pi.lift} and \lean{Limits.Pi.map}); the power $a^n$ is taken in
+the monoid \lean{CategoryTheory.End}. Item~1 asserts the existence of an
+adjunction whose \lean{Adjunction.homEquiv} has underlying morphism the
+trajectory, which determines the adjunction. In the proof, the adjunction is
+built with \lean{Adjunction.mkOfHomEquiv} from the bijection and the two
+naturality conditions above; item~2 is
+\lean{Adjunction.hasLiftingProperty_iff} applied to it, with
+\lean{HasLiftingProperty} for lifting properties; and item~3 fills the horn
+with \lean{SSet.KanComplex.hornFilling} and concludes with
+\lean{Adjunction.homEquiv_naturality_left_symm}. Item~3 does not use
+item~2: it is the extension problem against $R(Z) \to R(\ast)$, written out
+explicitly, and it does not use the dynamics $a$, $b$ beyond the hypothesis
+that makes $i$ a coalgebra morphism. Horns are \lean{SSet.horn}
+$\Lambda[n + 1, k]$ with $k$ in \lean{Fin} $(n + 2)$, so only horns of
+positive dimension are covered; for $\Lambda[0, 0]$, which is empty in
+Mathlib, the statement would be false with $Z$ empty, which is a Kan
+complex. Items~1 and~2 hold for any category in any universes; item~3 holds
+for simplicial sets in an arbitrary universe. The working report (\S5.5)
+only sets out the programme of finding conditions on $F$, the morphisms and
+the coalgebras that guarantee fillers compatible with the dynamics, and
+mentions possible connections with weak factorization systems, model
+categories and fibration structures; it states no condition. All three items,
+the choice $F = \mathrm{id}_{\mathcal C}$ and the use of the cofree coalgebra
+are our own reconstruction: a sufficient condition on the target, which
+complements the condition on the morphisms of target~Q13.1 and the
+obstruction of T9~(\S\ref{res:T9}).
+\unreviewed
