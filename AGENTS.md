@@ -83,6 +83,29 @@ regenera en un pull request de enunciado o de prueba (dos pull requests a la
 vez chocarían): una tarea de T3 Code lo regenera cada hora en su propio pull
 request, llamado «Hoja de ruta: actualizar».
 
+## Biblioteca y paper
+
+Inspirado en el esquema de [`openai/math`](https://github.com/openai/math).
+
+- `CONTENTS.md`: catálogo navegable de resultados (enunciado, Lean, fuente,
+  issue). `formalization.yaml`: catálogo formal (esquema mathlib-initiative
+  v0.4). `history.md`: qué se integró y cuándo. Los tres, la hoja de ruta del
+  README y `paper/generado/` salen de `python3 scripts/hoja_de_ruta.py`; no se
+  editan a mano.
+- `paper/`: un único paper acumulativo **en inglés** (`paper/paper.pdf`). Cada
+  resultado probado tiene su sección en `paper/resultados/<ID>.tex`, con el
+  formato de `T3.tex`: `\subsection`, `theorem` con el enunciado, una línea de
+  interpretación, la prueba informal (fiel a la prueba en Lean, sin pasos que
+  Lean no haga), un párrafo «Formalization» con `\leanref` al enunciado y a la
+  prueba, y `\unreviewed` al final mientras ninguna persona la haya revisado.
+  Compilar con `cd paper && latexmk -pdf -jobname=paper main.tex`.
+- La prosa del paper y la regeneración las hace la tarea horaria de T3 Code, en
+  su propio pull request («Hoja de ruta: actualizar»): nadie las incluye en un
+  pull request de enunciado o de prueba.
+- Un resultado lleva paper propio sólo si lo deciden las personas del proyecto
+  (por ejemplo T2, T8 o T9). Va en `preprints/<ID>-<slug>/` con `main.tex`,
+  `article.pdf` y un `README.md` con la cita en BibTeX, como en `openai/math`.
+
 ## Reglas
 
 - No modificar `Enunciados/` dentro de un cambio de prueba. Si el enunciado es

@@ -1,1 +1,11 @@
 /.lake
+
+# LaTeX
+/paper/*.aux
+/paper/*.log
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.bbl
+/paper/*.blg
+/paper/*.out
+/paper/*.toc

@@ -39,7 +39,7 @@ Detalle en [`notas/consultas/`](notas/consultas/).
 
 ## Hoja de ruta
 
-Los objetivos T1–T10 son los del informe «GAIA: estado del arte, problemas abiertos y programa de formalización» (`fuentes/`), agrupados por su orden de prioridades (§10). Los A1–A5 son propuestas de este repositorio a partir del libro. El estado se calcula solo a partir del código Lean; los datos están en [`hoja-de-ruta.toml`](hoja-de-ruta.toml).
+Los objetivos T1–T10 son los del informe «GAIA: estado del arte, problemas abiertos y programa de formalización» (`fuentes/`), agrupados por su orden de prioridades (§10). Los A1–A5 son propuestas de este repositorio a partir del libro. El estado se calcula solo a partir del código Lean; los datos están en [`hoja-de-ruta.toml`](hoja-de-ruta.toml). Resultados en detalle: [`CONTENTS.md`](CONTENTS.md); paper: [`paper/paper.pdf`](paper/paper.pdf).
 
 **Progreso: 2 de 15 objetivos probados** `███░░░░░░░░░░░░░░░░░`
 

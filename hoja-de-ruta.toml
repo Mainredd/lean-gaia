@@ -8,45 +8,76 @@
 #   - `def <lean> : Prop` en Enunciados/  → enunciado aprobado
 #   - `theorem _ : <lean>` en Pruebas/    → probado
 #
-# Campos: id, titulo, etapa, enunciado (Markdown con $…$), fuente,
+# Campos: id, titulo, titulo_en (para el paper), etapa, enunciado (Markdown con $…$), fuente,
 # mathlib (qué hay), depende (ids), issue (número), lean (nombre completo de
 # la Prop en Enunciados/; lo completa quien escribe el enunciado).
+
+[[fuente]]
+titulo = "GAIA: estado del arte, problemas abiertos y programa de formalización matemática (documento de trabajo)"
+autores = ["Documento interno del proyecto"]
+id = "fuentes/Reporte sobre GAIA (documento de trabajo).pdf"
+tipo = "report"
+
+[[fuente]]
+titulo = "GAIA: Categorical Foundations of Generative AI"
+autores = ["Sridhar Mahadevan"]
+id = "https://arxiv.org/abs/2402.18732v1"
+tipo = "article"
+
+[[fuente]]
+titulo = "Categories for AGI. Volume I of the Categorical AI Research Program (draft, 2026-08-27)"
+autores = ["Sridhar Mahadevan"]
+id = "fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf"
+tipo = "book"
+
+[[fuente]]
+titulo = "Backprop as Functor: A compositional perspective on supervised learning"
+autores = ["Brendan Fong", "David Spivak", "Rémy Tuyéras"]
+id = "https://arxiv.org/abs/1711.10455v3"
+tipo = "article"
 
 [[etapa]]
 id = "E1"
 titulo = "Auditoría bibliográfica y de Lean"
+titulo_en = "Bibliographic and Lean audit"
 descripcion = "GAIA 2024, libro 2026, Mathlib y catagi. Hecha: ver notas/consultas/."
 hecha = true
 
 [[etapa]]
 id = "E2"
 titulo = "Definiciones y compatibilidad"
+titulo_en = "Definitions and compatibility"
 descripcion = "Objetos simpliciales coalgebraicos y correspondencia con transformaciones naturales."
 
 [[etapa]]
 id = "E3"
 titulo = "Modelo concreto de aprendizaje"
+titulo_en = "A concrete learning model"
 descripcion = "2-símplice de sistemas dinámicos con pérdidas cuadráticas."
 
 [[etapa]]
 id = "E4"
 titulo = "Existencia, convergencia y estabilidad"
+titulo_en = "Existence, convergence and stability"
 descripcion = "Límites, puntos fijos y compatibilidad aproximada."
 
 [[etapa]]
 id = "E5"
 titulo = "Obstrucciones y homotopía"
+titulo_en = "Obstructions and homotopy"
 descripcion = "Qué restricciones introduce la estructura superior."
 
 [[etapa]]
 id = "E6"
 titulo = "Aplicación a Transformers"
+titulo_en = "Application to Transformers"
 descripcion = "Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a partir del libro (no figuran en el informe)."
 
 [[objetivo]]
 id = "T1"
 issue = 28
 titulo = "Categoría de sistemas dinámicos"
+titulo_en = "Category of dynamical systems"
 etapa = "E2"
 enunciado = "Dado un endofuntor $F : \\mathcal C \\to \\mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición)."
 fuente = "Informe, §7 T1"
@@ -57,6 +88,7 @@ depende = []
 id = "T2"
 issue = 33
 titulo = "Compatibilidad simplicial–coalgebraica"
+titulo_en = "Simplicial–coalgebraic compatibility"
 etapa = "E2"
 enunciado = "Los objetos simpliciales en $\\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\\mathcal C$ con una transformación natural $c : S \\Rightarrow F \\circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\\Delta$."
 fuente = "Informe, §7 T2 (prioridad muy alta)"
@@ -66,6 +98,7 @@ depende = ["T1"]
 [[objetivo]]
 id = "T3"
 titulo = "Compatibilidad de iteraciones"
+titulo_en = "Compatibility of iterates"
 etapa = "E3"
 enunciado = "Si $r\\,T_X = T_Y\\,r$, entonces $r\\,T_X^n = T_Y^n\\,r$ para todo $n \\in \\mathbb N$."
 fuente = "Informe, §7 T3"
@@ -76,6 +109,7 @@ lean = "LeanGaia.Control.SemiconjIterado"
 [[objetivo]]
 id = "T4"
 titulo = "Preservación de puntos fijos"
+titulo_en = "Preservation of fixed points"
 etapa = "E3"
 enunciado = "Si $r\\,T_X = T_Y\\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$."
 fuente = "Informe, §7 T4"
@@ -87,6 +121,7 @@ lean = "LeanGaia.Control.SemiconjPuntoFijo"
 id = "T6"
 issue = 29
 titulo = "Actualizaciones cuadráticas"
+titulo_en = "Quadratic updates"
 etapa = "E3"
 enunciado = "Con $L_\\sigma(p) = \\tfrac12 p^\\top Q_\\sigma p - b_\\sigma^\\top p$ y $T_\\sigma(p) = (I - \\eta_\\sigma Q_\\sigma)p + \\eta_\\sigma b_\\sigma$: $r\\,T_\\sigma = T_\\tau\\,r$ si y sólo si $\\eta_\\sigma\\, r\\, Q_\\sigma = \\eta_\\tau\\, Q_\\tau\\, r$ y $\\eta_\\sigma\\, r\\, b_\\sigma = \\eta_\\tau\\, b_\\tau$."
 fuente = "Informe, §6 y §7 T6"
@@ -97,6 +132,7 @@ depende = ["T3"]
 id = "T5"
 issue = 32
 titulo = "Dinámicas sobre límites"
+titulo_en = "Lifting dynamics to limits"
 etapa = "E4"
 enunciado = "Sea $D : J \\to \\mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones."
 fuente = "Informe, §7 T5"
@@ -107,6 +143,7 @@ depende = ["T1"]
 id = "T7"
 issue = 30
 titulo = "Convergencia compatible"
+titulo_en = "Compatible convergence"
 etapa = "E4"
 enunciado = "Si cada $P_\\sigma$ es métrico completo no vacío, cada $T_\\sigma$ es una contracción y $r_{\\sigma,\\tau} T_\\sigma = T_\\tau r_{\\sigma,\\tau}$, los puntos fijos de Banach cumplen $r_{\\sigma,\\tau}(p^*_\\sigma) = p^*_\\tau$."
 fuente = "Informe, §7 T7"
@@ -117,6 +154,7 @@ depende = ["T4"]
 id = "T8"
 issue = 31
 titulo = "Estabilidad ante incompatibilidad aproximada"
+titulo_en = "Stability under approximate incompatibility"
 etapa = "E4"
 enunciado = "Si $d_Y(r T_X x, T_Y r x) \\le \\varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \\le \\varepsilon\\,\\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \\le \\frac{\\varepsilon}{1-q}$."
 fuente = "Informe, §7 T8 (prioridad muy alta)"
@@ -127,6 +165,7 @@ depende = ["T7"]
 id = "T9"
 issue = 38
 titulo = "Obstrucciones al levantamiento"
+titulo_en = "Obstructions to lifting"
 etapa = "E5"
 enunciado = "Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras."
 fuente = "Informe, §7 T9 (prioridad muy alta)"
@@ -137,6 +176,7 @@ depende = ["T2"]
 id = "T10"
 issue = 40
 titulo = "Invariancia homotópica"
+titulo_en = "Homotopy invariance"
 etapa = "E5"
 enunciado = "Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudiar qué propiedades dinámicas son invariantes. El informe lo deja para una segunda etapa: faltan decisiones matemáticas."
 fuente = "Informe, §7 T10"
@@ -147,6 +187,7 @@ depende = ["T2"]
 id = "A1"
 issue = 34
 titulo = "Softmax y permutaciones"
+titulo_en = "Softmax and permutations"
 etapa = "E6"
 enunciado = "$\\mathrm{softmax}(P A P^\\top) = P\\,\\mathrm{softmax}(A)\\,P^\\top$ (softmax por filas, $P$ de permutación)."
 fuente = "Propuesta propia (README)"
@@ -157,6 +198,7 @@ depende = []
 id = "A2"
 issue = 35
 titulo = "Autoatención equivariante"
+titulo_en = "Permutation-equivariant self-attention"
 etapa = "E6"
 enunciado = "$\\mathrm{Att}(P X) = P\\,\\mathrm{Att}(X)$."
 fuente = "Propuesta propia (README)"
@@ -167,6 +209,7 @@ depende = ["A1"]
 id = "A3"
 issue = 36
 titulo = "Bloque equivariante"
+titulo_en = "Equivariant Transformer block"
 etapa = "E6"
 enunciado = "El bloque Transformer sin codificación posicional es equivariante por permutaciones."
 fuente = "Propuesta propia (README)"
@@ -177,6 +220,7 @@ depende = ["A2"]
 id = "A4"
 issue = 39
 titulo = "$\\mathcal C_T$ es una categoría"
+titulo_en = "$\\mathcal C_T$ is a category"
 etapa = "E6"
 enunciado = "$\\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos."
 fuente = "Libro, Def. 27"
@@ -187,6 +231,7 @@ depende = ["A3"]
 id = "A5"
 issue = 37
 titulo = "Learn y retropropagación"
+titulo_en = "Learn and backpropagation"
 etapa = "E6"
 enunciado = "`Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas."
 fuente = "Fong–Spivak–Tuyéras; libro"

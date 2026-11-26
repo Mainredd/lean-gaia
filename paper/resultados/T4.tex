@@ -1,0 +1,21 @@
+\subsection{T4. Preservation of fixed points}
+\label{res:T4}
+
+\begin{theorem}[Preservation of fixed points]
+Under the hypotheses of Theorem~T3, if $T_X(x) = x$ then $T_Y(r(x)) = r(x)$.
+\end{theorem}
+
+\noindent\emph{Interpretation.} Every global equilibrium induces local
+equilibria. The converse needs additional compatibility and reconstruction
+hypotheses.
+
+\begin{proof}
+$T_Y(r(x)) = r(T_X(x)) = r(x)$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Control.SemiconjPuntoFijo}{LeanGaia/Enunciados/Control.lean};
+proof
+\leanref{LeanGaia.Control.semiconjPuntoFijo}{LeanGaia/Pruebas/Control.lean},
+via Mathlib's \texttt{Function.IsFixedPt.map}.
+\unreviewed
