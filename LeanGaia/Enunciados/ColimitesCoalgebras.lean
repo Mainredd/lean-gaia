@@ -9,10 +9,13 @@ simpliciales en `Coalg(F)` y diagramas `M : (Δ/X)ᵒᵖ → Coalg(F)`). Para co
 construcciones, la coálgebra de un grado se arma sumando las de sus símplices; este paso
 previo dice que esa suma (y cualquier colímite) se calcula en la categoría base.
 
-El informe no enuncia este resultado: es reconstrucción propia. Es el resultado estándar
-de que los colímites de coálgebras de un endofuntor se calculan en la categoría base
-(Rutten, *Universal coalgebra: a theory of systems*, Theoret. Comput. Sci. 249 (2000),
-§4), dual de que el olvido de las álgebras de un endofuntor crea límites.
+El informe no enuncia este resultado: lo motiva (§5.3, diagramas sobre los símplices de
+un conjunto simplicial), y el enunciado es reconstrucción propia. Lo que afirma la fuente
+clásica es el caso `C = Set`: Rutten, *Universal coalgebra: a theory of systems*,
+Theoret. Comput. Sci. 249 (2000), Teorema 4.5 (§4.4, p. 29), dice que el olvido de las
+coálgebras de un endofuntor de **Set** crea colímites. La extensión a una categoría base
+`C` cualquiera, con el colímite subyacente dado, es la generalización categórica que pide
+el objetivo; es dual de que el olvido de las álgebras de un endofuntor crea límites.
 
 Mathlib tiene `Endofunctor.Coalgebra F` y su olvido `Coalgebra.forget F`, pero no sus
 colímites. Los análogos que sí están son `Monad.forgetCreatesLimits` (álgebras de una
@@ -61,10 +64,19 @@ Enunciado informal: sea `F : C ⥤ C` un endofuntor cualquiera y
 
 No hay ninguna hipótesis sobre `F`.
 
-Fuente: informe §5.3 (paso previo de P6). Reconstrucción propia: resultado estándar
-(Rutten 2000, §4). La fuente habla de categorías `J` pequeñas; acá `J` es de cualquier
-tamaño (`J : Type w` con morfismos en `Type w'`), lo que es más general. El punto 2 no
-agrega contenido al punto 1, pero deja el resultado en la forma que usan
+Fuente: el informe (§5.3) motiva el problema con diagramas sobre símplices, sin
+enunciarlo. Rutten (2000), Teorema 4.5 (§4.4, p. 29), lo afirma sólo para coálgebras
+sobre **Set**; la base `C` arbitraria, con el colímite subyacente dado, es generalización
+categórica propia (reconstrucción). La fuente habla de categorías `J` pequeñas; acá `J`
+es de cualquier tamaño (`J : Type w` con morfismos en `Type w'`), lo que es más general.
+
+Las tres cláusulas hablan de la misma clase de diagramas: en Mathlib,
+`CreatesColimitsOfSize.{v₁, u₁}` recibe primero el universo de los morfismos de `J` y
+después el de sus objetos, así que la cláusula 2 es `CreatesColimitsOfSize.{w', w}`, y
+de ella se proyecta `CreatesColimitsOfShape J (Coalgebra.forget F)` para el mismo
+`J : Type w` con `[Category.{w'} J]` de las cláusulas 1 y 3.
+
+El punto 2 no agrega contenido al punto 1, pero deja el resultado en la forma que usan
 `hasColimit_of_created` y los objetivos siguientes (Q6.2). -/
 def ColimitesDeCoalgebras : Prop :=
   ∀ (C : Type u) [Category.{v} C] (F : C ⥤ C),
@@ -75,7 +87,7 @@ def ColimitesDeCoalgebras : Prop :=
       ∀ (str : c.pt ⟶ F.obj c.pt)
         (h : ∀ j, (D.obj j).str ≫ F.map (c.ι.app j) = c.ι.app j ≫ str),
         Nonempty (IsColimit (coconoLevantado D c str h))) ∧
-    Nonempty (CreatesColimitsOfSize.{w, w'} (Coalgebra.forget F)) ∧
+    Nonempty (CreatesColimitsOfSize.{w', w} (Coalgebra.forget F)) ∧
     (∀ (J : Type w) [Category.{w'} J], HasColimitsOfShape J C →
       HasColimitsOfShape J (Coalgebra F) ∧
         PreservesColimitsOfShape J (Coalgebra.forget F))
