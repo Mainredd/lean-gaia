@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**18 probados y 6 enunciados sin prueba, de 28 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**19 probados y 5 enunciados sin prueba, de 28 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -92,6 +92,7 @@ Sea $X$ un conjunto simplicial, $\pi : \int X \to \Delta^{op}$ la proyección de
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Coalgebras.CoalgebraPorGrado`](LeanGaia/Enunciados/CoalgebraPorGrado.lean)
 - **Prueba en Lean:** [`Coalgebras.coalgebraPorGrado`](LeanGaia/Pruebas/CoalgebraPorGrado.lean)
+- **En el paper:** [`paper/resultados/Q6.2.tex`](paper/resultados/Q6.2.tex)
 - **Fuente:** Informe §5.3 («¿Bajo qué condiciones se relacionan ambas construcciones?» y la tabla «una coalgebra por grado / una coalgebra por símplice»). Reconstrucción propia: $\pi$ es una opfibración discreta, y la extensión de Kan izquierda a lo largo de una opfibración discreta es la suma sobre las fibras (Mac Lane, *Categories for the Working Mathematician*, X.3)
 - **Mathlib:** `CategoryOfElements.π` (`X.Elements` para `X : SSet`, que es `SimplicialObject (Type u)`), `Functor.HasPointwiseLeftKanExtension`, `Functor.lan` y `Functor.lanAdjunction`, `Limits.Cofan.IsColimit`. Los coproductos en `Coalgebra F` salen de Q6.1.
 - **Depende de:** Q6.1
@@ -251,18 +252,20 @@ Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`HornsExternos.HornsExternosInversasIzquierda`](LeanGaia/Enunciados/HornsExternosInversas.lean)
 - **Prueba en Lean:** [`HornsExternos.hornsExternosInversasIzquierda`](LeanGaia/Pruebas/HornsExternosInversas.lean)
+- **En el paper:** [`paper/resultados/Q10.3.tex`](paper/resultados/Q10.3.tex)
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 y §4.3, p. 28 («filling the outer horn $\Lambda^2_0$ when the morphism between {0} and {1} is f and that between {0} and {2} is the identity 1 is tantamount to finding the left inverse of f up to homotopy»); Informe §5.4 (horns internos y externos). Reconstrucción propia: en `Learn`, una categoría ordinaria, la inversa es estricta, a menos de la equivalencia de aprendices
 - **Mathlib:** `Function.Injective`, `Function.Surjective`, `Function.invFun`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `Aprendiz.Equivalentes`, `retropropagacion` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`; `SSet.KanComplex` y `SSet.horn` dan el vocabulario.
 - **Depende de:** A5
 - **Issue:** [#101](https://github.com/Mainredd/lean-gaia/issues/101)
 
-### 📝 Q10.4. Isomorfismos de `Learn` y horns externos con solución única
+### ✅ Q10.4. Isomorfismos de `Learn` y horns externos con solución única
 
 (1) Un aprendiz $f = (P, I, U, r) : A \to B$ es un isomorfismo de `Learn` (hay $g$ con $f \cdot g \simeq \mathrm{id}_A$ y $g \cdot f \simeq \mathrm{id}_B$) si y sólo si $P$ tiene exactamente un elemento $p_0$, $I(p_0, -)$ es biyectiva y $r(p_0, a, -) : B \to A$ es biyectiva para todo $a \in A$. (2) Hay isomorfismos de `Learn` que no son aprendices de una biyección: el aprendiz sin parámetros $\mathrm{Bool} \to \mathrm{Bool}$ con $I = \mathrm{id}$ y $r(a, b) = \neg b$ es un isomorfismo y no es equivalente a ningún `deBiyeccion e`. (3) $f$ es un isomorfismo si y sólo si todo horn $\Lambda^2_0$ con primera arista $f$ se llena de forma única: para todo $C$ y todo $h : A \to C$ hay $g$ con $f \cdot g \simeq h$, y dos cualesquiera de esos $g$ son equivalentes. Es la versión precisa de la observación de GAIA de que, si $f$ es invertible, el horn externo se reduce a uno interno.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Isomorfismos.IsomorfismosLearn`](LeanGaia/Enunciados/IsomorfismosLearn.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Isomorfismos.isomorfismosLearn`](LeanGaia/Pruebas/IsomorfismosLearn.lean)
+- **En el paper:** [`paper/resultados/Q10.4.tex`](paper/resultados/Q10.4.tex)
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 («we can solve the outer horn problem … by assuming that the morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem»); Informe §5.4. Reconstrucción propia: la caracterización de los isomorfismos de `Learn`
 - **Mathlib:** `Function.Bijective`, `Equiv.ofBijective`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `deBiyeccion`, `Aprendiz.Equivalentes` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`.
 - **Depende de:** A5

@@ -1,0 +1,113 @@
+\subsection{Q6.2. From one coalgebra per simplex to one per degree}
+\label{res:Q6.2}
+
+\begin{theorem}[From one coalgebra per simplex to one per degree]
+Let $\mathcal C$ be a category, $F \colon \mathcal C \to \mathcal C$ an
+endofunctor and $X$ a simplicial set, with
+$\pi \colon \int X \to \Delta^{\mathrm{op}}$ the projection from its category
+of elements (objects: pairs $([n], \sigma)$ with $\sigma \in X_n$). Let
+$\pi^* \colon S \mapsto S \circ \pi$ be restriction, from simplicial objects
+in $\mathrm{Coalg}(F)$ to diagrams $\int X \to \mathrm{Coalg}(F)$.
+\begin{enumerate}
+  \item If $\mathcal C$ has coproducts indexed by each $X_n$, every
+    $M \colon \int X \to \mathrm{Coalg}(F)$ has a pointwise left Kan
+    extension along $\pi$; and for \emph{every} left Kan extension
+    $(G, \alpha \colon M \Rightarrow G \circ \pi)$ of $M$ and every degree
+    $n$, the morphisms
+    $\alpha_{([n],\sigma)} \colon M([n], \sigma) \to G_n$, $\sigma \in X_n$,
+    form a coproduct in $\mathrm{Coalg}(F)$:
+    $G_n \cong \coprod_{\sigma \in X_n} M([n], \sigma)$.
+  \item Under the same hypothesis there are a functor $L$ and an adjunction
+    $L \dashv \pi^*$ whose unit at each $M$ is a left Kan extension of $M$
+    along $\pi$; that is, $L = \mathrm{Lan}_\pi$.
+  \item If every $X_n$ has exactly one element ($X = \Delta^0$), then $\pi^*$
+    is an equivalence of categories, with no hypothesis on $\mathcal C$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} A diagram that puts one coalgebra on each
+simplex of $X$ yields a simplicial object with one coalgebra per degree, the
+sum of the coalgebras of the simplices of that degree; over $\Delta^0$ the two
+notions coincide. The working report (\S5.3, the question on how the two
+constructions are related and the table ``one coalgebra per degree / one
+coalgebra per simplex'') raises the question but does not state this result:
+the statement is our own reconstruction, based on the fact that $\pi$ is a
+discrete opfibration and left Kan extension along a discrete opfibration is a
+sum over the fibres (Mac Lane, \emph{Categories for the Working
+Mathematician}, X.3).
+
+\begin{proof}
+The key step is that the fibre of $\pi$ over $n$ is final in the comma
+category $\pi \downarrow n$ (objects $(([m], \tau), f \colon [m] \to [n])$
+in $\Delta^{\mathrm{op}}$). Let
+$\iota \colon X_n \to \pi \downarrow n$ be the functor from the discrete
+category on $X_n$ sending $\sigma$ to $(([n], \sigma), \mathrm{id})$. For an
+object $d = (([m], \tau), f)$, the comma category $d \downarrow \iota$ has a
+terminal object, namely the arrow from $d$ to
+$\iota(X(f)(\tau))$ given by $f$ itself. Indeed, the target of any arrow
+$d \to \iota(\sigma)$ is forced to be $\sigma = X(f)(\tau)$, and there is at
+most one arrow $d \to \iota(\sigma)$, since a morphism of elements is
+determined by its underlying morphism and the triangle over $n$ fixes that
+morphism to be $f$. So every object of $d \downarrow \iota$ has exactly one
+morphism to this arrow (an identity of the discrete category, whose triangle
+commutes by that uniqueness). A category with a terminal object is
+connected, so $\iota$ is final.
+
+(1) The pointwise left Kan extension at $n$ is the colimit of $M$ composed
+with the projection $\pi \downarrow n \to \int X$. Since $\iota$ is final,
+this colimit exists as soon as its restriction along $\iota$ has one
+(Mathlib's \lean{Functor.Final.hasColimit_of_comp}). That restriction is the
+discrete diagram $\sigma \mapsto M([n], \sigma)$, whose colimit is a
+coproduct indexed by $X_n$ in $\mathrm{Coalg}(F)$, and it exists by
+Q6.1~(\ref{res:Q6.1}, item~3) from the coproducts of $\mathcal C$. Now let
+$(G, \alpha)$ be any left Kan extension of $M$ along $\pi$. Because the
+pointwise extensions exist, it is pointwise
+(\lean{Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension}): its
+cocone at $n$ over $\pi \downarrow n$ is a colimit. By finality of $\iota$,
+the restriction of that cocone along $\iota$ is still a colimit
+(\lean{Functor.Final.isColimitWhiskerEquiv}). Its diagram is identified with
+the discrete diagram $\sigma \mapsto M([n], \sigma)$ by identity morphisms,
+and the restricted cocone becomes, up to the identity isomorphism of cocones,
+the cofan with vertex $G_n$ and legs $\alpha_{([n],\sigma)}$. Hence that
+cofan is a colimit.
+
+(2) With pointwise extensions available, Mathlib provides the functor
+$\mathrm{Lan}_\pi$ (\lean{Functor.lan}) and the adjunction
+$\mathrm{Lan}_\pi \dashv \pi^*$ (\lean{Functor.lanAdjunction}). Its unit is
+\lean{Functor.lanUnit} (\lean{Functor.lanAdjunction_unit}), which is a left
+Kan extension by an instance in Mathlib.
+
+(3) If each $X_n$ is a single point, $\pi$ is an equivalence. It is faithful
+because a morphism of elements is determined by its underlying morphism; it
+is full because for any $f \colon [m] \to [n]$ in $\Delta^{\mathrm{op}}$ and
+elements $\tau \in X_m$, $\sigma \in X_n$ the condition $X(f)(\tau) = \sigma$
+holds automatically, $X_n$ having a single element; and it is essentially
+surjective because $n$ is the image of $([n], \sigma)$ for the unique
+$\sigma \in X_n$. Precomposition with an equivalence is an equivalence, so
+$\pi^*$ is one.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Coalgebras.CoalgebraPorGrado}{LeanGaia/Enunciados/CoalgebraPorGrado.lean};
+proof
+\leanref{LeanGaia.Coalgebras.coalgebraPorGrado}{LeanGaia/Pruebas/CoalgebraPorGrado.lean}.
+The simplicial set is \lean{SSet} and its category of elements is Mathlib's
+\lean{CategoryTheory.Functor.Elements} with the projection from
+\lean{CategoryTheory.CategoryOfElements}; its objects are pairs of an object
+of \lean{SimplexCategory} (opposite) and an element, so the projection lands
+directly in $\Delta^{\mathrm{op}}$ and the report's $(\Delta/X)^{\mathrm{op}}$
+is not needed. Coalgebras are \lean{CategoryTheory.Endofunctor.Coalgebra}.
+The coproduct hypothesis is \lean{HasColimitsOfShape} on the discrete
+category of each $X_n$; existence of pointwise extensions is
+\lean{Functor.HasPointwiseLeftKanExtension}, Kan extensions are
+\lean{Functor.IsLeftKanExtension}, the coproduct of item~1 is an
+\lean{IsColimit} of \lean{Cofan.mk}, restriction $\pi^*$ is
+\lean{Functor.whiskeringLeft}, and item~3 is \lean{Functor.IsEquivalence}.
+``$X$ is terminal'' is read as each $X_n$ carrying a \lean{Unique}
+structure, which is equivalent to $X$ being terminal in simplicial sets.
+Item~1 asserts the coproduct for every left Kan extension, not only for a
+chosen one, and item~2 requires the unit to be a Kan extension, which pins
+the left adjoint down as $\mathrm{Lan}_\pi$. The fibre inclusion, its
+finality and the equivalence of item~3 are private auxiliary declarations of
+the proof file; no new definitions are introduced.
+\unreviewed

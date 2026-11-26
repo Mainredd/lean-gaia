@@ -1,0 +1,146 @@
+\subsection{Q10.4. Isomorphisms of Learn and uniquely fillable outer horns}
+\label{res:Q10.4}
+
+A learner $f = (P, I, U, r) \colon A \to B$ in the sense
+of~\cite[Def.~II.1]{fst} has a parameter type $P$, an implementation
+$I \colon P \times A \to B$, an update $U \colon P \times A \times B \to P$ and
+a request $r \colon P \times A \times B \to A$. We write $f \cdot g$ for the
+composite of $f$ with $g = (Q, J, V, s) \colon B \to C$ in diagrammatic order
+(first $f$), whose parameter type is $P \times Q$, with implementation
+$(p, q, a) \mapsto J(q, I(p, a))$ and request
+$(p, q, a, c) \mapsto r\bigl(p, a, s(q, I(p, a), c)\bigr)$. Two learners
+$A \to B$ are \emph{equivalent}, $L \simeq L'$, if there is a bijection
+$\varphi$ between their parameter types with $I'(\varphi p, a) = I(p, a)$,
+$U'(\varphi p, a, b) = \varphi(U(p, a, b))$ and
+$r'(\varphi p, a, b) = r(p, a, b)$~\cite[Obs.~II.3]{fst}. For a bijection
+$e \colon A \to B$, the learner $\mathrm{lrn}(e)$ has a single parameter,
+implementation $e$, trivial update and request $(a, b) \mapsto e^{-1}(b)$; the
+identity of $\mathrm{Learn}$ is $\mathrm{id}_A = \mathrm{lrn}(\mathrm{id})$.
+A learner $f \colon A \to B$ is an \emph{isomorphism} if there is
+$g \colon B \to A$ with $f \cdot g \simeq \mathrm{id}_A$ and
+$g \cdot f \simeq \mathrm{id}_B$.
+
+\begin{theorem}[Isomorphisms of Learn and uniquely fillable outer horns]
+\leavevmode
+\begin{enumerate}
+  \item A learner $f = (P, I, U, r) \colon A \to B$ is an isomorphism if and
+    only if there is $p_0 \in P$ with $p = p_0$ for every $p \in P$, the map
+    $I(p_0, -) \colon A \to B$ is bijective, and
+    $r(p_0, a, -) \colon B \to A$ is bijective for every $a \in A$.
+  \item Let $n \colon \mathrm{Bool} \to \mathrm{Bool}$ be the learner with a
+    single parameter, implementation $I(a) = a$, trivial update and request
+    $r(a, b) = \neg b$. Then $n$ is an isomorphism, and
+    $n \not\simeq \mathrm{lrn}(e)$ for every bijection
+    $e \colon \mathrm{Bool} \to \mathrm{Bool}$.
+  \item A learner $f \colon A \to B$ is an isomorphism if and only if, for
+    every type $C$ and every learner $h \colon A \to C$, there is a learner
+    $g \colon B \to C$ with $f \cdot g \simeq h$, and any two learners
+    $g, g' \colon B \to C$ with $f \cdot g \simeq h$ and
+    $f \cdot g' \simeq h$ satisfy $g \simeq g'$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} GAIA~\cite[p.~7]{gaia} says that the outer
+horn problem can be solved ``by assuming that the morphism
+$f \colon [0] \to [1]$ has an inverse $f^{-1} \colon [1] \to [0]$, and hence
+turn the outer horn into an inner horn problem''; the working report
+(\S5.4) asks which horns of $\mathrm{Learn}$ can be filled. Item~3 is a
+precise version of that sentence: $f$ is invertible exactly when every horn
+$\Lambda^2_0$ with first edge $f$ has a filler, unique up to equivalence.
+Item~1 shows that the isomorphisms of $\mathrm{Learn}$ are the learners
+without effective parameters whose implementation and requests are
+bijections, and item~2 shows that they are not only the learners of
+bijections, since the request need not be the inverse of the
+implementation. The three items are our own reconstruction: neither GAIA
+nor~\cite{fst} states them.
+
+\begin{proof}
+(1) Let $g = (Q, J, V, s)$ satisfy $f \cdot g \simeq \mathrm{id}_A$ and
+$g \cdot f \simeq \mathrm{id}_B$. The first equivalence contains a bijection
+between $P \times Q$ and the one-point parameter type of $\mathrm{id}_A$, so
+$P \times Q$ has a single element $(p_0, q_0)$; in particular $p = p_0$ for
+every $p \in P$, because $(p, q_0) = (p_0, q_0)$. The conditions of this
+equivalence on implementation and request at $(p_0, q_0)$ give
+$J(q_0, I(p_0, a)) = a$ and $r\bigl(p_0, a, s(q_0, I(p_0, a), c)\bigr) = c$,
+and those of $g \cdot f \simeq \mathrm{id}_B$ at $(q_0, p_0)$ give
+$I(p_0, J(q_0, b)) = b$ and
+$s\bigl(q_0, b, r(p_0, J(q_0, b), c)\bigr) = c$. Hence $I(p_0, -)$ is
+injective (it has the left inverse $J(q_0, -)$) and surjective (it has the
+right inverse $J(q_0, -)$). For $a \in A$, the last identity with
+$b = I(p_0, a)$ and $J(q_0, I(p_0, a)) = a$ gives
+$s(q_0, I(p_0, a), r(p_0, a, c)) = c$, so $r(p_0, a, -)$ is injective, and
+the second identity shows it is surjective.
+
+Conversely, given $p_0$, write $I_0 = I(p_0, -)$ and
+$r_a = r(p_0, a, -)$, and let $g \colon B \to A$ be the learner with a single
+parameter, implementation $b \mapsto I_0^{-1}(b)$, trivial update and request
+$(b, c) \mapsto r_{I_0^{-1}(b)}^{-1}(c)$. For $f \cdot g \simeq \mathrm{id}_A$
+take the unique map from $P \times 1$ to the one-point type, which is a
+bijection because $P \times 1$ has the single element $(p_0, \ast)$. At that
+element the condition on implementations is $a = I_0^{-1}(I_0(a))$, the
+condition on updates is an equality in the one-point type, and the condition
+on requests is $c = r_a\bigl(r_{I_0^{-1}(I_0 a)}^{-1}(c)\bigr)$, which holds
+after rewriting $I_0^{-1}(I_0 a) = a$. For $g \cdot f \simeq \mathrm{id}_B$
+the unique map from $1 \times P$ works in the same way, with conditions
+$b = I_0(I_0^{-1}(b))$ and
+$c = r_{I_0^{-1} b}^{-1}\bigl(r_{I_0^{-1} b}(c)\bigr)$.
+
+(2) The learner $n$ satisfies the criterion of item~1: its parameter type has
+one element, its implementation is the identity, and $\neg$ is bijective
+because it is an involution. Suppose $n \simeq \mathrm{lrn}(e)$. The
+condition on implementations gives $e(a) = a$ for every $a$, and the
+condition on requests gives $e^{-1}(b) = \neg b$ for every $b$. With
+$b = e(\mathrm{true})$ the second gives
+$\mathrm{true} = e^{-1}(e(\mathrm{true})) = \neg e(\mathrm{true})
+= \neg \mathrm{true} = \mathrm{false}$, a contradiction.
+
+(3) We use the category laws of $\mathrm{Learn}$ on representatives
+(target~A5): $\simeq$ is an equivalence relation, composition respects it,
+composition is associative up to $\simeq$, and $\mathrm{id}$ is a two-sided
+unit up to $\simeq$. Let $g_0$ be an inverse of $f$ and $h \colon A \to C$.
+If $f \cdot g \simeq h$, then
+$g \simeq \mathrm{id}_B \cdot g \simeq (g_0 \cdot f) \cdot g
+\simeq g_0 \cdot (f \cdot g) \simeq g_0 \cdot h$; so any two such $g$ are
+equivalent. The learner $g_0 \cdot h$ fills the horn:
+$f \cdot (g_0 \cdot h) \simeq (f \cdot g_0) \cdot h
+\simeq \mathrm{id}_A \cdot h \simeq h$.
+Conversely, the horn with $C = A$ and $h = \mathrm{id}_A$ gives $g$ with
+$f \cdot g \simeq \mathrm{id}_A$. Both $g \cdot f$ and $\mathrm{id}_B$ fill
+the horn with $C = B$ and $h = f$:
+$f \cdot (g \cdot f) \simeq (f \cdot g) \cdot f \simeq \mathrm{id}_A \cdot f
+\simeq f$ and $f \cdot \mathrm{id}_B \simeq f$. By uniqueness,
+$g \cdot f \simeq \mathrm{id}_B$, so $g$ is an inverse of $f$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Isomorfismos.IsomorfismosLearn}{LeanGaia/Enunciados/IsomorfismosLearn.lean};
+proof
+\leanref{LeanGaia.Isomorfismos.isomorfismosLearn}{LeanGaia/Pruebas/IsomorfismosLearn.lean}.
+$\mathrm{Learn}$ is not a Mathlib category: as in target~A5, its laws are
+stated on representatives modulo equivalence, without building the quotient,
+so Mathlib's \lean{CategoryTheory.IsIso} is not used. Being an isomorphism
+is \lean{LeanGaia.Isomorfismos.EsIsomorfismo}, which is exactly being an
+isomorphism in the quotient. Learners, their composite, the identity, the
+learner of a bijection and the equivalence are
+\lean{LeanGaia.Retropropagacion.Aprendiz},
+\lean{LeanGaia.Retropropagacion.Aprendiz.comp},
+\lean{LeanGaia.Retropropagacion.Aprendiz.id},
+\lean{LeanGaia.Retropropagacion.Aprendiz.deBiyeccion} and
+\lean{LeanGaia.Retropropagacion.Aprendiz.Equivalentes}; the learner $n$ of
+item~2 is \lean{LeanGaia.Isomorfismos.negacionPedido}. The existence part of
+item~3 is the outer-horn predicate
+\lean{LeanGaia.HornsExternos.LlenaHornExterno}
+($\exists g,\ f \cdot g \simeq h$); only this definition is shared with
+target~Q10.3, not its theorem. The category laws used in item~3 are the first
+component of \lean{LeanGaia.Retropropagacion.retropropagacionFuntorial}.
+``Exactly one parameter'' is $\exists p_0,\ \forall p,\ p = p_0$, and
+bijectivity is Mathlib's \lean{Function.Bijective}; the inverse in item~1 is
+built with \lean{Equiv.ofBijective}, and bijectivity of $\neg$ in item~2
+comes from \lean{Function.Involutive.bijective} and \lean{Bool.not_not}.
+Items~1 and~3 hold for types $A$, $B$, $C$ in an arbitrary universe (the
+same for all three); item~2 lives in \lean{Type}, where \lean{Bool} lives.
+The statement is about representatives modulo equivalence of learners, not
+about the nerve of $\mathrm{Learn}$ as a Mathlib simplicial set, which is not
+built; uniqueness of fillers is up to equivalence. It says more than GAIA,
+which only claims that an inverse reduces the outer horn to an inner one.
+\unreviewed

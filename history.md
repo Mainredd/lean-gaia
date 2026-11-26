@@ -6,6 +6,8 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Enunciado #118: Corregir enunciado de Q10.3
+- Prueba #102: Q10.4 Isomorfismos de Learn y horns externos con solución única
 - Enunciado #111: Corregir enunciado de Q10.2
 - Prueba #101: Q10.3 Horns externos de Learn: inversas a izquierda
 - Enunciado #102: Q10.4 Isomorfismos de Learn y horns externos con solución única
