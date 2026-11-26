@@ -192,6 +192,7 @@ depende = ["T2"]
 [[objetivo]]
 id = "A1"
 issue = 34
+lean = "LeanGaia.Transformer.SoftmaxPermutacion"
 titulo = "Softmax y permutaciones"
 titulo_en = "Softmax and permutations"
 etapa = "E6"
