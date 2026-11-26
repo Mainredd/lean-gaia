@@ -6,6 +6,7 @@ import LeanGaia.Enunciados.ConvergenciaCompatible
 import LeanGaia.Enunciados.DinamicasSobreLimites
 import LeanGaia.Enunciados.EstabilidadAproximada
 import LeanGaia.Enunciados.Practica
+import LeanGaia.Enunciados.SoftmaxPermutacion
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.CategoriaCoalgebras
 import LeanGaia.Pruebas.Control
