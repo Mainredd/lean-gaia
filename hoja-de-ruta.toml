@@ -370,6 +370,7 @@ depende = ["A5"]
 [[objetivo]]
 id = "Q10.4"
 issue = 102
+lean = "LeanGaia.Isomorfismos.IsomorfismosLearn"
 pregunta = "P10"
 titulo = "Isomorfismos de `Learn` y horns externos con solución única"
 titulo_en = "Isomorphisms of `Learn` and uniquely fillable outer horns"

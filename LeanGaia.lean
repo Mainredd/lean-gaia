@@ -16,6 +16,7 @@ import LeanGaia.Enunciados.DinamicasSobreLimites
 import LeanGaia.Enunciados.EstabilidadAproximada
 import LeanGaia.Enunciados.HornInternoLineal
 import LeanGaia.Enunciados.HornsExternosInversas
+import LeanGaia.Enunciados.IsomorfismosLearn
 import LeanGaia.Enunciados.ObstruccionLevantamiento
 import LeanGaia.Enunciados.Practica
 import LeanGaia.Enunciados.ReglaDelta
