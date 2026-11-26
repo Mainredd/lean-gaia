@@ -16,11 +16,18 @@ defined by the first diagram on the left above by assuming that the morphism f :
 an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem».
 
 El «Reporte sobre GAIA», §5.4, separa cinco problemas sobre los fillers, entre ellos existencia
-(«¿Hay algún filler?») y unicidad («¿Está determinado por los datos?»); recuerda que el nervio
-de una categoría ordinaria tiene fillers únicos para horns internos y que un complejo de Kan los
-tiene para todos los horns; y pregunta si la relación que GAIA propone entre horns y aprendizaje
-es un teorema o una interpretación conceptual. Esa sección no menciona `Learn` ni pide
-clasificar sus horns.
+(«¿Hay algún filler?») y unicidad («¿Está determinado por los datos?»). Como antecedentes da
+tres hechos, y sólo en el primero afirma unicidad: «El nervio de una categoría ordinaria tiene
+fillers únicos para horns internos. Una cuasicategoría admite fillers internos, sin exigir
+unicidad. Un complejo de Kan admite fillers para todos los horns». Para un complejo de Kan el
+reporte afirma, entonces, que cada horn tiene al menos un filler, no que ese filler sea único.
+Después pregunta si la relación que GAIA propone entre horns y aprendizaje es un teorema o una
+interpretación conceptual. Esa sección no menciona `Learn` ni pide clasificar sus horns.
+
+La unicidad no se sigue de la condición de Kan. El ejemplo es del auditor externo (issue #142),
+no del reporte: en el complejo singular de `ℝ`, el 2-símplice constante cero y
+`(t₀, t₁, t₂) ↦ t₀ t₁ t₂` coinciden en las tres aristas y difieren en el baricentro, así que son
+dos fillers distintos de un mismo horn.
 
 Tomar el nervio ordinario de `Learn` (A5) y decidir qué horns externos se llenan, y cuándo de
 forma única, es una elección de este proyecto, hecha al desarmar la pregunta P10. Q10.3
