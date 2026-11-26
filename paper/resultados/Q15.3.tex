@@ -1,0 +1,73 @@
+\subsection{Q15.3. Nonunique assembly for unordered pairs}
+\label{res:Q15.3}
+
+Let $F=\mathrm{Sym}^2$ send a type to its type of unordered pairs, with
+repetition allowed, and act on maps by applying them to both entries.
+Write $0,1$ for the elements of $\mathrm{Bool}$ and $\ast$ for the element
+of $\mathrm{Unit}$.
+
+\begin{theorem}[Nonunique assembly for unordered pairs]
+Let $X$ be the $F$-coalgebra on $\mathrm{Bool}$ with constant structure
+$\{0,1\}$ and $Y$ the one on $\mathrm{Unit}$ with structure
+$\{\ast,\ast\}$. The constant map $t\colon X\to Y$ is a coalgebra morphism.
+Put $P=\mathrm{Bool}\times\mathrm{Bool}$ with projections $\pi_i$ and write
+\[
+ d=\{(0,0),(1,1)\},\qquad e=\{(0,1),(1,0)\}.
+\]
+Call a structure $s\colon P\to F(P)$ compatible if both $\pi_i$ are
+coalgebra morphisms to $X$. Then:
+\begin{enumerate}
+  \item The square with apex $P$ and legs $\pi_i$ is a pullback of the
+    underlying cospan of $X\xrightarrow{t}Y\xleftarrow{t}X$ in types.
+  \item Its image under $F$ is not a pullback. In particular, $F$ does not
+    preserve the limit of the underlying cospan diagram.
+  \item The constant structures with values $d$ and $e$ are compatible
+    and distinct. A structure $s$ is compatible exactly when $s(p)$ is
+    $d$ or $e$ at each $p\in P$.
+  \item For every compatible $s$, there exist a coalgebra $W$ and
+    coalgebra morphisms $\phi_i\colon W\to X$ with
+    $t\circ\phi_1=t\circ\phi_2$ for which no coalgebra morphism
+    $\psi\colon W\to (P,s)$ satisfies $\pi_i\circ\psi=\phi_i$ for both $i$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} Unordered local successor pairs leave the
+matching between the two modules' successors undetermined.
+
+\begin{proof}
+The two composites to $\mathrm{Unit}$ agree. Each pair of Boolean values
+is realized by a point of $P$, and the two projections jointly determine
+that point. This is the pullback criterion in types.
+
+In the image square the two distinct elements $d,e\in F(P)$ both project
+to $\{0,1\}$ along each leg. Their distinctness follows by comparing their
+entries in both possible orders. The required joint injectivity fails.
+The diagram obtained by forgetting the coalgebra cospan is isomorphic to
+the cospan of its underlying maps. Preservation of its limit would send
+the pullback just established to a pullback, a contradiction.
+
+Compatibility is the pointwise condition that both projected unordered
+pairs equal $\{0,1\}$. Represent $s(p)$ by two elements of $P$. Checking
+the sixteen ordered representatives shows that the condition holds
+exactly for the representatives of $d$ and $e$. The two constant
+structures consequently satisfy it and are distinct by evaluation at
+$(0,0)$.
+
+Given a compatible $s$, choose $s'$ to be constant with value $e$ if $s$
+is constant with value $d$, and otherwise choose it constant with value
+$d$. Then $s'$ is compatible and $s'\ne s$. Take $W=(P,s')$ and
+$\phi_i=\pi_i$, which are coalgebra morphisms by compatibility and agree
+after composition with $t$. The projection equations force the underlying
+map of any proposed $\psi$ to be the identity on $P$. Its coalgebra
+morphism equation would then give $s'=s$, a contradiction.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.EnsamblajeSym2.EnsamblajeNoUnicoSinPreservacion}{LeanGaia/Enunciados/EnsamblajeSym2.lean}.
+Proof
+\leanref{LeanGaia.EnsamblajeSym2.ensamblajeNoUnicoSinPreservacion}{LeanGaia/Pruebas/EnsamblajeSym2.lean}.
+The working report (\S5.6) proposes studying when the preservation
+hypothesis of Theorem~T5~(\ref{res:T5}) is reasonable. This counterexample
+is our reconstruction. The failure of the coalgebra universal property
+concerns the compatible structures on the underlying pullback $P$.
+\unreviewed

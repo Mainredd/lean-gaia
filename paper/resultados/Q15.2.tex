@@ -1,0 +1,75 @@
+\subsection{Q15.2. Assembling learners by pullback}
+\label{res:Q15.2}
+
+A learner $L=(P,I,U,r)$ from $A$ to $B$ consists of a parameter type $P$
+and implementation, update, and request functions~\cite[Def.~II.1]{fst}.
+A parameter map $f\colon P\to P'$ from $L$ to $L'$ preserves these functions
+when
+\[
+ I'(f(p),a)=I(p,a),\quad
+ U'(f(p),a,b)=f(U(p,a,b)),\quad
+ r'(f(p),a,b)=r(p,a,b)
+\]
+for every $p,a,b$. These are the coalgebra morphism equations of
+Q1.1~(\ref{res:Q1.1}).
+
+\begin{theorem}[Assembling learners by pullback]
+Let $L_1,L_2,L_{12}$ be learners from $A$ to $B$ and let
+$f_i\colon P_i\to P_{12}$ preserve implementation, update, and request
+for $i=1,2$. Write $P=\{(p_1,p_2)\mid f_1(p_1)=f_2(p_2)\}$ and let
+$\pi_i\colon P\to P_i$ be the projections. Then:
+\begin{enumerate}
+  \item The unique learner on $P$ whose projections preserve all three
+    functions has the operations
+    \begin{align*}
+      I((p_1,p_2),a)&=I_1(p_1,a),\\
+      U((p_1,p_2),a,b)&=(U_1(p_1,a,b),U_2(p_2,a,b)),\\
+      r((p_1,p_2),a,b)&=r_1(p_1,a,b).
+    \end{align*}
+  \item For each $(p_1,p_2)\in P$, the equalities
+    $I_1(p_1,a)=I_2(p_2,a)$ and $r_1(p_1,a,b)=r_2(p_2,a,b)$ hold for
+    every $a,b$.
+  \item Given a learner $L$ and parameter maps $g_i\colon P_L\to P_i$
+    preserving all three functions and satisfying $f_1\circ g_1=f_2\circ g_2$,
+    there is a unique parameter map $h\colon P_L\to P$ preserving all three
+    functions with $\pi_i\circ h=g_i$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} The shared interface forces compatible
+parameters to give the same outputs and requests, while each module
+updates its own parameter.
+
+\begin{proof}
+For a compatible pair, the images of its two updates are
+$U_{12}(f_1(p_1),a,b)$ and $U_{12}(f_2(p_2),a,b)$, which are equal.
+Thus the update takes values in $P$. The implementation values are
+$I_{12}(f_1(p_1),a)$ and $I_{12}(f_2(p_2),a)$, so they agree. The
+same argument with $r_{12}$ gives equality of the requests. The first
+projection preserves all three functions by definition. The second
+preserves updates by definition and preserves the other two functions by
+the equalities just proved.
+
+For any learner on $P$ with the required projections, the first
+projection fixes its implementation and request pointwise. Both projections
+together fix its update, since the two coordinates determine an element
+of $P$. Function extensionality gives uniqueness of all three operations.
+
+For the universal property, set $h(p)=(g_1(p),g_2(p))$, which belongs to $P$
+by the compatibility equation. The equations for $g_1$ give preservation
+of implementation and request. The equations for the two $g_i$ give
+preservation of update coordinatewise. The projection equations hold by
+construction and determine $h$ pointwise.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.EnsamblajeAprendices.EnsamblajeDeAprendicesPorPullback}{LeanGaia/Enunciados/EnsamblajeAprendices.lean}.
+Proof
+\leanref{LeanGaia.EnsamblajeAprendices.ensamblajeDeAprendicesPorPullback}{LeanGaia/Pruebas/EnsamblajeAprendices.lean}.
+The working report (\S5.6) proposes a compatible coalgebra structure under
+a pullback preservation hypothesis. This reconstruction gives the three
+operations explicitly, proves their uniqueness and the universal property,
+and identifies the equalities forced by the interface. The direct proof
+uses the parameter map equations without a separate hypothesis of
+functorial preservation.
+\unreviewed
