@@ -1,0 +1,46 @@
+\subsection{Q16.1. Pairwise compatibility and global states}
+\label{res:Q16.1}
+
+\begin{theorem}[Restriction to the one-skeleton]
+Let $K$ be an abstract simplicial complex of nonempty finite faces, and let
+$\iota\colon\mathcal K_{\le 1}\to\mathcal K$ include its vertices and edges
+into its face poset, regarded as a category. Then $\iota$ is initial.
+For any diagram $D\colon\mathcal K\to C$, a cone is limiting if and only if
+its restriction along $\iota$ is limiting, and $D$ has a limit if and only if
+$D\circ\iota$ does. For a diagram of types, restriction to the vertices
+is a bijection from sections of $D$ to vertex families whose two images
+agree on every edge.
+\end{theorem}
+
+\noindent\emph{Interpretation.} A pairwise compatible assignment of module
+states determines all higher interface states uniquely.
+
+\begin{proof}
+For a face $\sigma$, the comma category $(\iota\downarrow\sigma)$ is
+nonempty because $\sigma$ contains a vertex. For two objects $a,b$ in it,
+choose vertices $v\in a$ and $w\in b$. The face $e=\{v,w\}$ is contained
+in $\sigma$ and belongs to the one-skeleton, even if $v=w$. The inclusions
+give the zigzag
+$a\leftarrow\{v\}\to e\leftarrow\{w\}\to b$.
+Thus each comma category is connected. The comparison of limits follows
+from initiality.
+
+In a section, the value at any face is the image of the value at each of
+its vertices. This gives pairwise compatibility on edges and makes
+restriction injective. Conversely, given a pairwise compatible family,
+choose a vertex in each face and take its image in that face as the face
+value. For distinct vertices in the same face, their images agree on their
+edge and hence agree in the face by functoriality. The value is therefore
+independent of the choice. Under an inclusion of faces, the chosen vertex
+of the smaller face is also a vertex of the larger one, so the values
+satisfy the section equation by functoriality. On a singleton face the
+image map is the identity, so the section recovers the vertex family.
+\end{proof}
+
+{\raggedright\noindent\emph{Formalization.} Statement\par
+\leanref{LeanGaia.CompatibilidadPorPares.FamiliaCompatiblePorParesEsEstadoGlobal}{LeanGaia/Enunciados/CompatibilidadPorPares.lean}\par
+\noindent Proof\par
+\leanref{LeanGaia.CompatibilidadPorPares.familiaCompatiblePorParesEsEstadoGlobal}{LeanGaia/Pruebas/CompatibilidadPorPares.lean}.\par
+\noindent The one-skeleton reduction answers a question raised in the GAIA working
+report, Section~5.6.\par}
+\unreviewed

@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 25 of 35 targets proved."
+  scope: "Partial progress: 28 of 35 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -162,6 +162,21 @@ status:
       statement: LeanGaia.EnsamblajeSym2.EnsamblajeNoUnicoSinPreservacion
       file: LeanGaia/Pruebas/EnsamblajeSym2.lean
       target: Q15.3
+
+    - declaration: LeanGaia.CompatibilidadPorPares.familiaCompatiblePorParesEsEstadoGlobal
+      statement: LeanGaia.CompatibilidadPorPares.FamiliaCompatiblePorParesEsEstadoGlobal
+      file: LeanGaia/Pruebas/CompatibilidadPorPares.lean
+      target: Q16.1
+
+    - declaration: LeanGaia.TrianguloTorcido.compatiblesPorParesSinEstadoGlobal
+      statement: LeanGaia.TrianguloTorcido.CompatiblesPorParesSinEstadoGlobal
+      file: LeanGaia/Pruebas/TrianguloTorcido.lean
+      target: Q16.2
+
+    - declaration: LeanGaia.ArbolCompatibilidadPares.paresAlcanzanSiYSoloSiArbol
+      statement: LeanGaia.ArbolCompatibilidadPares.ParesAlcanzanSiYSoloSiArbol
+      file: LeanGaia/Pruebas/ArbolCompatibilidadPares.lean
+      target: Q16.3
 
 automation:
   methods:

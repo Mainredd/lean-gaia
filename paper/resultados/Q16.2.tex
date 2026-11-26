@@ -1,0 +1,63 @@
+\subsection{Q16.2. The twisted triangle}
+\label{res:Q16.2}
+
+\begin{theorem}[A fixed-point obstruction]
+Let $F$ be an endofunctor on types, $V$ an $F$-coalgebra, and $s$ a
+coalgebra automorphism of $V$. Form a triangle with a copy of $V$ at
+each vertex and each edge interface. All restriction maps are identities
+except for the map from vertex $3$ to interface $13$, which is $s$.
+Each state has a unique match across each incident edge. The three
+edge cospans have pullbacks $V$ with projections
+$(1_V,1_V)$, $(1_V,1_V)$, and $(s,1_V)$ in the order $12,23,13$,
+with the lower-numbered vertex listed first for each edge.
+The diagonal identifies global states with the fixed points of $s$.
+The first leg of any coalgebra cone takes values in these fixed points.
+If $s$ has no fixed points, there are no global states, every cone has
+empty vertex type, and the empty coalgebra is a limit of the triangle.
+Deleting interface $13$ leaves a chain whose states are all diagonal
+triples.
+
+For any learner with parameter type $P_0$, adjoining a Boolean parameter
+that the implementation and request ignore and the update carries along
+unchanged yields such an automorphism. Flipping the bit preserves the
+implementation, update, and request and has no fixed points. The resulting
+triangle has nonempty modules and pairwise pullbacks whenever $P_0$ is
+nonempty.
+\end{theorem}
+
+\noindent\emph{Interpretation.} Even unique matches at each pairwise
+interface can fail to give a global state around a cycle.
+
+\begin{proof}
+An identity interface matches a state with itself. At the twisted
+interface, the underlying bijection of $s$ gives the unique match via $s$
+in one direction and $s^{-1}$ in the other. Each displayed pullback square
+commutes. The projection to the higher-numbered vertex and the
+restriction from the lower-numbered vertex are identities, so each
+square is a pullback.
+
+The first two edge equations force $x_1=x_2=x_3$. The third then requires
+$s(x_1)=x_1$. The diagonal is injective by its first coordinate and
+surjects onto the compatible triples by these equations. The first two
+equations alone give the chain statement. For a coalgebra cone the first
+two equations likewise identify its three vertex legs, and evaluating the
+third at any state of the cone vertex gives a fixed point. With no fixed
+points, the empty coalgebra carries a cone by the empty maps. Every
+other cone also has an empty vertex type, so its unique map to the empty
+coalgebra is a coalgebra morphism and commutes with the cone legs.
+
+On $P_0\times\mathrm{Bool}$ the bit flip is an involution. The three learner
+equations hold by the definitions of the extended learner, and the coalgebra
+equation gives an isomorphism with the bit flip as its underlying map.
+Equality to a fixed point would force a Boolean to equal its negation.
+If $p\in P_0$, then $(p,\mathrm{false})$ inhabits the common module and
+pullback type.
+\end{proof}
+
+{\raggedright\noindent\emph{Formalization.} Statement\par
+\leanref{LeanGaia.TrianguloTorcido.CompatiblesPorParesSinEstadoGlobal}{LeanGaia/Enunciados/TrianguloTorcido.lean}\par
+\noindent Proof\par
+\leanref{LeanGaia.TrianguloTorcido.compatiblesPorParesSinEstadoGlobal}{LeanGaia/Pruebas/TrianguloTorcido.lean}.\par
+\noindent The triangle and the hidden-bit learner are constructions prompted by
+the GAIA working report, Section~5.6.\par}
+\unreviewed

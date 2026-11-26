@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**25 probados y 9 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**28 probados y 6 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -256,13 +256,14 @@ Sea $F = \mathrm{Sym}^2$ el endofuntor de tipos de pares no ordenados ($X \mapst
 - **Depende de:** T1, T5
 - **Issue:** [#135](https://github.com/Mainredd/lean-gaia/issues/135)
 
-### 📝 Q16.1. Una familia compatible por pares es un estado global
+### ✅ Q16.1. Una familia compatible por pares es un estado global
 
 Sea $K$ un complejo simplicial abstracto con vértices en $V$ (una familia de subconjuntos finitos no vacíos de $V$, cerrada por subconjuntos no vacíos), $\mathcal K$ su poset de caras, ordenado por inclusión y visto como categoría, y $\mathcal K_{\le 1}$ el subposet de los vértices y las aristas (las caras de a lo sumo dos elementos). Un diagrama de módulos e interfaces sobre $K$ es un funtor $D : \mathcal K \to C$: un módulo $D_{\{v\}}$ por vértice, una interfaz $D_\sigma$ por cada cara de dimensión $\ge 1$ y un morfismo $D_\sigma \to D_\tau$ por cada inclusión $\sigma \subseteq \tau$; para una sola arista es el cospan $P_1 \to P_{12} \leftarrow P_2$ del informe. (1) La inclusión $\iota : \mathcal K_{\le 1} \to \mathcal K$ es un funtor inicial: para toda cara $\tau$, la categoría de los vértices y aristas contenidos en $\tau$ es conexa. (2) En consecuencia, para toda categoría $C$ (en particular $\mathrm{Coalg}(F)$) y todo $D : \mathcal K \to C$, un cono sobre $D$ es límite si y sólo si su restricción a $\mathcal K_{\le 1}$ es límite de $D \circ \iota$, y $D$ tiene límite si y sólo si lo tiene $D \circ \iota$. (3) En tipos: para $D : \mathcal K \to \mathrm{Type}$, restringir a los vértices es una biyección entre las secciones de $D$ (familias $(p_\sigma)_{\sigma \in K}$ con $D(\sigma \subseteq \tau)(p_\sigma) = p_\tau$ para toda inclusión) y las familias $(p_v)$, indexadas por los vértices de $K$, compatibles por pares: $D(\{v\} \subseteq \{v,w\})(p_v) = D(\{w\} \subseteq \{v,w\})(p_w)$ para toda arista $\{v,w\}$ de $K$. Interpretación: para una familia de estados, uno por módulo, ser compatible por pares ya es ser compatible globalmente; las interfaces de dimensión $\ge 2$ no agregan condiciones y el espacio de estados global depende sólo de los módulos y de las interfaces por pares. Lo que la compatibilidad por pares no garantiza es que tal familia exista (Q16.2, Q16.3).
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`CompatibilidadPorPares.FamiliaCompatiblePorParesEsEstadoGlobal`](LeanGaia/Enunciados/CompatibilidadPorPares.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`CompatibilidadPorPares.familiaCompatiblePorParesEsEstadoGlobal`](LeanGaia/Pruebas/CompatibilidadPorPares.lean)
+- **En el paper:** [`paper/resultados/Q16.1.tex`](paper/resultados/Q16.1.tex)
 - **Fuente:** Informe §5.6 («¿La compatibilidad por pares es suficiente para la compatibilidad global?»; «¿Qué obstrucciones aparecen en dimensiones superiores?»). Reconstrucción propia: el enunciado y la reducción al 1-esqueleto. El criterio de funtor inicial por comas conexas es el dual de Mac Lane, *Categories for the Working Mathematician*, IX.3 (funtores finales)
 - **Mathlib:** `PreAbstractSimplicialComplex` y `AbstractSimplicialComplex` (`Mathlib.AlgebraicTopology.SimplicialComplex.Basic`; las caras son `Finset`), `Functor.Initial` (comas `CostructuredArrow` conexas), `Functor.Initial.isLimitWhiskerEquiv`, `Functor.Initial.hasLimit_of_comp`, `Functor.Initial.comp_hasLimit`, `Functor.sections`, `Monotone.functor`, `IsConnected`. No están el poset de caras como categoría ni este resultado.
 - **Issue:** [#149](https://github.com/Mainredd/lean-gaia/issues/149)
@@ -372,25 +373,27 @@ Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id
 - **Depende de:** T1
 - **Issue:** [#122](https://github.com/Mainredd/lean-gaia/issues/122)
 
-### 📝 Q16.2. El triángulo torcido: compatibles por pares, sin estado global
+### ✅ Q16.2. El triángulo torcido: compatibles por pares, sin estado global
 
 Sean $F$ un endofuntor de tipos, $(X, c)$ una $F$-coálgebra y $s : (X, c) \to (X, c)$ un automorfismo de coálgebras. El *triángulo torcido* tiene tres módulos $M_1 = M_2 = M_3 = (X, c)$, tres interfaces $M_{12} = M_{23} = M_{13} = (X, c)$ y, como morfismos $M_i \to M_{ij}$ y $M_j \to M_{ij}$, la identidad en los seis casos salvo $M_3 \to M_{13}$, que es $s$. Así, la compatibilidad de estados es $x_1 = x_2$ en $M_{12}$, $x_2 = x_3$ en $M_{23}$ y $x_1 = s(x_3)$ en $M_{13}$. (1) Cada par de módulos es compatible: en cada una de las tres interfaces, todo estado de un módulo es compatible con exactamente un estado del otro; más aún, cada cospan $M_i \to M_{ij} \leftarrow M_j$ tiene un pullback en $\mathrm{Coalg}(F)$ con vértice $(X, c)$ y proyecciones que son isomorfismos. (2) Los estados globales, es decir las ternas $(x_1, x_2, x_3)$ compatibles en las tres interfaces, están en biyección con los puntos fijos de $s$; y para toda coálgebra $W$ con morfismos de coálgebras $\varphi_i : W \to M_i$ compatibles con el diagrama ($\varphi_1 = \varphi_2$, $\varphi_2 = \varphi_3$, $\varphi_1 = s \circ \varphi_3$), todo valor de $\varphi_1$ es un punto fijo de $s$. En particular, si $s$ no tiene puntos fijos no hay ningún estado global y toda tal $W$ es vacía: el límite del triángulo en $\mathrm{Coalg}(F)$ es la coálgebra vacía, aunque los tres pullbacks por pares sean $(X, c)$. (3) Sin la interfaz $M_{13}$ (la cadena $M_1 \to M_{12} \leftarrow M_2 \to M_{23} \leftarrow M_3$), los estados globales son las ternas constantes $(x, x, x)$: la obstrucción es el ciclo. (4) Hay aprendices con esa simetría: para todo aprendiz $L_0 = (P_0, I_0, U_0, r_0) : A \to B$, el aprendiz $L$ con parámetros $P_0 \times \mathrm{Bool}$, $I((p,h),a) = I_0(p,a)$, $U((p,h),a,b) = (U_0(p,a,b), h)$ y $r((p,h),a,b) = r_0(p,a,b)$ (un bit oculto que no cambia el comportamiento) tiene el automorfismo $s(p,h) = (p, \neg h)$, que preserva $I$, $U$ y $r$ y no tiene puntos fijos. Con $F = F_{A,B}$ y $c = c_L$ (Q1.1), si $P_0$ no es vacío el triángulo torcido de $L$ tiene sus tres pares compatibles, con pullbacks no vacíos, y ningún estado global.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`TrianguloTorcido.CompatiblesPorParesSinEstadoGlobal`](LeanGaia/Enunciados/TrianguloTorcido.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`TrianguloTorcido.compatiblesPorParesSinEstadoGlobal`](LeanGaia/Pruebas/TrianguloTorcido.lean)
+- **En el paper:** [`paper/resultados/Q16.2.tex`](paper/resultados/Q16.2.tex)
 - **Fuente:** Informe §5.6 («¿La compatibilidad por pares es suficiente para la compatibilidad global?»; «¿Qué papel desempeñan los ciclos del complejo simplicial?»). Reconstrucción propia: el triángulo torcido y el aprendiz con un bit oculto. El límite de un ciclo es un igualador (acá, el de $s$ y la identidad); con $X = \mathrm{Bool}$ y $s = \neg$ es el recubrimiento doble no trivial del círculo, que no tiene secciones globales
 - **Mathlib:** `Endofunctor.Coalgebra`, `Coalgebra.Hom`, `CategoryTheory.Iso` y `CategoryTheory.Aut`, `IsPullback` (`IsPullback.of_vert_isIso`, `IsPullback.of_horiz_isIso`: un cuadrado conmutativo con dos lados opuestos isomorfismos es pullback), `Function.fixedPoints`, `Function.IsFixedPt`. `Aprendiz` (A5), `funtorAprendiz` y `coalgebraDe` (Q1.1). El triángulo se puede dar sin empaquetar (seis morfismos y sus ecuaciones), sin construir la categoría índice.
 - **Depende de:** T1, Q1.1
 - **Issue:** [#150](https://github.com/Mainredd/lean-gaia/issues/150)
 
-### 📝 Q16.3. Sobre un árbol la compatibilidad por pares alcanza; con un ciclo, no
+### ✅ Q16.3. Sobre un árbol la compatibilidad por pares alcanza; con un ciclo, no
 
 Sea $G$ un grafo simple con vértices $V$. Un *diagrama sobre $G$* da un tipo $P_v$ (módulo) por vértice, un tipo $Q_e$ (interfaz) por arista y, por cada arista $e = \{v, w\}$, funciones $r_{v,e} : P_v \to Q_e$ y $r_{w,e} : P_w \to Q_e$ (es un diagrama sobre $\mathcal K_{\le 1}$ como en Q16.1). Un *estado global* es una familia $(p_v)_{v \in V}$ con $r_{v,e}(p_v) = r_{w,e}(p_w)$ para toda arista $e = \{v, w\}$. El diagrama es *compatible por pares* si, para toda arista $e = \{v, w\}$ y todo $x \in P_v$, hay $y \in P_w$ con $r_{v,e}(x) = r_{w,e}(y)$ (en los dos sentidos de la arista): todo estado de un módulo es compatible con alguno de cada vecino. (1) Si $G$ es un árbol (conexo y sin ciclos, finito o no), en todo diagrama compatible por pares sobre $G$ todo estado local se extiende a uno global: para todo $v_0 \in V$ y todo $x \in P_{v_0}$ hay un estado global con $p_{v_0} = x$. (2) Si $G$ tiene un ciclo, hay un diagrama sobre $G$ con $P_v = Q_e = \mathrm{Bool}$ y todas las $r_{v,e}$ biyectivas (compatible por pares, con módulos no vacíos) que no tiene ningún estado global. (3) En consecuencia, para $G$ conexo: $G$ es un árbol si y sólo si en todo diagrama compatible por pares sobre $G$ todo estado local se extiende a un estado global. Interpretación: en una arquitectura cuyo grafo de módulos e interfaces no tiene ciclos (una cadena de capas, un árbol de módulos) alcanza con chequear las interfaces de a pares; un ciclo de ese grafo es exactamente lo que puede obstruir, y por Q16.1 las interfaces de dimensión mayor no cambian los estados globales.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`ArbolCompatibilidadPares.ParesAlcanzanSiYSoloSiArbol`](LeanGaia/Enunciados/ArbolCompatibilidadPares.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`ArbolCompatibilidadPares.paresAlcanzanSiYSoloSiArbol`](LeanGaia/Pruebas/ArbolCompatibilidadPares.lean)
+- **En el paper:** [`paper/resultados/Q16.3.tex`](paper/resultados/Q16.3.tex)
 - **Fuente:** Informe §5.6 («¿La compatibilidad por pares es suficiente para la compatibilidad global?»; «¿Qué papel desempeñan los ciclos del complejo simplicial?»). Reconstrucción propia. Es análogo al resultado clásico de bases de datos relacionales: un esquema es acíclico si y sólo si toda base consistente por pares es globalmente consistente (Beeri, Fagin, Maier y Yannakakis, *On the desirability of acyclic database schemes*, J. ACM 30, 1983)
 - **Mathlib:** `SimpleGraph`, `SimpleGraph.IsTree`, `SimpleGraph.IsAcyclic`, `SimpleGraph.Connected`, `SimpleGraph.isAcyclic_iff_forall_adj_isBridge` (acíclico = toda arista es puente), `SimpleGraph.IsTree.existsUnique_path`, `SimpleGraph.IsAcyclic.path_unique`, `SimpleGraph.Walk`, `SimpleGraph.Reachable`. No hay diagramas sobre un grafo ni este resultado. (1) usa elección; (2) tuerce una arista que no es puente.
 - **Issue:** [#151](https://github.com/Mainredd/lean-gaia/issues/151)
