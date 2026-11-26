@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**23 probados y 7 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**25 probados y 9 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -230,47 +230,49 @@ Sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$ el endofuntor de
 - **Depende de:** Q1.1
 - **Issue:** [#133](https://github.com/Mainredd/lean-gaia/issues/133)
 
-### 📝 Q15.2. Ensamblaje de aprendices por pullback
+### ✅ Q15.2. Ensamblaje de aprendices por pullback
 
 Sean $L_1$, $L_2$, $L_{12}$ aprendices $A \to B$ (A5) y $f_1 : P_1 \to P_{12}$, $f_2 : P_2 \to P_{12}$ funciones que preservan $I$, $U$ y $r$ (morfismos de coálgebras de $F_{A,B}$, Q1.1). Sea $P = \{(p_1, p_2) : f_1(p_1) = f_2(p_2)\}$. (1) Hay un único aprendiz con espacio de parámetros $P$ para el que las dos proyecciones preservan $I$, $U$ y $r$; es el que actualiza por componentes: $I((p_1,p_2), a) = I_1(p_1, a)$, $U((p_1,p_2), a, b) = (U_1(p_1,a,b), U_2(p_2,a,b))$ (que queda en $P$) y $r((p_1,p_2), a, b) = r_1(p_1,a,b)$. (2) Las interfaces de los módulos coinciden sobre $P$: $I_1(p_1, a) = I_2(p_2, a)$ y $r_1(p_1,a,b) = r_2(p_2,a,b)$ para todo $(p_1,p_2) \in P$. (3) Es el pullback de aprendices: para todo aprendiz $L$ y funciones $g_1 : L.P \to P_1$, $g_2 : L.P \to P_2$ que preservan $I$, $U$ y $r$ con $f_1 \circ g_1 = f_2 \circ g_2$, hay una única $h : L.P \to P$ que preserva $I$, $U$ y $r$ con $\pi_1 \circ h = g_1$ y $\pi_2 \circ h = g_2$. Interpretación: es T5 hecho explícito para aprendices; (2) muestra la limitación de usar un solo $F_{A,B}$: sólo se ensamblan módulos que, sobre los estados compatibles, implementan la misma función y piden lo mismo.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`EnsamblajeAprendices.EnsamblajeDeAprendicesPorPullback`](LeanGaia/Enunciados/EnsamblajeAprendices.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`EnsamblajeAprendices.ensamblajeDeAprendicesPorPullback`](LeanGaia/Pruebas/EnsamblajeAprendices.lean)
+- **En el paper:** [`paper/resultados/Q15.2.tex`](paper/resultados/Q15.2.tex)
 - **Fuente:** Informe §5.6 («Consideremos un diagrama de coalgebras $P_1 \to P_{12} \leftarrow P_2$. Un posible espacio de estados global es el pullback $P = P_1 \times_{P_{12}} P_2$»; «aplicarlo a la composición de módulos de aprendizaje»). Fong–Spivak–Tuyéras, *Backprop as Functor*, Def. II.1. Reconstrucción propia: la descripción explícita y el punto (2)
 - **Mathlib:** `Aprendiz` (A5), `funtorAprendiz`, `estructuraDe`, `coalgebraDe` (Q1.1), `DinamicasSobreLimites` (T5) para el caso general, `Limits.Types.PullbackObj`. No está el ensamblaje de aprendices.
 - **Depende de:** Q1.1, T5
 - **Issue:** [#134](https://github.com/Mainredd/lean-gaia/issues/134)
 
-### 📝 Q15.3. Sin preservar el pullback, el ensamblaje no es único
+### ✅ Q15.3. Sin preservar el pullback, el ensamblaje no es único
 
 Sea $F = \mathrm{Sym}^2$ el endofuntor de tipos de pares no ordenados ($X \mapsto \mathrm{Sym2}\,X$, con `Sym2.map` en funciones). Sean $X_1 = X_2 = \mathrm{Bool}$ con la dinámica constante $c(x) = \{\mathrm{false}, \mathrm{true}\}$, $X_{12} = \mathrm{Unit}$ con su única dinámica y $X_i \to X_{12}$ las funciones constantes (morfismos de coálgebras), cuyo pullback en tipos es $P = \mathrm{Bool} \times \mathrm{Bool}$. (1) $F$ no preserva ese pullback. (2) Hay dos estructuras distintas $c, c' : P \to \mathrm{Sym}^2 P$ compatibles con las dos proyecciones: $c(p) = \{(\mathrm{f},\mathrm{f}), (\mathrm{t},\mathrm{t})\}$ y $c'(p) = \{(\mathrm{f},\mathrm{t}), (\mathrm{t},\mathrm{f})\}$. (3) Con ninguna estructura compatible $(P, c)$ es un límite del cospan en $\mathrm{Coalg}(\mathrm{Sym}^2)$ en el sentido del punto 2 de T5: falla la existencia o la unicidad del morfismo inducido. Interpretación: si cada módulo propone un par no etiquetado de estados siguientes (actualización no determinista), el ensamblado no sabe qué candidato de un módulo va con cuál del otro; la hipótesis de preservación de T5 no se puede quitar.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`EnsamblajeSym2.EnsamblajeNoUnicoSinPreservacion`](LeanGaia/Enunciados/EnsamblajeSym2.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`EnsamblajeSym2.ensamblajeNoUnicoSinPreservacion`](LeanGaia/Pruebas/EnsamblajeSym2.lean)
+- **En el paper:** [`paper/resultados/Q15.3.tex`](paper/resultados/Q15.3.tex)
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente […]»; «identificar cuándo las hipótesis son razonables»). Reconstrucción propia: el contraejemplo con $\mathrm{Sym}^2$
 - **Mathlib:** `Sym2`, `Sym2.map`, `Sym2.map_mk`, `Sym2.eq_iff`, `Endofunctor.Coalgebra`, `Limits.PreservesLimit`, `Limits.Types.pullbackLimitCone`; `DinamicasSobreLimites` (T5). Mathlib no empaqueta `Sym2` como funtor `Type ⥤ Type`: se arma con `Sym2.map` (`Sym2.map_id`, `Sym2.map_comp`).
 - **Depende de:** T1, T5
 - **Issue:** [#135](https://github.com/Mainredd/lean-gaia/issues/135)
 
-### 💬 Q16.1. Una familia compatible por pares es un estado global
+### 📝 Q16.1. Una familia compatible por pares es un estado global
 
 Sea $K$ un complejo simplicial abstracto con vértices en $V$ (una familia de subconjuntos finitos no vacíos de $V$, cerrada por subconjuntos no vacíos), $\mathcal K$ su poset de caras, ordenado por inclusión y visto como categoría, y $\mathcal K_{\le 1}$ el subposet de los vértices y las aristas (las caras de a lo sumo dos elementos). Un diagrama de módulos e interfaces sobre $K$ es un funtor $D : \mathcal K \to C$: un módulo $D_{\{v\}}$ por vértice, una interfaz $D_\sigma$ por cada cara de dimensión $\ge 1$ y un morfismo $D_\sigma \to D_\tau$ por cada inclusión $\sigma \subseteq \tau$; para una sola arista es el cospan $P_1 \to P_{12} \leftarrow P_2$ del informe. (1) La inclusión $\iota : \mathcal K_{\le 1} \to \mathcal K$ es un funtor inicial: para toda cara $\tau$, la categoría de los vértices y aristas contenidos en $\tau$ es conexa. (2) En consecuencia, para toda categoría $C$ (en particular $\mathrm{Coalg}(F)$) y todo $D : \mathcal K \to C$, un cono sobre $D$ es límite si y sólo si su restricción a $\mathcal K_{\le 1}$ es límite de $D \circ \iota$, y $D$ tiene límite si y sólo si lo tiene $D \circ \iota$. (3) En tipos: para $D : \mathcal K \to \mathrm{Type}$, restringir a los vértices es una biyección entre las secciones de $D$ (familias $(p_\sigma)_{\sigma \in K}$ con $D(\sigma \subseteq \tau)(p_\sigma) = p_\tau$ para toda inclusión) y las familias $(p_v)$, indexadas por los vértices de $K$, compatibles por pares: $D(\{v\} \subseteq \{v,w\})(p_v) = D(\{w\} \subseteq \{v,w\})(p_w)$ para toda arista $\{v,w\}$ de $K$. Interpretación: para una familia de estados, uno por módulo, ser compatible por pares ya es ser compatible globalmente; las interfaces de dimensión $\ge 2$ no agregan condiciones y el espacio de estados global depende sólo de los módulos y de las interfaces por pares. Lo que la compatibilidad por pares no garantiza es que tal familia exista (Q16.2, Q16.3).
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`CompatibilidadPorPares.FamiliaCompatiblePorParesEsEstadoGlobal`](LeanGaia/Enunciados/CompatibilidadPorPares.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.6 («¿La compatibilidad por pares es suficiente para la compatibilidad global?»; «¿Qué obstrucciones aparecen en dimensiones superiores?»). Reconstrucción propia: el enunciado y la reducción al 1-esqueleto. El criterio de funtor inicial por comas conexas es el dual de Mac Lane, *Categories for the Working Mathematician*, IX.3 (funtores finales)
 - **Mathlib:** `PreAbstractSimplicialComplex` y `AbstractSimplicialComplex` (`Mathlib.AlgebraicTopology.SimplicialComplex.Basic`; las caras son `Finset`), `Functor.Initial` (comas `CostructuredArrow` conexas), `Functor.Initial.isLimitWhiskerEquiv`, `Functor.Initial.hasLimit_of_comp`, `Functor.Initial.comp_hasLimit`, `Functor.sections`, `Monotone.functor`, `IsConnected`. No están el poset de caras como categoría ni este resultado.
 - **Issue:** [#149](https://github.com/Mainredd/lean-gaia/issues/149)
 
-### 💬 Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
+### 📝 Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
 
 Sea $C$ una categoría con objeto terminal y pullbacks, y $F : C \to C$ un endofuntor que preserva pullbacks (la hipótesis de T5 para ensamblar un par de módulos $P_1 \to P_{12} \leftarrow P_2$). (1) $F$ preserva el límite de todo diagrama $J \to C$ con $J$ finita y conexa; en particular preserva igualadores y el límite de cualquier ciclo finito de módulos e interfaces. No se pide que $F$ preserve el objeto terminal. (2) En consecuencia, para toda $J$ finita y conexa y todo diagrama $D : J \to \mathrm{Coalg}(F)$, $D$ tiene límite en $\mathrm{Coalg}(F)$ y el olvido $U : \mathrm{Coalg}(F) \to C$ lo preserva: el límite en $C$ de los estados tiene una única estructura de coálgebra compatible con las proyecciones, y con ella es el límite de $D$ (la conclusión de T5, sin suponer que $F$ preserva ese límite). Interpretación: en cuanto a la dinámica, la hipótesis por pares alcanza para el ensamblaje global de toda arquitectura conexa finita, con o sin ciclos; por Q15.1 vale para el funtor de aprendices $F_{A,B}$, que preserva pullbacks y no el terminal. Lo que un ciclo puede obstruir es que haya estados globales (Q16.2, Q16.3), no la dinámica sobre ellos. «Conexa» no se puede quitar: $F_{A,B}$ no preserva productos (Q15.1).
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`LimitesConexos.PullbacksAlcanzanParaLimitesConexosFinitos`](LeanGaia/Enunciados/LimitesConexosFinitos.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «¿La compatibilidad por pares es suficiente para la compatibilidad global?») y §7 T5. El hecho (1) es conocido (folklore: en una categoría con objeto terminal, preservar pullbacks equivale a preservar límites conexos finitos). Reconstrucción propia: la prueba por la categoría rebanada sobre $F(1)$ y la aplicación a coálgebras. Contexto: Paré, *Simply connected limits* (Canad. J. Math. 42, 1990); Carboni y Johnstone, *Connected limits, familial representability and Artin glueing* (Math. Structures Comput. Sci. 5, 1995)
 - **Mathlib:** `Limits.preservesFiniteLimits_of_preservesTerminal_and_pullbacks` (preservar terminal y pullbacks da todos los límites finitos), `Over.post` (el funtor inducido en las rebanadas), `Over.preservesLimitsOfShape_forget_of_isConnected` y `Over.createsLimitsOfShapeForgetOfIsConnected` (el olvido de una rebanada preserva y crea límites conexos), `IsConnected`, `FinCategory`, `PreservesLimitsOfShape`, `WalkingCospan`. `DinamicasSobreLimites` (T5) da el paso (2). No está el enunciado «preservar pullbacks implica preservar límites conexos finitos».
@@ -370,24 +372,24 @@ Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id
 - **Depende de:** T1
 - **Issue:** [#122](https://github.com/Mainredd/lean-gaia/issues/122)
 
-### 💬 Q16.2. El triángulo torcido: compatibles por pares, sin estado global
+### 📝 Q16.2. El triángulo torcido: compatibles por pares, sin estado global
 
 Sean $F$ un endofuntor de tipos, $(X, c)$ una $F$-coálgebra y $s : (X, c) \to (X, c)$ un automorfismo de coálgebras. El *triángulo torcido* tiene tres módulos $M_1 = M_2 = M_3 = (X, c)$, tres interfaces $M_{12} = M_{23} = M_{13} = (X, c)$ y, como morfismos $M_i \to M_{ij}$ y $M_j \to M_{ij}$, la identidad en los seis casos salvo $M_3 \to M_{13}$, que es $s$. Así, la compatibilidad de estados es $x_1 = x_2$ en $M_{12}$, $x_2 = x_3$ en $M_{23}$ y $x_1 = s(x_3)$ en $M_{13}$. (1) Cada par de módulos es compatible: en cada una de las tres interfaces, todo estado de un módulo es compatible con exactamente un estado del otro; más aún, cada cospan $M_i \to M_{ij} \leftarrow M_j$ tiene un pullback en $\mathrm{Coalg}(F)$ con vértice $(X, c)$ y proyecciones que son isomorfismos. (2) Los estados globales, es decir las ternas $(x_1, x_2, x_3)$ compatibles en las tres interfaces, están en biyección con los puntos fijos de $s$; y para toda coálgebra $W$ con morfismos de coálgebras $\varphi_i : W \to M_i$ compatibles con el diagrama ($\varphi_1 = \varphi_2$, $\varphi_2 = \varphi_3$, $\varphi_1 = s \circ \varphi_3$), todo valor de $\varphi_1$ es un punto fijo de $s$. En particular, si $s$ no tiene puntos fijos no hay ningún estado global y toda tal $W$ es vacía: el límite del triángulo en $\mathrm{Coalg}(F)$ es la coálgebra vacía, aunque los tres pullbacks por pares sean $(X, c)$. (3) Sin la interfaz $M_{13}$ (la cadena $M_1 \to M_{12} \leftarrow M_2 \to M_{23} \leftarrow M_3$), los estados globales son las ternas constantes $(x, x, x)$: la obstrucción es el ciclo. (4) Hay aprendices con esa simetría: para todo aprendiz $L_0 = (P_0, I_0, U_0, r_0) : A \to B$, el aprendiz $L$ con parámetros $P_0 \times \mathrm{Bool}$, $I((p,h),a) = I_0(p,a)$, $U((p,h),a,b) = (U_0(p,a,b), h)$ y $r((p,h),a,b) = r_0(p,a,b)$ (un bit oculto que no cambia el comportamiento) tiene el automorfismo $s(p,h) = (p, \neg h)$, que preserva $I$, $U$ y $r$ y no tiene puntos fijos. Con $F = F_{A,B}$ y $c = c_L$ (Q1.1), si $P_0$ no es vacío el triángulo torcido de $L$ tiene sus tres pares compatibles, con pullbacks no vacíos, y ningún estado global.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`TrianguloTorcido.CompatiblesPorParesSinEstadoGlobal`](LeanGaia/Enunciados/TrianguloTorcido.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.6 («¿La compatibilidad por pares es suficiente para la compatibilidad global?»; «¿Qué papel desempeñan los ciclos del complejo simplicial?»). Reconstrucción propia: el triángulo torcido y el aprendiz con un bit oculto. El límite de un ciclo es un igualador (acá, el de $s$ y la identidad); con $X = \mathrm{Bool}$ y $s = \neg$ es el recubrimiento doble no trivial del círculo, que no tiene secciones globales
 - **Mathlib:** `Endofunctor.Coalgebra`, `Coalgebra.Hom`, `CategoryTheory.Iso` y `CategoryTheory.Aut`, `IsPullback` (`IsPullback.of_vert_isIso`, `IsPullback.of_horiz_isIso`: un cuadrado conmutativo con dos lados opuestos isomorfismos es pullback), `Function.fixedPoints`, `Function.IsFixedPt`. `Aprendiz` (A5), `funtorAprendiz` y `coalgebraDe` (Q1.1). El triángulo se puede dar sin empaquetar (seis morfismos y sus ecuaciones), sin construir la categoría índice.
 - **Depende de:** T1, Q1.1
 - **Issue:** [#150](https://github.com/Mainredd/lean-gaia/issues/150)
 
-### 💬 Q16.3. Sobre un árbol la compatibilidad por pares alcanza; con un ciclo, no
+### 📝 Q16.3. Sobre un árbol la compatibilidad por pares alcanza; con un ciclo, no
 
 Sea $G$ un grafo simple con vértices $V$. Un *diagrama sobre $G$* da un tipo $P_v$ (módulo) por vértice, un tipo $Q_e$ (interfaz) por arista y, por cada arista $e = \{v, w\}$, funciones $r_{v,e} : P_v \to Q_e$ y $r_{w,e} : P_w \to Q_e$ (es un diagrama sobre $\mathcal K_{\le 1}$ como en Q16.1). Un *estado global* es una familia $(p_v)_{v \in V}$ con $r_{v,e}(p_v) = r_{w,e}(p_w)$ para toda arista $e = \{v, w\}$. El diagrama es *compatible por pares* si, para toda arista $e = \{v, w\}$ y todo $x \in P_v$, hay $y \in P_w$ con $r_{v,e}(x) = r_{w,e}(y)$ (en los dos sentidos de la arista): todo estado de un módulo es compatible con alguno de cada vecino. (1) Si $G$ es un árbol (conexo y sin ciclos, finito o no), en todo diagrama compatible por pares sobre $G$ todo estado local se extiende a uno global: para todo $v_0 \in V$ y todo $x \in P_{v_0}$ hay un estado global con $p_{v_0} = x$. (2) Si $G$ tiene un ciclo, hay un diagrama sobre $G$ con $P_v = Q_e = \mathrm{Bool}$ y todas las $r_{v,e}$ biyectivas (compatible por pares, con módulos no vacíos) que no tiene ningún estado global. (3) En consecuencia, para $G$ conexo: $G$ es un árbol si y sólo si en todo diagrama compatible por pares sobre $G$ todo estado local se extiende a un estado global. Interpretación: en una arquitectura cuyo grafo de módulos e interfaces no tiene ciclos (una cadena de capas, un árbol de módulos) alcanza con chequear las interfaces de a pares; un ciclo de ese grafo es exactamente lo que puede obstruir, y por Q16.1 las interfaces de dimensión mayor no cambian los estados globales.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`ArbolCompatibilidadPares.ParesAlcanzanSiYSoloSiArbol`](LeanGaia/Enunciados/ArbolCompatibilidadPares.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.6 («¿La compatibilidad por pares es suficiente para la compatibilidad global?»; «¿Qué papel desempeñan los ciclos del complejo simplicial?»). Reconstrucción propia. Es análogo al resultado clásico de bases de datos relacionales: un esquema es acíclico si y sólo si toda base consistente por pares es globalmente consistente (Beeri, Fagin, Maier y Yannakakis, *On the desirability of acyclic database schemes*, J. ACM 30, 1983)
 - **Mathlib:** `SimpleGraph`, `SimpleGraph.IsTree`, `SimpleGraph.IsAcyclic`, `SimpleGraph.Connected`, `SimpleGraph.isAcyclic_iff_forall_adj_isBridge` (acíclico = toda arista es puente), `SimpleGraph.IsTree.existsUnique_path`, `SimpleGraph.IsAcyclic.path_unique`, `SimpleGraph.Walk`, `SimpleGraph.Reachable`. No hay diagramas sobre un grafo ni este resultado. (1) usa elección; (2) tuerce una arista que no es puente.
