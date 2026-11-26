@@ -1,0 +1,53 @@
+\subsection{A3. Equivariant Transformer block}
+\label{res:A3}
+
+\begin{theorem}[Equivariant Transformer block]
+Let $X \in \mathbb R^{n \times d}$ and let $H_1, \dots, H_h$ be attention heads
+as in Theorem~A2, with weights $W_Q^i, W_K^i \in \mathbb R^{d \times d_h}$ and
+$W_V^i \in \mathbb R^{d \times e}$. Let
+$W_O \in \mathbb R^{he \times d}$, $W_1 \in \mathbb R^{d \times m}$,
+$b_1 \in \mathbb R^{m}$, $W_2 \in \mathbb R^{m \times d}$,
+$b_2 \in \mathbb R^{d}$, and let $\sigma \colon \mathbb R \to \mathbb R$ be any
+function, applied entrywise. Define the position-free block
+\[
+  Y = X + \operatorname{Concat}(H_1(X), \dots, H_h(X))\, W_O, \qquad
+  \operatorname{Block}(X) = Y + \sigma(Y W_1 + b_1)\, W_2 + b_2 ,
+\]
+where the biases are added to every row. Then
+$\operatorname{Block}(P X) = P \operatorname{Block}(X)$ for every permutation
+matrix $P$ of size $n \times n$.
+\end{theorem}
+
+\noindent\emph{Interpretation.} A Transformer block without positional
+encoding, normalization or dropout is permutation equivariant, as asserted
+with a sketch in~\cite[Ch.~6, Def.~26 and p.~61]{catagi}. The statement holds
+for every activation, not only for a specific one such as ReLU.
+
+\begin{proof}
+Let $P$ be the permutation matrix of $\tau$, so that left multiplication by
+$P$ reindexes rows by $\tau$. By Theorem~A2 each head satisfies
+$H_i(PX) = P H_i(X)$, so the concatenation of the heads is reindexed by rows.
+Each remaining operation commutes with reindexing rows: right multiplication
+by $W_O$, $W_1$ or $W_2$, since $(PA)B = P(AB)$; sums of matrices;
+applying $\sigma$ entrywise; and adding a bias to every row, since all rows
+receive the same bias. Hence $Y(PX) = P\,Y(X)$, and then
+$\operatorname{Block}(PX) = P \operatorname{Block}(X)$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Transformer.BloqueEquivariante}{LeanGaia/Enunciados/BloqueEquivariante.lean};
+proof
+\leanref{LeanGaia.Transformer.bloqueEquivariante}{LeanGaia/Pruebas/BloqueEquivariante.lean}.
+The parameters, including the activation, are grouped in
+\lean{LeanGaia.Transformer.ParametrosBloque}; the block is
+\lean{LeanGaia.Transformer.bloque}, built on
+\lean{LeanGaia.Transformer.concatCabezas}. Heads are indexed by an arbitrary
+finite type $\iota$, and the concatenation is the matrix with columns indexed
+by $\iota \times e$, whose column $(i, c)$ is column $c$ of $H_i$; the order
+of the columns is absorbed into $W_O$. Biases are added with
+\lean{Matrix.replicateRow} and the activation is applied with
+\lean{Matrix.map}. The proof applies
+\lean{LeanGaia.Transformer.atencionEquivariante} to each head, rewrites
+$PX$ as \lean{Matrix.submatrix} $X\,\tau\,\mathrm{id}$, and finishes with an
+entrywise computation by \lean{simp}.
+\unreviewed

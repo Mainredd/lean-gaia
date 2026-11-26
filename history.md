@@ -6,6 +6,15 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Prueba #36: A3. Bloque equivariante
+- Prueba #35: A2. Autoatención equivariante
+- Enunciado #36: A3. Bloque equivariante
+- Prueba #34: A1. Softmax y permutaciones
+- Enunciado #35: A2. Autoatención equivariante
+- Prueba #33: T2. Compatibilidad simplicial–coalgebraica
+- Enunciado #34: A1. Softmax y permutaciones
+- Enunciado #33: T2. Compatibilidad simplicial–coalgebraica
+- Prueba #32: T5. Dinámicas sobre límites
 - Enunciado #32: T5. Dinámicas sobre límites
 - Prueba #31: T8. Estabilidad ante incompatibilidad aproximada
 - Enunciado #31: T8. Estabilidad ante incompatibilidad aproximada
