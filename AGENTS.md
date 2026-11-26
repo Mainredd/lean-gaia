@@ -43,6 +43,16 @@ Nada va directo a `main`: una rama por intento, nombrada con el número del
 issue (`3-softmax-permutacion`), y un pull request. Un pull request es de
 enunciado o de prueba, nunca de las dos cosas (la compilación lo rechaza).
 
+## Modo noche (temporal)
+
+Mientras la tarea «Lean GAIA: turno noche» de T3 Code esté activa, un agente
+redacta los enunciados de los issues en `enunciado en discusión`, uno por vez,
+y **integra su propio pull request de enunciado** si la compilación pasa. A
+esos issues les pone `enunciado sin revisar`: las personas los revisan después
+y sacan la etiqueta. Si un enunciado resulta mal planteado, se corrige en un
+pull request nuevo (y la prueba, si ya existe, se rehace). Fuera del modo
+noche vale el paso 2: sólo una persona integra enunciados.
+
 ## Cómo trabaja el agente de pruebas
 
 1. Leer el issue y el enunciado aprobado en `Enunciados/`.
@@ -57,6 +67,17 @@ enunciado o de prueba, nunca de las dos cosas (la compilación lo rechaza).
 5. Si el enunciado es falso: comentar el contraejemplo en el issue, etiqueta
    `bloqueado`, sin pull request. Si después de intentarlo en serio no cierra:
    comentar qué se intentó y dónde se traba, etiqueta `trabado`.
+
+## Hoja de ruta
+
+`hoja-de-ruta.toml` lista todos los objetivos; el README se genera con
+`python3 scripts/hoja_de_ruta.py`. El estado no se escribe a mano: sale del
+código Lean. Quien escribe un enunciado completa, en el mismo pull request, el campo `lean`
+del objetivo con el nombre completo de la `Prop` (por ejemplo
+`LeanGaia.Iteraciones.SemiconjIterado`). Nadie más edita el README a mano ni lo
+regenera en un pull request de enunciado o de prueba (dos pull requests a la
+vez chocarían): una tarea de T3 Code lo regenera cada hora en su propio pull
+request, llamado «Hoja de ruta: actualizar».
 
 ## Reglas
 
@@ -86,4 +107,5 @@ enunciado o de prueba, nunca de las dos cosas (la compilación lo rechaza).
 lake exe cache get   # baja Mathlib ya compilado
 lake build
 lake env lean scripts/Verificar.lean   # axiomas y enunciados de cada prueba
+python3 scripts/hoja_de_ruta.py        # regenera la hoja de ruta del README
 ```

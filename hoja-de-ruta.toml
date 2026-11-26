@@ -1,0 +1,194 @@
+# Hoja de ruta del proyecto. De acá sale la sección «Hoja de ruta» del README:
+#   python3 scripts/hoja_de_ruta.py          # regenera el README
+#   python3 scripts/hoja_de_ruta.py --check  # lo usa la CI
+#
+# El estado NO se escribe a mano: sale del código Lean.
+#   - `lean` vacío y sin issue            → pendiente
+#   - con issue, `lean` sin definir aún   → enunciado en discusión
+#   - `def <lean> : Prop` en Enunciados/  → enunciado aprobado
+#   - `theorem _ : <lean>` en Pruebas/    → probado
+#
+# Campos: id, titulo, etapa, enunciado (Markdown con $…$), fuente,
+# mathlib (qué hay), depende (ids), issue (número), lean (nombre completo de
+# la Prop en Enunciados/; lo completa quien escribe el enunciado).
+
+[[etapa]]
+id = "E1"
+titulo = "Auditoría bibliográfica y de Lean"
+descripcion = "GAIA 2024, libro 2026, Mathlib y catagi. Hecha: ver notas/consultas/."
+hecha = true
+
+[[etapa]]
+id = "E2"
+titulo = "Definiciones y compatibilidad"
+descripcion = "Objetos simpliciales coalgebraicos y correspondencia con transformaciones naturales."
+
+[[etapa]]
+id = "E3"
+titulo = "Modelo concreto de aprendizaje"
+descripcion = "2-símplice de sistemas dinámicos con pérdidas cuadráticas."
+
+[[etapa]]
+id = "E4"
+titulo = "Existencia, convergencia y estabilidad"
+descripcion = "Límites, puntos fijos y compatibilidad aproximada."
+
+[[etapa]]
+id = "E5"
+titulo = "Obstrucciones y homotopía"
+descripcion = "Qué restricciones introduce la estructura superior."
+
+[[etapa]]
+id = "E6"
+titulo = "Aplicación a Transformers"
+descripcion = "Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a partir del libro (no figuran en el informe)."
+
+[[objetivo]]
+id = "T1"
+issue = 13
+titulo = "Categoría de sistemas dinámicos"
+etapa = "E2"
+enunciado = "Dado un endofuntor $F : \\mathcal C \\to \\mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición)."
+fuente = "Informe, §7 T1"
+mathlib = "Ya está: `CategoryTheory.Endofunctor.Coalgebra`."
+depende = []
+
+[[objetivo]]
+id = "T2"
+issue = 18
+titulo = "Compatibilidad simplicial–coalgebraica"
+etapa = "E2"
+enunciado = "Los objetos simpliciales en $\\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\\mathcal C$ con una transformación natural $c : S \\Rightarrow F \\circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\\Delta$."
+fuente = "Informe, §7 T2 (prioridad muy alta)"
+mathlib = "`SimplicialObject` existe; la correspondencia no."
+depende = ["T1"]
+
+[[objetivo]]
+id = "T3"
+titulo = "Compatibilidad de iteraciones"
+etapa = "E3"
+enunciado = "Si $r\\,T_X = T_Y\\,r$, entonces $r\\,T_X^n = T_Y^n\\,r$ para todo $n \\in \\mathbb N$."
+fuente = "Informe, §7 T3"
+mathlib = "Ya está: `Function.Semiconj.iterate_right`."
+depende = []
+lean = "LeanGaia.Control.SemiconjIterado"
+
+[[objetivo]]
+id = "T4"
+titulo = "Preservación de puntos fijos"
+etapa = "E3"
+enunciado = "Si $r\\,T_X = T_Y\\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$."
+fuente = "Informe, §7 T4"
+mathlib = "Ya está: `Function.IsFixedPt.map`."
+depende = []
+lean = "LeanGaia.Control.SemiconjPuntoFijo"
+
+[[objetivo]]
+id = "T6"
+issue = 14
+titulo = "Actualizaciones cuadráticas"
+etapa = "E3"
+enunciado = "Con $L_\\sigma(p) = \\tfrac12 p^\\top Q_\\sigma p - b_\\sigma^\\top p$ y $T_\\sigma(p) = (I - \\eta_\\sigma Q_\\sigma)p + \\eta_\\sigma b_\\sigma$: $r\\,T_\\sigma = T_\\tau\\,r$ si y sólo si $\\eta_\\sigma\\, r\\, Q_\\sigma = \\eta_\\tau\\, Q_\\tau\\, r$ y $\\eta_\\sigma\\, r\\, b_\\sigma = \\eta_\\tau\\, b_\\tau$."
+fuente = "Informe, §6 y §7 T6"
+mathlib = "Sin relevar."
+depende = ["T3"]
+
+[[objetivo]]
+id = "T5"
+issue = 17
+titulo = "Dinámicas sobre límites"
+etapa = "E4"
+enunciado = "Sea $D : J \\to \\mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones."
+fuente = "Informe, §7 T5"
+mathlib = "No está (hay límites para coálgebras de comónadas, otro objeto)."
+depende = ["T1"]
+
+[[objetivo]]
+id = "T7"
+issue = 15
+titulo = "Convergencia compatible"
+etapa = "E4"
+enunciado = "Si cada $P_\\sigma$ es métrico completo no vacío, cada $T_\\sigma$ es una contracción y $r_{\\sigma,\\tau} T_\\sigma = T_\\tau r_{\\sigma,\\tau}$, los puntos fijos de Banach cumplen $r_{\\sigma,\\tau}(p^*_\\sigma) = p^*_\\tau$."
+fuente = "Informe, §7 T7"
+mathlib = "Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`."
+depende = ["T4"]
+
+[[objetivo]]
+id = "T8"
+issue = 16
+titulo = "Estabilidad ante incompatibilidad aproximada"
+etapa = "E4"
+enunciado = "Si $d_Y(r T_X x, T_Y r x) \\le \\varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \\le \\varepsilon\\,\\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \\le \\frac{\\varepsilon}{1-q}$."
+fuente = "Informe, §7 T8 (prioridad muy alta)"
+mathlib = "Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`."
+depende = ["T7"]
+
+[[objetivo]]
+id = "T9"
+issue = 23
+titulo = "Obstrucciones al levantamiento"
+etapa = "E5"
+enunciado = "Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras."
+fuente = "Informe, §7 T9 (prioridad muy alta)"
+mathlib = "Sin relevar."
+depende = ["T2"]
+
+[[objetivo]]
+id = "T10"
+issue = 25
+titulo = "Invariancia homotópica"
+etapa = "E5"
+enunciado = "Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudiar qué propiedades dinámicas son invariantes. El informe lo deja para una segunda etapa: faltan decisiones matemáticas."
+fuente = "Informe, §7 T10"
+mathlib = "Sin relevar."
+depende = ["T2"]
+
+[[objetivo]]
+id = "A1"
+issue = 19
+titulo = "Softmax y permutaciones"
+etapa = "E6"
+enunciado = "$\\mathrm{softmax}(P A P^\\top) = P\\,\\mathrm{softmax}(A)\\,P^\\top$ (softmax por filas, $P$ de permutación)."
+fuente = "Propuesta propia (README)"
+mathlib = "No hay softmax."
+depende = []
+
+[[objetivo]]
+id = "A2"
+issue = 20
+titulo = "Autoatención equivariante"
+etapa = "E6"
+enunciado = "$\\mathrm{Att}(P X) = P\\,\\mathrm{Att}(X)$."
+fuente = "Propuesta propia (README)"
+mathlib = "No hay atención."
+depende = ["A1"]
+
+[[objetivo]]
+id = "A3"
+issue = 21
+titulo = "Bloque equivariante"
+etapa = "E6"
+enunciado = "El bloque Transformer sin codificación posicional es equivariante por permutaciones."
+fuente = "Propuesta propia (README)"
+mathlib = "—"
+depende = ["A2"]
+
+[[objetivo]]
+id = "A4"
+issue = 24
+titulo = "$\\mathcal C_T$ es una categoría"
+etapa = "E6"
+enunciado = "$\\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos."
+fuente = "Libro, Def. 27"
+mathlib = "—"
+depende = ["A3"]
+
+[[objetivo]]
+id = "A5"
+issue = 22
+titulo = "Learn y retropropagación"
+etapa = "E6"
+enunciado = "`Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas."
+fuente = "Fong–Spivak–Tuyéras; libro"
+mathlib = "No hay `Learn` ni `Para`."
+depende = []
