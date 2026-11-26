@@ -396,6 +396,7 @@ depende = ["T1"]
 [[objetivo]]
 id = "Q13.2"
 issue = 121
+lean = "LeanGaia.HornsInternosNervios.HornsInternosDeNerviosConDinamica"
 pregunta = "P13"
 titulo = "Horns internos de nervios con dinámica"
 titulo_en = "Inner horns of nerves with dynamics"
