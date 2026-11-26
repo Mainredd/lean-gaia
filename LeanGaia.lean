@@ -25,6 +25,7 @@ import LeanGaia.Pruebas.BloqueEquivariante
 import LeanGaia.Pruebas.CategoriaCoalgebras
 import LeanGaia.Pruebas.CategoriaTransformer
 import LeanGaia.Pruebas.CoalgebraActualizacion
+import LeanGaia.Pruebas.ColimitesCoalgebras
 import LeanGaia.Pruebas.CompatibilidadSimplicial
 import LeanGaia.Pruebas.Control
 import LeanGaia.Pruebas.ConvergenciaCompatible
