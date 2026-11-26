@@ -44,6 +44,7 @@ import LeanGaia.Pruebas.CoalgebraPorGrado
 import LeanGaia.Pruebas.CoalgebraPorGradoDesdeFibras
 import LeanGaia.Pruebas.CoalgebrasDeTrayectorias
 import LeanGaia.Pruebas.ColimitesCoalgebras
+import LeanGaia.Pruebas.CompatibilidadPorPares
 import LeanGaia.Pruebas.CompatibilidadSimplicial
 import LeanGaia.Pruebas.Control
 import LeanGaia.Pruebas.ConvergenciaCompatible
