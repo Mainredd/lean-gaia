@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**15 probados y 2 enunciados sin prueba, de 21 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**15 probados y 3 enunciados sin prueba, de 25 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -72,12 +72,12 @@ Con $F_{A,B}$ y $c_L$ como en Q1.1, para aprendices $L$ (parámetros $P$) y $L'$
 - **Depende de:** Q1.1
 - **Issue:** [#80](https://github.com/Mainredd/lean-gaia/issues/80)
 
-### 💬 Q6.1. Colímites de coálgebras
+### 📝 Q6.1. Colímites de coálgebras
 
 Sea $F : C \to C$ un endofuntor cualquiera y $U : \mathrm{Coalg}(F) \to C$ el funtor olvido. $U$ crea colímites: para toda categoría pequeña $J$ y todo diagrama $D : J \to \mathrm{Coalg}(F)$, si $U \circ D$ tiene un cocono colímite $(L, \iota_j)$ en $C$, hay una única estructura $c : L \to F(L)$ que hace de cada $\iota_j$ un morfismo de coálgebras, y con ella $((L, c), \iota_j)$ es colímite de $D$ en $\mathrm{Coalg}(F)$. En particular, si $C$ tiene colímites de forma $J$, también los tiene $\mathrm{Coalg}(F)$, y $U$ los preserva. No hace falta ninguna hipótesis sobre $F$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Coalgebras.ColimitesDeCoalgebras`](LeanGaia/Enunciados/ColimitesCoalgebras.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.3 (paso previo para comparar las dos construcciones: la coálgebra de un grado se arma sumando las de sus símplices). Reconstrucción propia: es el resultado estándar de que los colímites de coálgebras se calculan en la categoría base (Rutten, *Universal coalgebra*, 2000), dual de que el olvido de las álgebras de un endofuntor crea límites
 - **Mathlib:** `Endofunctor.Coalgebra` y `Coalgebra.forget` no tienen colímites en Mathlib. Análogos: `Monad.forgetCreatesLimits` (álgebras de una mónada) y `Comonad.forgetCreatesColimits` (coálgebras de una comónada, con una hipótesis de preservación que acá no hace falta). Usar `CreatesColimitsOfSize` y `hasColimit_of_created`.
@@ -145,6 +145,30 @@ Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) 
 - **Mathlib:** Sin relevar.
 - **Depende de:** T3
 - **Issue:** [#29](https://github.com/Mainredd/lean-gaia/issues/29)
+
+### 💬 Q10.1. La regla delta es la retropropagación de una capa lineal
+
+Sea $e(x, y) = (x - y)^2/2$ el error cuadrático y $\varepsilon \in \mathbb R$. Para la capa lineal $\mathbb R^n \to \mathbb R^m$ de `Para` (parámetros $W \in \mathbb R^{m \times n}$, codificados en $\mathbb R^{mn}$; implementación $I(W, a) = W a$), el aprendiz $L_{\varepsilon,e}$ de la retropropagación de A5 es equivalente, en `Learn`, al aprendiz de la regla delta de Widrow–Hoff: parámetros $\mathbb R^{m \times n}$, $I(W, a) = W a$, $U(W, a, b) = W - \varepsilon\,(W a - b)\,a^{\top}$ y $r(W, a, b) = a - W^{\top}(W a - b)$. Es decir, con error cuadrático la retropropagación de Fong–Spivak–Tuyéras en una capa lineal es exactamente la regla LMS, y su pedido es el objetivo retropropagado.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** GAIA (Mahadevan 2024), p. 7 (los horns internos son la composición de `Learn` de Fong et al.); Fong–Spivak–Tuyéras, Teorema III.2; Informe §5.4 («construir un ejemplo concreto de aprendizaje en el que el filler pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida»). Reconstrucción propia: la regla delta es Widrow y Hoff (1960)
+- **Mathlib:** `gradient` (`∇`) en `EuclideanSpace`, `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`, `finProdFinEquiv` para codificar $\mathbb R^{m \times n}$ en $\mathbb R^{mn}$. `Aprendiz`, `Aprendiz.Equivalentes`, `ParaMor` y `retropropagacion` están en `LeanGaia.Retropropagacion` (A5): reusarlos.
+- **Depende de:** A5
+- **Issue:** [#99](https://github.com/Mainredd/lean-gaia/issues/99)
+
+### 💬 Q10.2. El horn interno de dos capas lineales
+
+En el nervio de `Learn`, el horn interno $\Lambda^2_1$ con aristas $f : \mathbb R^n \to \mathbb R^m$ y $g : \mathbb R^m \to \mathbb R^l$ se llena, de forma única a menos de equivalencia, con la composición $f \cdot g$. Sean $f$ y $g$ los aprendices de la regla delta de Q10.1 con la misma tasa $\varepsilon$. (1) $f \cdot g$ tiene parámetros $(W_1, W_2)$, implementación $W_2 W_1 a$, actualización $U((W_1, W_2), a, c) = (W_1 - \varepsilon\, W_2^{\top} \delta\, a^{\top},\ W_2 - \varepsilon\, \delta\, (W_1 a)^{\top})$ con $\delta = W_2 W_1 a - c$, y pedido $r((W_1, W_2), a, c) = a - W_1^{\top} W_2^{\top} \delta$: es el paso de descenso por gradiente de $\tfrac12 \lVert W_2 W_1 a - c \rVert^2$ en $(W_1, W_2)$, la retropropagación clásica de una red lineal de dos capas. (2) El filler no es la regla delta del producto: hay $\varepsilon$, $W_1$, $W_2$, $a$, $c$ (con $n = m = l = 1$) para los que $W_2' W_1' \neq W_2 W_1 - \varepsilon\, \delta\, a^{\top}$, donde $(W_1', W_2') = U((W_1, W_2), a, c)$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** GAIA (Mahadevan 2024), p. 7 («if f : A → B and g : B → C are two functions to be learned from a database of samples, their framework works out the updates to the composition g ∘ f»); Informe §5.4. Reconstrucción propia: la dinámica de redes lineales profundas (Saxe, McClelland y Ganguli 2014)
+- **Mathlib:** `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`. Nervios: `CategoryTheory.nerve`, `SSet.horn` y `CategoryTheory.Nerve.quasicategory` (los horns internos del nervio de una categoría se llenan), pero `Learn` no es una categoría de Mathlib: el horn se expresa sobre representantes, con `Aprendiz.comp` de A5. El aprendiz de la regla delta sale de Q10.1.
+- **Depende de:** Q10.1
+- **Issue:** [#100](https://github.com/Mainredd/lean-gaia/issues/100)
 
 ## 4. Existencia, convergencia y estabilidad
 
@@ -217,6 +241,30 @@ Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudi
 - **Mathlib:** Sin relevar.
 - **Depende de:** T2
 - **Issue:** [#40](https://github.com/Mainredd/lean-gaia/issues/40)
+
+### 💬 Q10.3. Horns externos de `Learn`: inversas a izquierda
+
+Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A \to B$ y $h : A \to C$ es hallar $g : B \to C$ con $f \cdot g \simeq h$. (1) Para un aprendiz $f = (P, I, U, r) : A \to B$, existe $g : B \to A$ con $f \cdot g \simeq \mathrm{id}_A$ (el horn $\Lambda^2_0$ con $h = \mathrm{id}_A$ se llena) si y sólo si $P$ tiene exactamente un elemento $p_0$, $I(p_0, -) : A \to B$ es inyectiva, $r(p_0, a, -) : B \to A$ es sobreyectiva para todo $a$, y $A$ no es vacío o $B$ es vacío. (2) $f$ tiene inversa a izquierda si y sólo si todo horn $\Lambda^2_0$ con primera arista $f$ se llena: para todo $C$ y todo $h : A \to C$ hay $g$ con $f \cdot g \simeq h$. (3) Si hay aprendizaje no hay relleno: para todo $\varepsilon$, todo $e$ y todo $F : \mathbb R^n \to \mathbb R^m$ de `Para` con al menos un parámetro, ningún $g$ cumple $L_{\varepsilon,e}(F) \cdot g \simeq \mathrm{id}$. En particular el nervio de `Learn` es una cuasicategoría que no es un complejo de Kan.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** GAIA (Mahadevan 2024), p. 7 y §4.3, p. 28 («filling the outer horn $\Lambda^2_0$ when the morphism between {0} and {1} is f and that between {0} and {2} is the identity 1 is tantamount to finding the left inverse of f up to homotopy»); Informe §5.4 (horns internos y externos). Reconstrucción propia: en `Learn`, una categoría ordinaria, la inversa es estricta, a menos de la equivalencia de aprendices
+- **Mathlib:** `Function.Injective`, `Function.Surjective`, `Function.invFun`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `Aprendiz.Equivalentes`, `retropropagacion` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`; `SSet.KanComplex` y `SSet.horn` dan el vocabulario.
+- **Depende de:** A5
+- **Issue:** [#101](https://github.com/Mainredd/lean-gaia/issues/101)
+
+### 💬 Q10.4. Isomorfismos de `Learn` y horns externos con solución única
+
+(1) Un aprendiz $f = (P, I, U, r) : A \to B$ es un isomorfismo de `Learn` (hay $g$ con $f \cdot g \simeq \mathrm{id}_A$ y $g \cdot f \simeq \mathrm{id}_B$) si y sólo si $P$ tiene exactamente un elemento $p_0$, $I(p_0, -)$ es biyectiva y $r(p_0, a, -) : B \to A$ es biyectiva para todo $a \in A$. (2) Hay isomorfismos de `Learn` que no son aprendices de una biyección: el aprendiz sin parámetros $\mathrm{Bool} \to \mathrm{Bool}$ con $I = \mathrm{id}$ y $r(a, b) = \neg b$ es un isomorfismo y no es equivalente a ningún `deBiyeccion e`. (3) $f$ es un isomorfismo si y sólo si todo horn $\Lambda^2_0$ con primera arista $f$ se llena de forma única: para todo $C$ y todo $h : A \to C$ hay $g$ con $f \cdot g \simeq h$, y dos cualesquiera de esos $g$ son equivalentes. Es la versión precisa de la observación de GAIA de que, si $f$ es invertible, el horn externo se reduce a uno interno.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** GAIA (Mahadevan 2024), p. 7 («we can solve the outer horn problem … by assuming that the morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem»); Informe §5.4. Reconstrucción propia: la caracterización de los isomorfismos de `Learn`
+- **Mathlib:** `Function.Bijective`, `Equiv.ofBijective`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `deBiyeccion`, `Aprendiz.Equivalentes` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`.
+- **Depende de:** A5
+- **Issue:** [#102](https://github.com/Mainredd/lean-gaia/issues/102)
 
 ## 6. Aplicación a Transformers
 
