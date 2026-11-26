@@ -12,11 +12,24 @@ si compila sin trampas. Diseño en
 
 | Carpeta | Contenido |
 |---|---|
-| `LeanGaia/Enunciados/` | Definiciones y enunciados, cada uno una `Prop` con su fuente |
-| `LeanGaia/Pruebas/` | Las pruebas |
+| `LeanGaia/Enunciados/` | Definiciones y enunciados (`Foundations/`, `Simplicial/`, `Lifting/`, `Gluing/`, `Dynamics/`, `Transformers/`) |
+| `LeanGaia/Pruebas/` | Las pruebas, con la misma estructura por área |
 | [`fuentes/`](fuentes/README.md) | El paper, el libro, el reporte de trabajo y la bibliografía consultada |
 | [`notas/libro/`](notas/README.md) | Una nota por capítulo del libro (extracción asistida, sin revisar) |
-| [`notas/consultas/`](notas/README.md) | Libro frente a paper; auditoría de `catagi` y de Mathlib |
+| [`notas/consultas/`](notas/README.md) | Libro frente a paper; auditoría de `catagi` y Mathlib; auditoría bibliográfica independiente |
+
+## Conclusión: qué se rompe en la propuesta de GAIA y qué sigue
+
+Tras formalizar en Lean 4 los 34 módulos del repositorio y auditar la literatura independiente ([`03-auditoria-literatura-independiente.md`](notas/consultas/03-auditoria-literatura-independiente.md)), la conclusión es que **no conviene seguir profundizando el marco de GAIA (2024) buscando teoremas nuevos de aprendizaje automático**. La propuesta se rompe en cuatro puntos concretos:
+
+1. **Los horns no son un mecanismo de aprendizaje (`Q10.1–Q10.4`).** GAIA propone que el aprendizaje tradicional llena horns internos ($\Lambda^2_1$) y que un aprendizaje más general llena horns externos ($\Lambda^2_0$). Al formalizarlo en `Learn`, el horn interno es simplemente la composición usual de dos aprendices, y el horn externo exige una inversa a izquierda que **nunca existe si hay al menos un parámetro entrenable** (`Q10.3`). El propio Mahadevan retiró esta identificación en *Categories for AGI* (2026, pp. 87–89).
+2. **La dinámica coalgebraica obstruye el levantamiento simplicial (`T9`, `Q13.1–Q13.3`).** Que exista un relleno en el conjunto simplicial subyacente no garantiza un relleno compatible con la actualización: la dinámica bloquea el levantamiento salvo cuando el relleno ya era único o el destino es un espacio de trayectorias libre.
+3. **El funtor de retropropagación de 2019 falla con el cociente publicado (`A5`).** En Fong–Spivak–Tuyéras (2019), cocientar `Para`/`Learn` por difeomorfismos arbitrarios rompe el descenso por gradiente (sólo sobrevive bajo isometrías afines). La literatura ya resolvió esto en 2021 pasando a **2-categorías** ($\mathbf{Para}(\mathbf{Lens})$ sobre *Reverse Derivative Categories*, Cruttwell et al.).
+4. **Lo que sí funciona en GAIA ya existía bajo otros nombres.** Aprendices como coálgebras (`Q1`) es un caso particular de coálgebras polinomiales (Spivak 2021, `Poly`; Rutten 2000); el ensamblaje local–global (`T5`, `Q15–Q16`) y el modelo del 2-símplice cuadrático (`§6`) son casos de **haces celulares y optimización distribuida sobre haces** (Curry 2014; Hansen & Ghrist 2019, 2021; Bodnar et al. 2022); la estabilidad aproximada (`T8`) es bisimulación aproximada (Girard & Pappas 2007); y las extensiones de Kan métricas son las extensiones clásicas de McShane–Whitney (Lawvere 1973).
+
+**Qué sigue:**
+- **Cerrar `lean-gaia` como auditoría formal verificada:** lo ya probado en Lean 4 (sin `sorry` ni axiomas extra) responde con rigor qué sobrevive, qué falla y qué es folklore en GAIA y *Backprop as Functor*.
+- **Si se quiere investigación original conectada con ML**, salir del marco de GAIA y partir directo de la literatura viva: **haces celulares con dinámica no lineal / restricciones aprendidas** (Hansen–Ghrist, Bodnar et al.) o **aprendizaje categórico 2-categórico** (Cruttwell et al., `Poly`).
 
 ## De dónde partimos
 
