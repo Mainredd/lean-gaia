@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 22 of 35 targets proved."
+  scope: "Partial progress: 23 of 35 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -147,6 +147,11 @@ status:
       statement: LeanGaia.Trayectorias.CoalgebrasDeTrayectorias
       file: LeanGaia/Pruebas/CoalgebrasDeTrayectorias.lean
       target: Q13.3
+
+    - declaration: LeanGaia.PreservacionFuntorAprendiz.funtorAprendizPreservaPullbacks
+      statement: LeanGaia.PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks
+      file: LeanGaia/Pruebas/PreservacionFuntorAprendiz.lean
+      target: Q15.1
 
 automation:
   methods:

@@ -1,0 +1,139 @@
+\subsection{Q15.1. The learner functor preserves pullbacks}
+\label{res:Q15.1}
+
+Let $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$ be the
+endofunctor of types of target~Q1.1~(\ref{res:Q1.1}), whose coalgebras are the
+learners $A \to B$; it acts on a function only through the factor $X$.
+Theorem~T5~(\ref{res:T5}) puts a coalgebra structure on a limit of coalgebras
+provided the dynamics functor preserves the underlying limit. The working
+report (\S5.6) applies this to a cospan of coalgebras
+$P_1 \to P_{12} \leftarrow P_2$ ``if the endofunctor $F$ preserves the
+corresponding pullback'', and asks to identify when the hypotheses are
+reasonable. This result answers that question for $F_{A,B}$.
+
+\begin{theorem}[The learner functor preserves pullbacks]
+For all types $A$ and $B$:
+\begin{enumerate}
+  \item $F_{A,B}$ preserves pullbacks: for every cospan
+    $X_1 \to X_{12} \leftarrow X_2$ of types, $F_{A,B}$ sends every limit
+    cone of the cospan to a limit cone;
+  \item $F_{A,B}$ preserves the terminal object if and only if $A$ is empty,
+    or $A$ and $B$ have exactly one element each;
+  \item if $A$ and $B$ are nonempty and one of them has at least two
+    elements, $F_{A,B}$ does not preserve the product
+    $1 \times 1$ of two copies of the terminal type;
+  \item if $A$ is empty, or $B$ is empty, or $A$ and $B$ have exactly one
+    element each, $F_{A,B}$ preserves all binary products.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} The hypothesis of Theorem~T5 holds for every
+pullback of learners, so modules that share an interface can always be
+assembled, but it fails for products, so the independent juxtaposition of two
+learners does not come from Theorem~T5.
+
+\begin{proof}
+Write $K_{A,B} = (A \to B) \times (A \times B \to A)$; an element
+$(i, h) \in F_{A,B}(X)$ has a \emph{constant part}, namely $i$ together with
+the $A$-component of $h(a, b)$ for every $(a, b)$, which $F_{A,B}(f)$ leaves
+unchanged for every $f$. We use the description of limits of types: a cone
+$c$ with apex $L$ over $D \colon J \to \mathrm{Type}$ is a limit if and only
+if for every section $(t_j)_j$ of $D$ (a family with $D(f)(t_j) = t_{j'}$ for
+$f \colon j \to j'$) there is a unique $x \in L$ with $\pi_j(x) = t_j$ for
+every $j$.
+
+\emph{Criterion.} Let $D \colon J \to \mathrm{Type}$ and $j_0 \in J$, and
+assume that in every section of $F_{A,B} \circ D$ the constant part of every
+$t_j$ equals that of $t_{j_0}$. Then $F_{A,B}$ preserves the limit of $D$.
+Indeed, let $c$ be a limit cone of $D$ and $(t_j)_j$ a section of
+$F_{A,B} \circ D$. For each $(a, b)$, the family
+$j \mapsto \pi_1\bigl(\pi_2(t_j)(a, b)\bigr)$ is a section of $D$, because
+$F_{A,B}$ acts on the $X$-component by $D(f)$; let $x(a, b) \in L$ be the
+unique element that projects to it. The element
+\[
+  \Bigl(\pi_1(t_{j_0}),\ (a, b) \mapsto
+    \bigl(x(a, b),\ \pi_2\bigl(\pi_2(t_{j_0})(a, b)\bigr)\bigr)\Bigr)
+  \in F_{A,B}(L)
+\]
+is sent by $F_{A,B}(\pi_j)$ to $t_j$ for every $j$: the $X$-components agree by
+the choice of $x$, and the constant parts by the hypothesis. If $y$ is another
+element sent to every $t_j$, its constant part is that of $t_{j_0}$ (look at
+$j_0$), and its $X$-component at $(a, b)$ projects to the same section of $D$
+as $x(a, b)$, so it equals $x(a, b)$ by uniqueness.
+
+(1) In a section $(t_j)_j$ of $F_{A,B} \circ D$ and for $f \colon i \to j$,
+$t_j = F_{A,B}(Df)(t_i)$ has the same constant part as $t_i$. Every object of
+the walking cospan has a morphism to the apex object, so the criterion applies
+with $j_0$ that object.
+
+(2) If $F_{A,B}$ preserves the terminal object, $F_{A,B}(1)$ is terminal, so
+it has exactly one element $w = (w_1, w_2)$. If $A$ is empty we are done.
+Otherwise take $a_0 \in A$ and put $b_0 = w_1(a_0)$. For $a, a' \in A$, the
+elements $\bigl(w_1, (\_) \mapsto (\ast, a)\bigr)$ and
+$\bigl(w_1, (\_) \mapsto (\ast, a')\bigr)$ of $F_{A,B}(1)$ are equal, and
+evaluating the $A$-component at $(a_0, b_0)$ gives $a = a'$. For
+$b, b' \in B$, the elements $(\_ \mapsto b,\ w_2)$ and $(\_ \mapsto b',\ w_2)$
+are equal, and evaluating at $a_0$ gives $b = b'$. So $A$ and $B$, which
+contain $a_0$ and $b_0$, have exactly one element each. Conversely, let $c$
+be a limit cone of the empty diagram; its apex $L$ has a unique element $x_0$.
+If $A$ is empty, $F_{A,B}(L)$ has exactly one element, the pair of empty
+functions. If $A$ and $B$ have one element each, $F_{A,B}(L)$ has the element
+$\bigl(\_ \mapsto b,\ \_ \mapsto (x_0, a)\bigr)$, with $a$, $b$ the elements
+of $A$, $B$, and any other element equals it componentwise, since $B$, $L$
+and $A$ have a single element. In both cases the image cone is a limit.
+
+(3) Choose $a_0 \in A$, $b_0 \in B$. If $a_1 \ne a_2$ in $A$, the elements
+$\bigl(\_ \mapsto b_0,\ \_ \mapsto (\ast, a_1)\bigr)$ and
+$\bigl(\_ \mapsto b_0,\ \_ \mapsto (\ast, a_2)\bigr)$ of $F_{A,B}(1)$ have
+different constant parts (look at $(a_0, b_0)$); if $b_1 \ne b_2$ in $B$, so
+do $\bigl(\_ \mapsto b_1,\ \_ \mapsto (\ast, a_0)\bigr)$ and
+$\bigl(\_ \mapsto b_2,\ \_ \mapsto (\ast, a_0)\bigr)$ (look at $a_0$). Call
+these $u$ and $v$. If $F_{A,B}$ preserved the product $1 \times 1$, the image
+under $F_{A,B}$ of the limit cone of the pair $(1, 1)$ would be a limit. The
+pair $(u, v)$ is a section, as is every family over a discrete category, so
+there would be $y \in F_{A,B}(1 \times 1)$ whose images under the two
+projections are $u$ and $v$. Since $F_{A,B}$ preserves constant parts, $u$
+and $v$ would have the same constant part, a contradiction.
+
+(4) Under each of the three hypotheses, both $A \to B$ and $A \times B \to A$
+have at most one element: with $A$ empty both have empty domain, with $B$
+empty there is no element of $B$ to be a value of a function on $A$ nor of
+$A \times B$ to be an argument, and with $A$, $B$ singletons the codomains
+are singletons. Hence any two elements of $F_{A,B}(X)$ have the same constant
+part, and the criterion applies to every diagram over the discrete category
+with two objects, with $j_0$ the left object.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks}{LeanGaia/Enunciados/PreservacionFuntorAprendiz.lean};
+proof
+\leanref{LeanGaia.PreservacionFuntorAprendiz.funtorAprendizPreservaPullbacks}{LeanGaia/Pruebas/PreservacionFuntorAprendiz.lean}.
+The functor is \lean{LeanGaia.AprendicesCoalgebras.funtorAprendiz} of
+target~Q1.1, unchanged, on \lean{Type u} with $A, B$ in the same universe.
+``Preserves pullbacks'' is
+\lean{CategoryTheory.Limits.PreservesLimitsOfShape} for
+\lean{CategoryTheory.Limits.WalkingCospan}, the form needed by the
+preservation hypothesis (\lean{CategoryTheory.Limits.PreservesLimit}) of
+Theorem~T5; ``preserves the terminal object'' is \lean{PreservesLimit} of
+\lean{Functor.empty}; item~3 is the negation of \lean{PreservesLimit} of
+\lean{pair PUnit PUnit}, from which failure of
+\lean{PreservesLimitsOfShape (Discrete WalkingPair)} follows; item~4 is
+\lean{PreservesLimitsOfShape (Discrete WalkingPair)}. ``Exactly one
+element'', ``empty'' and ``at least two elements'' are
+\lean{Nonempty (Unique _)}, \lean{IsEmpty} and \lean{Nontrivial}. The
+description of limits of types is Mathlib's
+\lean{CategoryTheory.Limits.Types.isLimit_iff}; the criterion is a private
+lemma for diagrams indexed by small categories in \lean{Type}. In item~2 the
+unique element of $F_{A,B}(1)$ comes from
+\lean{IsTerminal.isTerminalObj} and \lean{Types.isTerminalEquivUnique}, and
+in item~3 the image limit from \lean{isLimitOfPreserves} applied to
+\lean{limit.isLimit}. The working report only formulates the hypothesis and
+asks when it is reasonable; it does not state any of the four items for
+$F_{A,B}$, which are our own reconstruction. Compared with the informal
+target, item~3 is stronger (it fails already on $1 \times 1$) and item~4, the
+converse, is added, so that items~3 and~4 together characterize preservation
+of binary products. The sentence of the target that therefore Theorem~T5
+gives no coalgebra structure on the product of two learners is not
+formalized: it is the reading of item~3, and the statement does not claim
+that no compatible structure exists on the product of two given learners.
+\unreviewed

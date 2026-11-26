@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**22 probados y 7 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**23 probados y 7 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -217,24 +217,25 @@ Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante 
 - **Depende de:** T7
 - **Issue:** [#31](https://github.com/Mainredd/lean-gaia/issues/31)
 
-### 📝 Q15.1. El funtor de aprendices preserva pullbacks
+### ✅ Q15.1. El funtor de aprendices preserva pullbacks
 
 Sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$ el endofuntor de tipos de Q1.1 (`funtorAprendiz A B`). (1) $F_{A,B}$ preserva pullbacks: para todo cospan $X_1 \to X_{12} \leftarrow X_2$ de tipos, la imagen por $F_{A,B}$ del pullback es un pullback (en Mathlib, `PreservesLimitsOfShape WalkingCospan`). (2) $F_{A,B}$ preserva el objeto terminal si y sólo si $A$ es vacío o $A$ y $B$ tienen exactamente un elemento cada uno. (3) Si $A$ y $B$ no son vacíos y alguno de los dos tiene al menos dos elementos, $F_{A,B}$ tampoco preserva productos binarios (ya falla con dos copias del terminal), así que T5 no da estructura de coálgebra sobre el producto de dos aprendices. Interpretación: los módulos que comparten una interfaz se ensamblan siempre (T5 vale para todo pullback de aprendices), pero la yuxtaposición independiente de dos aprendices no es un límite de coálgebras de $F_{A,B}$; para eso hace falta el producto monoidal de `Learn` (P2).
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks`](LeanGaia/Enunciados/PreservacionFuntorAprendiz.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`PreservacionFuntorAprendiz.funtorAprendizPreservaPullbacks`](LeanGaia/Pruebas/PreservacionFuntorAprendiz.lean)
+- **En el paper:** [`paper/resultados/Q15.1.tex`](paper/resultados/Q15.1.tex)
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «identificar cuándo las hipótesis son razonables») y §5.1 (el endofuntor $F_{A,B}$). Reconstrucción propia: la verificación para $F_{A,B}$ y el criterio para el terminal
 - **Mathlib:** `funtorAprendiz` (Q1.1), `Limits.PreservesLimitsOfShape`, `Limits.WalkingCospan`, `Limits.Types.pullbackLimitCone`, `Limits.Types.PullbackObj`, `Limits.prod_preservesConnectedLimits` (producto por un objeto fijo y límites conexos), `Limits.PreservesLimit`, `Limits.IsTerminal`. No está la preservación para este funtor.
 - **Depende de:** Q1.1
 - **Issue:** [#133](https://github.com/Mainredd/lean-gaia/issues/133)
 
-### 💬 Q15.2. Ensamblaje de aprendices por pullback
+### 📝 Q15.2. Ensamblaje de aprendices por pullback
 
 Sean $L_1$, $L_2$, $L_{12}$ aprendices $A \to B$ (A5) y $f_1 : P_1 \to P_{12}$, $f_2 : P_2 \to P_{12}$ funciones que preservan $I$, $U$ y $r$ (morfismos de coálgebras de $F_{A,B}$, Q1.1). Sea $P = \{(p_1, p_2) : f_1(p_1) = f_2(p_2)\}$. (1) Hay un único aprendiz con espacio de parámetros $P$ para el que las dos proyecciones preservan $I$, $U$ y $r$; es el que actualiza por componentes: $I((p_1,p_2), a) = I_1(p_1, a)$, $U((p_1,p_2), a, b) = (U_1(p_1,a,b), U_2(p_2,a,b))$ (que queda en $P$) y $r((p_1,p_2), a, b) = r_1(p_1,a,b)$. (2) Las interfaces de los módulos coinciden sobre $P$: $I_1(p_1, a) = I_2(p_2, a)$ y $r_1(p_1,a,b) = r_2(p_2,a,b)$ para todo $(p_1,p_2) \in P$. (3) Es el pullback de aprendices: para todo aprendiz $L$ y funciones $g_1 : L.P \to P_1$, $g_2 : L.P \to P_2$ que preservan $I$, $U$ y $r$ con $f_1 \circ g_1 = f_2 \circ g_2$, hay una única $h : L.P \to P$ que preserva $I$, $U$ y $r$ con $\pi_1 \circ h = g_1$ y $\pi_2 \circ h = g_2$. Interpretación: es T5 hecho explícito para aprendices; (2) muestra la limitación de usar un solo $F_{A,B}$: sólo se ensamblan módulos que, sobre los estados compatibles, implementan la misma función y piden lo mismo.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`EnsamblajeAprendices.EnsamblajeDeAprendicesPorPullback`](LeanGaia/Enunciados/EnsamblajeAprendices.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.6 («Consideremos un diagrama de coalgebras $P_1 \to P_{12} \leftarrow P_2$. Un posible espacio de estados global es el pullback $P = P_1 \times_{P_{12}} P_2$»; «aplicarlo a la composición de módulos de aprendizaje»). Fong–Spivak–Tuyéras, *Backprop as Functor*, Def. II.1. Reconstrucción propia: la descripción explícita y el punto (2)
 - **Mathlib:** `Aprendiz` (A5), `funtorAprendiz`, `estructuraDe`, `coalgebraDe` (Q1.1), `DinamicasSobreLimites` (T5) para el caso general, `Limits.Types.PullbackObj`. No está el ensamblaje de aprendices.
@@ -350,6 +351,7 @@ Con $F = \mathrm{id}$ sobre $\mathrm{SSet}$ (un sistema dinámico es un conjunto
 - **Estado:** Probado
 - **Enunciado en Lean:** [`HornsInternosNervios.HornsInternosDeNerviosConDinamica`](LeanGaia/Enunciados/HornsInternosNervios.lean)
 - **Prueba en Lean:** [`HornsInternosNervios.hornsInternosDeNerviosConDinamica`](LeanGaia/Pruebas/HornsInternosNervios.lean)
+- **En el paper:** [`paper/resultados/Q13.2.tex`](paper/resultados/Q13.2.tex)
 - **Fuente:** Informe §5.4 («el nervio de una categoría ordinaria tiene fillers únicos para horns internos»; «un contraejemplo en el que exista un filler simplicial, pero no un filler compatible con la dinámica») y §5.5; GAIA (Mahadevan 2024), p. 7. Reconstrucción propia: la aplicación de Q13.1 a los nervios. Testigo posible de (2): $D$ con objetos $0, 1, 2$, flechas $f : 0 \to 1$, $h : 0 \to 2$ y $g_1, g_2 : 1 \to 2$ con $g_1 f = g_2 f = h$; el endofuntor intercambia $g_1$ y $g_2$; $a$ y $b$ son identidades
 - **Mathlib:** `SSet.StrictSegal`, `SSet.IsStrictSegal`, `spine_injective`, `nerve`, `Nerve.strictSegal` (el nervio es de Segal estricto), `SSet.StrictSegal.quasicategory` (existencia de fillers internos; la unicidad sale de `spine_injective`), `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra`. Q13.1 da el paso de unicidad a compatibilidad; T9 es el contraejemplo con un horn de dimensión 1.
 - **Depende de:** Q13.1
@@ -362,6 +364,7 @@ Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id
 - **Estado:** Probado
 - **Enunciado en Lean:** —
 - **Prueba en Lean:** [`Trayectorias.coalgebrasDeTrayectorias`](LeanGaia/Pruebas/CoalgebrasDeTrayectorias.lean)
+- **En el paper:** [`paper/resultados/Q13.3.tex`](paper/resultados/Q13.3.tex)
 - **Fuente:** Informe §5.5 («Aquí aparecen posibles conexiones con sistemas de factorización débil, categorías de modelos y estructuras de fibración»). Reconstrucción propia: la coálgebra cofree de $\mathrm{id}_C$ y el transporte de levantamientos por adjunción
 - **Mathlib:** `CategoryTheory.Adjunction.hasLiftingProperty_iff` (levantamientos y adjunciones), `Limits.HasProductsOfShape`, `Limits.Pi.lift`, `Endofunctor.Coalgebra`, `Coalgebra.forget`, `SSet.KanComplex`, `SSet.horn`. Mathlib no tiene la coálgebra cofree de un endofuntor (sólo cofree para comónadas). T1 da la categoría de coálgebras.
 - **Depende de:** T1
