@@ -16,6 +16,7 @@ import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.AtencionEquivariante
 import LeanGaia.Pruebas.BloqueEquivariante
 import LeanGaia.Pruebas.CategoriaCoalgebras
+import LeanGaia.Pruebas.CategoriaTransformer
 import LeanGaia.Pruebas.CompatibilidadSimplicial
 import LeanGaia.Pruebas.Control
 import LeanGaia.Pruebas.ConvergenciaCompatible
