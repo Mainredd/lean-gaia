@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**15 probados y 3 enunciados sin prueba, de 25 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**16 probados y 4 enunciados sin prueba, de 25 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -67,40 +67,42 @@ Con $F_{A,B}$ y $c_L$ como en Q1.1, para aprendices $L$ (parámetros $P$) y $L'$
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Bisimilitud.BisimilitudAprendices`](LeanGaia/Enunciados/BisimilitudAprendices.lean)
 - **Prueba en Lean:** [`Bisimilitud.bisimilitudAprendices`](LeanGaia/Pruebas/BisimilitudAprendices.lean)
+- **En el paper:** [`paper/resultados/Q1.3.tex`](paper/resultados/Q1.3.tex)
 - **Fuente:** Informe §5.1 (contrastar con máquinas de Mealy y coálgebras) y §5.7 (bisimulación). Reconstrucción propia: es «bisimilitud = equivalencia de comportamiento» de la coálgebra universal (Rutten, *Universal coalgebra*, 2000) para este funtor
 - **Mathlib:** No hay bisimulaciones para `Endofunctor.Coalgebra`. Referencia: `PFunctor.M` (coálgebra final de un funtor polinomial) y `PFunctor.M.bisim`; $F_{A,B}$ es polinomial.
 - **Depende de:** Q1.1
 - **Issue:** [#80](https://github.com/Mainredd/lean-gaia/issues/80)
 
-### 📝 Q6.1. Colímites de coálgebras
+### ✅ Q6.1. Colímites de coálgebras
 
 Sea $F : C \to C$ un endofuntor cualquiera y $U : \mathrm{Coalg}(F) \to C$ el funtor olvido. $U$ crea colímites: para toda categoría pequeña $J$ y todo diagrama $D : J \to \mathrm{Coalg}(F)$, si $U \circ D$ tiene un cocono colímite $(L, \iota_j)$ en $C$, hay una única estructura $c : L \to F(L)$ que hace de cada $\iota_j$ un morfismo de coálgebras, y con ella $((L, c), \iota_j)$ es colímite de $D$ en $\mathrm{Coalg}(F)$. En particular, si $C$ tiene colímites de forma $J$, también los tiene $\mathrm{Coalg}(F)$, y $U$ los preserva. No hace falta ninguna hipótesis sobre $F$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Coalgebras.ColimitesDeCoalgebras`](LeanGaia/Enunciados/ColimitesCoalgebras.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Coalgebras.colimitesDeCoalgebras`](LeanGaia/Pruebas/ColimitesCoalgebras.lean)
+- **En el paper:** [`paper/resultados/Q6.1.tex`](paper/resultados/Q6.1.tex)
 - **Fuente:** Informe §5.3 (paso previo para comparar las dos construcciones: la coálgebra de un grado se arma sumando las de sus símplices). Reconstrucción propia: es el resultado estándar de que los colímites de coálgebras se calculan en la categoría base (Rutten, *Universal coalgebra*, 2000), dual de que el olvido de las álgebras de un endofuntor crea límites
 - **Mathlib:** `Endofunctor.Coalgebra` y `Coalgebra.forget` no tienen colímites en Mathlib. Análogos: `Monad.forgetCreatesLimits` (álgebras de una mónada) y `Comonad.forgetCreatesColimits` (coálgebras de una comónada, con una hipótesis de preservación que acá no hace falta). Usar `CreatesColimitsOfSize` y `hasColimit_of_created`.
 - **Issue:** [#90](https://github.com/Mainredd/lean-gaia/issues/90)
 
-### 💬 Q6.2. De una coálgebra por símplice a una por grado
+### 📝 Q6.2. De una coálgebra por símplice a una por grado
 
 Sea $X$ un conjunto simplicial, $\pi : \int X \to \Delta^{op}$ la proyección desde su categoría de elementos (objetos: pares $([n], \sigma)$ con $\sigma \in X_n$; es $(\Delta/X)^{op}$, así que los diagramas $M : (\Delta/X)^{op} \to \mathrm{Coalg}(F)$ del informe son funtores $\int X \to \mathrm{Coalg}(F)$), $C$ una categoría con coproductos indexados por los $X_n$ y $F : C \to C$. (1) Todo $M : \int X \to \mathrm{Coalg}(F)$ tiene extensión de Kan izquierda puntual $\mathrm{Lan}_\pi M$ a lo largo de $\pi$ (un objeto simplicial en $\mathrm{Coalg}(F)$), y en cada grado $n$ los morfismos $M([n], \sigma) \to (\mathrm{Lan}_\pi M)_n$ de la unidad, con $\sigma \in X_n$, forman un coproducto en $\mathrm{Coalg}(F)$: $(\mathrm{Lan}_\pi M)_n \cong \coprod_{\sigma \in X_n} M([n], \sigma)$. (2) En consecuencia $\mathrm{Lan}_\pi$ es adjunto a izquierda de la restricción $\pi^* : S \mapsto S \circ \pi$, de objetos simpliciales en $\mathrm{Coalg}(F)$ a diagramas $\int X \to \mathrm{Coalg}(F)$. (3) Si $X$ es terminal (cada $X_n$ tiene un único elemento: es $\Delta^0$), $\pi^*$ es una equivalencia de categorías: una coálgebra por grado es lo mismo que una coálgebra por símplice de $\Delta^0$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Coalgebras.CoalgebraPorGrado`](LeanGaia/Enunciados/CoalgebraPorGrado.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.3 («¿Bajo qué condiciones se relacionan ambas construcciones?» y la tabla «una coalgebra por grado / una coalgebra por símplice»). Reconstrucción propia: $\pi$ es una opfibración discreta, y la extensión de Kan izquierda a lo largo de una opfibración discreta es la suma sobre las fibras (Mac Lane, *Categories for the Working Mathematician*, X.3)
 - **Mathlib:** `CategoryOfElements.π` (`X.Elements` para `X : SSet`, que es `SimplicialObject (Type u)`), `Functor.HasPointwiseLeftKanExtension`, `Functor.lan` y `Functor.lanAdjunction`, `Limits.Cofan.IsColimit`. Los coproductos en `Coalgebra F` salen de Q6.1.
 - **Depende de:** Q6.1
 - **Issue:** [#91](https://github.com/Mainredd/lean-gaia/issues/91)
 
-### 💬 Q6.3. Cuándo una coálgebra por grado viene de una por símplice
+### 📝 Q6.3. Cuándo una coálgebra por grado viene de una por símplice
 
 Sea $F : \mathrm{Type} \to \mathrm{Type}$, $X$ un conjunto simplicial, $\pi$ y $\mathrm{Lan}_\pi$ como en Q6.2, y $S$ un objeto simplicial en $\mathrm{Coalg}(F)$ con conjunto simplicial subyacente $US$ y estructuras $c_n : S_n \to F(S_n)$. Son equivalentes: (a) $S \cong \mathrm{Lan}_\pi M$ para algún $M : \int X \to \mathrm{Coalg}(F)$; (b) hay un morfismo de conjuntos simpliciales $q : US \to X$ cuyas fibras son subcoálgebras: para todo $n$, todo $\sigma \in X_n$ y todo $s \in S_n$ con $q_n(s) = \sigma$, $c_n(s)$ está en la imagen de $F(\iota_\sigma) : F(q_n^{-1}(\sigma)) \to F(S_n)$, donde $\iota_\sigma$ es la inclusión de la fibra. Además, si vale (b), se puede tomar como $M$ el diagrama de fibras: $M([n], \sigma) = q_n^{-1}(\sigma)$, con la estructura de coálgebra y los operadores simpliciales de $S$ restringidos.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Coalgebras.CoalgebraPorGradoDesdeFibras`](LeanGaia/Enunciados/CoalgebraPorGradoDesdeFibras.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe §5.3 («¿Bajo qué condiciones se relacionan ambas construcciones?» y «¿Puede la segunda reconstruirse a partir de la primera mediante fibras?»). Reconstrucción propia: versión coalgebraica de la equivalencia entre diagramas sobre $\int X$ y conjuntos simpliciales sobre $X$
 - **Mathlib:** `CategoryOfElements.π`, `overEquivPresheafCostructuredArrow` y `CategoryOfElements.costructuredArrowYonedaEquivalence` (diagramas sobre los elementos de $X$ frente a prehaces sobre $X$, sin coálgebras). En `Type`, $F(\iota_\sigma)$ es inyectiva si la fibra no es vacía, porque $\iota_\sigma$ tiene inversa a izquierda.

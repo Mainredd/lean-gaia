@@ -1,0 +1,73 @@
+\subsection{Q1.3. Bisimilarity of learners}
+\label{res:Q1.3}
+
+\begin{theorem}[Bisimilarity of learners]
+Let $F_{A,B}$ and $c_L$ be as in Theorem~Q1.1, and let $L = (P, I, U, r)$ and
+$L' = (P', I', U', r')$ be learners from $A$ to $B$. For a finite list
+$w = [(a_1, b_1), \dots, (a_n, b_n)]$ of training pairs, let $p_w$ be the
+result of updating $p$ with the pairs of $w$ in order:
+$p_{[\,]} = p$ and $p_{(a,b) :: w} = \bigl(U(p, a, b)\bigr)_w$. Write
+$p \sim p'$ if, for every such list $w$,
+$I(p_w, a) = I'(p'_w, a)$ and $r(p_w, a, b) = r'(p'_w, a, b)$ for all $a$
+and $b$. Call a relation $R \subseteq P \times P'$ a bisimulation if its graph
+$\{(p, p') \mid R(p, p')\}$ carries an $F_{A,B}$-coalgebra structure for which
+the two projections are morphisms of coalgebras to $c_L$ and $c_{L'}$. Then:
+\begin{enumerate}
+  \item $\sim$ is a bisimulation;
+  \item every bisimulation $R$ is contained in $\sim$;
+  \item if $f \colon P \to P'$ underlies a morphism of coalgebras
+    $c_L \to c_{L'}$, then $p \sim f(p)$ for every $p \in P$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} Two parameter values are bisimilar exactly
+when no finite training run can tell them apart by implementation or request,
+and coalgebra morphisms never change this observable behaviour. The working
+report (\S5.7) only names bisimulation as the equivalence of ``observable
+behaviours''; the definitions and the three items are our own reconstruction,
+the standard ``bisimilarity is behavioural equivalence'' of universal
+coalgebra (Rutten, \emph{Universal coalgebra}, 2000) for this functor.
+
+\begin{proof}
+By definition, $p_{(a,b) :: w} = \bigl(U(p, a, b)\bigr)_w$, so if
+$p \sim p'$ then $U(p, a, b) \sim U'(p', a, b)$ for all $a$, $b$.
+(1) On the graph of $\sim$ take the structure
+\[
+  (p, p') \mapsto \Bigl(I(p, -),\ (a, b) \mapsto
+  \bigl((U(p, a, b), U'(p', a, b)),\ r(p, a, b)\bigr)\Bigr),
+\]
+which lands in the graph by the remark above. The first projection is a
+coalgebra morphism by definition. For the second, the list $w = [\,]$ in
+$p \sim p'$ gives $I(p, -) = I'(p', -)$ and $r(p, -, -) = r'(p', -, -)$,
+which is what the morphism equation asks.
+(2) Let $R$ be a bisimulation with structure $s$. Evaluated at a point
+$x = (p, p')$ of the graph, the morphism equations of the two projections say
+that the first component of $s(x)$ equals both $I(p, -)$ and $I'(p', -)$,
+that the request component of $s(x)$ at $(a, b)$ equals both $r(p, a, b)$ and
+$r'(p', a, b)$, and that the successor of $x$ at $(a, b)$ is a point of the
+graph with coordinates $U(p, a, b)$ and $U'(p', a, b)$. Now prove the
+condition of $p \sim p'$ for $w$ by induction on $w$, for all $(p, p')$ in
+$R$ at once: the empty list is the first two equalities, and the list
+$(a, b) :: w$ reduces to $w$ applied to the successor, which is again in $R$.
+(3) The morphism equation of $f$ gives $I'(f p, -) = I(p, -)$,
+$r'(f p, -, -) = r(p, -, -)$ and $U'(f p, a, b) = f\bigl(U(p, a, b)\bigr)$.
+By induction on $w$ the last one gives $(f p)_w = f(p_w)$, and the first two,
+applied at $p_w$, give the condition of $p \sim f(p)$ for $w$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Bisimilitud.BisimilitudAprendices}{LeanGaia/Enunciados/BisimilitudAprendices.lean};
+proof
+\leanref{LeanGaia.Bisimilitud.bisimilitudAprendices}{LeanGaia/Pruebas/BisimilitudAprendices.lean}.
+Training on a list, \lean{LeanGaia.Bisimilitud.entrenar}, is
+\lean{List.foldl} of the update. Bisimilarity,
+\lean{LeanGaia.Bisimilitud.Bisimilares}, is defined explicitly by lists
+rather than coinductively, so that items~1 and~2 have content. Aczel--Mendler
+bisimulations, \lean{LeanGaia.Bisimilitud.EsBisimulacion}, are stated with
+the subtype of the relation and morphisms of Mathlib's
+\lean{CategoryTheory.Endofunctor.Coalgebra} whose underlying maps are the
+projections; Mathlib has no bisimulations for these coalgebras. The proof
+unfolds the morphism equations componentwise and runs the inductions on lists
+directly. The statement does not claim that $\sim$ is strictly coarser than
+isomorphism of coalgebras.
+\unreviewed
