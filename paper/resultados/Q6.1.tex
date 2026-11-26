@@ -1,0 +1,71 @@
+\subsection{Q6.1. Colimits of coalgebras}
+\label{res:Q6.1}
+
+\begin{theorem}[Colimits of coalgebras]
+Let $F \colon \mathcal C \to \mathcal C$ be any endofunctor and
+$U \colon \mathrm{Coalg}(F) \to \mathcal C$ the forgetful functor. Then:
+\begin{enumerate}
+  \item for every category $J$, every diagram
+    $D \colon J \to \mathrm{Coalg}(F)$ and every colimit cocone
+    $(L, \iota_j)$ of $U \circ D$ in $\mathcal C$, there is a unique
+    $c \colon L \to F(L)$ that makes every $\iota_j$ a morphism of
+    coalgebras, $c_j \,;\, F(\iota_j) = \iota_j \,;\, c$ where $c_j$ is the
+    structure of $D(j)$ and $;$ denotes composition in diagrammatic order; and for any such $c$ the cocone
+    $((L, c), \iota_j)$ is a colimit of $D$ in $\mathrm{Coalg}(F)$;
+  \item $U$ creates colimits of every size;
+  \item if $\mathcal C$ has colimits of shape $J$, so does
+    $\mathrm{Coalg}(F)$, and $U$ preserves them.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} Colimits of coalgebras, in particular the
+sums used to assemble a coalgebra from those of its simplices, are computed in
+the base category, with no hypothesis on $F$. The working report (\S5.3) needs
+this step but does not state it; the statement is our own reconstruction of
+the standard result (Rutten, \emph{Universal coalgebra}, 2000, \S4), dual to
+the fact that the forgetful functor from algebras creates limits.
+
+\begin{proof}
+(1) The morphisms $c_j \,;\, F(\iota_j) \colon D(j) \to F(L)$ form a cocone
+over $U \circ D$: for $u \colon j \to k$, the morphism equation of $D(u)$ and
+the cocone equation $D(u) \,;\, \iota_k = \iota_j$ give
+$c_j \,;\, F(D(u)) \,;\, F(\iota_k) = c_j \,;\, F(\iota_j)$. Let $c$ be the
+morphism $L \to F(L)$ that the universal property of $(L, \iota_j)$ gives for
+this cocone; it makes every $\iota_j$ a coalgebra morphism by construction.
+Any other $c'$ with the same property agrees with $c$ after every $\iota_j$,
+so $c' = c$ because maps out of a colimit are determined by their
+restrictions to the inclusions. Given a compatible $c$ and a cocone
+$((M, m), \kappa_j)$ of $D$ in $\mathrm{Coalg}(F)$, let
+$h \colon L \to M$ be the map that the universal property of $(L, \iota_j)$
+gives for the underlying cocone $(M, \kappa_j)$. It is a coalgebra morphism:
+$c \,;\, F(h)$ and $h \,;\, m$ agree after every $\iota_j$, since
+$\iota_j \,;\, c \,;\, F(h) = c_j \,;\, F(\iota_j \,;\, h)
+= c_j \,;\, F(\kappa_j) = \kappa_j \,;\, m = \iota_j \,;\, h \,;\, m$.
+It factors the cocone, and it is unique because its underlying map is
+unique in $\mathcal C$.
+(2) The forgetful functor reflects isomorphisms, so by Mathlib's criterion it
+suffices to lift each colimit cocone of $U \circ D$ to a colimit cocone of
+$D$ whose image is isomorphic to the original. The cocone of item~1, with the
+structure $c$ built there, maps to the original cocone on the nose.
+(3) This follows from item~2: a functor that creates colimits of shape $J$
+out of a category with such colimits makes them exist in the source and
+preserves them.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Coalgebras.ColimitesDeCoalgebras}{LeanGaia/Enunciados/ColimitesCoalgebras.lean};
+proof
+\leanref{LeanGaia.Coalgebras.colimitesDeCoalgebras}{LeanGaia/Pruebas/ColimitesCoalgebras.lean}.
+Coalgebras and the forgetful functor are Mathlib's
+\lean{CategoryTheory.Endofunctor.Coalgebra} and \lean{Coalgebra.forget},
+whose colimits Mathlib does not treat. The lifted cocone is packaged by the
+auxiliary definition \lean{LeanGaia.Coalgebras.coconoLevantado}. Item~2 is
+Mathlib's \lean{CreatesColimitsOfSize}, obtained with
+\lean{createsColimitOfReflectsIso} (the lift's comparison isomorphism is the
+identity); item~3 uses
+\lean{hasColimitsOfShape_of_hasColimitsOfShape_createsColimitsOfShape}, and
+preservation is found by instance search. The shape $J$ may have any size,
+which is more general than the small categories of the informal statement.
+Unlike Mathlib's \lean{Comonad.forgetCreatesColimits}, no preservation
+hypothesis on $F$ is needed.
+\unreviewed

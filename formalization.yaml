@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 15 of 25 targets proved."
+  scope: "Partial progress: 16 of 25 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -112,6 +112,11 @@ status:
       statement: LeanGaia.Bisimilitud.BisimilitudAprendices
       file: LeanGaia/Pruebas/BisimilitudAprendices.lean
       target: Q1.3
+
+    - declaration: LeanGaia.Coalgebras.colimitesDeCoalgebras
+      statement: LeanGaia.Coalgebras.ColimitesDeCoalgebras
+      file: LeanGaia/Pruebas/ColimitesCoalgebras.lean
+      target: Q6.1
 
 automation:
   methods:
