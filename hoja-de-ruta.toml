@@ -204,6 +204,7 @@ depende = []
 [[objetivo]]
 id = "A2"
 issue = 35
+lean = "LeanGaia.Transformer.AtencionEquivariante"
 titulo = "Autoatención equivariante"
 titulo_en = "Permutation-equivariant self-attention"
 etapa = "E6"
