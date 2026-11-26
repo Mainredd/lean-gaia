@@ -357,6 +357,7 @@ depende = ["Q10.1"]
 [[objetivo]]
 id = "Q10.3"
 issue = 101
+lean = "LeanGaia.HornsExternos.HornsExternosInversasIzquierda"
 pregunta = "P10"
 titulo = "Horns externos de `Learn`: inversas a izquierda"
 titulo_en = "Outer horns in `Learn`: left inverses"
