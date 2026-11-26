@@ -318,6 +318,7 @@ depende = ["Q6.1"]
 [[objetivo]]
 id = "Q6.3"
 issue = 92
+lean = "LeanGaia.Coalgebras.CoalgebraPorGradoDesdeFibras"
 pregunta = "P6"
 titulo = "Cuándo una coálgebra por grado viene de una por símplice"
 titulo_en = "When one coalgebra per degree comes from one per simplex"
