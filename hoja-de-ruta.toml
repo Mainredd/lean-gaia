@@ -170,12 +170,13 @@ depende = ["T7"]
 [[objetivo]]
 id = "T9"
 issue = 38
+lean = "LeanGaia.Levantamiento.ObstruccionAlLevantamiento"
 titulo = "Obstrucciones al levantamiento"
 titulo_en = "Obstructions to lifting"
 etapa = "E5"
 enunciado = "Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras."
 fuente = "Informe, §7 T9 (prioridad muy alta)"
-mathlib = "Sin relevar."
+mathlib = "Hay `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra` y `CommSq.HasLift`; el contraejemplo no."
 depende = ["T2"]
 
 [[objetivo]]

@@ -7,6 +7,7 @@ import LeanGaia.Enunciados.Control
 import LeanGaia.Enunciados.ConvergenciaCompatible
 import LeanGaia.Enunciados.DinamicasSobreLimites
 import LeanGaia.Enunciados.EstabilidadAproximada
+import LeanGaia.Enunciados.ObstruccionLevantamiento
 import LeanGaia.Enunciados.Practica
 import LeanGaia.Enunciados.Retropropagacion
 import LeanGaia.Enunciados.SoftmaxPermutacion
