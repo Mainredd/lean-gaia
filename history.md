@@ -6,6 +6,11 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Prueba #79: Q1.2 La coálgebra de actualización y lo que pierde
+- Enunciado #80: Q1.3 Bisimilitud de aprendices
+- Prueba #78: Q1.1 Aprendices como coálgebras
+- Enunciado #79: La coálgebra de actualización y lo que pierde
+- Enunciado #78: Q1.1. Aprendices como coálgebras
 - Enunciado #71: Corregir enunciado de A5
 - Enunciado #67: Corregir enunciado de A2
 - Prueba #37: A5. Learn y retropropagación

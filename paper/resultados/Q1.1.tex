@@ -1,0 +1,81 @@
+\subsection{Q1.1. Learners as coalgebras}
+\label{res:Q1.1}
+
+\begin{theorem}[Learners as coalgebras]
+For types $A$ and $B$, let $F_{A,B}$ be the endofunctor of types
+\[
+  F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A),
+\]
+which acts on a function $f \colon X \to Y$ by applying $f$ to the factor $X$
+and leaving the rest unchanged. For a learner $L = (P, I, U, r)$ from $A$ to
+$B$ in the sense of~\cite[Def.~II.1]{fst}, let $c_L \colon P \to F_{A,B}(P)$
+be
+\[
+  c_L(p) = \bigl(I(p,-),\ (a,b) \mapsto (U(p,a,b),\, r(p,a,b))\bigr).
+\]
+Then:
+\begin{enumerate}
+  \item for every type $P$, the map $(I, U, r) \mapsto c_L$ is a bijection
+    between learners $A \to B$ with parameter space $P$ and
+    $F_{A,B}$-coalgebra structures $P \to F_{A,B}(P)$;
+  \item a function $f \colon P \to P'$ underlies a morphism of coalgebras
+    $c_L \to c_{L'}$ if and only if, for all $p$, $a$, $b$,
+    \[
+      I'(f p, a) = I(p, a), \quad
+      U'(f p, a, b) = f\bigl(U(p, a, b)\bigr), \quad
+      r'(f p, a, b) = r(p, a, b);
+    \]
+  \item two learners are equivalent in the sense of~\cite[Obs.~II.3]{fst}
+    (there is a bijection of parameter spaces compatible with $I$, $U$ and
+    $r$) if and only if $c_L$ and $c_{L'}$ are isomorphic in
+    $\mathrm{Coalg}(F_{A,B})$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} A learner is exactly an
+$F_{A,B}$-coalgebra, and the notions of morphism and of equivalence on the two
+sides agree. The working report (\S5.1, second construction) proposes this
+functor and says that a coalgebra ``encodes'' implementation, update and
+request together; the three items, as a precise form of that claim, are our
+own reconstruction.
+
+\begin{proof}
+(1) The inverse sends a coalgebra structure $c$ to the triple
+$I(p, a) = \pi_1(c\,p)(a)$, $U(p, a, b) = \pi_1\bigl(\pi_2(c\,p)(a, b)\bigr)$,
+$r(p, a, b) = \pi_2\bigl(\pi_2(c\,p)(a, b)\bigr)$. Both composites are the
+identity by function extensionality: injectivity is read off componentwise
+from $c_L = c_{L'}$, and surjectivity holds by definition.
+(2) A morphism of coalgebras with underlying map $f$ is a proof of
+$F_{A,B}(f) \circ c_L = c_{L'} \circ f$. Evaluated at $p$, this is an
+equality of pairs
+\[
+  \bigl(I(p,-),\ (a,b) \mapsto (f(U(p,a,b)),\, r(p,a,b))\bigr)
+  = \bigl(I'(f p,-),\ (a,b) \mapsto (U'(f p,a,b),\, r'(f p,a,b))\bigr).
+\]
+Its first component is the condition on $I$; its second component, evaluated
+at $(a, b)$, gives the conditions on $U$ and $r$. Conversely, the three
+conditions give the equality by extensionality.
+(3) An equivalence of learners is a bijection $e \colon P \to P'$ satisfying
+the three conditions of item~2, so by item~2 it is a coalgebra morphism whose
+underlying map is invertible; this gives an isomorphism of coalgebras.
+Conversely, an isomorphism of coalgebras has an underlying isomorphism of
+types, that is, a bijection, whose forward map is the underlying map of a
+coalgebra morphism and so satisfies the three conditions by item~2.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.AprendicesCoalgebras.AprendicesComoCoalgebras}{LeanGaia/Enunciados/AprendicesCoalgebras.lean};
+proof
+\leanref{LeanGaia.AprendicesCoalgebras.aprendicesComoCoalgebras}{LeanGaia/Pruebas/AprendicesCoalgebras.lean}.
+The functor \lean{LeanGaia.AprendicesCoalgebras.funtorAprendiz} is defined by
+hand (its functor laws hold by \texttt{rfl}), and coalgebras live in Mathlib's
+\lean{CategoryTheory.Endofunctor.Coalgebra}, as in Theorem~T1. Learners and
+their equivalence are \lean{LeanGaia.Retropropagacion.Aprendiz} and
+\lean{LeanGaia.Retropropagacion.Aprendiz.Equivalentes}. To avoid equalities
+of types, item~1 is stated for a fixed $P$ as a bijection between triples
+$(I, U, r)$ of functions on $P$ and functions $P \to F_{A,B}(P)$. Items~2
+and~3 rest on a private lemma that unfolds the coalgebra morphism equation
+into the three conditions; item~3 builds the isomorphism with
+\lean{Coalgebra.isoMk} and \lean{Equiv.toIso}, and recovers the bijection as
+\lean{((Coalgebra.forget _).mapIso e).toEquiv}.
+\unreviewed
