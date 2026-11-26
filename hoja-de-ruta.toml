@@ -216,6 +216,7 @@ depende = ["A1"]
 [[objetivo]]
 id = "A3"
 issue = 36
+lean = "LeanGaia.Transformer.BloqueEquivariante"
 titulo = "Bloque equivariante"
 titulo_en = "Equivariant Transformer block"
 etapa = "E6"
