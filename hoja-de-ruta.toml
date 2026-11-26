@@ -383,6 +383,7 @@ depende = ["A5"]
 [[objetivo]]
 id = "Q13.1"
 issue = 120
+lean = "LeanGaia.LevantamientosUnicos.UnicidadHaceCompatibleElLevantamiento"
 pregunta = "P13"
 titulo = "La unicidad hace compatible el levantamiento"
 titulo_en = "Uniqueness makes the lift compatible"

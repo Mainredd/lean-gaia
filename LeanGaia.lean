@@ -22,6 +22,7 @@ import LeanGaia.Enunciados.Practica
 import LeanGaia.Enunciados.ReglaDelta
 import LeanGaia.Enunciados.Retropropagacion
 import LeanGaia.Enunciados.SoftmaxPermutacion
+import LeanGaia.Enunciados.UnicidadLevantamiento
 import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.AprendicesCoalgebras
 import LeanGaia.Pruebas.AtencionEquivariante
