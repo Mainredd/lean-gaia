@@ -28,5 +28,9 @@ jobs:
             exit 1
           fi
       - uses: leanprover/lean-action@v1
+        with:
+          # Restaurar/guardar .lake en el caché de GitHub (2 GB por corrida)
+          # tarda más que bajar Mathlib compilado con `lake exe cache get`.
+          use-github-cache: false
       - name: Axiomas y enunciados de cada prueba
         run: lake env lean scripts/Verificar.lean
