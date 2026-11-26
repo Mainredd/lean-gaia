@@ -1,0 +1,36 @@
+\subsection{T7. Compatible convergence}
+\label{res:T7}
+
+\begin{theorem}[Compatible convergence]
+For each simplex $\sigma$ let $P_\sigma$ be a nonempty complete metric space
+and $T_\sigma \colon P_\sigma \to P_\sigma$ a contraction, with Banach fixed
+point $p^*_\sigma$. Let $r_{\sigma,\tau} \colon P_\sigma \to P_\tau$ be
+restriction maps with $r_{\sigma,\tau} \circ T_\sigma
+= T_\tau \circ r_{\sigma,\tau}$. Then
+$r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$.
+\end{theorem}
+
+\noindent\emph{Interpretation.} When every local training dynamics converges
+and restrictions commute with training, the local limits form a compatible
+family.
+
+\begin{proof}
+By Theorem~T4, $r_{\sigma,\tau}(p^*_\sigma)$ is a fixed point of $T_\tau$:
+$T_\tau(r_{\sigma,\tau}(p^*_\sigma)) = r_{\sigma,\tau}(T_\sigma(p^*_\sigma))
+= r_{\sigma,\tau}(p^*_\sigma)$. A contraction on a complete metric space has
+a unique fixed point, so $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Convergencia.ConvergenciaCompatible}{LeanGaia/Enunciados/ConvergenciaCompatible.lean};
+proof
+\leanref{LeanGaia.Convergencia.convergenciaCompatible}{LeanGaia/Pruebas/ConvergenciaCompatible.lean}.
+Simplices form an arbitrary type, and the restrictions between $\sigma$ and
+$\tau$ are indexed by an arbitrary type of faces, so several restrictions
+between the same pair are allowed; no functoriality and no continuity of the
+restrictions is assumed. Each $T_\sigma$ is \texttt{ContractingWith} its own
+constant $K_\sigma < 1$, and $p^*_\sigma$ is Mathlib's
+\texttt{ContractingWith.fixedPoint}. The proof combines
+\texttt{Function.IsFixedPt.map} with
+\texttt{ContractingWith.fixedPoint\_unique}.
+\unreviewed

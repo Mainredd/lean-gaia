@@ -1,0 +1,48 @@
+\subsection{T1. Category of dynamical systems}
+\label{res:T1}
+
+\begin{theorem}[Category of dynamical systems]
+Let $F \colon \mathcal C \to \mathcal C$ be an endofunctor. Call a morphism
+$f \colon X \to Y$ between coalgebras $c \colon X \to F X$ and
+$d \colon Y \to F Y$ \emph{compatible with the dynamics} if
+$F f \circ c = d \circ f$. Then:
+\begin{enumerate}
+  \item the identity of every coalgebra is compatible;
+  \item the composite of two compatible morphisms is compatible;
+  \item a morphism of $\mathcal C$ is compatible if and only if it is the
+    underlying morphism of a unique morphism of Mathlib's category
+    $\mathrm{Coalg}(F)$;
+  \item identities and composition in $\mathrm{Coalg}(F)$ are those of
+    $\mathcal C$ on underlying morphisms.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} Dynamical systems with a fixed shape $F$,
+together with the maps that respect their dynamics, form a category, and it
+is exactly the one Mathlib already provides. Items 1 and 2 are what the
+source asks for; items 3 and 4 are our own addition, tying them to Mathlib's
+category so that later results can use it.
+
+\begin{proof}
+(1) $F(\mathrm{id}_X) \circ c = \mathrm{id}_{FX} \circ c = c
+= c \circ \mathrm{id}_X$, by functoriality of $F$.
+(2) If $F f \circ c_0 = c_1 \circ f$ and $F g \circ c_1 = c_2 \circ g$, then
+$F(g \circ f) \circ c_0 = F g \circ F f \circ c_0 = F g \circ c_1 \circ f
+= c_2 \circ g \circ f$, using functoriality and associativity.
+(3) A morphism of $\mathrm{Coalg}(F)$ is by definition a morphism $f$ of
+$\mathcal C$ together with a proof that it is compatible. Hence a compatible
+$f$ yields the morphism $(f, h)$, which is unique because morphisms of
+coalgebras with the same underlying morphism are equal (extensionality);
+conversely, the underlying morphism of any coalgebra morphism is compatible.
+(4) Both hold by the definition of identities and composition in
+$\mathrm{Coalg}(F)$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Coalgebras.CategoriaDeCoalgebras}{LeanGaia/Enunciados/CategoriaCoalgebras.lean};
+proof
+\leanref{LeanGaia.Coalgebras.categoriaDeCoalgebras}{LeanGaia/Pruebas/CategoriaCoalgebras.lean}.
+The proof uses Mathlib's \texttt{CategoryTheory.Endofunctor.Coalgebra}, with
+\texttt{Functor.map\_comp} for item~2, \texttt{Coalgebra.Hom.ext} for item~3,
+and \texttt{Coalgebra.id\_f} and \texttt{Coalgebra.comp\_f} for item~4.
+\unreviewed

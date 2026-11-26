@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**3 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**5 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -19,6 +19,7 @@ Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con l
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Coalgebras.CategoriaDeCoalgebras`](LeanGaia/Enunciados/CategoriaCoalgebras.lean)
 - **Prueba en Lean:** [`Coalgebras.categoriaDeCoalgebras`](LeanGaia/Pruebas/CategoriaCoalgebras.lean)
+- **En el paper:** [`paper/resultados/T1.tex`](paper/resultados/T1.tex)
 - **Fuente:** Informe, §7 T1
 - **Mathlib:** Ya está: `CategoryTheory.Endofunctor.Coalgebra`.
 - **Issue:** [#28](https://github.com/Mainredd/lean-gaia/issues/28)
@@ -61,13 +62,14 @@ Si $r\,T_X = T_Y\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$.
 - **Fuente:** Informe, §7 T4
 - **Mathlib:** Ya está: `Function.IsFixedPt.map`.
 
-### 📝 T6. Actualizaciones cuadráticas
+### ✅ T6. Actualizaciones cuadráticas
 
 Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Cuadraticas.ActualizacionesCuadraticas`](LeanGaia/Enunciados/ActualizacionesCuadraticas.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Cuadraticas.actualizacionesCuadraticas`](LeanGaia/Pruebas/ActualizacionesCuadraticas.lean)
+- **En el paper:** [`paper/resultados/T6.tex`](paper/resultados/T6.tex)
 - **Fuente:** Informe, §6 y §7 T6
 - **Mathlib:** Sin relevar.
 - **Depende de:** T3
@@ -89,24 +91,25 @@ Sea $D : J \to \mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\
 - **Depende de:** T1
 - **Issue:** [#32](https://github.com/Mainredd/lean-gaia/issues/32)
 
-### 💬 T7. Convergencia compatible
+### ✅ T7. Convergencia compatible
 
 Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contracción y $r_{\sigma,\tau} T_\sigma = T_\tau r_{\sigma,\tau}$, los puntos fijos de Banach cumplen $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Convergencia.ConvergenciaCompatible`](LeanGaia/Enunciados/ConvergenciaCompatible.lean)
+- **Prueba en Lean:** [`Convergencia.convergenciaCompatible`](LeanGaia/Pruebas/ConvergenciaCompatible.lean)
+- **En el paper:** [`paper/resultados/T7.tex`](paper/resultados/T7.tex)
 - **Fuente:** Informe, §7 T7
 - **Mathlib:** Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`.
 - **Depende de:** T4
 - **Issue:** [#30](https://github.com/Mainredd/lean-gaia/issues/30)
 
-### 💬 T8. Estabilidad ante incompatibilidad aproximada
+### 📝 T8. Estabilidad ante incompatibilidad aproximada
 
 Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Estabilidad.EstabilidadAproximada`](LeanGaia/Enunciados/EstabilidadAproximada.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe, §7 T8 (prioridad muy alta)
 - **Mathlib:** Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`.
