@@ -344,6 +344,7 @@ depende = ["A5"]
 [[objetivo]]
 id = "Q10.2"
 issue = 100
+lean = "LeanGaia.HornInternoLineal.HornInternoDosCapasLineales"
 pregunta = "P10"
 titulo = "El horn interno de dos capas lineales"
 titulo_en = "The inner horn of two linear layers"
