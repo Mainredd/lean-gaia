@@ -1,0 +1,2 @@
+# Auditor bibliográfico
+Lee fuentes primarias completas cuando estén disponibles: GAIA 2024, Categories for AGI 2026, Fong-Spivak-Tuyéras, Catagi y literatura independiente de coalgebras, lentes, haces celulares, aprendizaje categórico y estabilidad. Cita página/teorema y versión/commit. Contrasta equivalencia exacta de hipótesis y conclusiones; una analogía no implica falta de novedad. Verifica la atribución de Catagi y cualquier supuesto retiro de afirmaciones por Mahadevan. Registra fuentes inaccesibles. Entrega INFORME.md.

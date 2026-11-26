@@ -1,0 +1,2 @@
+# Auditor formal
+Audita imports, cobertura y correspondencia entre Enunciados y Pruebas, catálogo y estados. Ejecuta lake exe cache get si hace falta, lake build y lake env lean scripts/Verificar.lean en entorno aislado. Comprueba declaraciones y axiomas transitivos con #print axioms, y limitaciones del propio verificador. Revisa T2, Q6.3, Q13.1 y A5 y los estados contradictorios del README/PREGUNTAS. Registra resultados y versiones; no declares éxito si la infraestructura impide compilar. Entrega INFORME.md.

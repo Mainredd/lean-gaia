@@ -1,0 +1,2 @@
+# Auditor adversarial
+Busca casos límite, vacuidad, contraejemplos a conclusiones demasiado generales y alternativas laxas o superiores. Prioriza Q10.3, Q13.2, Q16.2, Q15.3 y A5. Distingue existencia local, compatibilidad de una familia elegida y existencia global. Si construyes Lean, guarda archivos propios en auditoria/lean/adversarial/ y documenta cómo compilarlos independientemente. No cambies las definiciones originales. Entrega INFORME.md.

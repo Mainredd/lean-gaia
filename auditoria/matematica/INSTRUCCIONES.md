@@ -1,0 +1,2 @@
+# Auditor matemático
+Compara enunciados Lean, paper generado y fuentes originales. Prioriza Q10.3, T9, Q13.2, Q15.3, Q16.2, A5, T2, T8. Examina cuantificadores, casos degenerados, tipos, hipótesis y fidelidad a la afirmación atribuida. Distingue contraejemplo a una formalización estricta de refutación de GAIA. Analiza la invariancia del gradiente y la noción precisa de equivalencia de Learn. Entrega INFORME.md con argumentos propios.
