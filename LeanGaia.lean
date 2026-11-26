@@ -38,6 +38,7 @@ import LeanGaia.Pruebas.ConvergenciaCompatible
 import LeanGaia.Pruebas.DinamicasSobreLimites
 import LeanGaia.Pruebas.EstabilidadAproximada
 import LeanGaia.Pruebas.HornInternoLineal
+import LeanGaia.Pruebas.HornsExternosInversas
 import LeanGaia.Pruebas.ObstruccionLevantamiento
 import LeanGaia.Pruebas.Practica
 import LeanGaia.Pruebas.Retropropagacion
