@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**6 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**10 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -24,12 +24,12 @@ Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con l
 - **Mathlib:** Ya está: `CategoryTheory.Endofunctor.Coalgebra`.
 - **Issue:** [#28](https://github.com/Mainredd/lean-gaia/issues/28)
 
-### 💬 T2. Compatibilidad simplicial–coalgebraica
+### 📝 T2. Compatibilidad simplicial–coalgebraica
 
 Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Simplicial.CompatibilidadSimplicialCoalgebraica`](LeanGaia/Enunciados/CompatibilidadSimplicial.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe, §7 T2 (prioridad muy alta)
 - **Mathlib:** `SimplicialObject` existe; la correspondencia no.
@@ -79,13 +79,14 @@ Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) 
 
 Límites, puntos fijos y compatibilidad aproximada.
 
-### 📝 T5. Dinámicas sobre límites
+### ✅ T5. Dinámicas sobre límites
 
 Sea $D : J \to \mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Limites.DinamicasSobreLimites`](LeanGaia/Enunciados/DinamicasSobreLimites.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Limites.dinamicasSobreLimites`](LeanGaia/Pruebas/DinamicasSobreLimites.lean)
+- **En el paper:** [`paper/resultados/T5.tex`](paper/resultados/T5.tex)
 - **Fuente:** Informe, §7 T5
 - **Mathlib:** No está (hay límites para coálgebras de comónadas, otro objeto).
 - **Depende de:** T1
@@ -111,6 +112,7 @@ Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Estabilidad.EstabilidadAproximada`](LeanGaia/Enunciados/EstabilidadAproximada.lean)
 - **Prueba en Lean:** [`Estabilidad.estabilidadAproximada`](LeanGaia/Pruebas/EstabilidadAproximada.lean)
+- **En el paper:** [`paper/resultados/T8.tex`](paper/resultados/T8.tex)
 - **Fuente:** Informe, §7 T8 (prioridad muy alta)
 - **Mathlib:** Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`.
 - **Depende de:** T7
@@ -148,36 +150,39 @@ Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudi
 
 Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a partir del libro (no figuran en el informe).
 
-### 💬 A1. Softmax y permutaciones
+### ✅ A1. Softmax y permutaciones
 
 $\mathrm{softmax}(P A P^\top) = P\,\mathrm{softmax}(A)\,P^\top$ (softmax por filas, $P$ de permutación).
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Transformer.SoftmaxPermutacion`](LeanGaia/Enunciados/SoftmaxPermutacion.lean)
+- **Prueba en Lean:** [`Transformer.softmaxPermutacion`](LeanGaia/Pruebas/SoftmaxPermutacion.lean)
+- **En el paper:** [`paper/resultados/A1.tex`](paper/resultados/A1.tex)
 - **Fuente:** Propuesta propia (README)
 - **Mathlib:** No hay softmax.
 - **Issue:** [#34](https://github.com/Mainredd/lean-gaia/issues/34)
 
-### 💬 A2. Autoatención equivariante
+### ✅ A2. Autoatención equivariante
 
 $\mathrm{Att}(P X) = P\,\mathrm{Att}(X)$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Transformer.AtencionEquivariante`](LeanGaia/Enunciados/AtencionEquivariante.lean)
+- **Prueba en Lean:** [`Transformer.atencionEquivariante`](LeanGaia/Pruebas/AtencionEquivariante.lean)
+- **En el paper:** [`paper/resultados/A2.tex`](paper/resultados/A2.tex)
 - **Fuente:** Propuesta propia (README)
 - **Mathlib:** No hay atención.
 - **Depende de:** A1
 - **Issue:** [#35](https://github.com/Mainredd/lean-gaia/issues/35)
 
-### 💬 A3. Bloque equivariante
+### ✅ A3. Bloque equivariante
 
 El bloque Transformer sin codificación posicional es equivariante por permutaciones.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Transformer.BloqueEquivariante`](LeanGaia/Enunciados/BloqueEquivariante.lean)
+- **Prueba en Lean:** [`Transformer.bloqueEquivariante`](LeanGaia/Pruebas/BloqueEquivariante.lean)
+- **En el paper:** [`paper/resultados/A3.tex`](paper/resultados/A3.tex)
 - **Fuente:** Propuesta propia (README)
 - **Mathlib:** —
 - **Depende de:** A2

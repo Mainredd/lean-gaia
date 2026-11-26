@@ -1,0 +1,62 @@
+\subsection{T8. Stability under approximate incompatibility}
+\label{res:T8}
+
+\begin{theorem}[Stability under approximate incompatibility]
+Let $X$ be a set, $Y$ a metric space, $T_X \colon X \to X$,
+$T_Y \colon Y \to Y$ and $r \colon X \to Y$. Assume that $T_Y$ is a
+contraction with constant $q < 1$ and that, for some $\varepsilon \in \mathbb R$,
+\[
+  d_Y\bigl(r(T_X(x)),\, T_Y(r(x))\bigr) \le \varepsilon
+  \qquad\text{for every } x \in X.
+\]
+Then:
+\begin{enumerate}
+  \item for every $n \in \mathbb N$ and every $x \in X$,
+    $d_Y\bigl(r(T_X^{\,n}(x)),\, T_Y^{\,n}(r(x))\bigr)
+    \le \varepsilon\,\dfrac{1 - q^n}{1 - q}$;
+  \item if $T_X(x^*) = x^*$ and $T_Y(y^*) = y^*$, then
+    $d_Y\bigl(r(x^*),\, y^*\bigr) \le \dfrac{\varepsilon}{1 - q}$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} When restriction commutes with training only
+up to an error $\varepsilon$, the error after any number of steps, and between
+equilibria, stays below $\varepsilon/(1-q)$. For $\varepsilon = 0$ this
+recovers Theorems~T3 and~T7 in the contracting case. The working report does
+not quantify the hypothesis over $x$; it is read here as a uniform bound.
+
+\begin{proof}
+For $z \in X$ and $w \in Y$, the triangle inequality, the hypothesis at $z$
+and the contraction property give
+\[
+  d_Y\bigl(r(T_X z),\, T_Y w\bigr)
+  \le d_Y\bigl(r(T_X z),\, T_Y(r z)\bigr) + d_Y\bigl(T_Y(r z),\, T_Y w\bigr)
+  \le \varepsilon + q\, d_Y(r z,\, w). \tag{$*$}
+\]
+
+(1) By induction on $n$. For $n = 0$ both sides are $0$. Writing
+$d_n = d_Y(r(T_X^{\,n} x), T_Y^{\,n}(r x))$ and applying $(*)$ with
+$z = T_X^{\,n} x$ and $w = T_Y^{\,n}(r x)$, we get
+$d_{n+1} \le \varepsilon + q\, d_n
+\le \varepsilon + q\,\varepsilon\,\frac{1 - q^n}{1 - q}
+= \varepsilon\,\frac{1 - q^{n+1}}{1 - q}$, using $q \ge 0$ and the induction
+hypothesis.
+
+(2) Applying $(*)$ with $z = x^*$ and $w = y^*$ and using the fixed-point
+equations, $d \le \varepsilon + q\, d$ for $d = d_Y(r(x^*), y^*)$. Hence
+$(1 - q)\, d \le \varepsilon$, and $d \le \varepsilon/(1 - q)$ since
+$1 - q > 0$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Estabilidad.EstabilidadAproximada}{LeanGaia/Enunciados/EstabilidadAproximada.lean};
+proof
+\leanref{LeanGaia.Estabilidad.estabilidadAproximada}{LeanGaia/Pruebas/EstabilidadAproximada.lean}.
+The contraction hypothesis is Mathlib's \lean{ContractingWith} with
+$q \ge 0$ real, iterates are Lean's \lean{Nat.iterate}, and fixed points are
+\lean{Function.IsFixedPt}. No metric, completeness or continuity assumption is
+made on $X$, $T_X$ or $r$; the fixed points are arbitrary, not necessarily
+those given by Banach's theorem; and $\varepsilon \ge 0$ is not assumed. The
+step $(*)$ is a private lemma combining \lean{dist_triangle} with
+\lean{LipschitzWith.dist_le_mul}.
+\unreviewed

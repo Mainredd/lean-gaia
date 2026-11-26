@@ -1,0 +1,73 @@
+\subsection{T5. Dynamics over limits}
+\label{res:T5}
+
+\begin{theorem}[Dynamics over limits]
+Let $F \colon \mathcal C \to \mathcal C$ be an endofunctor and
+$D \colon J \to \mathrm{Coalg}(F)$ a diagram of coalgebras, with structure
+maps $s_j \colon D_j \to F D_j$. Let $c$ be a limit cone, with apex $L$ and
+projections $\pi_j \colon L \to D_j$, of the underlying diagram
+$U D \colon J \to \mathcal C$, and assume that $F$ preserves this limit. Then:
+\begin{enumerate}
+  \item there is a unique $s \colon L \to F L$ compatible with the
+    projections, that is, with $F\pi_j \circ s = s_j \circ \pi_j$ for every
+    $j \in J$;
+  \item for any such $s$, the coalgebra $(L, s)$ is a limit of $D$ in
+    $\mathrm{Coalg}(F)$: for every coalgebra $W$ and every family of
+    coalgebra morphisms $\varphi_j \colon W \to D_j$ with
+    $D f \circ \varphi_j = \varphi_{j'}$ for all $f \colon j \to j'$, there is
+    a unique coalgebra morphism $\psi \colon W \to (L, s)$ with
+    $\pi_j \circ \psi = \varphi_j$ for every $j$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} If the local states of a diagram of modules
+can be glued in the underlying category, and the dynamics functor respects
+the gluing, then the glued state carries exactly one compatible dynamics, and
+it is the global state of the diagram as a dynamical system. The working
+report states only the existence in item~1; uniqueness and item~2 are added
+here, and its application to diagrams of simplicial modules is not included.
+
+\begin{proof}
+Since $F$ preserves the limit, the image cone $Fc$, with apex $FL$ and
+projections $F\pi_j$, is a limit of $F \circ U D$.
+
+(1) The maps $s_j \circ \pi_j \colon L \to F D_j$ form a cone over
+$F \circ U D$: for $f \colon j \to j'$, since $D f$ is a coalgebra morphism
+and $c$ is a cone,
+$F(Df) \circ s_j \circ \pi_j = s_{j'} \circ Df \circ \pi_j
+= s_{j'} \circ \pi_{j'}$. Let $s \colon L \to FL$ be the unique map into the
+limit $Fc$ induced by this cone. Its factorization property is exactly
+$F\pi_j \circ s = s_j \circ \pi_j$, and the uniqueness of induced maps gives
+that $s$ is the only map with this property.
+
+(2) Fix a compatible $s$ and a compatible family $\varphi_j$. The underlying
+maps of the $\varphi_j$ form a cone over $U D$ with apex $W$, so there is a
+unique $\psi \colon W \to L$ in $\mathcal C$ with
+$\pi_j \circ \psi = \varphi_j$. To see that $\psi$ is a coalgebra morphism,
+write $s_W$ for the structure of $W$; it suffices to check
+$F\psi \circ s_W = s \circ \psi$ after composing with each projection
+$F\pi_j$ of the limit $Fc$. On the left,
+$F\pi_j \circ F\psi \circ s_W = F\varphi_j \circ s_W
+= s_j \circ \varphi_j$, because $\varphi_j$ is a coalgebra morphism. On the
+right, $F\pi_j \circ s \circ \psi = s_j \circ \pi_j \circ \psi
+= s_j \circ \varphi_j$. Finally, two coalgebra morphisms
+$W \to (L, s)$ satisfying $\pi_j \circ \psi = \varphi_j$ have the same
+composite with every projection of the limit $c$, so their underlying maps,
+and hence the morphisms, are equal.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Limites.DinamicasSobreLimites}{LeanGaia/Enunciados/DinamicasSobreLimites.lean};
+proof
+\leanref{LeanGaia.Limites.dinamicasSobreLimites}{LeanGaia/Pruebas/DinamicasSobreLimites.lean}.
+Coalgebras and their morphisms are Mathlib's
+\lean{CategoryTheory.Endofunctor.Coalgebra}, the underlying diagram is $D$
+composed with \lean{Coalgebra.forget} $F$, and preservation is
+\lean{CategoryTheory.Limits.PreservesLimit}. Item~2 states the universal
+property explicitly rather than constructing a cone in
+$\mathrm{Coalg}(F)$. Mathlib has limits of coalgebras over a comonad, but not
+this result for coalgebras of an endofunctor. The proof obtains the limit
+$Fc$ from \lean{CategoryTheory.Limits.isLimitOfPreserves} and then uses
+\lean{IsLimit.lift}, \lean{IsLimit.fac}, \lean{IsLimit.uniq} and
+\lean{IsLimit.hom_ext}.
+\unreviewed

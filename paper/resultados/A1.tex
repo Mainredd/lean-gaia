@@ -1,0 +1,43 @@
+\subsection{A1. Softmax and permutations}
+\label{res:A1}
+
+\begin{theorem}[Softmax and permutations]
+For a finite index set $n$, let
+$\operatorname{softmax}(v)_i = e^{v_i} / \sum_j e^{v_j}$ for $v \in \mathbb R^n$,
+and let $\operatorname{softmax}$ act on a matrix row by row. Then for every
+$A \in \mathbb R^{n \times n}$ and every permutation matrix $P$ of size
+$n \times n$,
+\[
+  \operatorname{softmax}(P A P^\top) = P \operatorname{softmax}(A)\, P^\top .
+\]
+\end{theorem}
+
+\noindent\emph{Interpretation.} Relabelling the tokens permutes the rows and
+columns of a score matrix, and the row-wise softmax follows that relabelling.
+This is the first step towards permutation equivariance of self-attention.
+
+\begin{proof}
+Let $P$ be the permutation matrix of $\sigma$. Conjugating by $P$ reindexes
+rows and columns: $(P A P^\top)_{ij} = A_{\sigma(i)\sigma(j)}$, and likewise
+for $\operatorname{softmax}(A)$. So the $(i,j)$ entry of the left-hand side is
+$e^{A_{\sigma(i)\sigma(j)}} / \sum_k e^{A_{\sigma(i)\sigma(k)}}$, and that of
+the right-hand side is
+$e^{A_{\sigma(i)\sigma(j)}} / \sum_k e^{A_{\sigma(i) k}}$. The two
+denominators are equal, since $k \mapsto \sigma(k)$ is a bijection and only
+reorders the terms of the sum.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Transformer.SoftmaxPermutacion}{LeanGaia/Enunciados/SoftmaxPermutacion.lean};
+proof
+\leanref{LeanGaia.Transformer.softmaxPermutacion}{LeanGaia/Pruebas/SoftmaxPermutacion.lean}.
+Mathlib has no softmax, so \lean{LeanGaia.Transformer.softmax} and its
+row-wise version \lean{LeanGaia.Transformer.softmaxFilas} are defined in the
+statement file, following~\cite{vaswani}. Matrices are indexed by an arbitrary
+finite type, and $P$ is \lean{Equiv.Perm.permMatrix} of an arbitrary
+permutation, so the statement does not depend on Mathlib's convention for
+permutation matrices. The target is a proposal of this project, not a result
+of GAIA or of~\cite{catagi}. In the proof, a private lemma identifies
+$P A P^\top$ with \lean{Matrix.submatrix} $A\,\sigma\,\sigma$, and the sums
+are compared with \lean{Equiv.sum_comp}.
+\unreviewed

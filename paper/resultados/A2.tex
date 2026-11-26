@@ -1,0 +1,51 @@
+\subsection{A2. Equivariant self-attention}
+\label{res:A2}
+
+\begin{theorem}[Equivariant self-attention]
+Let $X \in \mathbb R^{n \times d}$ have one row per token, and let
+$W_Q, W_K \in \mathbb R^{d \times d_h}$ and $W_V \in \mathbb R^{d \times e}$.
+Define the scaled dot-product attention head
+\[
+  \operatorname{Att}(X) = \operatorname{softmax}\!\Bigl(\tfrac{1}{\sqrt{d_h}}\,
+  (X W_Q)(X W_K)^\top\Bigr)\, X W_V ,
+\]
+with softmax applied row by row. Then
+$\operatorname{Att}(P X) = P \operatorname{Att}(X)$ for every permutation
+matrix $P$ of size $n \times n$.
+\end{theorem}
+
+\noindent\emph{Interpretation.} A self-attention head without positional
+information treats tokens as an unordered set: permuting the input tokens
+permutes the output rows in the same way. The head and the notion of
+equivariance are those of~\cite[Ch.~6, Def.~26 and p.~61]{catagi}, where
+the equivariance of the block is asserted without proof; this is the
+attention part.
+
+\begin{proof}
+Let $P$ be the permutation matrix of $\sigma$. Multiplying on the left by $P$
+reindexes rows: $(P X)_{t} = X_{\sigma(t)}$. Hence $(PX)W = P(XW)$ for each of
+$W_Q, W_K, W_V$, so the queries and values are reindexed by rows, and
+$(PXW_Q)(PXW_K)^\top$ is $(XW_Q)(XW_K)^\top$ reindexed by $\sigma$ in rows and
+columns. Scaling by $1/\sqrt{d_h}$ commutes with this reindexing, and the
+row-wise softmax commutes with it, by the argument of Theorem~A1. Finally, if
+$S'_{ij} = S_{\sigma(i)\sigma(j)}$ and $V'_{j} = V_{\sigma(j)}$, then
+$(S'V')_i = \sum_j S_{\sigma(i)\sigma(j)} V_{\sigma(j)} = (SV)_{\sigma(i)}$,
+because $\sigma$ is a bijection. So $\operatorname{Att}(PX)$ is
+$\operatorname{Att}(X)$ with rows reindexed by $\sigma$, that is,
+$P\operatorname{Att}(X)$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Transformer.AtencionEquivariante}{LeanGaia/Enunciados/AtencionEquivariante.lean};
+proof
+\leanref{LeanGaia.Transformer.atencionEquivariante}{LeanGaia/Pruebas/AtencionEquivariante.lean}.
+Mathlib has no attention, so the head
+\lean{LeanGaia.Transformer.atencion} is defined in the statement file on top
+of the row-wise softmax of A1, with $d_h$ the cardinality of the key index
+type. All index sets are arbitrary finite types, the weights are arbitrary
+and fixed, and there is no mask or positional encoding. The proof rewrites
+$PX$ as \lean{Matrix.submatrix} $X\,\sigma\,\mathrm{id}$, moves the
+reindexing through products with \lean{Matrix.submatrix_mul} and
+\lean{Matrix.transpose_submatrix}, and uses a private lemma, proved with
+\lean{Equiv.sum_comp}, for the softmax.
+\unreviewed
