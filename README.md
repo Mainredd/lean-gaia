@@ -41,7 +41,7 @@ Detalle en [`notas/consultas/`](notas/consultas/).
 
 Los objetivos T1–T10 son los del informe «GAIA: estado del arte, problemas abiertos y programa de formalización» (`fuentes/`), agrupados por su orden de prioridades (§10). Los A1–A5 son propuestas de este repositorio a partir del libro. El estado se calcula solo a partir del código Lean; los datos están en [`hoja-de-ruta.toml`](hoja-de-ruta.toml). Resultados en detalle: [`CONTENTS.md`](CONTENTS.md); paper: [`paper/paper.pdf`](paper/paper.pdf).
 
-**Progreso: 2 de 15 objetivos probados** `███░░░░░░░░░░░░░░░░░`
+**Progreso: 3 de 15 objetivos probados** `████░░░░░░░░░░░░░░░░`
 
 ✅ Probado · 📝 Enunciado aprobado, falta la prueba · 💬 Enunciado en discusión · ⬜ Pendiente
 
@@ -51,13 +51,13 @@ flowchart LR
     E1x["GAIA 2024, libro 2026, Mathlib y catagi. Hecha: ver notas/consultas/."]
   end
   subgraph E2["2. Definiciones y compatibilidad"]
-    T1["T1 · Categoría de sistemas dinámicos"]:::discusion
+    T1["T1 · Categoría de sistemas dinámicos"]:::probado
     T2["T2 · Compatibilidad simplicial–coalgebraica"]:::discusion
   end
   subgraph E3["3. Modelo concreto de aprendizaje"]
     T3["T3 · Compatibilidad de iteraciones"]:::probado
     T4["T4 · Preservación de puntos fijos"]:::probado
-    T6["T6 · Actualizaciones cuadráticas"]:::discusion
+    T6["T6 · Actualizaciones cuadráticas"]:::aprobado
   end
   subgraph E4["4. Existencia, convergencia y estabilidad"]
     T5["T5 · Dinámicas sobre límites"]:::discusion
@@ -108,13 +108,13 @@ flowchart LR
 
 GAIA 2024, libro 2026, Mathlib y catagi. Hecha: ver notas/consultas/.
 
-### 2. Definiciones y compatibilidad — 0/2 `░░░░░░░░░░`
+### 2. Definiciones y compatibilidad — 1/2 `█████░░░░░`
 
 Objetos simpliciales coalgebraicos y correspondencia con transformaciones naturales.
 
 | | Objetivo | Enunciado | Mathlib | Issue | Lean |
 |---|---|---|---|---|---|
-| 💬 | **T1** Categoría de sistemas dinámicos | Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición). | Ya está: `CategoryTheory.Endofunctor.Coalgebra`. | [#28](https://github.com/Mainredd/lean-gaia/issues/28) | — |
+| ✅ | **T1** Categoría de sistemas dinámicos | Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición). | Ya está: `CategoryTheory.Endofunctor.Coalgebra`. | [#28](https://github.com/Mainredd/lean-gaia/issues/28) | `Coalgebras.CategoriaDeCoalgebras` |
 | 💬 | **T2** Compatibilidad simplicial–coalgebraica | Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$. | `SimplicialObject` existe; la correspondencia no. | [#33](https://github.com/Mainredd/lean-gaia/issues/33) | — |
 
 ### 3. Modelo concreto de aprendizaje — 2/3 `███████░░░`
@@ -125,7 +125,7 @@ Objetos simpliciales coalgebraicos y correspondencia con transformaciones natura
 |---|---|---|---|---|---|
 | ✅ | **T3** Compatibilidad de iteraciones | Si $r\,T_X = T_Y\,r$, entonces $r\,T_X^n = T_Y^n\,r$ para todo $n \in \mathbb N$. | Ya está: `Function.Semiconj.iterate_right`. | — | `Control.SemiconjIterado` |
 | ✅ | **T4** Preservación de puntos fijos | Si $r\,T_X = T_Y\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$. | Ya está: `Function.IsFixedPt.map`. | — | `Control.SemiconjPuntoFijo` |
-| 💬 | **T6** Actualizaciones cuadráticas | Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$. | Sin relevar. | [#29](https://github.com/Mainredd/lean-gaia/issues/29) | — |
+| 📝 | **T6** Actualizaciones cuadráticas | Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$. | Sin relevar. | [#29](https://github.com/Mainredd/lean-gaia/issues/29) | `Cuadraticas.ActualizacionesCuadraticas` |
 
 ### 4. Existencia, convergencia y estabilidad — 0/3 `░░░░░░░░░░`
 
@@ -157,6 +157,16 @@ Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a 
 | 💬 | **A3** Bloque equivariante | El bloque Transformer sin codificación posicional es equivariante por permutaciones. | — | [#36](https://github.com/Mainredd/lean-gaia/issues/36) | — |
 | 💬 | **A4** $\mathcal C_T$ es una categoría | $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos. | — | [#39](https://github.com/Mainredd/lean-gaia/issues/39) | — |
 | 💬 | **A5** Learn y retropropagación | `Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas. | No hay `Learn` ni `Para`. | [#37](https://github.com/Mainredd/lean-gaia/issues/37) | — |
+
+### Preguntas abiertas
+
+28 preguntas en [`PREGUNTAS.md`](PREGUNTAS.md) · ❓ 28 abierta · 🔄 0 en curso · ✅ 0 resuelta · ✖️ 0 descartada. Las próximas que toma el agente investigador:
+
+- ❓ **P1** Establecer una correspondencia precisa entre sistemas de aprendizaje (Fong–Spivak–Tuyéras) y coalgebras de un endofuntor adecuado, por ejemplo $F(X) = X^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$, identificando qué noción de morfismo corresponde a cada lado.
+- ❓ **P6** ¿Bajo qué condiciones se relacionan los objetos simpliciales en $\mathrm{Coalg}(F)$ y los diagramas $M : (\Delta/X)^{op} \to \mathrm{Coalg}(F)$ (una coalgebra por grado frente a una por símplice)?
+- ❓ **P10** Construir un ejemplo concreto de aprendizaje en el que el filler de un horn pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida.
+- ❓ **P13** ¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que preserve la estructura coalgebraica ($c_B \circ \ell = F(\ell) \circ c_A$)? Condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad.
+- ❓ **P15** Aplicar el levantamiento a límites al ensamblaje de módulos: para $P_1 \to P_{12} \leftarrow P_2$ y $F$ que preserva el pullback, la estructura coalgebraica en $P_1 \times_{P_{12}} P_2$ compatible con las proyecciones; identificar cuándo las hipótesis son razonables para aprendizaje.
 
 <!-- hoja-de-ruta:fin -->
 

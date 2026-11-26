@@ -121,6 +121,11 @@ def sin_latex(texto: str) -> str:
     return texto.replace("$", "").replace("\\", "").replace('"', "'")
 
 
+def nodo(i: str) -> str:
+    """Id válido para Mermaid (no admite puntos)."""
+    return re.sub(r"[^A-Za-z0-9_]", "_", i)
+
+
 def barra(hechos: int, total: int, ancho: int = 10) -> str:
     llenos = round(ancho * hechos / total) if total else 0
     return "█" * llenos + "░" * (ancho - llenos)
@@ -165,16 +170,16 @@ def generar_readme(datos: dict, objs: list[Objetivo]) -> str:
         if not de_etapa:
             l.append(f'    {et["id"]}x["{sin_latex(et["descripcion"])}"]')
         for o in de_etapa:
-            l.append(f'    {o["id"]}["{o["id"]} · {sin_latex(o["titulo"])}"]:::{o.estado}')
+            l.append(f'    {nodo(o["id"])}["{o["id"]} · {sin_latex(o["titulo"])}"]:::{o.estado}')
         l.append("  end")
     for o in objs:
         for d in o.get("depende", []):
-            l.append(f"  {d} --> {o['id']}")
+            l.append(f"  {nodo(d)} --> {nodo(o['id'])}")
     for clave, e in ESTADOS.items():
         l.append(f"  classDef {clave} {e[2]}")
     for o in objs:
         if o.get("issue"):
-            l.append(f'  click {o["id"]} "{REPO}/issues/{o["issue"]}"')
+            l.append(f'  click {nodo(o["id"])} "{REPO}/issues/{o["issue"]}"')
     l += ["```", ""]
     for et in etapas:
         de_etapa = [o for o in objs if o["etapa"] == et["id"]]
@@ -339,6 +344,69 @@ def generar_paper(datos: dict, objs: list[Objetivo]) -> dict[str, str]:
             "paper/generado/estado.tex": "\n".join(estado)}
 
 
+
+# ---------------------------------------------------------------- preguntas abiertas
+
+ESTADOS_PREGUNTA = {"abierta": "❓", "en curso": "🔄", "resuelta": "✅", "descartada": "✖️"}
+PRIORIDAD = {1: "alta", 2: "media", 3: "baja"}
+
+
+def cargar_preguntas() -> dict:
+    ruta = RAIZ / "preguntas-abiertas.toml"
+    if not ruta.exists():
+        return {"linea": [], "pregunta": []}
+    return tomllib.loads(ruta.read_text(encoding="utf-8"))
+
+
+def derivados(objs: list[Objetivo], pid: str) -> list[Objetivo]:
+    return [o for o in objs if o.get("pregunta") == pid]
+
+
+def generar_preguntas(preg: dict, objs: list[Objetivo]) -> str:
+    ps = preg["pregunta"]
+    l = [AVISO_MD, "", "# Preguntas abiertas", ""]
+    l.append(f"**{len(ps)} preguntas** · " + " · ".join(
+        f"{e} {sum(1 for p in ps if p['estado'] == k)} {k}" for k, e in ESTADOS_PREGUNTA.items()) + ".")
+    l += ["", "Salen de [`preguntas-abiertas.toml`](preguntas-abiertas.toml). Las de origen *informe* las "
+          "formularon Leonardo y Carina (reconstruidas en el informe de `fuentes/`); las de origen *agente* "
+          "las propuso un agente y no se trabajan hasta que una persona las aprueba. Cuando la cola de "
+          "objetivos se vacía, el agente investigador toma la pregunta aprobada de mayor prioridad y la "
+          "desarma en objetivos (los «pasos»), que entran al ciclo normal.", ""]
+    for ln in preg["linea"]:
+        de_linea = [p for p in ps if p["linea"] == ln["id"]]
+        if not de_linea:
+            continue
+        l += [f"## {ln['titulo']}", "", "| | Id | Pregunta | Prioridad | Tipo | Origen | Pasos | Issue |",
+              "|---|---|---|---|---|---|---|---|"]
+        for p in de_linea:
+            pasos = derivados(objs, p["id"])
+            txt_pasos = ", ".join(f"{ESTADOS[o.estado][0]} {o['id']}" for o in pasos) or "—"
+            issue = f"[#{p['issue']}]({REPO}/issues/{p['issue']})" if p.get("issue") else "—"
+            origen = p["origen"] + ("" if p.get("aprobada") else " (sin aprobar)")
+            texto = p["pregunta"].replace("|", "\\|")
+            if p.get("notas"):
+                texto += f"<br>*{p['notas']}*"
+            l.append(f"| {ESTADOS_PREGUNTA.get(p['estado'], '?')} | **{p['id']}** | {texto} | "
+                     f"{PRIORIDAD.get(p['prioridad'], '?')} | {p['tipo']} | {origen} | {txt_pasos} | {issue} |")
+        l.append("")
+    return "\n".join(l).rstrip() + "\n"
+
+
+def resumen_preguntas_readme(preg: dict) -> str:
+    ps = preg["pregunta"]
+    if not ps:
+        return ""
+    abiertas = [p for p in ps if p["estado"] in ("abierta", "en curso") and p.get("aprobada")]
+    abiertas.sort(key=lambda p: (p["prioridad"], int(p["id"][1:])))
+    l = ["### Preguntas abiertas", "",
+         f"{len(ps)} preguntas en [`PREGUNTAS.md`](PREGUNTAS.md) · " + " · ".join(
+             f"{e} {sum(1 for p in ps if p['estado'] == k)} {k}" for k, e in ESTADOS_PREGUNTA.items())
+         + ". Las próximas que toma el agente investigador:", ""]
+    for p in abiertas[:5]:
+        l.append(f"- {ESTADOS_PREGUNTA[p['estado']]} **{p['id']}** {p['pregunta']}")
+    return "\n".join(l) + "\n\n"
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -362,6 +430,14 @@ def main() -> int:
     archivos["formalization.yaml"] = generar_yaml(datos, objs)
     archivos["history.md"] = generar_history()
     archivos.update(generar_paper(datos, objs))
+    preg = cargar_preguntas()
+    ids_obj = {o["id"] for o in datos["objetivo"]}
+    for p in preg["pregunta"]:
+        for r in p.get("relacion", []):
+            if r not in ids_obj:
+                sys.exit(f"{p['id']} se relaciona con {r}, que no existe")
+    archivos["PREGUNTAS.md"] = generar_preguntas(preg, objs)
+    archivos["README.md"] = archivos["README.md"].replace(FIN, resumen_preguntas_readme(preg) + FIN, 1)
 
     desactualizados = []
     for ruta, contenido in archivos.items():

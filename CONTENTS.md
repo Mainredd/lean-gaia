@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**2 probados y 0 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**3 probados y 1 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -12,13 +12,13 @@
 
 Objetos simpliciales coalgebraicos y correspondencia con transformaciones naturales.
 
-### 💬 T1. Categoría de sistemas dinámicos
+### ✅ T1. Categoría de sistemas dinámicos
 
 Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición).
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
-- **Prueba en Lean:** —
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Coalgebras.CategoriaDeCoalgebras`](LeanGaia/Enunciados/CategoriaCoalgebras.lean)
+- **Prueba en Lean:** [`Coalgebras.categoriaDeCoalgebras`](LeanGaia/Pruebas/CategoriaCoalgebras.lean)
 - **Fuente:** Informe, §7 T1
 - **Mathlib:** Ya está: `CategoryTheory.Endofunctor.Coalgebra`.
 - **Issue:** [#28](https://github.com/Mainredd/lean-gaia/issues/28)
@@ -61,12 +61,12 @@ Si $r\,T_X = T_Y\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$.
 - **Fuente:** Informe, §7 T4
 - **Mathlib:** Ya está: `Function.IsFixedPt.map`.
 
-### 💬 T6. Actualizaciones cuadráticas
+### 📝 T6. Actualizaciones cuadráticas
 
 Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$.
 
-- **Estado:** Enunciado en discusión
-- **Enunciado en Lean:** —
+- **Estado:** Enunciado aprobado, falta la prueba
+- **Enunciado en Lean:** [`Cuadraticas.ActualizacionesCuadraticas`](LeanGaia/Enunciados/ActualizacionesCuadraticas.lean)
 - **Prueba en Lean:** —
 - **Fuente:** Informe, §6 y §7 T6
 - **Mathlib:** Sin relevar.
