@@ -19,13 +19,21 @@
 \newtheorem{remark}[theorem]{Remark}
 
 % \leanref{Declaración.completa}{ruta/al/Archivo.lean}: link a la declaración en GitHub.
-\newcommand{\leanref}[2]{\href{https://github.com/Mainredd/lean-gaia/blob/main/#2}{\texttt{\detokenize{#1}}}}
+% \nolinkurl parte los nombres largos en los puntos para que no se salgan del margen.
+\newcommand{\leanref}[2]{\href{https://github.com/Mainredd/lean-gaia/blob/main/#2}{\nolinkurl{#1}}}
 % Marca de prosa escrita por un agente y todavía no revisada por una persona.
-\newcommand{\unreviewed}{\par\noindent{\small\color{gray}\emph{Write-up drafted by an agent; not yet reviewed.}}\par}
+\newcommand{\unreviewed}{\par\smallskip\noindent{\small\color{black!70}\textit{[Write-up drafted by an agent; not yet reviewed by a person.]}}\par}
 
 \title{Formalizing GAIA in Lean~4: a progress report}
 \author{The \texttt{lean-gaia} project}
 \date{\today}
+
+% Nombres de Lean y Mathlib largos: dejar que LaTeX estire los renglones en vez
+% de salirse del margen.
+\setlength{\emergencystretch}{3em}
+\sloppy
+% \lean{Nombre.De.Mathlib}: nombre de código que se puede cortar en los puntos.
+\newcommand{\lean}[1]{\nolinkurl{#1}}
 
 \begin{document}
 \maketitle

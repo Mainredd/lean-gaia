@@ -58,9 +58,9 @@ equal for every $p$.
 proof
 \leanref{LeanGaia.Cuadraticas.actualizacionesCuadraticas}{LeanGaia/Pruebas/ActualizacionesCuadraticas.lean}.
 Parameter spaces are $\iota \to \mathbb R$, restrictions act by
-\texttt{Matrix.mulVec}, compatibility is stated as
-\texttt{Function.Semiconj}, and ``the gradient is $g$'' is stated as
+\lean{Matrix.mulVec}, compatibility is stated as
+\lean{Function.Semiconj}, and ``the gradient is $g$'' is stated as
 $\mathrm{fderiv}\,L\,p\,(w) = g \cdot w$ for all $w$. Item~1 uses
-\texttt{HasFDerivAt.fun\_sum} and \texttt{HasFDerivAt.mul}; item~2 uses
-\texttt{Matrix.ext\_of\_mulVec\_single}.
+\lean{HasFDerivAt.fun_sum} and \lean{HasFDerivAt.mul}; item~2 uses
+\lean{Matrix.ext\_of_mulVec_single}.
 \unreviewed

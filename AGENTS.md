@@ -128,7 +128,8 @@ Inspirado en el esquema de [`openai/math`](https://github.com/openai/math).
   formato de `T3.tex`: `\subsection`, `theorem` con el enunciado, una línea de
   interpretación, la prueba informal (fiel a la prueba en Lean, sin pasos que
   Lean no haga), un párrafo «Formalization» con `\leanref` al enunciado y a la
-  prueba, y `\unreviewed` al final mientras ninguna persona la haya revisado.
+  prueba, y `\unreviewed` al final mientras ninguna persona la haya revisado. Los nombres de
+  Lean y Mathlib van con `\lean{...}` (se cortan en los puntos), no con `\texttt`.
   Compilar con `cd paper && latexmk -pdf -jobname=paper main.tex`.
 - La prosa del paper y la regeneración las hace la tarea horaria de T3 Code, en
   su propio pull request («Hoja de ruta: actualizar»): nadie las incluye en un

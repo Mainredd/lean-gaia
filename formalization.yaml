@@ -36,7 +36,7 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 5 of 15 targets proved."
+  scope: "Partial progress: 6 of 15 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
@@ -62,6 +62,11 @@ status:
       statement: LeanGaia.Convergencia.ConvergenciaCompatible
       file: LeanGaia/Pruebas/ConvergenciaCompatible.lean
       target: T7
+
+    - declaration: LeanGaia.Estabilidad.estabilidadAproximada
+      statement: LeanGaia.Estabilidad.EstabilidadAproximada
+      file: LeanGaia/Pruebas/EstabilidadAproximada.lean
+      target: T8
 
 automation:
   methods:
