@@ -3,6 +3,7 @@ import LeanGaia.Enunciados.CategoriaCoalgebras
 import LeanGaia.Enunciados.Control
 import LeanGaia.Enunciados.ConvergenciaCompatible
 import LeanGaia.Enunciados.Practica
+import LeanGaia.Pruebas.ActualizacionesCuadraticas
 import LeanGaia.Pruebas.CategoriaCoalgebras
 import LeanGaia.Pruebas.Control
 import LeanGaia.Pruebas.Practica
