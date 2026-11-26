@@ -28,10 +28,10 @@ sincronización GitHub ⇄ Linear).
 
 1. **Proyecto T3 Code** sobre `~/Projects/lean-gaia`. Hilos en worktrees; cada
    worktree enlaza `.lake/packages` del clon principal (Mathlib pesa 7 GB).
-2. **Un PR es de enunciado o de prueba.** CODEOWNERS: todo el repositorio
-   tiene dueños salvo `LeanGaia/Pruebas/` y `LeanGaia.lean`, así que cualquier
-   cambio fuera de las pruebas necesita la aprobación de la otra persona. La CI
-   rechaza un PR que toque `Enunciados/` y `Pruebas/` a la vez.
+2. **Un PR es de enunciado o de prueba.** Integrar un PR de enunciado es
+   aprobarlo; lo hace cualquiera de las dos personas (no se exige la aprobación
+   de ambas, para no trabar el ciclo). CODEOWNERS sólo pide revisión, no
+   bloquea. La CI rechaza un PR que toque `Enunciados/` y `Pruebas/` a la vez.
 3. **CI estricta.** Además de `lake build` y la búsqueda de texto,
    `scripts/Verificar.lean` exige que cada teorema público de `Pruebas/` use sólo
    `propext`, `Classical.choice` y `Quot.sound`, y que su tipo sea un enunciado
@@ -52,7 +52,6 @@ Slack, grokbot (sólo tendrá que poner etiquetas), Linear, la tesis.
 
 ## Riesgos conocidos
 
-- Los PR del agente salen con la cuenta del dueño del repositorio, que no puede aprobarse a sí
-  mismo: todo cambio fuera de `Pruebas/` necesita a Karina, y su invitación al
-  repositorio está pendiente.
+- Que un agente no integre enunciados está escrito en AGENTS.md pero GitHub no
+  lo impide (sus PR salen con la cuenta del dueño del repositorio).
 - El agente sólo corre con la computadora prendida (T3 retiene los avisos).
