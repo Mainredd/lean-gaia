@@ -1,0 +1,26 @@
+\subsection{T3. Compatibility of iterates}
+\label{res:T3}
+
+\begin{theorem}[Compatibility of iterates]
+Let $T_X \colon X \to X$, $T_Y \colon Y \to Y$ and $r \colon X \to Y$ satisfy
+$r \circ T_X = T_Y \circ r$. Then $r \circ T_X^{\,n} = T_Y^{\,n} \circ r$ for
+every $n \in \mathbb N$.
+\end{theorem}
+
+\noindent\emph{Interpretation.} Restrictions between modules are compatible
+with any finite number of training steps.
+
+\begin{proof}
+By induction on $n$. For $n = 0$ both sides equal $r$. If
+$r \circ T_X^{\,n} = T_Y^{\,n} \circ r$, then
+$r \circ T_X^{\,n+1} = (r \circ T_X^{\,n}) \circ T_X
+= T_Y^{\,n} \circ (r \circ T_X) = T_Y^{\,n} \circ T_Y \circ r
+= T_Y^{\,n+1} \circ r$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanref{LeanGaia.Control.SemiconjIterado}{LeanGaia/Enunciados/Control.lean};
+proof
+\leanref{LeanGaia.Control.semiconjIterado}{LeanGaia/Pruebas/Control.lean},
+a one-line application of Mathlib's \texttt{Function.Semiconj.iterate\_right}.
+\unreviewed

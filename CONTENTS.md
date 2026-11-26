@@ -1,0 +1,204 @@
+<!-- Generado por scripts/hoja_de_ruta.py; no editar a mano. -->
+
+# Catálogo de resultados
+
+**2 probados y 0 enunciados sin prueba, de 15 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+
+- Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
+- Catálogo formal: [`formalization.yaml`](formalization.yaml)
+- Historial: [`history.md`](history.md) · Hoja de ruta visual: [README](README.md#hoja-de-ruta)
+
+## 2. Definiciones y compatibilidad
+
+Objetos simpliciales coalgebraicos y correspondencia con transformaciones naturales.
+
+### 💬 T1. Categoría de sistemas dinámicos
+
+Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición).
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §7 T1
+- **Mathlib:** Ya está: `CategoryTheory.Endofunctor.Coalgebra`.
+- **Issue:** [#28](https://github.com/Mainredd/lean-gaia/issues/28)
+
+### 💬 T2. Compatibilidad simplicial–coalgebraica
+
+Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §7 T2 (prioridad muy alta)
+- **Mathlib:** `SimplicialObject` existe; la correspondencia no.
+- **Depende de:** T1
+- **Issue:** [#33](https://github.com/Mainredd/lean-gaia/issues/33)
+
+## 3. Modelo concreto de aprendizaje
+
+2-símplice de sistemas dinámicos con pérdidas cuadráticas.
+
+### ✅ T3. Compatibilidad de iteraciones
+
+Si $r\,T_X = T_Y\,r$, entonces $r\,T_X^n = T_Y^n\,r$ para todo $n \in \mathbb N$.
+
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Control.SemiconjIterado`](LeanGaia/Enunciados/Control.lean)
+- **Prueba en Lean:** [`Control.semiconjIterado`](LeanGaia/Pruebas/Control.lean)
+- **En el paper:** [`paper/resultados/T3.tex`](paper/resultados/T3.tex)
+- **Fuente:** Informe, §7 T3
+- **Mathlib:** Ya está: `Function.Semiconj.iterate_right`.
+
+### ✅ T4. Preservación de puntos fijos
+
+Si $r\,T_X = T_Y\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$.
+
+- **Estado:** Probado
+- **Enunciado en Lean:** [`Control.SemiconjPuntoFijo`](LeanGaia/Enunciados/Control.lean)
+- **Prueba en Lean:** [`Control.semiconjPuntoFijo`](LeanGaia/Pruebas/Control.lean)
+- **En el paper:** [`paper/resultados/T4.tex`](paper/resultados/T4.tex)
+- **Fuente:** Informe, §7 T4
+- **Mathlib:** Ya está: `Function.IsFixedPt.map`.
+
+### 💬 T6. Actualizaciones cuadráticas
+
+Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §6 y §7 T6
+- **Mathlib:** Sin relevar.
+- **Depende de:** T3
+- **Issue:** [#29](https://github.com/Mainredd/lean-gaia/issues/29)
+
+## 4. Existencia, convergencia y estabilidad
+
+Límites, puntos fijos y compatibilidad aproximada.
+
+### 💬 T5. Dinámicas sobre límites
+
+Sea $D : J \to \mathrm{Coalg}(F)$. Si el diagrama subyacente tiene límite en $\mathcal C$ y $F$ lo preserva, el límite admite una estructura de coálgebra compatible con las proyecciones.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §7 T5
+- **Mathlib:** No está (hay límites para coálgebras de comónadas, otro objeto).
+- **Depende de:** T1
+- **Issue:** [#32](https://github.com/Mainredd/lean-gaia/issues/32)
+
+### 💬 T7. Convergencia compatible
+
+Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contracción y $r_{\sigma,\tau} T_\sigma = T_\tau r_{\sigma,\tau}$, los puntos fijos de Banach cumplen $r_{\sigma,\tau}(p^*_\sigma) = p^*_\tau$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §7 T7
+- **Mathlib:** Casi: `ContractingWith.fixedPoint`, `fixedPoint_unique`.
+- **Depende de:** T4
+- **Issue:** [#30](https://github.com/Mainredd/lean-gaia/issues/30)
+
+### 💬 T8. Estabilidad ante incompatibilidad aproximada
+
+Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §7 T8 (prioridad muy alta)
+- **Mathlib:** Cercano: `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`.
+- **Depende de:** T7
+- **Issue:** [#31](https://github.com/Mainredd/lean-gaia/issues/31)
+
+## 5. Obstrucciones y homotopía
+
+Qué restricciones introduce la estructura superior.
+
+### 💬 T9. Obstrucciones al levantamiento
+
+Contraejemplo explícito: un problema de levantamiento con solución en la categoría subyacente pero sin solución en la categoría de coálgebras.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §7 T9 (prioridad muy alta)
+- **Mathlib:** Sin relevar.
+- **Depende de:** T2
+- **Issue:** [#38](https://github.com/Mainredd/lean-gaia/issues/38)
+
+### 💬 T10. Invariancia homotópica
+
+Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudiar qué propiedades dinámicas son invariantes. El informe lo deja para una segunda etapa: faltan decisiones matemáticas.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Informe, §7 T10
+- **Mathlib:** Sin relevar.
+- **Depende de:** T2
+- **Issue:** [#40](https://github.com/Mainredd/lean-gaia/issues/40)
+
+## 6. Aplicación a Transformers
+
+Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a partir del libro (no figuran en el informe).
+
+### 💬 A1. Softmax y permutaciones
+
+$\mathrm{softmax}(P A P^\top) = P\,\mathrm{softmax}(A)\,P^\top$ (softmax por filas, $P$ de permutación).
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Propuesta propia (README)
+- **Mathlib:** No hay softmax.
+- **Issue:** [#34](https://github.com/Mainredd/lean-gaia/issues/34)
+
+### 💬 A2. Autoatención equivariante
+
+$\mathrm{Att}(P X) = P\,\mathrm{Att}(X)$.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Propuesta propia (README)
+- **Mathlib:** No hay atención.
+- **Depende de:** A1
+- **Issue:** [#35](https://github.com/Mainredd/lean-gaia/issues/35)
+
+### 💬 A3. Bloque equivariante
+
+El bloque Transformer sin codificación posicional es equivariante por permutaciones.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Propuesta propia (README)
+- **Mathlib:** —
+- **Depende de:** A2
+- **Issue:** [#36](https://github.com/Mainredd/lean-gaia/issues/36)
+
+### 💬 A4. $\mathcal C_T$ es una categoría
+
+$\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Libro, Def. 27
+- **Mathlib:** —
+- **Depende de:** A3
+- **Issue:** [#39](https://github.com/Mainredd/lean-gaia/issues/39)
+
+### 💬 A5. Learn y retropropagación
+
+`Learn` con su relación de equivalencia completa y el funtor de retropropagación de Fong–Spivak–Tuyéras, con derivadas.
+
+- **Estado:** Enunciado en discusión
+- **Enunciado en Lean:** —
+- **Prueba en Lean:** —
+- **Fuente:** Fong–Spivak–Tuyéras; libro
+- **Mathlib:** No hay `Learn` ni `Para`.
+- **Issue:** [#37](https://github.com/Mainredd/lean-gaia/issues/37)

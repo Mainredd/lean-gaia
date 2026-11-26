@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% \leanref{Declaración.completa}{ruta/al/Archivo.lean}: link a la declaración en GitHub.
+\newcommand{\leanref}[2]{\href{https://github.com/Mainredd/lean-gaia/blob/main/#2}{\texttt{\detokenize{#1}}}}
+% Marca de prosa escrita por un agente y todavía no revisada por una persona.
+\newcommand{\unreviewed}{\par\noindent{\small\color{gray}\emph{Write-up drafted by an agent; not yet reviewed.}}\par}
+
+\title{Formalizing GAIA in Lean~4: a progress report}
+\author{The \texttt{lean-gaia} project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report on an ongoing Lean~4 formalization of results connected with GAIA
+(Mahadevan, 2024), the book \emph{Categories for AGI} (Mahadevan, 2026), and
+the Transformer architecture. Every theorem stated below is machine-checked
+against Mathlib: it compiles, uses only the standard axioms (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}), and proves a statement fixed
+in advance in the repository. Informal proofs are written after the formal
+ones and point to them.
+\end{abstract}
+
+\input{intro}
+
+\section{Status of the programme}
+\label{sec:status}
+\input{generado/estado}
+
+\input{generado/resultados}
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

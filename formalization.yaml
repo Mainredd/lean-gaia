@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Generado por scripts/hoja_de_ruta.py; no editar a mano.
+version: "v0.4"
+
+project:
+  name: "lean-gaia"
+  description: "Lean 4 formalization of results on GAIA (Mahadevan 2024), Categories for AGI (Mahadevan 2026) and the Transformer."
+  repository: "https://github.com/Mainredd/lean-gaia"
+
+sources:
+  - title: "GAIA: estado del arte, problemas abiertos y programa de formalización matemática (documento de trabajo)"
+    authors: ["Documento interno del proyecto"]
+    id: "fuentes/Reporte sobre GAIA (documento de trabajo).pdf"
+    type: report
+
+  - title: "GAIA: Categorical Foundations of Generative AI"
+    authors: ["Sridhar Mahadevan"]
+    id: "https://arxiv.org/abs/2402.18732v1"
+    type: article
+
+  - title: "Categories for AGI. Volume I of the Categorical AI Research Program (draft, 2026-08-27)"
+    authors: ["Sridhar Mahadevan"]
+    id: "fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf"
+    type: book
+
+  - title: "Backprop as Functor: A compositional perspective on supervised learning"
+    authors: ["Brendan Fong", "David Spivak", "Rémy Tuyéras"]
+    id: "https://arxiv.org/abs/1711.10455v3"
+    type: article
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+
+  - id: https://github.com/leanprover/lean4
+    relationship: builds-on
+
+status:
+  scope: "Partial progress: 2 of 15 targets proved."
+  main_results:
+    - declaration: LeanGaia.Control.semiconjIterado
+      statement: LeanGaia.Control.SemiconjIterado
+      file: LeanGaia/Pruebas/Control.lean
+      target: T3
+
+    - declaration: LeanGaia.Control.semiconjPuntoFijo
+      statement: LeanGaia.Control.SemiconjPuntoFijo
+      file: LeanGaia/Pruebas/Control.lean
+      target: T4
+
+automation:
+  methods:
+    - method: agent
+
+review:
+  status: unchecked

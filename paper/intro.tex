@@ -1,0 +1,24 @@
+\section{Introduction}
+
+GAIA proposes categorical foundations for generative AI: learning modules are
+organised along simplicial structures, and their training dynamics are
+described coalgebraically~\cite{gaia}. The book \emph{Categories for
+AGI}~\cite{catagi} revises and extends that programme. A working report of this
+project singles out ten targets for formalization (T1--T10), ordered from
+infrastructure (dynamical systems as coalgebras, compatibility of iterates and
+fixed points) to the genuinely new questions (simplicial--coalgebraic
+compatibility, approximate incompatibility, obstructions to lifting). We add
+five targets about the Transformer (A1--A5).
+
+\paragraph{Method.} Each target is first \emph{stated} in Lean as a
+proposition, and the statement is fixed before any proof is attempted. Proofs
+are then written---mostly by AI agents---and accepted only if the continuous
+integration verifies that they compile, use only the standard axioms, and prove
+exactly a fixed statement. Whether a statement faithfully captures the
+mathematics is a human judgement; statements integrated without review are
+flagged in the repository.
+
+\paragraph{How to read this report.} Section~\ref{sec:status} lists every
+target with its status. The following sections contain the proved results,
+grouped by stage. Each result gives the statement, an informal proof, and the
+Lean declarations that certify it.
