@@ -279,6 +279,7 @@ depende = []
 [[objetivo]]
 id = "Q1.3"
 issue = 80
+lean = "LeanGaia.Bisimilitud.BisimilitudAprendices"
 pregunta = "P1"
 titulo = "Bisimilitud de aprendices"
 titulo_en = "Bisimilarity of learners"
