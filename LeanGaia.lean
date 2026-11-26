@@ -44,6 +44,7 @@ import LeanGaia.Pruebas.CompatibilidadSimplicial
 import LeanGaia.Pruebas.Control
 import LeanGaia.Pruebas.ConvergenciaCompatible
 import LeanGaia.Pruebas.DinamicasSobreLimites
+import LeanGaia.Pruebas.EnsamblajeSym2
 import LeanGaia.Pruebas.EstabilidadAproximada
 import LeanGaia.Pruebas.HornInternoLineal
 import LeanGaia.Pruebas.HornsExternosInversas
