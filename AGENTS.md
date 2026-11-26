@@ -46,8 +46,12 @@ enunciado o de prueba, nunca de las dos cosas (la compilación lo rechaza).
 ## Modo noche (temporal)
 
 Mientras la tarea «Lean GAIA: turno noche» de T3 Code esté activa, un agente
-redacta los enunciados de los issues en `enunciado en discusión`, uno por vez,
-y **integra su propio pull request de enunciado** si la compilación pasa. A
+redacta los enunciados de los issues en `enunciado en discusión` (hasta 4 a la
+vez, sobre objetivos independientes; etiqueta candado `redactando`) e **integra
+su propio pull request de enunciado** si la compilación pasa. Las pruebas
+también corren en paralelo (etiqueta candado `probando`). Cada agente trabaja en
+archivos propios; si su pull request choca con otro ya integrado, rebasea y
+resuelve conservando los dos cambios. A
 esos issues les pone `enunciado sin revisar`: las personas los revisan después
 y sacan la etiqueta. Si un enunciado resulta mal planteado, se corrige en un
 pull request nuevo (y la prueba, si ya existe, se rehace). Fuera del modo
