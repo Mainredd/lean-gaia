@@ -1,1 +1,0 @@
-import LeanGaia.Enunciados.Lifting.ObstruccionLevantamiento
