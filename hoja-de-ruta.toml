@@ -156,6 +156,7 @@ depende = ["T4"]
 [[objetivo]]
 id = "T8"
 issue = 31
+lean = "LeanGaia.Estabilidad.EstabilidadAproximada"
 titulo = "Estabilidad ante incompatibilidad aproximada"
 titulo_en = "Stability under approximate incompatibility"
 etapa = "E4"
