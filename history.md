@@ -6,6 +6,10 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Prueba #151: Q16.3 Sobre un árbol la compatibilidad por pares alcanza; con un ciclo, no
+- Prueba #152: Q16.4 Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
+- Prueba #149: Q16.1 Una familia compatible por pares es un estado global
+- Prueba #150: Q16.2 El triángulo torcido: compatibles por pares, sin estado global
 - Prueba #134: Q15.2 Ensamblaje de aprendices por pullback
 - Enunciado #149: Q16.1. Una familia compatible por pares es un estado global
 - Enunciado #150: Q16.2. El triángulo torcido: compatibles por pares, sin estado global

@@ -1,0 +1,55 @@
+\subsection{Q16.3. Local extension on trees and an obstruction on cycles}
+\label{res:Q16.3}
+
+A diagram on a simple graph $G$ assigns a type $P_v$ to each vertex, a
+type $Q_e$ to each edge, and a restriction $r_{v,e}\colon P_v\to Q_e$
+to each endpoint of each edge. A global state assigns a state to every
+vertex such that the endpoint restrictions agree on every edge. Call
+the diagram pairwise compatible if every state at either end of each
+edge has a matching state at the other end.
+
+\begin{theorem}[Trees characterize universal extension]
+If $G$ is a tree, every local state of every pairwise compatible diagram
+extends to a global state. If $G$ contains a cycle, there is a pairwise
+compatible diagram with all module and interface types equal to
+$\mathrm{Bool}$ and all restrictions bijective, yet with no global
+state. Consequently, a connected $G$ is a tree if and only if every
+local state of every pairwise compatible diagram on $G$ extends globally.
+\end{theorem}
+
+\noindent\emph{Interpretation.} For connected graphs, the guarantee of
+extension from pairwise compatibility holds exactly on trees.
+
+\begin{proof}
+Root the tree at the vertex carrying the prescribed state. For each
+oriented step and state, choose a matching state at the next vertex.
+For each vertex, transport the root state along the unique simple path
+from the root to that vertex, using the chosen matches in order. The
+empty path preserves the root state. For any edge, one endpoint's root
+path is the other's extended by that edge, by acyclicity. Thus the
+states at the two endpoints agree after restriction to the edge.
+
+In a graph with a cycle there is an edge $\{a,b\}$ that is not a bridge,
+so there is a walk from $a$ to $b$ avoiding it. Use the identity for every
+restriction except that at $a$ on $\{a,b\}$, where the restriction negates
+the bit. Each restriction is bijective, so each state has a match across
+each edge. Any global assignment would have equal bits along each step
+of the avoiding walk, and therefore equal bits at $a$ and $b$. The
+exceptional restriction forces the two bits to be opposite.
+
+For a connected graph, the extension property would extend the state
+$\mathrm{false}$ at any vertex of the Boolean counterexample, contradicting
+the preceding argument. When the property quantifies over other
+universes for modules and interfaces, lift the Boolean diagram to
+those universes and project any purported global assignment back to
+Booleans. Thus the property forces acyclicity, which together with
+connectedness gives a tree.
+\end{proof}
+
+{\raggedright\noindent\emph{Formalization.} Statement\par
+\leanref{LeanGaia.ArbolCompatibilidadPares.ParesAlcanzanSiYSoloSiArbol}{LeanGaia/Enunciados/ArbolCompatibilidadPares.lean}\par
+\noindent Proof\par
+\leanref{LeanGaia.ArbolCompatibilidadPares.paresAlcanzanSiYSoloSiArbol}{LeanGaia/Pruebas/ArbolCompatibilidadPares.lean}.\par
+\noindent The graph criterion is a reconstruction of the pairwise compatibility
+and cycle questions in the GAIA working report, Section~5.6.\par}
+\unreviewed
