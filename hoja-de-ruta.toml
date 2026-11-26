@@ -408,6 +408,7 @@ depende = ["Q13.1"]
 [[objetivo]]
 id = "Q13.3"
 issue = 122
+lean = "LeanGaia.Trayectorias.CoalgebrasDeTrayectorias"
 pregunta = "P13"
 titulo = "Coálgebras de trayectorias: levantar sin obstrucción"
 titulo_en = "Trajectory coalgebras: lifting without obstruction"

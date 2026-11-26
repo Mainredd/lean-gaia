@@ -8,6 +8,7 @@ import LeanGaia.Enunciados.CategoriaTransformer
 import LeanGaia.Enunciados.CoalgebraActualizacion
 import LeanGaia.Enunciados.CoalgebraPorGrado
 import LeanGaia.Enunciados.CoalgebraPorGradoDesdeFibras
+import LeanGaia.Enunciados.CoalgebrasDeTrayectorias
 import LeanGaia.Enunciados.ColimitesCoalgebras
 import LeanGaia.Enunciados.CompatibilidadSimplicial
 import LeanGaia.Enunciados.Control
