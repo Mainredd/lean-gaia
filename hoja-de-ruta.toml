@@ -46,6 +46,7 @@ descripcion = "Atención y arquitecturas concretas. Objetivos propuestos en este
 [[objetivo]]
 id = "T1"
 issue = 28
+lean = "LeanGaia.Coalgebras.CategoriaDeCoalgebras"
 titulo = "Categoría de sistemas dinámicos"
 etapa = "E2"
 enunciado = "Dado un endofuntor $F : \\mathcal C \\to \\mathcal C$, las coálgebras de $F$ con los morfismos compatibles con la dinámica forman una categoría (identidades y composición)."
