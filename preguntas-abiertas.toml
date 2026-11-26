@@ -215,10 +215,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "en curso"
+estado = "resuelta"
 relacion = ["T9", "T2"]
 issue = 117
-notas = "Desarmada en Q13.1–Q13.3. Q13.1 (unicidad): si $Ui$ tiene levantamientos a lo sumo únicos contra $F(Up)$, todo levantamiento subyacente es morfismo de coálgebras; para $F = \\mathrm{id}$, la ortogonalidad en $C$ pasa a $\\mathrm{Coalg}(\\mathrm{id})$. Q13.2 (aplicación): con $F = \\mathrm{id}$ sobre $\\mathrm{SSet}$ y nervios (Segal estrictos), todo horn interno con dinámica tiene un único filler de coálgebras, el simplicial; con el horn externo $\\Lambda^2_0$ puede no haberlo aun entre nervios. Q13.3 (existencia): la coálgebra de trayectorias $R(Z) = (\\prod_{\\mathbb N} Z, \\text{desplazamiento})$ es adjunta a derecha del olvido, así que levantar contra $R(q)$ en coálgebras equivale a levantar contra $q$ en $C$; en $\\mathrm{SSet}$, todo horn con dinámica se llena en $R(Z)$ si $Z$ es de Kan. Junto con T9: la dinámica obstruye sólo cuando el filler no es único y el destino no es libre."
+notas = "Resuelta con Q13.1, Q13.2 y Q13.3, probados. Unicidad (Q13.1): si $Ui$ tiene levantamientos a lo sumo únicos contra $F(Up)$, todo levantamiento subyacente es morfismo de coálgebras, así que el problema en $\\mathrm{Coalg}(F)$ tiene solución si y sólo si la tiene el subyacente; para $F = \\mathrm{id}$, la ortogonalidad en $C$ pasa a $\\mathrm{Coalg}(\\mathrm{id})$. Aplicación y computabilidad (Q13.2): con $F = \\mathrm{id}$ sobre $\\mathrm{SSet}$ y conjuntos simpliciales de Segal estrictos (los nervios lo son), todo horn interno con dinámica tiene un único filler de coálgebras, que es el simplicial (la composición); con el horn externo $\\Lambda^2_0$ puede no haberlo, aun entre nervios. Existencia sin unicidad (Q13.3): la coálgebra de trayectorias $R(Z) = (\\prod_{\\mathbb N} Z, \\text{desplazamiento})$ es adjunta a derecha del olvido, así que levantar contra $R(q)$ en coálgebras equivale a levantar contra $q$ en $C$; en $\\mathrm{SSet}$, si $Z$ es de Kan, todo horn de dimensión positiva con dinámica se llena en $R(Z)$. Respuesta: un filler subyacente se levanta a uno de coálgebras siempre que es único (en el sentido de Q13.1) o que el destino es un espacio de trayectorias libre; junto con T9, la dinámica obstruye sólo cuando el filler no es único y la dinámica del destino no es libre. Queda abierto, y la pregunta no lo exige: la existencia sin unicidad para $F \\neq \\mathrm{id}$ (coálgebras colibres de un endofuntor general) y la relación con sistemas de factorización débil y categorías de modelos, cuya parte bibliográfica es P14."
 
 [[pregunta]]
 id = "P14"
@@ -255,8 +255,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "abierta"
+estado = "en curso"
 relacion = ["T5", "T9"]
+issue = 147
+notas = "Desarmada en Q16.1–Q16.4; la respuesta depende de qué se entienda por compatibilidad. Para una familia de estados, uno por módulo, sí: ser compatible por pares ya es ser un estado global, y las interfaces de dimensión $\\ge 2$ no agregan condiciones (Q16.1: la inclusión del 1-esqueleto en el poset de caras es un funtor inicial). Para la existencia, no: que cada par de módulos tenga estados compatibles, incluso que todo estado de un módulo sea compatible con alguno de cada vecino, no da un estado global. Q16.2 es el contraejemplo pedido: el triángulo torcido de una coálgebra con un automorfismo $s$, cuyos estados globales son los puntos fijos de $s$; con un aprendiz con un bit oculto no hay ninguno. Q16.3 dice cuándo alcanza: exactamente cuando el grafo de módulos e interfaces es un árbol. Para la dinámica, sí: si $F$ preserva pullbacks (la hipótesis para un par) y $C$ tiene objeto terminal, $F$ preserva todo límite conexo finito, así que el espacio de estados global de toda arquitectura conexa finita tiene su dinámica (Q16.4); un ciclo obstruye que haya estados, no la dinámica sobre ellos. Q16.1 y Q16.3 aportan a P17: en el caso estricto cuenta el ciclo del grafo de interfaces, no las caras de dimensión mayor."
 
 [[pregunta]]
 id = "P17"
