@@ -11,6 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Un PR es de enunciado o de prueba, no de las dos cosas
+        if: github.event_name == 'pull_request'
+        run: |
+          cambios=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          if echo "$cambios" | grep -q '^LeanGaia/Enunciados/' && echo "$cambios" | grep -q '^LeanGaia/Pruebas/'; then
+            echo "Este PR toca Enunciados/ y Pruebas/ a la vez. Separarlo en dos."
+            exit 1
+          fi
       - name: Sin sorry ni axiomas
         run: |
           if grep -rnE '\bsorry\b|^\s*axiom\b|\bnative_decide\b' LeanGaia LeanGaia.lean; then
@@ -18,3 +28,5 @@ jobs:
             exit 1
           fi
       - uses: leanprover/lean-action@v1
+      - name: Axiomas y enunciados de cada prueba
+        run: lake env lean scripts/Verificar.lean
