@@ -16,3 +16,4 @@ import LeanGaia.Pruebas.ConvergenciaCompatible
 import LeanGaia.Pruebas.DinamicasSobreLimites
 import LeanGaia.Pruebas.EstabilidadAproximada
 import LeanGaia.Pruebas.Practica
+import LeanGaia.Pruebas.SoftmaxPermutacion
