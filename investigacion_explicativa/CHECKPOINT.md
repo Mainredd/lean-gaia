@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T13:14:35-03:00
+Programa `prog-01` · actualizado: 2026-11-27T13:23:38-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -20,8 +20,8 @@ Programa `prog-01` · actualizado: 2026-11-27T13:14:35-03:00
 
 | Tarea | Fase | Tipo | Rol | Lote | Agente / modelo / esfuerzo | Estado | Intentos | Último commit | Próximo paso |
 |---|---|---|---|---|---|---|---|---|---|
-| F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | en_curso | 1 | — | en curso desde 2026-11-27T13:14:35-03:00 |
-| V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar a que F2-L1 pase la verificación mecánica |
+| F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | verificando | 1 | 1556408 | esperar la verificación cruzada V2-L1 |
+| V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T13:23:38-03:00 |
 | F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T13:14:35-03:00 |
 | V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F2-L2 pase la verificación mecánica |
 | F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | lanzar (crear_espacio.sh) |
@@ -44,6 +44,7 @@ Programa `prog-01` · actualizado: 2026-11-27T13:14:35-03:00
 ## Notas
 
 - F2-L1: dispatch ctx_0462a9926db1
+- V2-L1: dispatch ctx_18a9f3c440fe
 - F2-L2: dispatch ctx_3f0e4f0ff64b
 - V4-L5: Astra además revisa las demostraciones propias del dictamen de L5.
 - F5-S: MOTOR.md asignaba la síntesis a la coordinadora y la propuesta Neon a L5; se deja con el modelo de L5. A confirmar.
