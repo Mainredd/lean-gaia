@@ -1,16 +1,82 @@
-# Referencias de L1 — Fase II.
-# Una entrada [[referencia]] por referencia citada. Vista legible: FUENTES.md.
-# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
-# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
-# existencia la comprueba maquinaria/verificar_referencias.py):
-#
-# [[referencia]]
-# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
-# autores = ["Apellido, Nombre"]
-# titulo = "<título exacto>"
-# anio = 2024
-# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
-# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
-# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
-# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
-# verificacion = "pendiente"          # verificada | pendiente
+[[referencia]]
+clave = "Gaia24"
+autores = ["Sridhar Mahadevan"]
+titulo = "GAIA: Categorical Foundations of Generative AI"
+anio = 2024
+archivo = "fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
+arxiv = "2402.18732v1"
+ubicacion = "pp. 9–10, figura 6 y discusión de los horns y de Sing"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "AGI26"
+autores = ["Sridhar Mahadevan"]
+titulo = "Categories for AGI. Volume I of the Categorical AI Research Program"
+anio = 2026
+archivo = "fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf"
+ubicacion = "Geometric Transformers, pp. 87–89, ejemplos 13–14 y texto después de la definición 40"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Ruta"
+autores = ["Proyecto lean-gaia"]
+titulo = "lean-gaia"
+anio = 2026
+archivo = "README.md"
+ubicacion = "Conclusión, apartados 1, 3 y 4, en la copia base del informe"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "P30"
+autores = ["Proyecto lean-gaia"]
+titulo = "Preguntas abiertas"
+anio = 2026
+archivo = "PREGUNTAS.md"
+ubicacion = "Tabla de preguntas, fila P30, en la copia base del informe"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "FST19"
+autores = ["Brendan Fong","David Spivak","Rémy Tuyéras"]
+titulo = "Backprop as Functor: A compositional perspective on supervised learning"
+anio = 2019
+arxiv = "1711.10455v3"
+ubicacion = "§II, equivalencia de aprendices, proposición II.4 y fórmulas de composición e identidad"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "CDL24"
+autores = ["Bruno Gavranović","Paul Lessard","Andrew Dudzik","Tamara von Glehn","João G. M. Araújo","Petar Veličković"]
+titulo = "Position: Categorical Deep Learning is an Algebraic Theory of All Architectures"
+anio = 2024
+arxiv = "2402.15332v2"
+ubicacion = "Apéndice G, definición G.1 y figura 3"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Leinster03"
+autores = ["Tom Leinster"]
+titulo = "Higher Operads, Higher Categories"
+anio = 2003
+arxiv = "math/0305049"
+ubicacion = "§§1.1 y 1.5, teorema 1.5.15 (versión preprint)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Hatcher02"
+autores = ["Allen Hatcher"]
+titulo = "Algebraic Topology"
+anio = 2002
+isbn = "9780521795401"
+url = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+ubicacion = "Corolarios 4.9 y 4.25, y §4.3, Postnikov Towers, p. 410"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Batson21"
+autores = ["Joshua Batson","C. Grace Haaf","Yonatan Kahn","Daniel A. Roberts"]
+titulo = "Topological Obstructions to Autoencoding"
+anio = 2021
+arxiv = "2102.08380"
+ubicacion = "§6, Higher-dimensional spheres, figura 10"
+verificacion = "verificada"

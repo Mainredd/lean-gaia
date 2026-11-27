@@ -1,14 +1,53 @@
-# Claims de L1 — Fase II.
-# Una entrada [[claim]] por afirmación sustantiva de INFORME_INDEPENDIENTE.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L1-C07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L1-C01"                 # L1-C01, L1-C02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios (en la Fase II sólo propios)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS.toml; `establecido` exige al menos una
+[[claim]]
+id = "L1-C01"
+resumen = "Criterio operativo de suficiencia por factorización de un observable marcado."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = []
+
+[[claim]]
+id = "L1-C02"
+resumen = "GAIA y el borrador de 2026 asignan papeles diferentes a los horns en el aprendizaje."
+estatus = "establecido"
+madurez = "M1"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Gaia24","AGI26"]
+
+[[claim]]
+id = "L1-C03"
+resumen = "P30 invita a comparar aprendices y la interpretación depende de las operaciones y de la orientación de sus mapas."
+estatus = "establecido"
+madurez = "M1"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Ruta","P30","FST19","CDL24"]
+
+[[claim]]
+id = "L1-C04"
+resumen = "La estrictificación preserva propiedades invariantes bajo biequivalencia."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Leinster03"]
+
+[[claim]]
+id = "L1-C05"
+resumen = "El paso de un grupoide de aprendices a sus clases olvida simetrías de los estados."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C03"]
+seccion = "Mapa del terreno"
+referencias = []
+
+[[claim]]
+id = "L1-C06"
+resumen = "El 2-tipo de la 3-esfera pierde el grado de sus autoaplicaciones."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Hatcher02"]

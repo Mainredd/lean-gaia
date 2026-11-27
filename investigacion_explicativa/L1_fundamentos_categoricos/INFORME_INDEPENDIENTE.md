@@ -1,47 +1,19 @@
-# L1 — Informe independiente (Fase II)
+# L1 — ¿Qué observable sobrevive al cambio de categoría?
 
-<!-- Plantilla. Formato y reglas: ../PROTOCOLO.md. Se borra cada comentario al
-reemplazarlo por contenido. Este archivo se congela al cerrar la Fase II. -->
-
-- Rol: L1 — Fundamentos categóricos
-- Agente / modelo / esfuerzo: <!-- p. ej. codex / gpt-6.2-astra / high -->
-- Commit base: <!-- salida de `git config inv.base` -->
-- Registro: claims en `CLAIMS.toml` (L1-C01, …), referencias en `REFERENCIAS.toml` (vista: `FUENTES.md`), avance en `CHECKPOINT.toml`.
-
-## Resumen
-
-<!-- Qué se investigó, qué se encontró, qué queda abierto. Sin afirmaciones que
-no estén desarrolladas y registradas más abajo. -->
+Informe independiente de fundamentos categóricos, fase II. Autoría de la exploración: agente Codex (familia GPT-6). Base del clon: `43d89e211bf16d66c8bcf62c95a628a05dbea226`.
 
 ## Mapa del terreno
 
-<!-- Fenómenos, marcos y resultados existentes que delimitan el problema. -->
+[HIPÓTESIS-DE-TRABAJO · L1-C01] Para comparar dos descripciones, fijo un sistema marcado (arquitectura, datos y las intervenciones permitidas), un observable O y un olvido T. Diré que T es suficiente para O cuando existe una función sobre las clases de equivalencia de las imágenes por T que recupera O en todos los sistemas de la clase especificada. Para refutarlo bastan dos imágenes equivalentes con distinto O. Para atribuir alcance explicativo pediré además una consecuencia contrastable, como la suerte de un dato de entrenamiento que cambia o una cota sobre el error máximo.
+
+[ESTABLECIDO · L1-C02] GAIA asocia composición secuencial, problemas inversos y dos tipos de horns. El caso externo marcado por la identidad recibe la interpretación de inversa izquierda hasta homotopía. El artículo también atribuye unicidad de todas las extensiones a la propiedad de Kan. En el libro, el pasaje de Geometric Transformers limita el objetivo a completar partes seleccionadas y evaluar residuos. Allí el autor distingue existencia de relleno, composición en un nervio ordinario y optimización numérica. Son dos formulaciones distintas del programa. [Gaia24, pp. 9–10 · AGI26, pp. 87–89]
+
+[ESTABLECIDO · L1-C03] El README circunscribe una obstrucción a la categoría ordinaria de aprendices y propone investigar comparaciones en Para(Lens). P30 pregunta expresamente por funciones entre parámetros compatibles con implementación, actualización y solicitud, y por su relación con aprender una inversa. En la definición de Learn de Fong, Spivak y Tuyéras, dos representantes equivalentes están relacionados por una biyección que respeta esas tres operaciones. En la definición G.1 de CDL, una 2-celda paramétrica tiene un mapa de parámetros en sentido opuesto a la flecha entre modelos y un triángulo conmutativo. La base y la orientación importan para interpretar P30. [Ruta · P30 · FST19, §II · CDL24, def. G.1]
+
+[ESTABLECIDO · L1-C04] Una categoría ordinaria registra flechas y su composición. En una bicategoría, las flechas paralelas forman una categoría de comparaciones y hay isomorfismos coherentes para la asociatividad y las unidades de la composición horizontal. Una 2-categoría estricta exige igualdades para esas leyes. El teorema de coherencia da una 2-categoría estricta biequivalente a cada bicategoría (equivalencias en las categorías de flechas y sobreyectividad esencial sobre objetos hasta equivalencia). Por tanto una propiedad invariante bajo biequivalencia conserva su valor al estrictificar. Formar clases de flechas isomorfas en cada categoría de flechas es otra operación. [Leinster03, §§1.1 y 1.5, teorema 1.5.15]
+
+[DEMOSTRADO-AQUÍ · L1-C05] La clase de isomorfismo de una flecha pierde incluso el número de simetrías de una copia de un aprendiz. Tómese un único dato de entrada y salida, dos estados y actualización identidad. Ambas permutaciones del conjunto de estados preservan implementación, actualización y solicitud. Al pasar de su grupoide de representantes isomorfos al conjunto discreto de clases, en la clase de ese aprendiz queda una sola flecha identidad. Esto discrimina entre grupoide y conjunto de clases para el observable «número de automorfismos». Una presentación del grupo como categoría ordinaria de un objeto también conserva ese número.
+
+[ESTABLECIDO · L1-C06] Para un espacio conexo de tipo CW, su truncación de Postnikov en grado k conserva los grupos de homotopía hasta k y anula los superiores. En particular, la esfera tridimensional es conexa, sus grupos en grados 1 y 2 se anulan y el grado identifica su tercer grupo con los enteros. En el modelo por espacios, visto como ∞-grupoides, una familia de homotopías puede por tanto tener información propia en grado 3. En P2 se especificará el experimento que observa esa información. [Hatcher02, corolarios 4.9, 4.25 y §4.3]
 
 ## Propuestas
-
-<!-- Una subsección por propuesta, con los 17 puntos del formato de
-../PROTOCOLO.md. Cada afirmación sustantiva lleva su etiqueta y su id de claim:
-«[CONJETURA · L1-C07]». No hay cantidad mínima de propuestas. -->
-
-### P1. <!-- título -->
-
-<!-- 1. Título · 2. Fenómeno o problema de origen · 3. Motivación matemática ·
-4. Definiciones y estructuras · 5. Hipótesis · 6. Pregunta o conjetura ·
-7. Resultados existentes relacionados · 8. Ejemplos y contraejemplos ·
-9. Resultados parciales · 10. Dificultades · 11. Estrategias de demostración o
-refutación · 12. Consecuencias de una respuesta positiva · 13. Consecuencias de
-una respuesta negativa · 14. Relevancia matemática independiente ·
-15. Relevancia explicativa para el aprendizaje · 16. Referencias (claves de
-REFERENCIAS.toml) · 17. Madurez (M0–M3) -->
-
-## Evaluación de las propuestas
-
-<!-- Una fila por propuesta; escala baja / media / alta / no evaluable, con una
-línea de justificación en cada celda. Sin puntaje global. -->
-
-| Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad |
-|---|---|---|---|---|---|---|---|---|---|
-
-## Abandonado y negativo
-
-<!-- Propuestas abandonadas y resultados negativos, con el motivo. -->
