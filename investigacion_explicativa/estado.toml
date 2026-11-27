@@ -24,11 +24,11 @@ tag_base = "inv/prog-01-fase1-base"
 commit_base = "52e9c8a"
 repositorio = "https://github.com/Mainredd/lean-gaia.git"
 fase_actual = 2
-compuerta = ""
+compuerta = "F2-L2: decisión de Leo tras 2 rondas (queda 1 observación de redacción)"
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27T14:20:24-03:00"
+actualizado = "2026-11-27T14:22:30-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -108,7 +108,7 @@ lote = 1
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
-estado = "en_curso"
+estado = "cerrado"
 depende_de = []
 verifica = "F2-L2"
 clon = "/home/mainred/orca/investigacion/prog-01/V2-L2"
