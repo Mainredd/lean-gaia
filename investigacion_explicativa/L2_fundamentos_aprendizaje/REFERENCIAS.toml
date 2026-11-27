@@ -367,15 +367,6 @@ ubicacion = "Resumen (cotas por compresión de la red entrenada)"
 verificacion = "verificada"
 
 [[referencia]]
-clave = "valle2019simplicity"
-autores = ["Valle-Pérez, Guillermo", "Camargo, Chico Q.", "Louis, Ard A."]
-titulo = "Deep learning generalizes because the parameter-function map is biased towards simple functions"
-anio = 2018
-arxiv = "1805.08522"
-ubicacion = "Resumen (sesgo de la aplicación parámetros→funciones hacia funciones simples)"
-verificacion = "verificada"
-
-[[referencia]]
 clave = "jiang2020fantastic"
 autores = ["Jiang, Yiding", "Neyshabur, Behnam", "Mobahi, Hossein", "Krishnan, Dilip", "Bengio, Samy"]
 titulo = "Fantastic Generalization Measures and Where to Find Them"

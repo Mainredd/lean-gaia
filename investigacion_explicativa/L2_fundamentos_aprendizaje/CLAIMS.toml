@@ -20,7 +20,7 @@ estatus = "hipotesis_de_trabajo"
 madurez = "M1"
 depende_de = []
 seccion = "§0.1"
-referencias = []
+referencias = ["jiang2020fantastic", "dziugaite2020robust"]
 
 [[claim]]
 id = "L2-C02"
@@ -321,7 +321,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C35"
-resumen = "Proposición P1.4: para reglas deterministas que no conocen f*, afinidad para una clase rica de objetivos ⇒ predicciones y riesgo biarmónicos; si son armónicas o cuadráticas, afines"
+resumen = "Proposición P1.4: para reglas deterministas que no conocen f*, afinidad para una clase rica de objetivos ⇒ predicciones y riesgo biarmónicos; si son armónicas o cuadráticas, o si n = 1, afines"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L2-C32"]
@@ -330,7 +330,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C36"
-resumen = "Conjetura P1.A: biarmónica con cuadrado (integrado) biarmónico ⇒ afín; la afinidad de la curva caracteriza a las reglas afines que no conocen el objetivo"
+resumen = "Conjetura P1.A (n ≥ 2): biarmónica con cuadrado (integrado) biarmónico ⇒ afín; la afinidad de la curva caracteriza a las reglas afines que no conocen el objetivo"
 estatus = "conjetura"
 madurez = "M2"
 depende_de = ["L2-C35"]

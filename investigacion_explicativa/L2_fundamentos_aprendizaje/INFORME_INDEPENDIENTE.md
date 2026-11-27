@@ -5,7 +5,7 @@
 - Commit base: `43d89e211bf16d66c8bcf62c95a628a05dbea226` (tag `inv/prog-01-fase1-base`)
 - Registro: claims en `CLAIMS.toml` (L2-C01, …), referencias en `REFERENCIAS.toml` (vista: `FUENTES.md`), avance en `CHECKPOINT.toml`.
 
-Convenciones. Cada afirmación sustantiva lleva su etiqueta y su id: «[ESTABLECIDO · L2-C04]». Las
+Convenciones. Cada afirmación sustantiva lleva su etiqueta y su id, con la forma «[ETIQUETA · L2-Cnn]». Las
 referencias se citan por clave (`zhang2017rethinking`); su estado (verificada / pendiente) está en
 `FUENTES.md`. Cuando un claim `[ESTABLECIDO]` se apoya sólo en una referencia pendiente, se dice
 explícitamente. Las demostraciones marcadas `[DEMOSTRADO-AQUÍ]` están completas en el texto; varias
@@ -13,7 +13,37 @@ reproducen resultados conocidos (se indica cuál) y no se atribuye originalidad 
 
 ## Resumen
 
-*(Se completa en B5.)*
+**Qué se investigó.** Qué significa comprender matemáticamente por qué aprende un sistema, sin suponer
+un marco. Se propone un criterio explícito (escalera E0–E4: descripción, validez, no vacuidad,
+seguimiento de intervenciones, mecanismo; §0) y con él se recorre la teoría existente de generalización,
+expresividad, selección de soluciones, regímenes de entrenamiento, dinámica, límites computacionales,
+emergencia de representaciones, leyes de escala y transferencia (§1), leyendo en la fuente primaria las
+ubicaciones citadas (53 referencias verificadas, 7 pendientes).
+
+**Qué se encontró.** (1) Las explicaciones satisfactorias existen, pero en clases acotadas: modelos
+lineales y de núcleo, redes diagonales u homogéneas, redes de dos capas con datos isotrópicos
+sintéticos (§1.8). (2) Tres principios unifican fenómenos distintos: el régimen de suavizador lineal
+(U1), la cadena simetría–conservación–sesgo implícito (U2) y la aprendibilidad relativa a una clase de
+algoritmos (U3) (§2.1). (3) Las limitaciones son de fondo: ninguna cota que dependa sólo de la
+arquitectura y del tamaño de muestra puede explicar la generalización en régimen interpolante (Lema
+0.1, demostrado), y toda explicación satisfactoria traslada la carga a hipótesis sobre los datos que
+ninguna teoría justifica (§2.3). (4) Cuatro propuestas con resultados parciales demostrados: P1, una
+sonda de caja negra del régimen lineal en las etiquetas (la curva riesgo–varianza del ruido es afín para
+reglas afines, con pendiente calculable sin etiquetas; recíproca parcial y contraejemplo de la ingenua);
+P2, un criterio para saber si el sesgo implícito admite *algún* potencial (sensibilidad a la ponderación
+de las muestras) y un ejemplo no conmutativo donde no lo admite, con una fórmula conjetural «corchete
+de Lie × orden de ajuste»; P3, la incompatibilidad entre certificados estrictamente composicionales y
+solidez, y el papel de las simetrías de interfaz de las redes ReLU (2-celdas de Para), que eliminan
+cancelaciones de escala pero no de signo; P4, que en el modelo de cuantos el exponente de escala mide el
+acoplamiento entre frecuencia y dificultad de las subtareas, con predicciones sobre qué intervenciones lo
+cambian.
+
+**Qué queda abierto.** La recíproca de P1 para $n\ge2$ (rigidez de funciones biarmónicas), el control
+del resto en el ejemplo de P2 y la conjetura P2.A, la versión de P3 con constantes restringidas a los
+datos, la hipótesis P4.H, y en general el aprendizaje de rasgos en redes profundas con datos reales y la
+transferencia, que siguen sin explicación de nivel E2. Sobre las preguntas 6–8 del programa: en lo que
+este informe examinó, el lenguaje categórico organiza la composición y el origen de las simetrías, pero
+no aportó una consecuencia nueva que no dé la geometría clásica de órbitas (§«Respuestas»).
 
 ## 0. Qué cuenta como explicación
 
@@ -37,6 +67,12 @@ Propongo la siguiente escalera para juzgar una teoría $T$ que pretende explicar
 | E2 no vacuidad | E1 y además $I$ informativo en el régimen donde ocurre el fenómeno | PAC-Bayes optimizado |
 | E3 seguimiento de intervenciones | E2 y además $I$ responde a las intervenciones relevantes en el mismo sentido que $\Phi$ | (raro) |
 | E4 mecanismo | E3 con $I$ deducido de la dinámica bajo hipótesis verificables en ese régimen, y con al menos una predicción contrafáctica no usada para construir $I$ | interpolador de norma mínima en regresión lineal |
+
+El nivel E3 tiene antecedentes empíricos: Jiang et al. evalúan más de cuarenta medidas de complejidad
+sobre más de diez mil redes convolucionales, variando hiperparámetros de forma controlada para buscar
+relaciones potencialmente causales (`jiang2020fantastic`), y Dziugaite et al. proponen evaluar esas
+medidas en el marco de la robustez distribucional, preguntando explícitamente qué significa explicar la
+generalización (`dziugaite2020robust`). La escalera agrega a esa idea el requisito de mecanismo (E4).
 
 La escalera separa tres cosas que el programa pide no confundir: *modelizar* (E0), *acotar* (E1–E2) y
 *explicar* (E3–E4). Llamo **satisfactoria** a una explicación de nivel E4 en su clase de escenarios,
@@ -81,7 +117,7 @@ por construcción explícita— (ver L2-C04), así que **ninguna explicación de
 régimen puede depender sólo de la arquitectura y de $n$**: tiene que usar $D$, la muestra o el
 algoritmo. Esto es lo que vuelve inevitable la «regresión explicativa» de §2.3.
 
-## Mapa del terreno
+## 1. Mapa del terreno
 
 ### 1.1 Generalización
 
@@ -92,10 +128,11 @@ algoritmo. Esto es lo que vuelve inevitable la «regresión explicativa» de §2
   no es necesaria ni suficiente para generalizar; y una red ReLU de dos capas con $2n+d$ pesos realiza
   cualquier etiquetado de $n$ puntos en $\mathbb R^d$ (`zhang2017rethinking`, §1–2, Teorema 1)
   [ESTABLECIDO · L2-C04].
-- Hay escenarios sobreparametrizados (clasificadores lineales con ruido de alta dimensión y redes
-  entrenadas por SGD) en los que el error de generalización es $\le \varepsilon$ pero **cualquier** cota de
-  convergencia uniforme bilateral, incluso restringida a las hipótesis que el algoritmo efectivamente
-  produce con probabilidad alta, es $\ge 1-\varepsilon$ (`nagarajan2019uniform`, Teorema 3.1)
+- En un clasificador lineal sobreparametrizado con dimensiones de ruido, el error de generalización es
+  $\le \varepsilon$ pero **cualquier** cota de convergencia uniforme bilateral, incluso restringida a las
+  hipótesis que el algoritmo efectivamente produce con probabilidad alta, es $\ge 1-\varepsilon$
+  (`nagarajan2019uniform`, Teorema 3.1); los autores reproducen el mismo mecanismo empíricamente en una
+  red ReLU de dos capas entrenada por SGD sobre esferas concéntricas (§3, mismo artículo)
   [ESTABLECIDO · L2-C05].
 - Optimizando directamente una cota PAC-Bayes sobre una red estocástica se obtienen cotas numéricas no
   vacías en MNIST (`dziugaite2017nonvacuous`); las cotas por compresión de la red entrenada dan otra vía
@@ -150,8 +187,10 @@ pregunta explicativa no es de aproximación sino de selección.
   dieron evidencia en contra para factorizaciones profundas (`arora2019deepmf`); Razin y Cohen
   construyen problemas de completamiento de matrices donde la regularización implícita lleva *todas* las
   normas y casi-normas a infinito (`razin2020norms`, Teorema 1) [REFUTADO · L2-C12]. La refutación es el
-  contraejemplo de Razin–Cohen: en su escenario la solución alcanzada tiene norma no acotada mientras
-  existen soluciones de norma acotada, de modo que ninguna norma la selecciona.
+  contraejemplo de Razin–Cohen: con probabilidad al menos 1/2 sobre la inicialización (arbitrariamente
+  chica), al ajustar las observaciones todas las normas y casi-normas crecen hacia infinito mientras el
+  rango baja hacia su mínimo; como hay completamientos exactos de norma finita, ninguna norma describe la
+  selección.
 - La «planitud» del mínimo no es invariante por reparametrización: en redes rectificadas hay
   reparametrizaciones que vuelven un mínimo arbitrariamente agudo sin cambiar la función
   (`dinh2017sharp`, Teoremas 2–5); la correlación empírica entre lotes grandes, mínimos agudos y peor
@@ -202,12 +241,14 @@ objetivo es exponencialmente pequeña, y el descenso de gradiente no las aprende
 (`shalev2017failures`, Teorema 1); el aprendizaje por consultas estadísticas no aprende paridades
 (`kearns1998sq`, pendiente); SGD con red y ruido polinomiales es universal en tiempo polinomial, pero el
 GD completo y los algoritmos SQ no, lo que separa los dos modelos (`abbe2020universality`); en modelos de
-índice único, el número de muestras de SGD en línea es, salvo factores logarítmicos, del orden de $d$, $d$ o
-$d^{k^*-1}$ según el exponente de información $k^*$ sea 1, 2 o $\ge 3$ (el umbral es lineal, casi lineal
-o polinomial) (`benarous2021online`, Teorema 1.3); para funciones
+índice único, el número de muestras de SGD en línea para salir de la fase de búsqueda es lineal en $d$ si el
+exponente de información es $k^*=1$, casi lineal si $k^*=2$ y del orden de $d^{k^*-1}$ (salvo factores
+logarítmicos) si $k^*\ge 3$ (`benarous2021online`, Teorema 1.3); para funciones
 dispersas sobre el hipercubo, la propiedad de «escalera fusionada» es necesaria y casi suficiente para
-SGD en dos capas (`abbe2022staircase`), y la «complejidad de salto» conjetura tiempo
-$\tilde\Theta(d^{\max(\mathrm{Leap},2)})$, probado para una clase con datos gaussianos (`abbe2023leap`)
+SGD en dos capas (`abbe2022staircase`), y la «complejidad de salto» conjetura un tiempo de
+cómputo $\tilde\Theta(d^{\max(\mathrm{Leap},2)})$, probado para una clase con datos gaussianos, con
+complejidad de muestras de SGD en línea $\tilde\Theta(d^{\max(\mathrm{Leap}-1,1)})$ (`abbe2023leap`; ver
+L2-C62)
 [ESTABLECIDO · L2-C19].
 
 Consecuencia para el programa: «qué arquitecturas aprenden» no está bien planteado sin fijar el
@@ -433,8 +474,8 @@ $\mathcal T$ cerrada por $f^* \mapsto f^* + \lambda h$ para todo $\lambda\in\mat
 nulo en $X$, cuyos valores $\mu = f^*(X)$ cubren un abierto $U$, y que vale H2 para
 $m(\cdot)(x)$ y $\int m(\cdot)(x)^2 dP$. Entonces (i) $y \mapsto m(y)(x)$ es biarmónica en $U$ para
 $P$-casi todo $x$, y $y\mapsto\int m(y)(x)^2dP(x)$ también; (ii) si además para $P$-casi todo $x$ la
-función $m(\cdot)(x)$ es armónica o un polinomio de grado $\le 2$, entonces es afín en $U$
-[DEMOSTRADO-AQUÍ · L2-C35].
+función $m(\cdot)(x)$ es armónica o un polinomio de grado $\le 2$, entonces es afín en $U$; (iii) si
+$n = 1$, la conclusión de (ii) vale sin hipótesis adicional [DEMOSTRADO-AQUÍ · L2-C35].
 
 *Demostración.* Escribimos $P_t h(\mu) = \mathbb E\,h(\mu+\sqrt tZ)$. Desarrollando el cuadrado,
 $R_{f^*}(t) = P_t m_2(\mu) - 2\int f^*(x)\,P_t m(\cdot)(x)(\mu)\,dP(x) + \int f^{*2}dP$ con
@@ -450,12 +491,16 @@ Si $h$ es armónica, $\Delta^2(h^2) = 4\lVert\nabla^2h\rVert_F^2$; si $h$ es cua
 $\nabla\Delta h = 0$ y $\Delta^2(h^2) = 2(\Delta h)^2 + 4\lVert\nabla^2 h\rVert_F^2$. En ambos casos
 $\Delta^2(h^2) \ge 0$ con igualdad sólo si $\nabla^2 h \equiv 0$. Como
 $0 = \Delta^2 m_2 = \int \Delta^2(m(\cdot)(x)^2)\,dP$ (derivación bajo la integral por H2), el
-integrando nulo casi seguro da $\nabla^2_y m(\cdot)(x) = 0$ en $U$, es decir, $m(\cdot)(x)$ afín. ∎
+integrando nulo casi seguro da $\nabla^2_y m(\cdot)(x) = 0$ en $U$, es decir, $m(\cdot)(x)$ afín.
+(iii) Con $n=1$, $U$ es un intervalo y biarmónica significa $h'''' = 0$: cada $h_x = m(\cdot)(x)$ es un
+polinomio $\sum_{j\le3}a_{j}(x)y^j$. El coeficiente de $y^6$ en $m_2 = \int h_x^2dP$ es
+$\int a_3^2dP$, que debe anularse porque $m_2$ también es cúbica; luego $a_3 = 0$ casi seguro, y
+entonces el coeficiente de $y^4$ es $\int a_2^2dP = 0$. Queda $h_x$ afín. ∎
 
-*Conjetura P1.A.* En la Proposición P1.4 la hipótesis «armónica o cuadrática» sobra: si $h_x$ es
-biarmónica en $U$ para $P$-casi todo $x$ y $\int h_x^2\,dP$ también, entonces $h_x$ es afín. Equivalente:
-para una regla determinista que no conoce el objetivo, la afinidad de la curva para una clase rica de
-objetivos caracteriza a las reglas afines [CONJETURA · L2-C36]. El obstáculo es el término cruzado
+*Conjetura P1.A.* En la Proposición P1.4 la hipótesis «armónica o cuadrática» sobra también para
+$n\ge2$: si $h_x$ es biarmónica en $U$ para $P$-casi todo $x$ y $\int h_x^2\,dP$ también, entonces $h_x$
+es afín. Consecuencia: para una regla determinista que no conoce el objetivo, la afinidad de la curva
+para una clase rica de objetivos caracterizaría a las reglas afines [CONJETURA · L2-C36]. El obstáculo es el término cruzado
 $8\nabla h\cdot\nabla\Delta h$, que puede ser negativo.
 
 *Conjetura P1.B (separación de regímenes).* Para redes de dos capas de ancho $m$ entrenadas por flujo
@@ -493,7 +538,7 @@ $R(t) = t\,\mathbb E[Z^2\mathbf 1\{|Z|>\tau/\sqrt t\}] = 2t\,[a\varphi(a) + 1 - 
 $a = \tau/\sqrt t$ (usando $\int_a^\infty z^2\varphi = a\varphi(a) + 1 - \Phi(a)$). $R(t)/t \to 1$ cuando
 $t\to\infty$ y $R(t) < t$ para todo $t>0$; si $R$ fuera afín, $R(0^+)=0$ y $R(t)/t\to 1$ forzarían
 $R(t) = t$. Luego no es afín. (c) *Optimizador no lineal sobre un modelo lineal:* descenso por signo
-(el límite de Adam con $\varepsilon\to 0$ y sin momento) sobre $\tfrac12(\theta - y)^2$ desde $\theta_0=0$
+(Adam con $\beta_1=\beta_2=0$ y $\varepsilon\to 0$) sobre $\tfrac12(\theta - y)^2$ desde $\theta_0=0$
 con paso $\eta$ y $T$ pasos: $|\theta_T| \le \eta T$ para todo $y$ y $\theta_T$ no es constante en $y$;
 una función afín acotada en $\mathbb R$ es constante, luego la regla no es afín
 [DEMOSTRADO-AQUÍ · L2-C33]. (b) y (c) muestran el alcance real de la sonda: detecta *no linealidad en
@@ -505,17 +550,20 @@ cuadrática, descenso de gradiente simple y cronograma fijo (Teorema P1.2). (d) 
 (refutación de la recíproca ingenua), L2-C38 (argumento parcial).
 
 **10. Dificultades.** Clasificación: el ruido natural es el volteo de etiquetas y la pérdida 0-1 no es
-suave; el análogo de P1.1 para volteos con pérdida cuadrática sobre $\{\pm 1\}$ es afín en la
-probabilidad de volteo para reglas afines, pero la entropía cruzada rompe la afinidad aun en modelos
-lineales. Costo: cada punto de la curva exige reentrenar con varias semillas de ruido. Varianza de
+suave. Para volteos independientes con probabilidad $p$ sobre etiquetas $\mu_i\in\{\pm1\}$ y pérdida
+cuadrática, una regla afín da
+$\mathbb E(a + \langle s,y\rangle - f^*)^2 = (e_0 - 2p\langle s,\mu\rangle)^2 + 4p(1-p)\lVert s\rVert^2$
+con $e_0 = a + \langle s,\mu\rangle - f^*$ (la media de las etiquetas también cambia): el criterio
+pasa a ser «polinomio de grado $\le 2$ en $p$», más débil que la afinidad. La entropía cruzada rompe
+incluso esa forma en modelos lineales. Costo: cada punto de la curva exige reentrenar con varias semillas de ruido. Varianza de
 Monte Carlo: estimar $N(R)$ con precisión exige controlar la varianza de las estimaciones de $R$.
 Tiempo discreto: P1.2(a) es para flujo continuo; en tiempo discreto la red no linealizada no es afín
 aunque el núcleo cambie poco.
 
 **11. Estrategias de demostración o refutación.** Para P1.A: estudiar funciones biarmónicas con
-cuadrado biarmónico (son analíticas reales; empezar por polinomios homogéneos, donde el término de
-grado máximo de $\Delta^2(h^2)$ debe anularse, y por $n=1$, donde $h$ cúbica con $h^2$ de cuarta
-derivada nula fuerza grado $\le 1$). Para P1.B(a): cotas de aproximación red-linealización con
+cuadrado biarmónico (son analíticas reales; el caso $n=1$ ya está, P1.4(iii); para polinomios en
+$n\ge2$ el término de grado máximo de $\int\Delta^2(h_x^2)dP$ debe anularse, lo que para grado 2 ya
+fuerza afinidad, P1.4(ii)); falta el caso no polinomial, donde el término cruzado no tiene signo. Para P1.B(a): cotas de aproximación red-linealización con
 dependencia polinomial en $\lVert y\rVert$, integrables contra la gaussiana. Para P1.B(b): usar el
 análisis de fase de búsqueda de `benarous2021online` con la relación señal-ruido como parámetro.
 Refutación: exhibir una red de ancho grande en μP cuya curva sea afín en un objetivo que exige
@@ -629,7 +677,9 @@ está en el espacio fila: es la condición KKT de $\min Q_\alpha$ sobre $I_y$, p
 $\nabla Q_\alpha(w)_i = \alpha^2 q'(w_i/\alpha^2)/\alpha^2 = \mathrm{arcsinh}(w_i/(2\alpha^2))$. $Q_\alpha$ es
 estrictamente convexa ($q'' > 0$), así que KKT basta y el minimizador es único. ∎
 Los campos de los datos $V_z = \sum_i z_i\nabla G_i$ conmutan porque cada $\nabla G_i$ actúa en las
-coordenadas $(u_i,v_i)$ y es lineal en ellas: es el caso variacional.
+coordenadas $(u_i,v_i)$ y es lineal en ellas: es el caso variacional. Coherente con el Lema P2.1: con
+pesos $c$, $\nabla L_c(w) = Z^\top C(Zw - y)$ ($C = \mathrm{diag}(c)$) sigue en el espacio fila de $Z$,
+así que la misma condición KKT vale y el límite no depende de $c$.
 
 *(b) Un ejemplo no conmutativo mínimo.* $G(x) = (x_1, x_2, x_3 + x_1x_2)$ (un difeomorfismo de
 $\mathbb R^3$ con una interacción multiplicativa, como en una red de dos capas de una neurona).
