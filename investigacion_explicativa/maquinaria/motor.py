@@ -20,20 +20,41 @@ def deps_cerradas(estado: dict, t: dict) -> list[str]:
     return [d for d in t.get("depende_de", []) if por_id[d]["estado"] not in C.TERMINALES]
 
 
+def limite_correcciones(estado: dict, t: dict) -> int:
+    if t.get("sin_rondas"):
+        return 0
+    return estado["programa"].get("max_rondas_correccion", 1)
+
+
+def agotada(estado: dict, t: dict) -> bool:
+    return t.get("rondas_correccion", 0) >= limite_correcciones(estado, t)
+
+
 def lista(estado: dict, t: dict) -> bool:
-    fase_actual = estado["programa"]["fase_actual"]
-    if t["fase"] > fase_actual:
+    if t["fase"] > estado["programa"]["fase_actual"]:
         return False
-    if t["tipo"] == "verificacion":
-        objetivo = C.tarea(estado, t["verifica"])
-        return t["estado"] == "pendiente" and objetivo["estado"] == "verificando"
+    if C.es_verificacion(t):
+        objetivos = C.objetivos_verificacion(t)
+        # En una auditoría conjunta los informes ya pasaron la mecánica,
+        # pero aún no se pueden congelar hasta que se entregue la auditoría.
+        pendientes = set(deps_cerradas(estado, t)) - set(objetivos)
+        admitidos = C.TERMINALES if t["tipo"] == "verificacion_secundaria" else {"verificando"}
+        return (t["estado"] == "pendiente" and not pendientes and
+                all(C.tarea(estado, d)["estado"] in admitidos for d in objetivos))
+    if t["tipo"] == "revision" and t["estado"] == "pendiente":
+        anteriores = [a for a in estado["tarea"] if a["fase"] == t["fase"] and a["tipo"] == "revision"
+                      and a["lote"] < t["lote"]]
+        if any(a["estado"] not in C.TERMINALES | {"verificando"} for a in anteriores):
+            return False
+    if t["estado"] == "corregir" and agotada(estado, t):
+        return False
     return t["estado"] in ("pendiente", "corregir") and not deps_cerradas(estado, t)
 
 
 def listas(estado: dict) -> list[dict]:
-    orden = {t["id"]: i for i, t in enumerate(estado.get("tarea", []))}
     ls = [t for t in estado.get("tarea", []) if lista(estado, t)]
-    return sorted(ls, key=lambda t: (t["fase"], t.get("lote", 0), orden[t["id"]]))
+    return sorted(ls, key=lambda t: (not (C.es_verificacion(t) or t["estado"] == "corregir"),
+                                     t["fase"], t.get("lote", 0)))
 
 
 def en_curso(estado: dict) -> list[dict]:
@@ -48,7 +69,6 @@ def fase_completa(estado: dict) -> bool:
 
 
 def _head(clon: Path) -> str:
-    import subprocess
     r = subprocess.run(["git", "-C", str(clon), "rev-parse", "HEAD"], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else ""
 
@@ -81,8 +101,10 @@ def acciones(estado: dict, ruta_estado: Path | None = None, inspeccionar_clones:
     limite_min = prog.get("minutos_sin_commit", 45)
 
     for t in estado.get("tarea", []):
+        if t["estado"] == "bloqueado":
+            salida.append(("bloqueada", t["id"], t.get("nota") or "requiere decisión de la coordinadora"))
         if t["estado"] == "entregado":
-            if t["tipo"] == "verificacion":
+            if C.es_verificacion(t):
                 msg = f"verificación terminada: leer el veredicto en {t.get('salida') or '?'}"
             else:
                 msg = "entrega terminada: correr verificar_investigacion.py"
@@ -90,7 +112,7 @@ def acciones(estado: dict, ruta_estado: Path | None = None, inspeccionar_clones:
 
     if inspeccionar_clones:
         for t in en_curso(estado):
-            if t["tipo"] == "verificacion":
+            if C.es_verificacion(t):
                 # Las verificaciones no tienen clon propio: sólo se vigila el tiempo.
                 ini = C.leer_iso(t.get("inicio", ""))
                 if ini and (ahora - ini).total_seconds() > 3 * limite_min * 60:
@@ -124,7 +146,8 @@ def acciones(estado: dict, ruta_estado: Path | None = None, inspeccionar_clones:
     ls = listas(estado)
     if libres > 0 and ls:
         for t in ls[:libres]:
-            salida.append(("lanzar", t["id"], f"lista para lanzar ({t['agente']} / {t['modelo']} / {t['esfuerzo']})"))
+            perfil = " / ".join(x for x in (t["agente"], t["modelo"], t.get("esfuerzo")) if x)
+            salida.append(("lanzar", t["id"], f"lista para lanzar ({perfil})"))
 
     if fase_completa(estado):
         salida.append(("fase", "", f"la fase {prog['fase_actual']} está completa: avanzar a la siguiente"))
@@ -133,30 +156,35 @@ def acciones(estado: dict, ruta_estado: Path | None = None, inspeccionar_clones:
 
 def proximo_paso(estado: dict, t: dict) -> str:
     e = t["estado"]
-    maxr = estado["programa"].get("max_rondas_correccion", 2)
+    maxr = limite_correcciones(estado, t)
     if e == "pendiente":
-        if t["tipo"] == "verificacion":
-            obj = C.tarea(estado, t["verifica"])
-            if obj["estado"] == "verificando":
-                return "lanzar la verificación cruzada"
-            return f"esperar a que {t['verifica']} pase la verificación mecánica"
+        if C.es_verificacion(t):
+            if lista(estado, t):
+                return "lanzar la verificación"
+            return "esperar las entregas de " + ", ".join(C.objetivos_verificacion(t))
         if t["fase"] > estado["programa"]["fase_actual"]:
             return f"esperar la fase {t['fase']}"
         faltan = deps_cerradas(estado, t)
         if faltan:
             return "esperar " + ", ".join(faltan)
-        return "lanzar (crear_espacio.sh)" if t["tipo"] != "verificacion" else "lanzar"
+        if not lista(estado, t):
+            return "esperar que el lote anterior pase la verificación mecánica"
+        return "lanzar (crear_espacio.sh)"
     if e == "en_curso":
         return f"en curso desde {t.get('inicio') or '?'}"
     if e == "entregado":
-        if t["tipo"] == "verificacion":
+        if C.es_verificacion(t):
+            if t["tipo"] == "verificacion_secundaria":
+                return "registrar hallazgos para la fase siguiente y cerrar la auditoría"
+            if t.get("sin_rondas"):
+                return "registrar hallazgos para L5 y congelar las revisiones"
             return f"leer veredicto ({t.get('salida') or '?'}): aprobado -> congelar; si no -> corregir"
         return "verificar_investigacion.py: pasa -> verificando; no pasa -> corregir"
     if e == "verificando":
-        vs = [x["id"] for x in estado.get("tarea", []) if x.get("verifica") == t["id"]]
+        vs = [x["id"] for x in estado.get("tarea", []) if t["id"] in C.objetivos_verificacion(x)]
         return "esperar la verificación cruzada " + ", ".join(vs)
     if e == "corregir":
-        return f"relanzar al autor con las observaciones (intento {t.get('intentos', 0) + 1}, tope {maxr + 1})"
+        return f"relanzar al autor (ronda {t.get('rondas_correccion', 0) + 1} de {maxr})"
     if e == "congelado":
         return f"congelado en {t.get('tag') or '?'}"
     if e == "cerrado":

@@ -81,7 +81,7 @@ ESTADOS_TAREA = [
     "bloqueado",    # necesita decisión humana
 ]
 TERMINALES = {"congelado", "cerrado"}
-TIPOS_TAREA = ["investigacion", "revision", "referee", "sintesis", "verificacion"]
+TIPOS_TAREA = ["investigacion", "revision", "referee", "sintesis", "verificacion", "verificacion_secundaria"]
 
 RE_CLAVE = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]*$")
 RE_ARXIV = re.compile(r"^(\d{4}\.\d{4,5}|[a-z-]+(\.[A-Z]{2})?/\d{7})(v\d+)?$")
@@ -150,7 +150,8 @@ CABECERA_ESTADO = """\
 #                 o vuelve a pendiente si el autor tiene que corregir
 # Una tarea está lista si está pendiente o en corregir, su fase <= fase_actual y
 # todo lo de depende_de está congelado o cerrado. Una verificación está lista si
-# la tarea que verifica está en `verificando`.
+# sus entregas pasaron a `verificando`; una secundaria espera al congelamiento.
+# La auditoría consolidada recibe las cuatro revisiones y se cierra al congelar la última.
 """
 
 ORDEN_CLAVES_TAREA = [
@@ -181,6 +182,17 @@ def escribir_estado(estado: dict, ruta: Path) -> None:
     os.replace(tmp, ruta)
 
 
+def objetivos_verificacion(t: dict) -> list[str]:
+    valor = t.get("verifica")
+    if isinstance(valor, list):
+        return valor
+    return [valor] if valor else []
+
+
+def es_verificacion(t: dict) -> bool:
+    return t.get("tipo") in ("verificacion", "verificacion_secundaria")
+
+
 def validar_estado(estado: dict) -> list[str]:
     errores = []
     prog = estado.get("programa")
@@ -189,6 +201,9 @@ def validar_estado(estado: dict) -> list[str]:
     for k in ["id", "rama", "tag_base", "commit_base", "fase_actual", "concurrencia_max"]:
         if k not in prog:
             errores.append(f"[programa] sin `{k}`")
+    limite = prog.get("max_rondas_correccion", 1)
+    if type(limite) is not int or limite < 0:
+        errores.append("max_rondas_correccion debe ser un entero no negativo")
     tareas = estado.get("tarea", [])
     ids = [t.get("id") for t in tareas]
     for i in {x for x in ids if ids.count(x) > 1}:
@@ -205,8 +220,13 @@ def validar_estado(estado: dict) -> list[str]:
         for d in t.get("depende_de", []):
             if d not in conocidos:
                 errores.append(f"{tid}: depende de una tarea inexistente {d}")
-        if t.get("tipo") == "verificacion" and t.get("verifica") not in conocidos:
-            errores.append(f"{tid}: `verifica` no nombra una tarea existente")
+        if es_verificacion(t):
+            objetivos = objetivos_verificacion(t)
+            if not objetivos or any(not isinstance(d, str) or d not in conocidos for d in objetivos):
+                errores.append(f"{tid}: `verifica` debe nombrar tareas existentes")
+        rondas = t.get("rondas_correccion", 0)
+        if type(rondas) is not int or rondas < 0:
+            errores.append(f"{tid}: número inválido de rondas")
     return errores
 
 
@@ -373,6 +393,9 @@ def validar_referencias(datos: dict, nombre: str, raiz: Path | None = None) -> t
         return [f"{nombre}: `referencia` tiene que ser un arreglo de tablas [[referencia]]"], avisos, claves
     for i, r in enumerate(refs, 1):
         donde = f"{nombre} referencia #{i}"
+        if not isinstance(r, dict):
+            errores.append(f"{donde}: se espera una tabla de referencia")
+            continue
         c = r.get("clave")
         if not (isinstance(c, str) and RE_CLAVE.match(c)):
             errores.append(f"{donde}: `clave` falta o no tiene formato válido")
@@ -430,6 +453,9 @@ def validar_claims(datos: dict, nombre: str, rol: str, fase: int) -> tuple[list[
     patron = re_claim(rol, fase)
     vistos = set()
     for i, c in enumerate(claims, 1):
+        if not isinstance(c, dict):
+            errores.append(f"{nombre} claim #{i}: se espera una tabla")
+            continue
         cid = c.get("id")
         donde = f"{nombre} claim #{i}"
         if not (isinstance(cid, str) and patron.match(cid)):
@@ -453,7 +479,7 @@ def validar_claims(datos: dict, nombre: str, rol: str, fase: int) -> tuple[list[
             errores.append(f"{donde}: falta `seccion` (dónde está en el informe)")
         if c.get("estatus") == "establecido" and not c.get("referencias"):
             errores.append(f"{donde}: un claim `establecido` necesita al menos una referencia")
-    return errores, avisos, claims
+    return errores, avisos, [c for c in claims if isinstance(c, dict)]
 
 
 def validar_checkpoint(datos: dict, nombre: str) -> list[str]:

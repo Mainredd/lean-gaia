@@ -15,7 +15,8 @@
 #                 o vuelve a pendiente si el autor tiene que corregir
 # Una tarea está lista si está pendiente o en corregir, su fase <= fase_actual y
 # todo lo de depende_de está congelado o cerrado. Una verificación está lista si
-# la tarea que verifica está en `verificando`.
+# sus entregas pasaron a `verificando`; una secundaria espera al congelamiento.
+# La auditoría consolidada recibe las cuatro revisiones y se cierra al congelar la última.
 
 [programa]
 id = "prog-01"
@@ -27,8 +28,8 @@ fase_actual = 2
 compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
-max_rondas_correccion = 2
-actualizado = "2026-11-27T15:02:39-03:00"
+max_rondas_correccion = 1
+actualizado = "2026-11-27T15:15:51-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -210,6 +211,54 @@ salida = "investigacion_explicativa/verificacion/F2-L4.md"
 nota = "verificación puntual del cierre, dispatch ctx_64b1d286e983"
 
 [[tarea]]
+id = "V2b-L1"
+fase = 2
+tipo = "verificacion_secundaria"
+rol = "L1"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L1"
+clon = "/home/mainred/orca/investigacion/prog-01/V2b-L1"
+rama = ""
+intentos = 1
+inicio = "2026-11-27T14:36:56-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F2-L1-astra.md"
+nota = "Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III."
+dispatch = "ctx_5477d677d8f4"
+base_lanzamiento = "e34f0c10e1d375fb39155c3265263db47af3bb1b"
+
+[[tarea]]
+id = "V2b-L3"
+fase = 2
+tipo = "verificacion_secundaria"
+rol = "L3"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L3"
+clon = "/home/mainred/orca/investigacion/prog-01/V2b-L3"
+rama = ""
+intentos = 1
+inicio = "2026-11-27T14:36:59-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F2-L3-astra.md"
+nota = "Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III."
+dispatch = "ctx_04201489ea0f"
+base_lanzamiento = "69b32363e85a274336d0cc76e8f2c21bda66da62"
+
+[[tarea]]
 id = "F3-L1"
 fase = 3
 tipo = "revision"
@@ -229,28 +278,6 @@ ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = ""
-
-[[tarea]]
-id = "V3-L1"
-fase = 3
-tipo = "verificacion"
-rol = "L1"
-lote = 1
-agente = "claude"
-modelo = "claude-opus-5-5"
-esfuerzo = "high"
-estado = "pendiente"
-depende_de = []
-verifica = "F3-L1"
-clon = ""
-rama = ""
-intentos = 0
-inicio = ""
-ultimo_commit = ""
-tag = ""
-veredicto = ""
-salida = "investigacion_explicativa/verificacion/F3-L1.md"
 nota = ""
 
 [[tarea]]
@@ -276,28 +303,6 @@ salida = ""
 nota = ""
 
 [[tarea]]
-id = "V3-L2"
-fase = 3
-tipo = "verificacion"
-rol = "L2"
-lote = 1
-agente = "codex"
-modelo = "gpt-6.2-astra"
-esfuerzo = "high"
-estado = "pendiente"
-depende_de = []
-verifica = "F3-L2"
-clon = ""
-rama = ""
-intentos = 0
-inicio = ""
-ultimo_commit = ""
-tag = ""
-veredicto = ""
-salida = "investigacion_explicativa/verificacion/F3-L2.md"
-nota = ""
-
-[[tarea]]
 id = "F3-L3"
 fase = 3
 tipo = "revision"
@@ -317,28 +322,6 @@ ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = ""
-
-[[tarea]]
-id = "V3-L3"
-fase = 3
-tipo = "verificacion"
-rol = "L3"
-lote = 2
-agente = "claude"
-modelo = "claude-opus-5-5"
-esfuerzo = "high"
-estado = "pendiente"
-depende_de = []
-verifica = "F3-L3"
-clon = ""
-rama = ""
-intentos = 0
-inicio = ""
-ultimo_commit = ""
-tag = ""
-veredicto = ""
-salida = "investigacion_explicativa/verificacion/F3-L3.md"
 nota = ""
 
 [[tarea]]
@@ -364,17 +347,17 @@ salida = ""
 nota = ""
 
 [[tarea]]
-id = "V3-L4"
+id = "V3-consolidada"
 fase = 3
 tipo = "verificacion"
-rol = "L4"
+rol = "L1–L4"
 lote = 2
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
 estado = "pendiente"
-depende_de = []
-verifica = "F3-L4"
+depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
+verifica = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
 clon = ""
 rama = ""
 intentos = 0
@@ -382,8 +365,9 @@ inicio = ""
 ultimo_commit = ""
 tag = ""
 veredicto = ""
-salida = "investigacion_explicativa/verificacion/F3-L4.md"
-nota = ""
+salida = "investigacion_explicativa/verificacion/F3-consolidada.md"
+nota = "Auditar pruebas, refutaciones y citas nuevas. Los hallazgos pasan a L5."
+sin_rondas = true
 
 [[tarea]]
 id = "F4-L5"
@@ -391,11 +375,11 @@ fase = 4
 tipo = "referee"
 rol = "L5"
 lote = 1
-agente = "claude"
-modelo = "claude-opus-5-5"
-esfuerzo = "high"
+agente = "antigravity"
+modelo = "gemini-4-neon-xhigh"
+esfuerzo = ""
 estado = "pendiente"
-depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
+depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4", "V3-consolidada"]
 verifica = ""
 clon = ""
 rama = "inv/prog-01/fase4-L5"
@@ -415,7 +399,7 @@ rol = "L5"
 lote = 1
 agente = "codex"
 modelo = "gpt-6.2-astra"
-esfuerzo = "high"
+esfuerzo = "xhigh"
 estado = "pendiente"
 depende_de = []
 verifica = "F4-L5"
@@ -427,7 +411,7 @@ ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = "investigacion_explicativa/verificacion/F4-L5.md"
-nota = "Astra además revisa las demostraciones propias del dictamen de L5."
+nota = "Auditar demostraciones de L5, propuestas M3 y candidatas a promoción. Una ronda sólo por errores."
 
 [[tarea]]
 id = "F5-S"
@@ -435,9 +419,9 @@ fase = 5
 tipo = "sintesis"
 rol = "sintesis"
 lote = 1
-agente = "claude"
-modelo = "claude-opus-5-5"
-esfuerzo = "high"
+agente = "antigravity"
+modelo = "gemini-4-neon-high"
+esfuerzo = ""
 estado = "pendiente"
 depende_de = ["F4-L5"]
 verifica = ""
@@ -449,7 +433,7 @@ ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = "MOTOR.md asignaba la síntesis a la coordinadora y la propuesta Neon a L5; se deja con el modelo de L5. A confirmar."
+nota = ""
 
 [[tarea]]
 id = "V5-S"
@@ -459,7 +443,7 @@ rol = "sintesis"
 lote = 1
 agente = "codex"
 modelo = "gpt-6.2-astra"
-esfuerzo = "high"
+esfuerzo = "medium"
 estado = "pendiente"
 depende_de = []
 verifica = "F5-S"
@@ -471,4 +455,4 @@ ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = "investigacion_explicativa/verificacion/F5-S.md"
-nota = ""
+nota = "Sólo trazabilidad entre dictamen, matriz y claims."

@@ -61,7 +61,7 @@ def generar(estado: dict) -> str:
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for t in estado.get("tarea", []):
-        modelo = f"{t.get('agente', '')} / {t.get('modelo', '')} / {t.get('esfuerzo', '')}"
+        modelo = " / ".join(t[k] for k in ("agente", "modelo", "esfuerzo") if t.get(k))
         out.append("| " + " | ".join(_celda(x) for x in [
             t["id"], t["fase"], t["tipo"], t["rol"], t.get("lote", ""), modelo, t["estado"],
             t.get("intentos", 0), t.get("ultimo_commit", ""), motor.proximo_paso(estado, t),

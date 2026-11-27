@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T15:02:39-03:00
+Programa `prog-01` · actualizado: 2026-11-27T15:15:51-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -28,18 +28,17 @@ Programa `prog-01` · actualizado: 2026-11-27T15:02:39-03:00
 | V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
 | F2-L4 | 2 | investigacion | L4 | 2 | claude / claude-opus-5-5 / high | congelado | 3 | 80f6c359133b2dfaf7183746b3f8230ec3d712b3 | congelado en inv/prog-01/L4-independiente |
 | V2-L4 | 2 | verificacion | L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 3 | — | cerrado (veredicto: aprobado) |
+| V2b-L1 | 2 | verificacion_secundaria | L1 | 1 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
+| V2b-L3 | 2 | verificacion_secundaria | L3 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar la fase 3 |
-| V3-L1 | 3 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar a que F3-L1 pase la verificación mecánica |
 | F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar la fase 3 |
-| V3-L2 | 3 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F3-L2 pase la verificación mecánica |
 | F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar la fase 3 |
-| V3-L3 | 3 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar a que F3-L3 pase la verificación mecánica |
 | F3-L4 | 3 | revision | L4 | 2 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar la fase 3 |
-| V3-L4 | 3 | verificacion | L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F3-L4 pase la verificación mecánica |
-| F4-L5 | 4 | referee | L5 | 1 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar la fase 4 |
-| V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F4-L5 pase la verificación mecánica |
-| F5-S | 5 | sintesis | sintesis | 1 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar la fase 5 |
-| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F5-S pase la verificación mecánica |
+| V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar las entregas de F3-L1, F3-L2, F3-L3, F3-L4 |
+| F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | pendiente | 0 | — | esperar la fase 4 |
+| V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | pendiente | 0 | — | esperar las entregas de F4-L5 |
+| F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | pendiente | 0 | — | esperar la fase 5 |
+| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | pendiente | 0 | — | esperar las entregas de F5-S |
 
 ## Notas
 
@@ -51,5 +50,8 @@ Programa `prog-01` · actualizado: 2026-11-27T15:02:39-03:00
 - V2-L3: re-verificación ronda 1, dispatch ctx_1027585ddedb
 - F2-L4: cierre/degradación, dispatch ctx_2037aad7511e
 - V2-L4: verificación puntual del cierre, dispatch ctx_64b1d286e983
-- V4-L5: Astra además revisa las demostraciones propias del dictamen de L5.
-- F5-S: MOTOR.md asignaba la síntesis a la coordinadora y la propuesta Neon a L5; se deja con el modelo de L5. A confirmar.
+- V2b-L1: Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III.
+- V2b-L3: Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III.
+- V3-consolidada: Auditar pruebas, refutaciones y citas nuevas. Los hallazgos pasan a L5.
+- V4-L5: Auditar demostraciones de L5, propuestas M3 y candidatas a promoción. Una ronda sólo por errores.
+- V5-S: Sólo trazabilidad entre dictamen, matriz y claims.

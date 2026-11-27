@@ -27,12 +27,12 @@ aplica acá. Del `AGENTS.md` raíz siguen valiendo sólo dos cosas: no tocar
 9. Si estás trabado, `estado = "bloqueado"` con el motivo en `pendientes`, commit,
    y terminá.
 
-L3 puede correr cálculos numéricos pequeños en `L3_ejemplos_obstrucciones/scratch/`
+Desde la Fase III rige también `PROTOCOLO_FASES_III_V.md` (adjunto al encargo si el clon parte del tag congelado). Cualquier rol puede correr cálculos reproducibles en su propio `scratch/`. En Fase II, L3 puede correr cálculos numéricos pequeños en `L3_ejemplos_obstrucciones/scratch/`
 (ver su `README.md`).
 
 ## Si sos verificador cruzado
 
-Revisás un solo entregable, de un autor de la otra familia de modelos. Revisás
+El encargo identifica las entregas y la genealogía de los autores y verificadores. En Fase III la auditoría es consolidada. Revisás
 forma y respaldo, no dirección: si las referencias existen y dicen lo que se
 cita, si cada afirmación tiene etiqueta y claim, si las `[DEMOSTRADO-AQUÍ]`
 cierran, si se respeta el formato, si no hay Lean. Escribís sólo el archivo que

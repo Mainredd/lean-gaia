@@ -28,6 +28,9 @@ revisaron por cuenta propia, con qué criterio de muestreo y con qué resultado.
 capacidad explicativa, generalización, fertilidad, relevancia, viabilidad.
 Madurez M0–M3 asignada por claim. -->
 
+| Propuesta | Claims | Madurez matemática (M0–M3) | Nivel explicativo (E0–E4) | Antecedentes verificados (sí/no/parcial) | Justificación y búsqueda documentada |
+|---|---|---|---|---|---|
+
 ## Contradicciones, hipótesis ocultas y conclusiones injustificadas
 
 ## Conexiones y oportunidades de unificación
