@@ -1,6 +1,6 @@
 fase = 3
 estado = "en_progreso"
-bloques_completos = ["B1"]
-bloque_actual = "B2"
-pendientes = ["Confrontación de las dos propuestas sobre selección y control de L3","Olvidos, ejemplos discriminantes y antecedentes","Pregunta derivada, evaluación y cierre"]
+bloques_completos = ["B1","B2"]
+bloque_actual = "B3"
+pendientes = ["Olvidos, ejemplos discriminantes y antecedentes","Pregunta derivada, evaluación y cierre"]
 plan = ["B1. Fe de erratas y alcance del informe propio","B2. Confrontación de las dos propuestas sobre selección y control de L3","B3. Olvidos, ejemplos discriminantes y antecedentes","B4. Pregunta derivada, evaluación y cierre"]

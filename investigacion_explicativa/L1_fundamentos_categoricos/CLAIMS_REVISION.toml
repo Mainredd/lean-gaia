@@ -61,3 +61,66 @@ depende_de = ["L1-C02","L1-C04","L1-C14","L1-C17","L1-C21","L1-C22","L1-C25","L1
 seccion = "Revisión del propio informe"
 referencias = []
 
+[[claim]]
+id = "L1-R08"
+resumen = "Un difeomorfismo triangular con variable libre refuta la necesidad de conmutación para selección variacional de L2-C44."
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión de L2"
+referencias = []
+
+[[claim]]
+id = "L1-R09"
+resumen = "La expresión vectorial de L2-C45 puede predecir diferencias en una coordenada fijada por las etiquetas."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L1-R08"]
+seccion = "Revisión de L2"
+referencias = []
+
+[[claim]]
+id = "L1-R10"
+resumen = "Para gradientes de datos inicialmente ortonormales, la diferencia de predictores a segundo orden usa el corchete proyectado sobre el núcleo de DH."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión de L2, coeficiente"
+referencias = []
+
+[[claim]]
+id = "L1-R11"
+resumen = "En el ejemplo de L2-C43 la salida libre vale ε²ab c/(1+c) más un resto cúbico para pesos fijos."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-R10","L2-C41","L2-C42"]
+seccion = "Revisión de L2, caso abierto"
+referencias = []
+
+[[claim]]
+id = "L1-R12"
+resumen = "La condición de métrica hessiana caracteriza trayectorias bajo todas las pérdidas; para controlar dos extremos aproximadamente hacen falta datos comunes."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C27","L4-C34","L4-C35","L2-C41","L1-R08","L1-R10"]
+seccion = "Revisión de L4"
+referencias = []
+
+[[claim]]
+id = "L1-R13"
+resumen = "En el ejemplo de L3, variar la métrica cambia el extremo y reponderar la única observación no lo cambia."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C04","L3-C05","L3-C06"]
+seccion = "Revisión de L3"
+referencias = []
+
+[[claim]]
+id = "L1-R14"
+resumen = "Alcance de las cotas de control, del riesgo condicional y de la comparación de diccionarios de L3."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L3-C07","L3-C09","L3-C11","L3-C13","L3-C17","L3-C18","L3-C19"]
+seccion = "Revisión de L3"
+referencias = []
+
