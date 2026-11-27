@@ -22,7 +22,7 @@ Programa `prog-01` · actualizado: 2026-11-27T14:35:29-03:00
 |---|---|---|---|---|---|---|---|---|---|
 | F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | congelado | 2 | e34f0c10e1d375fb39155c3265263db47af3bb1b | congelado en inv/prog-01/L1-independiente |
 | V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
-| F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | verificando | 4 | 47d1547 | esperar la verificación cruzada V2-L2 |
+| F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | congelado | 4 | 47d1547134140960681f6043c91085108888a4fc | congelado en inv/prog-01/L2-independiente |
 | V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | cerrado | 3 | — | cerrado (veredicto: observaciones) |
 | F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | congelado | 2 | 69b32363e85a274336d0cc76e8f2c21bda66da62 | congelado en inv/prog-01/L3-independiente |
 | V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
