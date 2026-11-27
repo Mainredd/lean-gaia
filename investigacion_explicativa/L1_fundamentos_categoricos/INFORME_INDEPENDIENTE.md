@@ -1,47 +1,143 @@
-# L1 — Informe independiente (Fase II)
+# L1 — ¿Qué observable sobrevive al cambio de categoría?
 
-<!-- Plantilla. Formato y reglas: ../PROTOCOLO.md. Se borra cada comentario al
-reemplazarlo por contenido. Este archivo se congela al cerrar la Fase II. -->
-
-- Rol: L1 — Fundamentos categóricos
-- Agente / modelo / esfuerzo: <!-- p. ej. codex / gpt-6.2-astra / high -->
-- Commit base: <!-- salida de `git config inv.base` -->
-- Registro: claims en `CLAIMS.toml` (L1-C01, …), referencias en `REFERENCIAS.toml` (vista: `FUENTES.md`), avance en `CHECKPOINT.toml`.
+Informe independiente de fundamentos categóricos, fase II. Autoría de la exploración: agente Codex (familia GPT-6). Base del clon: `43d89e211bf16d66c8bcf62c95a628a05dbea226`.
 
 ## Resumen
 
-<!-- Qué se investigó, qué se encontró, qué queda abierto. Sin afirmaciones que
-no estén desarrolladas y registradas más abajo. -->
+[DEMOSTRADO-AQUÍ · L1-C11] Con un codificador y un decodificador finitos, variar la regla de actualización puede alterar qué inicializaciones aprenden la inversa aun cuando se conserven los veredictos de comparación con la identidad. [DEMOSTRADO-AQUÍ · L1-C12] El grafo de transiciones permite decidir cuándo una secuencia común de ejemplos consigue reconstrucción permanentemente correcta. [DEMOSTRADO-AQUÍ · L1-C18] En una tarea continua de representación, dos calibraciones de frontera se vuelven indistinguibles al truncar en grado dos y tienen distinto error máximo óptimo. [DEMOSTRADO-AQUÍ · L1-C19] La información de grado, combinada con el volumen y una cota de Lipschitz, determina el riesgo medio óptimo para el borde identidad. [ARGUMENTO-PARCIAL · L1-C14] y [ARGUMENTO-PARCIAL · L1-C21] quedan abiertos el orden de la longitud de entrenamiento en la clase factorizada y la aproximación del óptimo con varias capas ocultas.
 
 ## Mapa del terreno
 
-<!-- Fenómenos, marcos y resultados existentes que delimitan el problema. -->
+[HIPÓTESIS-DE-TRABAJO · L1-C01] Para comparar dos descripciones, fijo un sistema marcado (arquitectura, datos y las intervenciones permitidas), un observable O y un olvido T. Diré que T es suficiente para O cuando existe una función sobre las clases de equivalencia de las imágenes por T que recupera O en todos los sistemas de la clase especificada. Para refutarlo bastan dos imágenes equivalentes con distinto O. Para atribuir alcance explicativo pediré además una consecuencia contrastable, como la suerte de un dato de entrenamiento que cambia o una cota sobre el error máximo.
+
+[ESTABLECIDO · L1-C02] GAIA asocia composición secuencial, problemas inversos y dos tipos de horns. El horn externo Λ²₀ marcado por la identidad recibe la interpretación de inversa izquierda hasta homotopía. [Gaia24, p. 7, figura 6 y texto siguiente] El artículo presenta el complejo singular como ejemplo de Kan y atribuye unicidad de todas las extensiones a la propiedad de Kan. [Gaia24, pp. 9–10] En el libro, el pasaje de Geometric Transformers limita el objetivo a completar partes seleccionadas y evaluar residuos. Allí el autor distingue existencia de relleno, composición en un nervio ordinario y optimización numérica. Son dos formulaciones distintas del programa. [AGI26, pp. 87–89]
+
+[ESTABLECIDO · L1-C03] El README circunscribe una obstrucción a la categoría ordinaria de aprendices y propone investigar comparaciones en Para(Lens). P30 pregunta expresamente por funciones entre parámetros compatibles con implementación, actualización y solicitud, y por su relación con aprender una inversa. En la definición de Learn de Fong, Spivak y Tuyéras, dos representantes equivalentes están relacionados por una biyección que respeta esas tres operaciones. En la definición G.1 de CDL, una 2-celda paramétrica tiene un mapa de parámetros en sentido opuesto a la flecha entre modelos y un triángulo conmutativo. La base y la orientación importan para interpretar P30. [Ruta · P30 · FST19, §II · CDL24, def. G.1]
+
+[ESTABLECIDO · L1-C04] Una categoría ordinaria registra flechas y su composición. En una bicategoría, las flechas paralelas forman una categoría de comparaciones y hay isomorfismos coherentes para la asociatividad y las unidades de la composición horizontal. Una 2-categoría estricta exige igualdades para esas leyes. El teorema de coherencia da una 2-categoría estricta biequivalente a cada bicategoría (equivalencias en las categorías de flechas y sobreyectividad esencial sobre objetos hasta equivalencia). Por tanto una propiedad invariante bajo biequivalencia conserva su valor al estrictificar. Formar clases de flechas isomorfas en cada categoría de flechas es otra operación. [Leinster03, §§1.1 y 1.5, teorema 1.5.15]
+
+[DEMOSTRADO-AQUÍ · L1-C05] Para cada aprendiz F, sea 𝒢_F el grupoide de sus representantes isomorfos y sus biyecciones compatibles. El olvido de C01 es T(F) = π₀(𝒢_F), considerado como conjunto abstracto hasta biyección. El observable es O(F) = |Aut(F)|. Tómese un único dato de entrada y salida y actualización identidad. Con dos estados, ambas permutaciones del conjunto de estados preservan implementación, actualización y solicitud. Con un solo estado, únicamente la identidad es posible. En ambos casos T(F) es un singleton, mientras O(F) vale dos y uno respectivamente. Por C01, T es insuficiente para O. En Learn la flecha [F] identifica la componente concreta de F entre los aprendices con el mismo dominio y codominio. Si φ identifica dos representantes F y F′, la conjugación α ↦ φ∘α∘φ⁻¹ identifica sus grupos de automorfismos. Por eso O está bien definido sobre las flechas de Learn. Una categoría ordinaria de un objeto con el grupo de simetrías como endomorfismos sí conserva este observable.
+
+[ESTABLECIDO · L1-C06] Para un espacio conexo de tipo CW, su truncación de Postnikov en grado k conserva los grupos de homotopía hasta k y anula los superiores. En particular, la esfera tridimensional es conexa, sus grupos en grados 1 y 2 se anulan y el grado identifica su tercer grupo con los enteros. [Hatcher02, corolarios 4.9, 4.25 y §4.3]
+
+[INTUICIÓN · L1-C30] Al interpretar un espacio como ∞-grupoide, propongo leer π₃(S³) como información de una familia de homotopías que el 2-tipo olvida. P2 examina esta lectura mediante un problema de extensión.
 
 ## Propuestas
 
-<!-- Una subsección por propuesta, con los 17 puntos del formato de
-../PROTOCOLO.md. Cada afirmación sustantiva lleva su etiqueta y su id de claim:
-«[CONJETURA · L1-C07]». No hay cantidad mínima de propuestas. -->
+### P1. ¿Cuándo se alcanza una inversa que siga funcionando al entrenar?
 
-### P1. <!-- título -->
+**2–3. Fenómeno y motivación.** [HIPÓTESIS-DE-TRABAJO · L1-C07] Fijo un codificador F y un candidato a decodificador G. Hay tres experimentos distintos: seleccionar hoy un estado correcto, exigir corrección para todos los estados o conseguir que una secuencia de ejemplos lleve cualquier inicialización a una región permanentemente correcta. Separar los cuantificadores vuelve comprobable la lectura de P30.
 
-<!-- 1. Título · 2. Fenómeno o problema de origen · 3. Motivación matemática ·
-4. Definiciones y estructuras · 5. Hipótesis · 6. Pregunta o conjetura ·
-7. Resultados existentes relacionados · 8. Ejemplos y contraejemplos ·
-9. Resultados parciales · 10. Dificultades · 11. Estrategias de demostración o
-refutación · 12. Consecuencias de una respuesta positiva · 13. Consecuencias de
-una respuesta negativa · 14. Relevancia matemática independiente ·
-15. Relevancia explicativa para el aprendizaje · 16. Referencias (claves de
-REFERENCIAS.toml) · 17. Madurez (M0–M3) -->
+**4–5. Estructura e hipótesis.** Trabajo con conjuntos finitos no vacíos A, B, P, Q. Un aprendiz F de A a B tiene implementación I(p,a), actualización U(p,a,b) y solicitud r(p,a,b) en B, P y A respectivamente. Para el aprendiz G de B a A escribo J, V y s. Sea H = GF, con estados S = P × Q. Con h = (p,q) y ejemplo d = (a,c) en D = A × A, sus tres operaciones son
 
-## Evaluación de las propuestas
+- salida f(h,a) = J(q,I(p,a)),
+- solicitud t(h,a,c) = r(p,a,s(q,I(p,a),c)),
+- transición T_d(h) = (U(p,a,s(q,I(p,a),c)), V(q,I(p,a),c)).
 
-<!-- Una fila por propuesta; escala baja / media / alta / no evaluable, con una
-línea de justificación en cada celda. Sin puntaje global. -->
+[ESTABLECIDO · L1-C08] Son las fórmulas de composición de Learn sobre representantes. La identidad de A tiene un único estado, da salida a y solicita c ante el ejemplo (a,c). [FST19, §II, proposición II.4]
 
-| Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad |
-|---|---|---|---|---|---|---|---|---|---|
+**6. Pregunta.** Para el horn con lados conocidos F e identidad y candidato G, ¿qué predicen una igualdad, una comparación dirigida y una garantía de entrenamiento? En este informe un *triángulo con comparación* significa explícitamente una celda entre H y la identidad con la orientación indicada. La notación evita presuponer un nervio particular para una bicategoría laxa.
+
+**7. Antecedentes.** [ESTABLECIDO · L1-C03] Uso P30 como pregunta y la biyección de FST19 como criterio de igualdad en Learn. Para ensayar comparaciones dirigidas extiendo las ecuaciones de FST19 a funciones cualesquiera, con sentido del mapa de estados de origen a destino. Con las convenciones de CDL24 se invierte la etiqueta de la 2-flecha si se mantiene la dirección de ese mapa. Esta extensión es la construcción concreta estudiada aquí.
+
+**8–9. Caracterización y ejemplos.** Sea E el conjunto de h para los cuales f(h,a) = a y t(h,a,c) = c para todo a,c. Un mapa de estados φ de H a H′ es compatible cuando f′(φh,a) = f(h,a), t′(φh,a,c) = t(h,a,c) y T′_d(φh) = φ(T_d h).
+
+[DEMOSTRADO-AQUÍ · L1-C26] Estas comparaciones dirigidas definen las 2-celdas de una bicategoría de aprendices en conjuntos, con la composición de C08. En vertical, componer funciones compatibles preserva las tres ecuaciones por sustitución. En horizontal, para mapas compatibles φ: P → P′ y ψ: Q → Q′, el mapa (p,q) ↦ (φp,ψq) conserva la salida compuesta porque I′(φp,a) = I(p,a) y J′(ψq,b) = J(q,b). Conserva la solicitud compuesta porque s′ y r′ dan los mismos valores que s y r en esos estados. En la actualización, el objetivo interno que recibe U sigue siendo s(q,I(p,a),c), y la entrada que recibe V sigue siendo I(p,a), por lo que las actualizaciones nuevas son exactamente φ y ψ aplicadas a las antiguas. El intercambio resulta de la composición componente a componente. Los asociadores y unidades del producto de estados sólo reagrupan u omiten coordenadas singleton. En tres aprendices ambas asociaciones pasan las mismas salidas hacia delante, las mismas solicitudes hacia atrás y actualizan cada componente con esos valores, así que las biyecciones son compatibles. La naturalidad del asociador respecto de φ, ψ y χ se verifica porque ambos caminos llevan ((p,q),r) a (φ(p),(ψ(q),χ(r))). Para cada unidor, aplicar φ y suprimir la coordenada singleton en cualquiera de los dos órdenes da φ(p). Pentágono y triángulo envían cada tupla a la misma tupla reagrupada por ambos caminos. Ésta es una realización de las ecuaciones de P30 con funciones de estados. Reparametrizaciones que también transformen señales de retorno requerirían otras ecuaciones.
+
+[DEMOSTRADO-AQUÍ · L1-C09] En el nervio ordinario de Learn el candidato G rellena el horn exactamente cuando S es un singleton y E = S. La comparación invertible da el mismo criterio. Con mapas dirigidos, de H a la identidad hay comparación exactamente cuando E = S. En la dirección de la identidad a H las comparaciones corresponden biyectivamente a los h de E fijos por cada T_d.
+
+*Prueba.* Un 2-símplice del nervio ordinario es un par componible con su compuesto como tercer lado, así que el relleno pide [H] = [id]. Por la equivalencia de FST19 se requiere una biyección compatible S → {*}. Existe una biyección sólo para un singleton, donde toda actualización es forzosamente identidad. Salida y solicitud imponen E = S. La inversa de una biyección compatible vuelve a satisfacer las tres ecuaciones por sustitución, lo que prueba la afirmación sobre celdas invertibles. Para el mapa único S → {*} la ecuación de actualización tiene ambos lados iguales a *. Para un mapa {*} → S su valor h debe reproducir las dos observaciones y obedecer T_d h = h en todo ejemplo. Las condiciones son también suficientes por las mismas ecuaciones. En particular, si |P| > 1, ninguna elección de Q no vacío elimina la obstrucción invertible.
+
+[DEMOSTRADO-AQUÍ · L1-C10] Se puede tener corrección uniforme con cero secciones compatibles. Tómense A = B = {0,1}, G identidad y F con un bit p, I(p,a) = a, r(p,a,c) = c y U(p,a,c) = 1 − p. Ambos estados pertenecen a E y ninguna transición fija un estado. C09 da una comparación hacia la identidad y ninguna en la dirección opuesta. Aun la sucesión de estados que oscila conserva una reconstrucción correcta en cada paso.
+
+[DEMOSTRADO-AQUÍ · L1-C11] Hay pares con las mismas respuestas a las tres pruebas de C09 y distinto resultado de entrenamiento. Manténganse A, B, G y r del ejemplo anterior, pero hágase I(1,a) = a e I(0,a) = 1 − a. Compárense la actualización que deja p fijo y la que envía todo p a 1. En ambos casos E = {1}, la sección compatible es única y no hay colapso compatible ni comparación invertible. Desde el estado 0, cualquier ejemplo enseña la inversa en la segunda dinámica y ninguna sucesión de ejemplos la enseña en la primera. La mera existencia de una sección predice disponibilidad de un estado correcto y fijo. Su alcanzabilidad requiere información sobre el resto de las transiciones.
+
+[DEMOSTRADO-AQUÍ · L1-C12] Sea K el mayor subconjunto de E cerrado bajo todas las T_d. Hay una palabra común de entrenamiento que lleva S entero a K si y sólo si, en el grafo de transiciones individuales, cada estado tiene algún camino a K. Para n = |S| cabe elegir una palabra de longitud a lo sumo n(n−1). El grafo ordinario con sus etiquetas y las dos observaciones basta para decidirlo, hasta isomorfismo que preserve esos datos.
+
+*Prueba.* Partiendo de E se suprimen iterativamente los h con algún sucesor fuera del conjunto actual. El proceso finito acaba en un conjunto cerrado y ningún subconjunto cerrado de E pierde estados durante el proceso. Esto calcula K. Una palabra común proporciona un camino para cada inicialización. A la inversa, si la imagen actual de S contiene x fuera de K, elíjase desde x un camino simple hasta K, de longitud a lo sumo n−1. Aplíquese su palabra a toda la imagen. Los estados de K permanecen allí y el estado x entra. Los estados exteriores restantes generan a lo sumo tantas imágenes exteriores como su número. Repetir disminuye estrictamente ese número y termina en a lo sumo n rondas. Un isomorfismo del grafo marcado transporta E, K y cada recorrido. La prueba también describe cómo construir una secuencia de ejemplos sin conocer el estado inicial.
+
+[DEMOSTRADO-AQUÍ · L1-C13] Si los ejemplos llegan de manera independiente con una misma ley de soporte D, una palabra común w de longitud m > 0 y probabilidad ρ predice una cota de tiempo. Si τ es la primera vez que todos los estados iniciales, sometidos a la misma secuencia, están en K, entonces Pr(τ > jm) ≤ (1−ρ)^j y E[τ] ≤ m/ρ. Si w es vacía, τ = 0. Si un estado carece de camino a K, desde él la probabilidad de entrar es cero. En efecto, los bloques consecutivos disjuntos de m letras son independientes y la aparición de w garantiza la entrada simultánea desde cualquier imagen actual. Sumar la cota por bloques da la cota de esperanza. Para leyes distintas el soporte por sí solo no fija ρ.
+
+[DEMOSTRADO-AQUÍ · L1-C28] Para A = B = {0,1}, |P| = |Q| = k ≥ 1 y D completo, sea M(k) el máximo de la longitud mínima de una palabra común sobre todos los pares (F,G) que admiten alguna. Al numerar los estados de cada aprendiz de 1 a k sólo hay un número finito de tablas. La clase contiene el par con implementaciones y solicitudes de identidad en todos los estados, para el cual la palabra vacía basta. El máximo existe y, como |S| = k², C12 da M(k) ≤ k²(k²−1).
+
+**10–11. Dificultad y estrategia abierta.** [ARGUMENTO-PARCIAL · L1-C14] ¿Cuál es el orden de crecimiento de M(k)? Falta una familia extremal o una cota que aproveche la forma factorizada de T_d. Una búsqueda verificable enumera pares de tablas pequeñas, calcula K y busca por anchura desde S en el grafo de subconjuntos h ↦ T_d(h) aplicado punto a punto. La primera imagen contenida en K fija el mínimo. Los casos pequeños servirían para elegir qué familias intentar demostrar.
+
+**12–13. Consecuencias de las respuestas.** [ARGUMENTO-PARCIAL · L1-C14] Una mejora asintótica de la cota limitaría los ejemplos necesarios en el peor caso al variar tanto el codificador F como el decodificador G entre los pares admitidos en C28. Una familia con longitud de orden k⁴ mostraría que conocer sólo los tamaños y la forma del compuesto permite instancias tan lentas como la cota elemental en orden. El tiempo bajo muestreo también depende de las probabilidades de las letras (C13).
+
+**14–15. Relevancia.** [DEMOSTRADO-AQUÍ · L1-C12] C12 conecta un problema de comparación de flechas con alcanzabilidad robusta en un autómata con observaciones. [DEMOSTRADO-AQUÍ · L1-C11] C11 da una intervención sobre la actualización que cambia el éxito desde el mismo estado inicial manteniendo los mismos veredictos de relleno. Son predicciones de reconstrucción exacta en un conjunto finito completamente especificado. La pregunta estadística sobre una distribución desconocida queda abierta.
+
+**16–17. Fuentes y madurez.** P30, Ruta, FST19 y CDL24, verificadas en los pasajes de `FUENTES.md`. M3 para la caracterización finita, sus ejemplos y la cota superior de C28. M1 para la pregunta de C14 sobre el orden óptimo de M(k).
+
+### P2. Cuánto error cuesta extender una representación calibrada en la frontera
+
+**2–3. Fenómeno y motivación.** [HIPÓTESIS-DE-TRABAJO · L1-C15] Una tarea de representación puede supervisar la orientación de un vector sólo en la frontera del dominio y pedir norma unitaria en todas partes. La pregunta es si calibrar bien la frontera obliga a equivocarse en alguna entrada interior y en qué medida afecta al riesgo de población. La familia de tareas que sigue permite variar una sola condición observada y mantener fijo el espacio de salidas.
+
+**4–5. Definiciones e hipótesis.** Las entradas z pertenecen a la bola euclídea cerrada D⁴ de radio uno. La representación continua h(z) toma valores en ℝ⁴. La cabeza escalar devuelve ‖h(z)‖², tiene objetivo 1 y pérdida ℓ(v) = (‖v‖²−1)². Una segunda cabeza observa las cuatro coordenadas cuando z = u pertenece a la frontera S³ y allí exige h(u) = b(u), con b: S³ → S³ continua. Son dos canales observables de supervisión. La familia admite todas las funciones continuas con ese borde. Para el riesgo medio usaremos la medida uniforme de volumen sobre D⁴ y una constante de Lipschitz L ≥ 1 respecto de las métricas euclídeas. La restricción de borde se impone por separado, aunque su medida de volumen sea cero.
+
+**6. Pregunta precisa.** ¿Cuánto vale B(b) = inf_{h|∂ = b} max_{z ∈ D⁴} ℓ(h(z))? Para b(u) = u, ¿cuánto vale el ínfimo de la pérdida media si Lip(h) ≤ L? ¿Se puede decidir si B(b) es cero a partir del 2-tipo del espacio de salidas admisibles y de la marca de borde truncada?
+
+**7. Antecedentes.** [ESTABLECIDO · L1-C16] Batson, Haaf, Kahn y Roberts estudian errores de reconstrucción de autoencoders con cuello de botella. En §6 presentan ensayos sobre S⁴, S⁵ y SU(2), con perfiles de pérdida de reconstrucción. Aquí el dominio de h es una bola, el borde está supervisado y la pérdida interior es escalar. La conexión con ese trabajo es la búsqueda de una región de error forzada por la topología. El cálculo de grado usado abajo procede de Hatcher02. [Batson21, §6, figura 10 · Hatcher02, corolario 4.25]
+
+**8–9. Ejemplos, contraejemplo y resultados.**
+
+[DEMOSTRADO-AQUÍ · L1-C17] B(b) sólo toma dos valores. Vale cero si el grado de b es cero y vale uno para cualquier otro grado. Ambos ínfimos se alcanzan.
+
+*Prueba.* Un mapa de la esfera a sí misma se extiende a la bola con valores en la esfera exactamente si es nulhomotópico: leer una extensión sobre radios da la homotopía a su valor central y una homotopía a una constante da la extensión sobre el cono. Para S³ la clasificación por grado de C06 se aplica también a homotopías libres: se puede ajustar la imagen del punto base por un camino y las elecciones difieren por la acción del grupo fundamental trivial. Por tanto para grado cero hay una extensión de norma uno, con pérdida cero. Para grado distinto de cero, si h evitara el origen, h/‖h‖ extendería b en la esfera. Así h se anula en algún punto, donde ℓ = 1. El cono euclídeo h(ru) = r b(u), con h(0) = 0, permanece en la bola y tiene pérdida máxima exactamente uno.
+
+[DEMOSTRADO-AQUÍ · L1-C18] Sea 0 ≤ t < 1 y X_t = {v ∈ ℝ⁴ : ℓ(v) ≤ t}. El observable «existe extensión del borde b a D⁴ con imagen en X_t» distingue b(u)=u del borde constante b(u)=e₁. Los dos problemas se vuelven equivalentes al aplicar la truncación de Postnikov τ≤2 al diagrama marcado S³ → X_t y S³ ↪ D⁴. En cambio, el grado de la marca, recuperable del mapa inducido en π₃ tras retracción, decide el observable completo en esta familia.
+
+*Prueba.* X_t es la corona cerrada de radios √(1−√t) y √(1+√t), que para t = 0 coincide con S³. Interpolar linealmente el radio hasta uno da una retracción por deformación que fija las salidas del borde. Por C06, S³ y X_t tienen 2-tipo de un punto, al igual que D⁴. Los mapas al punto dan una equivalencia de cada diagrama truncado con el diagrama constante terminal. C17 prueba que los veredictos originales son distintos. En grado tres la composición del borde con la retracción actúa sobre π₃(S³) por multiplicación por su grado (C06), cuyo valor nulo equivale a extensión. En la categoría homotópica, la marca seguida de la retracción define una flecha de [S³,S³] ≅ ℤ por la clasificación de C17. La marca identidad tiene grado uno y la constante, grado cero. En H₃(S³; ℤ), el mapa inducido multiplica la clase fundamental por ese grado, por lo que actúa respectivamente como la identidad o como el mapa cero. [Hatcher02, §2.2, p. 134]
+
+[DEMOSTRADO-AQUÍ · L1-C19] Para el borde identidad y Lip(h) ≤ L, el riesgo medio óptimo bajo la ley uniforme es exactamente **1/(6L⁴)**. Para el borde constante el óptimo es cero.
+
+*Prueba.* C17 fuerza un cero z₀. Para todo u del borde, 1 = ‖h(u)−h(z₀)‖ ≤ L‖u−z₀‖, así que la bola de radio 1/L centrada en z₀ cabe en D⁴. A distancia r ≤ 1/L del cero se tiene ‖h(z)‖ ≤ Lr ≤ 1, de donde ℓ(h(z)) ≥ (1−L²r²)². Integrar en capas y dividir por el volumen de D⁴ da
+\[
+  \int_0^{1/L}4r^3(1-L^2r^2)^2\,dr
+  = L^{-4}\int_0^1 4s^3(1-s^2)^2\,ds
+  = (6L^4)^{-1}.
+\]
+La aplicación h(z) = proj_{D⁴}(Lz) alcanza la cota. Es L-Lipschitz: para la proyección radial P sobre la bola, (x−P x)·(y−P x) ≤ 0 para todo y en la bola, pues x−P x es cero o una normal exterior. Aplicar la desigualdad en x y x′ con y = P x′ e y = P x respectivamente y sumar da ‖P x−P x′‖² ≤ (x−x′)·(P x−P x′), de donde P es 1-Lipschitz. En el borde h(u)=u, dentro de la bola de radio 1/L se alcanza la cota radial de la integral y fuera la pérdida se anula. Para el otro borde h ≡ e₁ tiene riesgo cero.
+
+[DEMOSTRADO-AQUÍ · L1-C20] Hay un certificado finito con supervisión imperfecta. Sean N una δ-red euclídea de S³, M una ε-red de D⁴, Lip(h) ≤ L y ‖h(u)−u‖ ≤ η en N. Si η+(L+1)δ < 1 y Lε < 1, algún punto de M tiene pérdida al menos (1−L²ε²)².
+
+*Prueba.* Para cualquier v del borde, elegir u ∈ N a distancia ≤ δ y usar la desigualdad triangular da ‖h(v)−v‖ ≤ η+(L+1)δ. El segmento de v a h(v) está en la bola abierta de radio uno alrededor de v y evita cero. Normalizar los segmentos da una homotopía del borde normalizado a la identidad. Si h nunca se anulara, su normalización daría una extensión de ese mapa de grado uno. Tomar un punto de M a distancia ≤ ε de un cero y aplicar la cota Lipschitz concluye. La densidad de las redes y el valor de L son supuestos medibles del certificado.
+
+Para los resultados sobre arquitecturas, considérense redes de ℝ⁴ en ℝ⁴ con d mapas afines, ReLU por coordenadas entre mapas y salida afín. Se exige borde identidad exacto y Lip(h|D⁴) ≤ L con L > 1.
+
+[DEMOSTRADO-AQUÍ · L1-C27] Para d = 2, cualquier anchura finita que permita satisfacer el borde da el mismo predictor h(z)=z en la bola. Su riesgo vale 1/6, estrictamente mayor que el óptimo de C19. En efecto, la red con una capa oculta es suma finita de términos vectoriales v max(0,w·z+a) y un término afín. En cada región del arreglo de hiperplanos de activación es afín. Para cada hiperplano distinto H que corta la bola abierta, H corta S³ en una 2-esfera. Se puede elegir un punto de esa 2-esfera que evite los demás hiperplanos distintos: sus intersecciones con ella son subconjuntos cerrados sin interior relativo, ya que ninguna subesfera abierta de esa 2-esfera está contenida en un plano propio de H. Cerca del punto la esfera tiene parches abiertos en ambos lados de H. Cada trozo afín de la red coincide con la identidad en su parche y por tanto en todo ℝ⁴ como fórmula afín, pues un parche abierto de S³ genera afínmente ℝ⁴. El salto del jacobiano en H es constante en sus partes regulares: sólo contribuyen los términos con hiperplano H, cada uno con un salto fijo al cruzarlo en el mismo sentido. Luego ese salto es cero en todo H. Los hiperplanos exteriores o tangentes tienen signo fijo en la bola abierta. Las piezas afines de regiones adyacentes tienen por tanto el mismo jacobiano e intercepto (por continuidad), y un segmento genérico que cruce una cara por vez las encadena en la bola. La función es afín allí y coincide con la identidad por el borde. El riesgo se obtiene integrando 4r³(1−r²)² de 0 a 1. La identidad se realiza con las partes positiva y negativa de cada coordenada.
+
+[DEMOSTRADO-AQUÍ · L1-C29] Para d fijo ≥ 3, sea R_d(m) el ínfimo del riesgo medio en estas redes con anchura a lo sumo m, con valor +∞ para la clase vacía. Para cada m, R_d(m) ≥ 1/(6L⁴) porque cada red admisible pertenece a la clase de C19. Para m ≥ 8, la primera capa oculta puede calcular las partes positiva y negativa de las cuatro coordenadas. Las demás capas ocultas copian esas ocho cantidades no negativas y la salida afín resta cada par. Esto realiza la identidad y da un riesgo finito.
+
+**10–11. Dificultad y estrategia de refutación.** [ARGUMENTO-PARCIAL · L1-C21] Para cada profundidad fija d ≥ 3, ¿tiende R_d(m) a 1/(6L⁴) cuando m crece? Para demostrar que se alcanza en el límite hace falta construir aproximantes a la proyección que satisfagan simultáneamente el borde y la cota de Lipschitz. Una aproximación uniforme por sí sola controla únicamente los valores. Para refutarlo haría falta una brecha uniforme en m a una profundidad especificada. El argumento de C27 depende de que el salto cruce un hiperplano entero y deja de justificar la rigidez si las activaciones de una capa anterior acotan la región del salto.
+
+**12–13. Consecuencias de las respuestas.** [ARGUMENTO-PARCIAL · L1-C21] La igualdad asintótica aislaría una componente del error medio que persiste aun al ensanchar la red. Una brecha positiva certificaría una limitación adicional de la clase arquitectónica con las restricciones especificadas. Ambas alternativas se refieren al mejor predictor admisible; estimar por entrenamiento su distancia al ínfimo es otro experimento.
+
+**14–15. Relevancia.** [DEMOSTRADO-AQUÍ · L1-C18] El problema de extensión detecta una marca que desaparece al truncar. [DEMOSTRADO-AQUÍ · L1-C19] La predicción cuantitativa combina esa obstrucción con calibración, regularidad y masa de entradas cerca de un cero. Al duplicar el presupuesto L, el riesgo óptimo en la clase continua Lipschitz para el borde identidad se divide por dieciséis. La conclusión atañe al riesgo poblacional de esta distribución y clase. [DEMOSTRADO-AQUÍ · L1-C20] Un conjunto de prueba suficientemente denso puede detectar el error máximo mediante el certificado explícito.
+
+**16–17. Fuentes y madurez.** Hatcher02 y Batson21, verificadas. M3 para la barrera, la fórmula de riesgo, el certificado, la rigidez de una capa oculta y la cota inferior de C29. M1 para la pregunta de C21 a profundidad fija d ≥ 3.
 
 ## Abandonado y negativo
 
-<!-- Propuestas abandonadas y resultados negativos, con el motivo. -->
+[REFUTADO · L1-C22] **Unicidad literal de todos los rellenos de Kan.** El enunciado de Gaia24, p. 10, falla incluso en el complejo singular del intervalo. Para ver que ese complejo es de Kan, un horn singular da mapas continuos en sus caras presentes que pegan en su unión. En coordenadas baricéntricas del n-símplice (n ≥ 1), sea m el mínimo de los t_j para j distinto de k. Restar m en esas n coordenadas y sumar nm en la coordenada k produce una retracción continua sobre la unión de las caras j distintas de k: las coordenadas siguen sumando uno, alguna de las presentes se anula y en el horn m ya era cero. Precomponer el mapa pegado con la retracción lo extiende. Para ver la multiplicidad en dimensión dos, tomar el horn constante cero de Λ²₁. Los mapas continuos 0 y (t₀,t₁,t₂) ↦ t₀t₂ a [0,1] coinciden en las caras presentes (t₀ = 0 o t₂ = 0) y difieren en el interior. Se abandona la inferencia de un algoritmo de selección único a partir de la condición de Kan. El objetivo selectivo del libro en C02 puede evaluarse independientemente. [Gaia24, pp. 9–10 · AGI26, pp. 88–89]
+
+[REFUTADO · L1-C23] **Una celda dirigida garantiza que algún entrenamiento aprenda la inversa desde cualquier inicialización.** En la primera dinámica de C11 el estado correcto define la celda con dominio identidad. El otro estado tiene un bucle para cada ejemplo y siempre reconstruye el bit opuesto. Una reformulación que permitiera elegir libremente un estado tras ver toda la tabla resolvería una tarea de inicialización distinta de la propuesta. En C10 la comparación orientada hacia la identidad ya certifica corrección de todas las salidas sin especificar regla alguna de adquisición. Por eso se descarta inferir tiempo o éxito de optimización del solo triángulo.
+
+[DEMOSTRADO-AQUÍ · L1-C24] **Controles que eliminan la barrera de P2.** Si se conserva únicamente la cabeza escalar en todo el dominio, la representación constante e₁ ya alcanza error cero. Si se conserva la calibración pero se permite una quinta coordenada y se exige en el borde (u,0), la función continua z ↦ (z,√(1−‖z‖²)) tiene norma uno en toda la bola y respeta el borde. Este último control permite todas las funciones continuas, como en C17. Si sólo se retira la cota Lipschitz en cuatro coordenadas, C19 con L creciente da pérdida media arbitrariamente pequeña, mientras C17 mantiene el mismo error máximo. Así, la cabeza supervisada, el espacio de representación y la regularidad tienen consecuencias separables. Una extrapolación a cualquier arquitectura con una capa de cuatro unidades olvidaría comprobar esas hipótesis.
+
+## Evaluación de las propuestas
+
+[HIPÓTESIS-DE-TRABAJO · L1-C25] Juicios cualitativos circunscritos a la pregunta, la clase de modelos y las pruebas de cada fila. La novedad histórica queda abierta en ambas propuestas.
+
+| Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad |
+|---|---|---|---|---|---|---|---|---|---|
+| P1 · Inversa entrenable | No evaluable. Falta cotejar cotas óptimas en autómatas con transiciones factorizadas. | Media. El punto delicado es la cuantificación sobre estados y secuencias. | Alta. Las comparaciones y la alcanzabilidad tienen criterios con prueba. | Media. El argumento usa un alfabeto y un espacio de estados finitos. | Alta. La longitud extremal discriminaría familias de codificadores y decodificadores. | Media. Cambiar la actualización explica un fallo de reconstrucción desde un estado dado. | Media. La cola temporal requiere una ley de muestreo explícita. | Alta. Se formula con tablas y palabras de ejemplos. | Alta. Se puede decidir el criterio en cada instancia finita. |
+| P2 · Extensión calibrada | No evaluable. El grado y las obstrucciones a reconstrucción tienen antecedentes. | Media. Una obstrucción de grado se combina con una estimación métrica ajustada. | Alta. La representación radial alcanza la cota bajo la ley indicada. | Media. Las restricciones de borde y la medida delimitan el cálculo del riesgo. | Alta. La brecha en una clase neuronal y las variantes de calibración son medibles. | Alta. Identifica por qué queda una región de error aun con la mejor representación admisible. | Alta. Predice riesgo óptimo y un umbral de error en una red finita de prueba. | Alta. El cálculo se expresa mediante grado, distancia y volumen. | Alta. Las dos marcas del borde y el control de cinco coordenadas son explícitos. |
+
+## Respuesta a la verificación
+
+1. Aplicada en C02, `REFERENCIAS.toml` y `FUENTES.md`. Cada pasaje de Gaia24 lleva su página.
+2. Aplicada en `CLAIMS.toml` y en los puntos 8–13 y 16–17 de ambas propuestas. C14 y C21 registran las preguntas en M1, y C28 y C29 registran las cotas demostradas en M3.
+3. Aplicada en «Mapa del terreno» y `CLAIMS.toml`. C06 recoge los resultados de Hatcher y C30 identifica la interpretación propia como intuición.
+4. Aplicada al final de la prueba de C18. Se precisaron la categoría homotópica y los mapas inducidos en homología, con la cita de Hatcher §2.2.
+5. Aplicada en C05 y su registro. Se identificaron el olvido T, el observable O y su valor sobre una flecha de Learn.
+6. Aplicada en P2, puntos 8–9, con las definiciones de las redes y C27, y en P1, puntos 12–13 y prueba de C26, con el cuantificador sobre los pares y la naturalidad de asociadores y unidores.

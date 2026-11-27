@@ -1,14 +1,269 @@
-# Claims de L1 — Fase II.
-# Una entrada [[claim]] por afirmación sustantiva de INFORME_INDEPENDIENTE.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L1-C07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L1-C01"                 # L1-C01, L1-C02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios (en la Fase II sólo propios)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS.toml; `establecido` exige al menos una
+[[claim]]
+id = "L1-C01"
+resumen = "Criterio operativo de suficiencia por factorización de un observable marcado."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = []
+
+[[claim]]
+id = "L1-C02"
+resumen = "GAIA y el borrador de 2026 asignan papeles diferentes a los horns en el aprendizaje."
+estatus = "establecido"
+madurez = "M1"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Gaia24","AGI26"]
+
+[[claim]]
+id = "L1-C03"
+resumen = "P30 invita a comparar aprendices y la interpretación depende de las operaciones y de la orientación de sus mapas."
+estatus = "establecido"
+madurez = "M1"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Ruta","P30","FST19","CDL24"]
+
+[[claim]]
+id = "L1-C04"
+resumen = "La estrictificación preserva propiedades invariantes bajo biequivalencia."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Leinster03"]
+
+[[claim]]
+id = "L1-C05"
+resumen = "El conjunto abstracto de componentes tomado aprendiz por aprendiz no determina |Aut(F)|, que sí está bien definido sobre [F] en Learn."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C01","L1-C03"]
+seccion = "Mapa del terreno"
+referencias = []
+
+[[claim]]
+id = "L1-C06"
+resumen = "La truncación de Postnikov conserva los grupos hasta su grado de corte. En S³ se anulan π₁ y π₂, y el grado identifica π₃ con ℤ."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-C07"
+resumen = "Tres observables distintos precisan la lectura de aprender una inversa en P30."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C01","L1-C03"]
+seccion = "P1, 2–3"
+referencias = []
+
+[[claim]]
+id = "L1-C08"
+resumen = "La composición e identidad de Learn determinan las tablas del aprendiz compuesto."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, 4–5"
+referencias = ["FST19"]
+
+[[claim]]
+id = "L1-C09"
+resumen = "Relleno estricto, comparación invertible, colapso y sección tienen criterios explícitos distintos."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C03","L1-C08"]
+seccion = "P1, 8–9"
+referencias = ["FST19"]
+
+[[claim]]
+id = "L1-C10"
+resumen = "Una actualización que intercambia dos estados correctos separa las dos orientaciones."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C09"]
+seccion = "P1, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C11"
+resumen = "Dos aprendices con idénticos veredictos de relleno pueden diferir en alcanzabilidad desde el mismo estado."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C09"]
+seccion = "P1, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C12"
+resumen = "La accesibilidad individual al mayor conjunto correcto invariante equivale a una palabra común de longitud acotada."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C07","L1-C08"]
+seccion = "P1, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C13"
+resumen = "El muestreo independiente de soporte completo da una cota geométrica para entrar al conjunto correcto invariante."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12"]
+seccion = "P1, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C14"
+resumen = "Determinar el orden de crecimiento de M(k) sobre todos los pares admisibles de aprendices binarios con k estados cada uno."
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L1-C28"]
+seccion = "P1, 10–13"
+referencias = []
+
+[[claim]]
+id = "L1-C15"
+resumen = "La calibración de frontera y la lectura radial en el volumen definen una prueba de extensión de representaciones."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C01"]
+seccion = "P2, 2–3"
+referencias = []
+
+[[claim]]
+id = "L1-C16"
+resumen = "Batson y colaboradores estudian pérdidas de autoencoders en esferas de dimensión superior y en SU(2)."
+estatus = "establecido"
+madurez = "M2"
+depende_de = []
+seccion = "P2, 7"
+referencias = ["Batson21","Hatcher02"]
+
+[[claim]]
+id = "L1-C17"
+resumen = "El coste minimax de extender una marca es cero o uno según sea nulo o no su grado."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C06","L1-C15"]
+seccion = "P2, 8–9"
+referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-C18"
+resumen = "La truncación de Postnikov en grado dos identifica problemas marcados de extensión con respuestas opuestas."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C06","L1-C17"]
+seccion = "P2, 8–9 y 14–15"
+referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-C19"
+resumen = "Con borde identidad y cota Lipschitz L el riesgo medio uniforme óptimo es 1/(6L⁴)."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C17"]
+seccion = "P2, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C20"
+resumen = "Dos redes finitas de puntos y la regularidad Lipschitz certifican un error interior pese a ruido en el borde."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C06","L1-C17"]
+seccion = "P2, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C21"
+resumen = "Determinar si el riesgo ínfimo converge al óptimo de C19 al crecer la anchura para cada profundidad fija d ≥ 3."
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L1-C27","L1-C29"]
+seccion = "P2, 10–13"
+referencias = []
+
+[[claim]]
+id = "L1-C22"
+resumen = "Afirmación refutada: la propiedad de Kan garantiza unicidad de todos los rellenos."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L1-C02"]
+seccion = "Abandonado y negativo"
+referencias = ["Gaia24","AGI26"]
+
+[[claim]]
+id = "L1-C23"
+resumen = "Afirmación refutada: una sección compatible garantiza que se aprende la inversa desde cada estado inicial."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L1-C10","L1-C11"]
+seccion = "Abandonado y negativo"
+referencias = []
+
+[[claim]]
+id = "L1-C24"
+resumen = "Olvidar el borde, ampliar la salida o retirar la regularidad modifican de maneras distintas la barrera de representación."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C17","L1-C19"]
+seccion = "Abandonado y negativo"
+referencias = []
+
+[[claim]]
+id = "L1-C25"
+resumen = "Evaluación cualitativa separada de las dos propuestas dentro de sus hipótesis."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C12","L1-C13","L1-C14","L1-C18","L1-C19","L1-C20","L1-C21"]
+seccion = "Evaluación de las propuestas"
+referencias = []
+
+[[claim]]
+id = "L1-C26"
+resumen = "Los mapas de estados compatibles son cerrados bajo las composiciones vertical y horizontal y forman una bicategoría de aprendices."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C03","L1-C08"]
+seccion = "P1, 8–9"
+referencias = ["FST19"]
+
+[[claim]]
+id = "L1-C27"
+resumen = "Una red ReLU de una capa oculta calibrada exactamente por la identidad en la esfera coincide con la identidad en la bola."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C19"]
+seccion = "P2, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C28"
+resumen = "El máximo M(k) existe y está acotado por k²(k²−1)."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12"]
+seccion = "P1, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C29"
+resumen = "A profundidad fija d ≥ 3, el riesgo ínfimo de las redes admisibles es al menos 1/(6L⁴) a cada anchura y es finito para anchura al menos ocho."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C19"]
+seccion = "P2, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C30"
+resumen = "Lectura de π₃(S³) como información de una familia de homotopías en el modelo por ∞-grupoides."
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L1-C06"]
+seccion = "Mapa del terreno"
+referencias = []
