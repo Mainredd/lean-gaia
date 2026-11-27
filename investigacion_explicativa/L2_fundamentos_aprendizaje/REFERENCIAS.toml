@@ -327,7 +327,7 @@ autores = ["Abbe, Emmanuel", "Boix-Adsera, Enric", "Misiakiewicz, Theodor"]
 titulo = "SGD learning on neural networks: leap complexity and saddle-to-saddle dynamics"
 anio = 2023
 arxiv = "2302.11055"
-ubicacion = "Resumen y §1.1 (complejidad de salto; conjetura: tiempo Θ̃(d^{max(Leap(f),2)}); prueba para una clase de funciones con datos gaussianos)"
+ubicacion = "Resumen y §1.1 (complejidad de salto; conjetura: tiempo Θ̃(d^{max(Leap(f),2)}); prueba para una clase de funciones con datos gaussianos); discusión de SGD en línea frente a ERM (complejidad de muestras Θ̃(d^{max(Leap−1,1)}) en línea; conjetura Θ̃(d^{max(Leap/2,1)}) para ERM)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -453,7 +453,7 @@ autores = ["Michaud, Eric J.", "Liu, Ziming", "Girit, Uzay", "Tegmark, Max"]
 titulo = "The Quantization Model of Neural Scaling"
 anio = 2023
 arxiv = "2303.13506"
-ubicacion = "§2 (hipótesis de cuantización: p_k ∝ k^{-(α+1)}, α_N = α, umbral τ por cuanto y α_D = α/(α+1)); §3 (multitask sparse parity)"
+ubicacion = "§2 (hipótesis de cuantización: p_k ∝ k^{-(α+1)}, α_N = α, umbral τ por cuanto y α_D = α/(α+1)); §3 (multitask sparse parity); apéndice, párrafo «Scaling for varying α» y Fig. 10 (las relaciones medidas entre α_N, α_S, α_D y α no son exactamente las predichas)"
 verificacion = "verificada"
 
 [[referencia]]

@@ -417,3 +417,138 @@ madurez = "M1"
 depende_de = ["L2-C12", "L2-C44"]
 seccion = "§P2.6"
 referencias = ["razin2020norms"]
+
+[[claim]]
+id = "L2-C50"
+resumen = "Proposición P3.1: un certificado sólido por capas sobreestima en al menos la razón de cancelación; para identidades mal condicionadas, exponencialmente en la profundidad"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P3.6"
+referencias = []
+
+[[claim]]
+id = "L2-C51"
+resumen = "Proposición P3.2: no existe funtor estricto hacia (ℝ>0,×) que acote la constante de Lipschitz en una categoría con un isomorfismo mal condicionado"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P3.6"
+referencias = []
+
+[[claim]]
+id = "L2-C52"
+resumen = "Proposición P3.3: simetrías de interfaz de redes ReLU; las simetrías del compuesto no vienen de las de las capas; el ínfimo en la órbita es sólido e invariante"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P3.6"
+referencias = []
+
+[[claim]]
+id = "L2-C53"
+resumen = "Ejemplo P3.4: las simetrías de interfaz no eliminan cancelaciones de signo (ínfimo ≥ 2 con constante de Lipschitz 0)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C52"]
+seccion = "§P3.6"
+referencias = []
+
+[[claim]]
+id = "L2-C54"
+resumen = "La norma de caminos es el producto por capas de normas por unidad balanceado por reescalamiento (regularizadores inducidos iguales en grafos por capas)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§P3.6"
+referencias = ["neyshabur2015norm"]
+
+[[claim]]
+id = "L2-C55"
+resumen = "Proposición P3.5: en Para, la simetría de interfaz es una 2-celda del compuesto cuyos factores no son simetrías de los componentes"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C52"]
+seccion = "§P3.6"
+referencias = ["cruttwell2022categorical"]
+
+[[claim]]
+id = "L2-C56"
+resumen = "Para 2-celdas invertibles, la 2-estructura se reduce a la geometría del espacio de órbitas; no agrega contenido explicativo (falta: 2-celdas no invertibles)"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C55"]
+seccion = "§P3.6"
+referencias = ["cruttwell2022categorical"]
+
+[[claim]]
+id = "L2-C57"
+resumen = "Conjetura P3.A: en redes ReLU entrenadas, las razones de cancelación de escala y residual crecen con la profundidad"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L2-C50", "L2-C53"]
+seccion = "§P3.6"
+referencias = ["bartlett2017spectral", "neyshabur2015norm"]
+
+[[claim]]
+id = "L2-C58"
+resumen = "Conjetura P3.B: toda regla composicional sólida con decoraciones de dimensión o(h) tiene razón de cancelación no acotada en profundidad"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L2-C50"]
+seccion = "§P3.6"
+referencias = []
+
+[[claim]]
+id = "L2-C60"
+resumen = "Modelo de cuantos: α_N = α y α_D = α/(α+1) con umbral uniforme; las relaciones medidas no coinciden exactamente"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§P4.6"
+referencias = ["michaud2023quantization"]
+
+[[claim]]
+id = "L2-C61"
+resumen = "Proposición P4.1: umbrales acotados no cambian el exponente; umbrales ∝ k^β lo llevan a α/(α+1+β); umbral uniforme ⇒ dependencia sólo de D/τ"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P4.6"
+referencias = []
+
+[[claim]]
+id = "L2-C62"
+resumen = "Complejidad de muestras de SGD en línea Θ̃(d^{max(Leap−1,1)}) (probada para una clase) y conjetura Θ̃(d^{max(Leap/2,1)}) para ERM"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§P4.6"
+referencias = ["abbe2023leap"]
+
+[[claim]]
+id = "L2-C63"
+resumen = "Hipótesis P4.H: en multitask sparse parity multiépoca, τ_k ≍ d^{max(ℓ_k/2,1)} e independencia entre cuantos"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L2-C62"]
+seccion = "§P4.6"
+referencias = ["michaud2023quantization", "abbe2023leap"]
+
+[[claim]]
+id = "L2-C64"
+resumen = "Conjetura P4.A: con paridades de tamaño uniforme las curvas colapsan contra D/d^{max(ℓ/2,1)} y el exponente no depende de d ni de ℓ"
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L2-C61", "L2-C63"]
+seccion = "§P4.6"
+referencias = []
+
+[[claim]]
+id = "L2-C65"
+resumen = "Conjetura P4.B: si la dificultad se acopla al rango (ℓ_k ≈ 2γ log_d k) el exponente es α/(α+1+γ): el exponente mide el acoplamiento frecuencia–dificultad"
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L2-C61", "L2-C63"]
+seccion = "§P4.6"
+referencias = []

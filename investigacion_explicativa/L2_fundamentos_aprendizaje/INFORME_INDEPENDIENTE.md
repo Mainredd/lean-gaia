@@ -694,7 +694,269 @@ la explicación tiene que ser dinámica (orden de ajuste). Reinterpreta la refut
 **17. Madurez.** M3 para L2-C40–C42; M2 para P2.B (conjetura con un ejemplo no trivial que la
 reproduce); M1 para P2.A y P2.C.
 
-*(B3: P3 y P4.)*
+### P3. El costo explicativo de la composicionalidad: certificados por capas, cancelaciones y simetrías de interfaz
+
+**1. Título.** Funtorialidad estricta contra solidez: por qué los certificados calculados capa por capa
+no pueden ver las cancelaciones, y qué estructura las captura.
+
+**2. Fenómeno o problema de origen.** Las cotas de generalización que se calculan componiendo
+cantidades por capa (producto de normas espectrales, `bartlett2017spectral`, Teorema 1.1) crecen con la
+profundidad aunque la red generalice. Las preguntas 6–8 del programa preguntan qué aporta la
+composicionalidad categórica y si hace falta estructura de dimensión superior. Esta propuesta
+convierte ambas preguntas en enunciados demostrables sobre un caso concreto: la constante de Lipschitz,
+ingrediente de casi todas las cotas por márgenes.
+
+**3. Motivación matemática.** Una regla «por capas» es un funtor estricto desde la categoría libre de
+caminos de capas hacia el monoide $(\mathbb R_{>0},\times)$; la constante de Lipschitz de la función
+compuesta es sólo submultiplicativa (un funtor laxo). La diferencia entre ambas es exactamente el
+fenómeno de cancelación, y las simetrías de reparametrización de las redes ReLU (2-celdas en el
+lenguaje de `cruttwell2022categorical`) explican parte de ella.
+
+**4. Definiciones y estructuras.** $\mathcal L$: un conjunto de capas $\ell:\mathbb R^a\to\mathbb R^b$.
+$\mathcal P$: la categoría libre de caminos componibles $p = (\ell_k,\dots,\ell_1)$, con evaluación
+$F(p) = \ell_k\circ\dots\circ\ell_1$. $\mathrm{Lip}(f)$: constante de Lipschitz euclídea. Un *certificado*
+es $C:\mathrm{Mor}(\mathcal P)\to[0,\infty]$, *sólido* si $C(p) \ge \mathrm{Lip}(F(p))$; es *por capas* si
+$C(p) = \prod_i c(\ell_i)$ para una función $c$ en las capas (equivalentemente, un funtor monoidal
+estricto $\mathcal P \to (\mathbb R_{\ge0},\times)$). *Razón de cancelación:*
+$\kappa(p) = \prod_i\mathrm{Lip}(\ell_i)/\mathrm{Lip}(F(p))$. Para una red ReLU de dos capas
+$f_W(x) = W_2\sigma(W_1x)$ con $W = (W_2, W_1)$ y $\sigma$ coordenada a coordenada, y $D$ diagonal con
+entradas positivas, la *simetría de interfaz* es $\alpha_D(W_2, W_1) = (W_2D^{-1}, DW_1)$.
+
+**5. Hipótesis.** Ninguna adicional para los enunciados demostrados.
+
+**6. Preguntas, resultados y conjeturas.**
+
+*Proposición P3.1.* Si $C$ es sólido y por capas, entonces $C(p)/\mathrm{Lip}(F(p)) \ge \kappa(p)$ para todo
+camino. Si $\mathcal L$ contiene una matriz invertible $A$ y su inversa, con
+$\mathrm{cond}(A) = \lVert A\rVert\lVert A^{-1}\rVert > 1$, el camino $p_k = (A^{-1},A,\dots,A^{-1},A)$ de
+longitud $2k$ evalúa a la identidad y $C(p_k) \ge \mathrm{cond}(A)^k$: la sobreestimación crece
+exponencialmente con la profundidad para la función más simple [DEMOSTRADO-AQUÍ · L2-C50].
+*Demostración.* La solidez aplicada a caminos de longitud uno da $c(\ell)\ge\mathrm{Lip}(\ell)$; se
+multiplica. Para $p_k$, $F(p_k) = \mathrm{id}$, $\mathrm{Lip} = 1$ y
+$C(p_k)\ge(\lVert A\rVert\lVert A^{-1}\rVert)^k$. ∎
+
+*Proposición P3.2.* Sea $\mathcal M$ una categoría de aplicaciones Lipschitz que contiene una matriz
+invertible $A$ con $\mathrm{cond}(A)>1$ y su inversa. No existe un funtor
+$\hat C:\mathcal M\to(\mathbb R_{>0},\times)$ con $\hat C(f)\ge\mathrm{Lip}(f)$ para todo $f$
+[DEMOSTRADO-AQUÍ · L2-C51].
+*Demostración.* $1 = \hat C(\mathrm{id}) = \hat C(A^{-1})\hat C(A) \ge \lVert A^{-1}\rVert\lVert A\rVert > 1$. ∎
+
+Juntas: un certificado sólido y estrictamente composicional sólo puede vivir en la *sintaxis* (los
+caminos de capas), y entonces paga la razón de cancelación; sobre la *semántica* (la función) la
+composicionalidad sólo puede ser laxa ($\mathrm{Lip}(g\circ f)\le\mathrm{Lip}(g)\mathrm{Lip}(f)$), y
+la laxitud es justamente lo que una explicación de la generalización en profundidad tendría que
+controlar.
+
+*Proposición P3.3 (simetrías de interfaz).* (a) $f_{\alpha_D(W)} = f_W$ para toda $D$ diagonal
+positiva. (b) La transformación de la primera capa $W_1\mapsto DW_1$ cambia la función de esa capa
+($x\mapsto\sigma(DW_1x) = D\sigma(W_1x)$) salvo que $D = I$ o $\sigma(W_1\cdot)\equiv 0$: el grupo de
+simetrías de la red compuesta contiene simetrías que no provienen de simetrías de sus capas. (c) Si
+$C$ es sólido para cada parámetro, $C^\sharp(W) = \inf_D C(\alpha_D(W))$ es sólido e invariante por
+simetrías de interfaz. (d) Ejemplo: $W_1 = \mathrm{diag}(M,1)$, $W_2 = \mathrm{diag}(1/M,1)$, $M\ge1$, de
+$\mathbb R^2$ a $\mathbb R^2$; $f_W = \sigma$, $\mathrm{Lip}(f_W) = 1$,
+$\lVert W_2\rVert\lVert W_1\rVert = M$ y con $D = \mathrm{diag}(1/M,1)$ el producto vale $1$
+[DEMOSTRADO-AQUÍ · L2-C52].
+*Demostración.* (a) Homogeneidad positiva: $\sigma(Dz) = D\sigma(z)$ para $D$ diagonal positiva, luego
+$W_2D^{-1}\sigma(DW_1x) = W_2\sigma(W_1x)$. (b) Inmediato de la misma identidad. (c) Para cada $D$,
+$C(\alpha_D(W))\ge\mathrm{Lip}(f_{\alpha_D(W)}) = \mathrm{Lip}(f_W)$; se toma ínfimo; la invariancia
+sale de que las $\alpha_D$ forman un grupo ($\alpha_D\alpha_{D'} = \alpha_{DD'}$). (d) Cálculo directo:
+$f_W(x) = (\sigma(Mx_1)/M, \sigma(x_2)) = \sigma(x)$, $\lVert\mathrm{diag}(M,1)\rVert = M$,
+$\lVert\mathrm{diag}(1/M,1)\rVert = 1$, y $DW_1 = W_2D^{-1} = I$. ∎
+
+*Ejemplo P3.4 (cancelación por signo).* $W_1 = (1,1)^\top$, $W_2 = (1,-1)$: $f_W\equiv 0$, de modo que
+$\mathrm{Lip}(f_W) = 0$, pero
+$\inf_{d_1,d_2>0}\lVert(1/d_1,-1/d_2)\rVert\,\lVert(d_1,d_2)\rVert \ge 1 + 1 = 2$ por Cauchy–Schwarz
+(con igualdad en $d_1 = d_2$). Las simetrías de interfaz eliminan las cancelaciones de *escala*, no las
+de *signo* [DEMOSTRADO-AQUÍ · L2-C53].
+
+*Hecho conocido.* Para grafos por capas, el regularizador inducido por la norma de caminos coincide con
+el inducido por el producto por capas de normas por unidad, y la prueba balancea los pesos por
+reescalamiento (`neyshabur2015norm`, Teorema 5 y Ap. C.1): la norma de caminos es la versión
+«simetrizada por interfaz» del producto por capas [ESTABLECIDO · L2-C54].
+
+*Proposición P3.5 (lectura en Para).* En `Para(C)`, una reparametrización de $(P,f):A\to B$ por
+$\alpha:Q\to P$ es una 2-celda $(Q, f\circ(\alpha\times 1))\Rightarrow(P,f)$
+(`cruttwell2022categorical`, Def. 2.3). Llamemos *simetría* a una 2-celda con $Q = P$ y
+$f\circ(\alpha\times 1) = f$. Entonces $\alpha_D = \alpha_{2,D}\times\alpha_{1,D}$ es una simetría de la
+composición $(P_2\times P_1, g\circ(1\times f))$ cuyos factores no son simetrías de los componentes: las
+simetrías de un compuesto no se generan con las de sus partes [DEMOSTRADO-AQUÍ · L2-C55].
+*Demostración.* Es la Proposición P3.3(a)–(b) escrita en la notación de Para. ∎
+
+*Evaluación del aporte categórico.* Para 2-celdas *invertibles* que preservan la función, un
+certificado invariante por 2-celdas es exactamente una función sobre el espacio de órbitas
+$\Theta/G$ del grupo de simetrías; la estructura 2-categórica registra *de dónde* viene cada simetría
+(componente o interfaz) pero no agrega contenido explicativo más allá de la geometría clásica de
+órbitas [ARGUMENTO-PARCIAL · L2-C56]. Falta: examinar 2-celdas no invertibles (inclusiones de
+parámetros, poda, optimizadores como reparametrizaciones, `cruttwell2022categorical` §3.4), donde el
+cociente no está disponible y la 2-estructura podría sí aportar.
+
+*Conjetura P3.A.* En redes ReLU profundas entrenadas, la razón de cancelación de escala
+$\prod_i\lVert W_i\rVert\big/\inf_{D_1,\dots,D_{L-1}}\prod_i\lVert D_iW_iD_{i-1}^{-1}\rVert$ crece con
+la profundidad, y después del ínfimo queda una razón residual (por signos, como en P3.4) que también
+crece; en consecuencia, tanto las cotas por producto de normas como las de norma de caminos son flojas
+por factores que crecen con la profundidad [CONJETURA · L2-C57]. Es empírica y se contrasta midiendo
+las tres cantidades.
+
+*Pregunta P3.B (formalizada como conjetura).* Una regla composicional *decorada* asigna a cada
+interfaz un dato $\delta_i$ de dimensión $r$ y compone laxamente. Con $\delta_i$ igual al producto
+parcial de matrices en una región lineal fija ($r = h\times d$), el certificado es exacto en esa región.
+Conjetura: para redes ReLU de ancho $h$, toda regla sólida decorada con $r = o(h)$ tiene razón de
+cancelación no acotada en la profundidad sobre redes que computan la identidad
+[CONJETURA · L2-C58]. Para $r = 1$ (sin decoración efectiva) es la Proposición P3.1.
+
+**7. Resultados existentes relacionados.** `bartlett2017spectral` (Teorema 1.1); `neyshabur2015norm`
+(Teorema 5); `dinh2017sharp` (la misma simetría de reescalamiento destruye la invariancia de la
+agudeza); `du2018balanced` y `kunin2021mechanics` (la misma simetría da leyes de conservación del flujo);
+`fong2019backprop` y `cruttwell2022categorical` (marcos composicionales para el aprendizaje por
+gradiente).
+
+**8. Ejemplos y contraejemplos.** Los de P3.1 (identidad mal condicionada), P3.3(d) (cancelación de
+escala resuelta por la simetría de interfaz) y P3.4 (cancelación de signo no resuelta).
+
+**9. Resultados parciales obtenidos.** L2-C50 a L2-C53 y L2-C55 (demostrados); L2-C56 (argumento
+parcial).
+
+**10. Dificultades.** La constante de Lipschitz global no es la cantidad que entra en las mejores cotas
+(se usan constantes en los datos, márgenes, normas relativas a una referencia); los enunciados de
+arriba son para la versión global, y su traducción a constantes restringidas a la muestra exige otra
+noción de solidez. Calcular el ínfimo sobre la órbita en redes profundas es un problema no convexo en
+las $D_i$ (en escala logarítmica es convexo para normas por unidad, lo que sugiere tratabilidad).
+
+**11. Estrategias de demostración o refutación.** Para P3.B: argumentos de rango (una decoración de
+dimensión $r$ no puede distinguir productos parciales cuya información relevante tiene rango mayor) y
+construcciones de identidades con cancelaciones en $h$ direcciones independientes. Para P3.A:
+medición directa en redes entrenadas de distintas profundidades.
+
+**12. Consecuencias de una respuesta positiva.** Una cota inferior a lo que puede lograr *cualquier*
+explicación composicional de la generalización en profundidad, y una medida (la dimensión de
+decoración necesaria) de cuánta información no local hace falta. Para el programa: un enunciado
+preciso de lo que la composicionalidad categórica no puede dar sin decoraciones.
+
+**13. Consecuencias de una respuesta negativa.** Si bastan decoraciones pequeñas, existe una teoría
+composicional (laxa, decorada) de certificados que no pierde por profundidad: sería un aporte concreto
+de la mirada composicional.
+
+**14. Relevancia matemática independiente.** Funtores laxos hacia monoides ordenados y su defecto de
+estrictez; geometría del espacio de órbitas de las simetrías de interfaz; complejidad de comunicación
+de productos de matrices (la decoración como mensaje entre capas).
+
+**15. Relevancia explicativa para el aprendizaje.** Ubica con precisión dónde se pierde la
+explicación de la generalización en profundidad: en la laxitud de la composición, no en la falta de
+lenguaje composicional. Responde de forma acotada a las preguntas 6–8 (ver §«Respuestas»).
+
+**16. Referencias.** Verificadas: `bartlett2017spectral`, `neyshabur2015norm`, `dinh2017sharp`,
+`du2018balanced`, `kunin2021mechanics`, `fong2019backprop`, `cruttwell2022categorical`.
+
+**17. Madurez.** M3 para L2-C50–C55; M1 para P3.A y P3.B.
+
+### P4. El exponente de escala de datos como medida del acoplamiento entre frecuencia y dificultad
+
+**1. Título.** Exponentes de leyes de escala, umbrales por subtarea y complejidad de salto: qué
+intervenciones cambian el exponente y cuáles sólo lo desplazan.
+
+**2. Fenómeno o problema de origen.** Las leyes de escala (L2-C21) se describen con exponentes, pero
+no está claro qué propiedad del escenario fija el exponente; a la vez, U3 (L2-C26) dice que la
+dificultad de aprender una subtarea por gradiente depende de su exponente de salto y de la dimensión.
+
+**3. Motivación matemática.** El modelo de cuantos (`michaud2023quantization`, §2) deduce
+$\alpha_D = \alpha/(\alpha+1)$ suponiendo un umbral de muestras $\tau$ *igual para todas* las
+subtareas. Si los umbrales vienen de la complejidad de salto, son heterogéneos y dependen de $d$. La
+pregunta es cuánto de esa heterogeneidad llega al exponente.
+
+**4. Definiciones y estructuras.** Cuantos $k = 1,2,\dots$ con frecuencias
+$p_k = k^{-(\alpha+1)}/\zeta(\alpha+1)$, $\alpha>0$; umbrales $\tau_k>0$; con $D$ muestras el cuanto
+$k$ está aprendido si y sólo si $Dp_k\ge\tau_k$; exceso de pérdida
+$\mathcal E(D) = b\sum_{k\ \text{no aprendido}}p_k$ con $b>0$ (muestras «monogénicas», como en la fuente).
+
+**5. Hipótesis.** (H-ind) Independencia: aprender un cuanto no cambia el umbral de otro. (H-umb) La
+regla de umbral anterior.
+
+**6. Resultados y conjeturas.**
+
+*Hecho conocido.* Con $\tau_k\equiv\tau$, el modelo de cuantos da $\alpha_N = \alpha$ y
+$\alpha_D = \alpha/(\alpha+1)$ en datos multiépoca, y la fuente reporta que las relaciones medidas entre
+exponentes no coinciden exactamente con las predichas (`michaud2023quantization`, §2 y apéndice de
+comparación empírica) [ESTABLECIDO · L2-C60].
+
+*Proposición P4.1.* (i) Si $\tau_-\le\tau_k\le\tau_+$ para todo $k$, entonces
+$\mathcal E(D) = \Theta(D^{-\alpha/(\alpha+1)})$. (ii) Si $\tau_-k^\beta\le\tau_k\le\tau_+k^\beta$ con
+$\beta\ge0$, entonces $\mathcal E(D) = \Theta(D^{-\alpha/(\alpha+1+\beta)})$. (iii) Si $\tau_k = \tau\,u_k$
+con $u_k$ fijo, $\mathcal E$ depende de $(D,\tau)$ sólo a través de $D/\tau$. Las constantes de
+$\Theta$ dependen de $\alpha$, $\beta$, $b$, $\tau_\pm$ [DEMOSTRADO-AQUÍ · L2-C61].
+*Demostración.* Para $K\ge1$,
+$\frac{(K+1)^{-\alpha}}{\alpha} = \int_{K+1}^\infty x^{-(\alpha+1)}dx \le \sum_{k>K}k^{-(\alpha+1)} \le \int_K^\infty x^{-(\alpha+1)}dx = \frac{K^{-\alpha}}{\alpha}$.
+(ii) contiene a (i) con $\beta = 0$. La condición $Dp_k\ge\tau_+k^\beta$ equivale a
+$k\le K_+ := (D/(\zeta\tau_+))^{1/(\alpha+1+\beta)}$ y $Dp_k\ge\tau_-k^\beta$ a
+$k\le K_- := (D/(\zeta\tau_-))^{1/(\alpha+1+\beta)}$, con $\zeta = \zeta(\alpha+1)$. Luego todo
+$k\le K_+$ está aprendido y todo $k>K_-$ no lo está, de modo que
+$\tfrac{b}{\zeta}\sum_{k>\lfloor K_-\rfloor}k^{-(\alpha+1)}\le\mathcal E(D)\le\tfrac{b}{\zeta}\sum_{k>\lfloor K_+\rfloor}k^{-(\alpha+1)}$,
+y ambas cotas son $\Theta(D^{-\alpha/(\alpha+1+\beta)})$ por la desigualdad integral (para $D$ grande,
+$\lfloor K_\pm\rfloor\ge1$). (iii) La condición $Dp_k\ge\tau u_k$ es $(D/\tau)p_k\ge u_k$. ∎
+
+*Hecho conocido.* Para SGD en línea sobre redes de dos capas con datos isotrópicos, la complejidad de
+muestras de aprender una función de salto $\mathrm{Leap}$ es $\tilde\Theta(d^{\max(\mathrm{Leap}-1,1)})$
+(probado para una clase de funciones con datos gaussianos), y se conjetura
+$\tilde\Theta(d^{\max(\mathrm{Leap}/2,1)})$ para minimización del riesgo empírico con muestras reusadas
+(`abbe2023leap`, resumen y discusión de SGD en línea frente a ERM) [ESTABLECIDO · L2-C62].
+
+*Hipótesis de trabajo P4.H.* En la tarea *multitask sparse parity* (`michaud2023quantization`, §3) con
+entrenamiento multiépoca, si el cuanto $k$ es una paridad de $\ell_k$ bits entre $d$, entonces
+$\tau_k\asymp d^{\max(\ell_k/2,1)}$ salvo factores logarítmicos, y vale H-ind
+[HIPÓTESIS-DE-TRABAJO · L2-C63].
+
+*Conjetura P4.A (colapso e invariancia del exponente).* Bajo P4.H con $\ell_k\equiv\ell$, las curvas
+$\mathcal E(D)$ para distintos $d$ colapsan al graficarlas contra $D/d^{\max(\ell/2,1)}$, y el exponente
+es $\alpha/(\alpha+1)$ independiente de $d$ y de $\ell$ [CONJETURA · L2-C64]. Se sigue de P4.1(i) y
+(iii) si P4.H vale; lo conjetural es P4.H.
+
+*Conjetura P4.B (el exponente mide el acoplamiento).* Si la dificultad se acopla al rango, por ejemplo
+$\ell_k = 2\lceil\gamma\log_dk\rceil$ (subtareas más raras con paridades más largas), entonces
+$\tau_k\asymp k^\gamma$ salvo un factor acotado y el exponente pasa a ser $\alpha/(\alpha+1+\gamma)$
+[CONJETURA · L2-C65]. Con P4.H es P4.1(ii) ($d^{\lceil\gamma\log_dk\rceil}\in[k^\gamma, d\,k^\gamma]$).
+Moraleja: las intervenciones que cambian la dificultad *uniformemente* (dimensión, cambios de
+arquitectura que afectan igual a todas las subtareas) desplazan la curva sin cambiar el exponente; sólo
+cambian el exponente las que alteran la relación entre frecuencia y dificultad.
+
+**7. Resultados existentes relacionados.** `michaud2023quantization` (§2–3); `abbe2023leap`,
+`abbe2022staircase`, `benarous2021online` (umbrales por exponente); `bahri2021explaining` y
+`maloney2022solvable` (exponentes espectrales en el régimen de núcleo: otra fuente de exponentes, que
+P4 no cubre).
+
+**8. Ejemplos y contraejemplos.** Ejemplo: umbrales uniformes (Michaud). Contraejemplo a la
+invariancia sin H-ind: si los cuantos comparten bits en escalera (la paridad $k+1$ extiende la $k$), el
+umbral del cuanto $k+1$ cae una vez aprendido el $k$ (`abbe2022staircase`), la regla de umbral deja de
+ser independiente y el exponente puede ser mayor que $\alpha/(\alpha+1)$; P4.1 no se aplica.
+
+**9. Resultados parciales obtenidos.** L2-C61 (demostrado, dentro del modelo).
+
+**10. Dificultades.** H-ind es fuerte; el modelo de umbral duro ignora el aprendizaje parcial; la
+conjetura ERM de la fuente no está probada; en lenguaje natural no hay una noción operativa de
+«salto» de una subtarea.
+
+**11. Estrategias de demostración o refutación.** Experimento sintético directo (multitask sparse
+parity variando $d$ y $\ell$): lo debería hacer quien tenga mandato de cálculo numérico; L2 no lo
+corre. Teórico: probar P4.H en el modelo de dos capas de `abbe2023leap` con mezcla de subtareas y
+frecuencias desiguales, controlando la interacción entre subtareas.
+
+**12. Consecuencias de una respuesta positiva.** Un diccionario entre el exponente de escala y la ley
+conjunta frecuencia–dificultad de los datos, con predicciones contrafácticas: qué intervenciones
+deberían dejar fijo el exponente.
+
+**13. Consecuencias de una respuesta negativa.** Si el exponente depende de $d$ con $\ell$ uniforme, la
+independencia de los cuantos falla aun en la tarea sintética diseñada para cumplirla, y el modelo de
+cuantos no es la explicación del exponente siquiera allí.
+
+**14. Relevancia matemática independiente.** Baja: la Proposición P4.1 es elemental. El interés está en
+la combinación de dos teorías independientes.
+
+**15. Relevancia explicativa para el aprendizaje.** Desplaza la pregunta «¿por qué ese exponente?» a
+una propiedad medible de los datos (cómo se acoplan frecuencia y dificultad), en línea con la regresión
+explicativa de §2.3: el exponente no es propiedad de la arquitectura sola.
+
+**16. Referencias.** Verificadas: `michaud2023quantization`, `abbe2023leap`, `abbe2022staircase`,
+`benarous2021online`, `bahri2021explaining`, `maloney2022solvable`.
+
+**17. Madurez.** M3 para L2-C61 (dentro del modelo); M1 para P4.A y P4.B (dependen de P4.H).
 
 ## Evaluación de las propuestas
 
