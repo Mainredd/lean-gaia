@@ -98,3 +98,13 @@ url = "https://proceedings.mlr.press/v97/anil19a/anil19a.pdf"
 ubicacion = "edición ICML, teorema 3 y observación vectorial posterior"
 verificacion = "verificada"
 
+[[referencia]]
+clave = "LaValle06"
+autores = ["Steven M. LaValle"]
+titulo = "Planning Algorithms"
+anio = 2006
+isbn = "9780521862059"
+doi = "10.1017/CBO9780511546877"
+url = "https://msl.cs.uiuc.edu/planning/node830.html"
+ubicacion = "§15.4.2.4, ecuación (15.86) y teorema de Frobenius para una distribución regular"
+verificacion = "verificada"

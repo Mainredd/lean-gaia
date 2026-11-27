@@ -122,7 +122,7 @@ estatus = "hipotesis_de_trabajo"
 madurez = "M1"
 depende_de = ["L3-C07","L3-C09","L3-C11","L3-C13","L3-C17","L3-C18","L3-C19"]
 seccion = "Revisión de L3"
-referencias = []
+referencias = ["DK11"]
 
 [[claim]]
 id = "L1-R15"
@@ -205,3 +205,38 @@ depende_de = ["L3-C01","L3-C13"]
 seccion = "Antecedentes"
 referencias = ["GLSS18","DK11"]
 
+[[claim]]
+id = "L1-R24"
+resumen = "Evaluación M y E por intervención, distinguiendo adquisición, capacidad, selección, inferencia de riesgo y geometría de composición."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-R01","L1-R03","L1-R05","L1-R10","L1-R11","L1-R12","L1-R13","L1-R14","L1-R15","L1-R16","L1-R18","L1-R19","L2-C53","L3-C09","L3-C10","L3-C11","L4-C36","L4-C64"]
+seccion = "Puente explicativo"
+referencias = []
+
+[[claim]]
+id = "L1-R25"
+resumen = "¿Equivale la independencia local del extremo bajo pesos diagonales positivos en una caja a la involutividad de la distribución de los datos para un difeomorfismo?"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L1-R08","L1-R10","L1-R11","L1-R22"]
+seccion = "P3, puntos 1–17"
+referencias = ["Li22","RM93","LaValle06","BL19"]
+
+[[claim]]
+id = "L1-R26"
+resumen = "La involutividad basta localmente y en un punto con filas ortonormales la invariancia de los extremos obliga a que los corchetes estén en la distribución."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-R10"]
+seccion = "P3, punto 9"
+referencias = ["LaValle06"]
+
+[[claim]]
+id = "L1-R27"
+resumen = "Evaluación separada de la recíproca abierta, el mecanismo suficiente y el contraste particular en predicción."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-R11","L1-R22","L1-R25","L1-R26"]
+seccion = "Evaluación de la pregunta derivada"
+referencias = []
