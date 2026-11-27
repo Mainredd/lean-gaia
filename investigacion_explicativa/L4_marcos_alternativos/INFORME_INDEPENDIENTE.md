@@ -26,8 +26,10 @@ realización $R:\Theta\to\mathcal F$ desde ángulos distintos (C10).
 
 **Qué se encontró.** Todos los resultados propios se demuestran en modelos chicos,
 sobre todo redes lineales escalares, y ninguno se presenta como original.
-(P1) El RLCT local queda entre $r/2$ y $r/2+(d-r)/4$, con $r$ el rango del
-hessiano, y las dos cotas se alcanzan (C20). En $\langle a,b\rangle x$ el
+(P1) El RLCT local quedaría entre $r/2$ y $r/2+(d-r)/4$, con $r$ el rango del
+hessiano, y las dos cotas se alcanzan; el argumento queda parcial porque usa
+una caracterización por la abscisa de convergencia cuya mitad de divergencia no
+está probada (C15, C20). En $\langle a,b\rangle x$ el
 RLCT es $\tfrac12$ para todo ancho; con verdad nula, el ancho cambia sólo la
 multiplicidad (C19, C26). El RLCT no es aditivo bajo composición en serie (C64).
 (P2) En el caso cuadrado, que el flujo de gradiente reparametrizado sea un
@@ -223,7 +225,8 @@ efectiva; cotas por el rango del hessiano y ejemplos en redes lineales.
 
 **2. Fenómeno de origen.** Dos hechos que no encajan con la teoría regular. (a)
 En un modelo regular el coeficiente de $\log n$ en la energía libre es
-$\lambda=\tfrac d2$, el del BIC (C07 y el Teorema 1.3 con $r=d$); en modelos
+$\lambda=\tfrac d2$, el del BIC (C07; también lo daría el Teorema 1.3 con
+$r=d$, cuyo argumento queda parcial); en modelos
 singulares es el RLCT, que puede ser mucho menor: $\lambda=\tfrac12$ con $d=2h$
 parámetros en el ejemplo de C19. (b) Las medidas de
 «planitud» basadas en el hessiano, usadas para explicar por qué ciertos mínimos
@@ -315,17 +318,24 @@ antecedente es [aoyagi2005stochastic]. El libro de referencia es
 contraejemplo de Dinh et al. queda así: en $f(x)=\langle a,b\rangle x$ la
 transformación $(a,b)\mapsto(\alpha a,\alpha^{-1}b)$ deja $K$ exactamente igual,
 luego deja $\lambda$ y $m$ iguales, mientras el autovalor no nulo del hessiano
-en un mínimo, $\|a\|^2+\|b\|^2$ (ver P3), recorre $[2\|a\|\|b\|,\infty)$ a lo
-largo de la órbita de un par fijo; el extremo $2\|a\|\|b\|$ puede superar
-$2|c|$ y sólo es $2|c|$ si $a$ y $b$ son paralelos. Sobre toda la fibra
-$\{\langle a,b\rangle=c\}$ el autovalor recorre $[2|c|,\infty)$.
+en un mínimo, $\|a\|^2+\|b\|^2$ (ver P3), recorre a lo largo de la órbita de un
+par fijo: $[2\|a\|\|b\|,\infty)$ si $a\ne0$ y $b\ne0$ (el extremo se alcanza en
+$\alpha^2=\|b\|/\|a\|$); $(0,\infty)$, sin alcanzar el extremo, si exactamente
+uno de los dos es nulo (por ejemplo $h=1$, $c=0$, $(a,b)=(0,1)$, donde el
+autovalor es $\alpha^{-2}$); y en el origen la órbita es un punto y el hessiano
+es nulo. Para $a,b\ne0$ el extremo $2\|a\|\|b\|$ puede superar $2|c|$ y sólo es
+$2|c|$ si $a$ y $b$ son paralelos. Sobre la fibra $\{\langle a,b\rangle=c\}$ el
+autovalor recorre $[2|c|,\infty)$ si $c\ne0$, y $(0,\infty)$ fuera del origen si
+$c=0$.
 
 **9. Resultados parciales.**
 
 *Lema 1.1 (abscisa de convergencia).* Con las hipótesis de 5 y $K$ no
 idénticamente nula,
 $\lambda=\sup\{s\ge0:\int K^{-s}\varphi<\infty\}$, y $\int K^{-\lambda}\varphi=\infty$
-[DEMOSTRADO-AQUÍ · L4-C15].
+[ARGUMENTO-PARCIAL · L4-C15]. Está demostrada sólo la mitad de finitud:
+$\int K^{-s}\varphi<\infty$ para $s<\lambda$. Falta la divergencia para
+$s\ge\lambda$ (ver el final de la demostración).
 
 *Demostración.* Por C16, tras una partición de la unidad subordinada a las
 cartas, $\int K^{-s}\varphi$ es una suma finita de integrales
@@ -337,7 +347,17 @@ divergencia no hace falta la partición: como $g$ es un difeomorfismo fuera de u
 conjunto de medida nula,
 $\int K^{-s}\varphi=\int_M(K\circ g)^{-s}(\varphi\circ g)|g'|\,du$ es mayor o igual
 que la integral sobre un cubo chico alrededor del origen de una carta que
-realiza el mínimo, donde $b\ge c>0$, y esa integral diverge para $s\ge\lambda$. ∎
+realiza el mínimo, donde $b\ge c>0$, y esa integral diverge para $s\ge\lambda$.
+*Hueco (señalado en la re-verificación).* El dominio de integración
+transformado es $g^{-1}(W)$, no $M$, y no está justificado que el cubo de una
+carta que realiza el mínimo (o algún sector suyo que realice el mismo
+exponente) esté contenido en $g^{-1}(W)$. Globalmente el paso es falso tal como
+está escrito: en el disco de C74, con $K=x^2$ ya monomial, la integral sobre el
+cubo diverge en $s=\tfrac12$ y la del disco es finita. En el caso local (punto
+interior con $\varphi>0$ cerca) la inclusión tampoco está probada en este
+informe. Hasta cerrarla, la caracterización queda como argumento parcial y
+arrastra a los resultados que la usan (Lema 1.2, Teorema 1.3, Proposición
+1.5(a)). □
 
 *Lema 1.2 (comparación).* Sean $K_1,K_2\ge0$ analíticas cerca de un punto
 interior $w^*$, no idénticamente nulas cerca de él, con ceros en $w^*$. (a) Si $K_2\le CK_1$ cerca de $w^*$, entonces
@@ -345,7 +365,9 @@ $\lambda(K_2)\le\lambda(K_1)$. (b) Si $c\,K_1\le K_2\le C K_1$, entonces
 $(\lambda,m)(K_1)=(\lambda,m)(K_2)$. (c) Si $\Phi$ es un difeomorfismo analítico
 local con $\Phi(w^*)=v^*$ y $K'$ es analítica cerca de $v^*$ con
 $K=K'\circ\Phi$, entonces $(\lambda,m)(K)=(\lambda,m)(K')$
-[DEMOSTRADO-AQUÍ · L4-C17].
+[ARGUMENTO-PARCIAL · L4-C17]. Lo que falta es la mitad de divergencia del Lema
+1.1, que (a) usa para pasar de la comparación de integrales a la de
+$\lambda$; (b) y (c) dependen de (a).
 
 *Demostración.* (a) Para $s>0$, $K_2^{-s}\ge C^{-s}K_1^{-s}$; si
 $\int K_2^{-s}\varphi<\infty$ entonces $\int K_1^{-s}\varphi<\infty$, y se aplica el
@@ -388,7 +410,10 @@ $1/(4z+2h)=1/(2h-2)$ es finito y no nulo: polo simple, $m=1$. ∎
 $w^*\in\mathbb R^d$, no idénticamente nula cerca de $w^*$, con $K(w^*)=0$, y sea $r=\operatorname{rango}\nabla^2K(w^*)$.
 Entonces
 $$\frac r2\;\le\;\lambda(w^*)\;\le\;\frac r2+\frac{d-r}4,$$
-y las dos cotas se alcanzan [DEMOSTRADO-AQUÍ · L4-C20].
+y las dos cotas se alcanzan [ARGUMENTO-PARCIAL · L4-C20]. Los pasos 1–2
+(escisión y orden 4) son completos, y el ejemplo $(ab)^2$ del paso 4 es la
+cuenta explícita de la Proposición 1.4(a); el paso 3 y los otros dos ejemplos
+del paso 4 usan los Lemas 1.1–1.2, que quedan parciales.
 
 *Demostración.* Paso 1 (escisión). $w^*$ es mínimo, así que
 $H=\nabla^2K(w^*)\succeq0$. En coordenadas lineales $(x,y)\in\mathbb R^r\times\mathbb R^{d-r}$
@@ -442,7 +467,9 @@ un cero $w^*\in W'$ de $K$ es *liso de dimensión $d_F$* si, cerca de $w^*$,
 $R$ es una submersión sobre una subvariedad analítica encajada
 $\mathcal M\ni f^*$ de dimensión $d_F$.
 (a) Local. Si $w^*$ es liso de dimensión $d_F$, es interior a $W$ y
-$\varphi>0$ cerca de $w^*$, entonces $\lambda(w^*)=d_F/2$ y $m(w^*)=1$.
+$\varphi>0$ cerca de $w^*$, entonces $\lambda(w^*)=d_F/2$ y $m(w^*)=1$
+[ARGUMENTO-PARCIAL · L4-C21]. La prueba de (a) pasa por el Lema 1.2(b),(c), que
+queda parcial.
 (b) Global. Supongamos además que $W\subset W'$ cumple la condición (1) de
 C16 (compacto, de interior no vacío, semianalítico) y que $K$ y $\varphi$ cumplen
 las demás condiciones de C16, de modo que $\zeta$ es meromorfa; que $\varphi$ es
@@ -450,14 +477,17 @@ acotada en $W$; que todo punto de $W_0=\{w\in W:K(w)=0\}$ es liso de dimensión
 $d_F$ (como punto de $W'$, también los del borde de $W$); y que algún
 $w^*\in W_0$ es interior a $W$ con $\varphi>0$ cerca de él (condición de
 soporte). Entonces el RLCT global es $d_F/2$ y su multiplicidad es $1$
-[DEMOSTRADO-AQUÍ · L4-C21].
+[DEMOSTRADO-AQUÍ · L4-C76]. La prueba de (b) no usa los Lemas 1.1–1.2: usa
+sólo las coordenadas locales del primer paso de (a) y sus propias cotas de dos
+lados.
 
 *Demostración.* (a) Con una carta $\psi$ de $\mathcal M$ en $f^*$, la distancia en
 $L^2$ restringida a $\mathcal M$ es comparable a $|\psi(\cdot)-\psi(f^*)|$
 (encaje). $\psi\circ R$ es una submersión, así que en coordenadas analíticas
 locales $(x,y)\in\mathbb R^{d_F}\times\mathbb R^{d-d_F}$ es $(x,y)\mapsto x$. Luego
 $K$ es comparable a $|x|^2$, y por el Lema 1.2(b),(c) $(\lambda,m)=(d_F/2,1)$.
-(b) Sea $s\in(0,d_F/2)$. Por (a), cada punto de $W_0$ tiene un entorno abierto
+(b) Sea $s\in(0,d_F/2)$. Por el primer paso de (a) (submersión y encaje, sin
+el Lema 1.2), cada punto de $W_0$ tiene un entorno abierto
 $U\subset W'$ (un entorno en $W'$, sin intersecarlo con $W$) con coordenadas analíticas
 $(x,y)$, $|x|,|y|<\delta$, de jacobiano acotado, en las que
 $c_U|x|^2\le K\le C_U|x|^2$. Como $W_0$ es compacto, lo cubren finitos
@@ -485,8 +515,11 @@ uniforme, $R(x,y)=x$ y verdad $0$, de modo que $K=x^2$, $d_F=1$ y
 $W_0=\{(0,0)\}$ es un punto del borde. La sección de $W$ a altura $x$ tiene
 longitud $2\sqrt{2x-x^2}$, así que
 $\int_WK^{-s}=\int_0^2x^{-2s}\,2\sqrt{2x-x^2}\,dx$, que cerca de $0$ se comporta
-como $\int_0x^{1/2-2s}dx$ y converge si y sólo si $s<3/4$. Por el Lema 1.1,
-el RLCT es $3/4\ne d_F/2=1/2$. La prueba de (b) muestra en general que en un
+como $\int_0x^{1/2-2s}dx$ y converge si y sólo si $s<3/4$. Sin pasar por el
+Lema 1.1: $\zeta(z)=\int_0^2x^{2z}\,2\sqrt{2x-x^2}\,dx$ converge absolutamente,
+y es holomorfa, en $\operatorname{Re}z>-3/4$, así que $-\tfrac12$ no es un polo,
+y como $\zeta$ es meromorfa (C16) y diverge cuando $z\downarrow-3/4$, el polo
+mayor es $-3/4$: el RLCT es $3/4\ne d_F/2=1/2$. La prueba de (b) muestra en general que en un
 punto del borde el RLCT es $\ge d_F/2$.
 
 No afirmo que la Proposición 1.5 sea nueva: es el caso que Watanabe llama, si
@@ -503,12 +536,18 @@ diferencial $(b,a)$ no se anula en la fibra), luego
 $\lambda=\tfrac12$ y $m=1$ para todo ancho $h$, y por C08 el error de
 generalización bayesiano esperado es $1/(2n)+o(1/n)$, igual para $h=1$ que para
 $h=1000$, frente a $h/n$ de un modelo regular con $2h$ parámetros. Con verdad
-$c=0$, $\lambda=\tfrac12$ sigue sin depender de $h$ y lo único que cambia es la
-multiplicidad, que pasa de $2$ ($h=1$) a $1$ ($h\ge2$) y sólo afecta el término
-$\log\log n$ de la energía libre [ARGUMENTO-PARCIAL · L4-C26]. Falta verificar
+$c=0$ y prior uniforme en la bola unidad centrada en el origen (el caso de la
+Proposición 1.4(b), no el prior general de arriba), $\lambda=\tfrac12$ sigue sin
+depender de $h$ y lo único que cambia es la multiplicidad, que pasa de $2$
+($h=1$) a $1$ ($h\ge2$) y sólo afecta el término $\log\log n$ de la energía
+libre [ARGUMENTO-PARCIAL · L4-C26]. Con un prior cuyo soporte no contiene el
+origen la multiplicidad puede ser otra: con $h=1$ y prior uniforme en
+$[1,2]\times[-1,1]$, la única rama de la fibra en el soporte es $b=0$ con $a$
+separado de cero, y el polo en $-\tfrac12$ es simple. Falta verificar
 para este modelo las condiciones fundamentales de Watanabe que exige C08, en
 particular la condición (4). El corte de la fibra con el borde del soporte ya
-no es un hueco: lo resuelve la Proposición 1.5(b).
+no es un hueco: lo resuelve la Proposición 1.5(b) (C76), cuya prueba no
+depende de los Lemas 1.1–1.2.
 
 **10. Dificultades.** (i) Calcular $\lambda$ para redes no lineales exige
 resolver singularidades, y los casos conocidos son pocos. (ii) Toda la teoría es
@@ -546,9 +585,10 @@ bayesianos: invariante (E1), teorema (E2: C07, C08), predicción (E3: Corolario
 lau2023local, dinh2017sharp. Pendientes: watanabe2009algebraic,
 aoyagi2024consideration, aoyagi2005stochastic.
 
-**17. Madurez.** M3 para Lemas 1.1–1.2, Teorema 1.3 y Proposiciones 1.4–1.5,
-con los enunciados corregidos tras la verificación (germen no nulo, caso
-$r=0$, condición de soporte en 1.5(b)); M2 para el Corolario 1.6; M1 para la
+**17. Madurez.** M3 para la Proposición 1.4 y la Proposición 1.5(b) (C76),
+con la condición de soporte; M2 para los Lemas 1.1–1.2, el Teorema 1.3 y la
+Proposición 1.5(a), que quedan como argumento parcial hasta cerrar la mitad de
+divergencia del Lema 1.1; M2 para el Corolario 1.6; M1 para la
 Pregunta 1.A y la Conjetura 1.B. La versión de borde de 1.5 queda refutada
 (C74).
 
@@ -864,9 +904,15 @@ el ínfimo se alcance).
   del teorema 1 de Nacson et al. ($\|f\|_{\mathcal R,g}\le\frac1\eta-\frac12$,
   una cota superior sobre la norma de estabilidad de las soluciones estables
   para SGD) es también suficiente para GD salvo constantes que no dependen de
-  $n$: existe $c>0$ universal tal que todo interpolador así con
-  $\|f\|_{\mathcal R,g}\le c/\eta$ es una solución estable para GD con paso
-  $\eta$ [CONJETURA · L4-C43]. Su teorema 3 da una condición suficiente para
+  $n$: existe $c\in(0,1]$ universal tal que, para $\eta<2$, todo interpolador
+  así con $\|f\|_{\mathcal R,g}\le c\,(\frac1\eta-\frac12)$ es una solución
+  estable para GD con paso $\eta$ [CONJETURA · L4-C43]. El término
+  $-\tfrac12$ y la restricción $\eta<2$ conservan el umbral absoluto del paso;
+  la versión anterior, con $c/\eta$, era falsa para todo $c>0$: con $\eta=3$ y
+  todas las etiquetas nulas, $f=0$ interpola, no tiene nudos y tiene norma cero,
+  pero la entrada diagonal del hessiano correspondiente al sesgo de salida vale
+  $1>2/\eta$ en todo interpolador diferenciable, así que por C68 ningún
+  representante es estable para GD. Su teorema 3 da una condición suficiente para
   GD que contiene, además de una norma de estabilidad, términos adicionales
   que dependen de los datos [nacson2023implicit]; la conjetura dice que esos
   términos no son necesarios salvo constantes.
@@ -1026,7 +1072,7 @@ sobre la fibra, partiendo nudos y equilibrando pesos de entrada y salida.
 
 **12. Si la respuesta es positiva.** $s(f)$ sería un invariante con un teorema
 (C40) y una predicción falsable (E3): al subir $\eta$, la norma de estabilidad
-del predictor aprendido baja como $1/\eta$.
+del predictor aprendido baja como $1/\eta-1/2$.
 
 **13. Si es negativa.** Si la condición de estabilidad no es casi suficiente, el
 paso restringe sin seleccionar, y la explicación del efecto de $\eta$ sobre la
@@ -1449,7 +1495,7 @@ Esta sección no agrega resultados; ordena los de arriba según las preguntas de
   En las cinco propuestas la parametrización entra a través de la geometría de
   $R$ (C10): singularidades (P1), métrica (P2), hessiano normal (P3), fibras y
   simetrías (P4), linealidad en un levantamiento (P5). Los datos entran por la
-  posición de la verdad respecto de las singularidades (C19, C21) y por la
+  posición de la verdad respecto de las singularidades (C19, C76) y por la
   forma de la fibra de la pérdida (C42).
 - *Preguntas 6–8 (qué aporta la teoría de categorías; estructura mínima;
   fenómenos superiores).* El invariante explicativo de P1 no es aditivo bajo
@@ -1473,7 +1519,7 @@ La novedad se evalúa con lo leído; ninguna celda afirma originalidad.
 
 | Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad |
 |---|---|---|---|---|---|---|---|---|---|
-| P1. Geometría singular (RLCT) | media: la teoría es de Watanabe; la cota por el rango del hessiano (C20) y el corolario del ancho (C26) no los encontré en lo leído | alta: usa resolución de singularidades y la teoría de la función zeta, y el Teorema 1.3 es un enunciado de geometría analítica real | media: lemas y proposiciones demostrados, pero la Proposición 1.5 tuvo que corregirse en el borde (C74) y C26 depende de condiciones no revisadas | media: cálculos sólo para redes lineales; la teoría es general | alta: Pregunta 1.A y Conjetura 1.B son problemas abiertos con estrategia | alta para aprendices bayesianos (E1–E4); baja para SGD hasta resolver 1.B | media: predice $\lambda/n$, pero sólo asintóticamente en $n$ | alta: no usa estructura categórica (C11 es sólo interpretación) | media: el RLCT de redes no lineales es difícil |
+| P1. Geometría singular (RLCT) | media: la teoría es de Watanabe; la cota por el rango del hessiano (C20) y el corolario del ancho (C26) no los encontré en lo leído | alta: usa resolución de singularidades y la teoría de la función zeta, y el Teorema 1.3 es un enunciado de geometría analítica real | media: las Proposiciones 1.4 y 1.5(b) están demostradas, pero los Lemas 1.1–1.2, el Teorema 1.3 y la Proposición 1.5(a) quedan como argumento parcial (falta la mitad de divergencia del Lema 1.1), la Proposición 1.5 tuvo que corregirse en el borde (C74) y C26 depende de condiciones no revisadas | media: cálculos sólo para redes lineales; la teoría es general | alta: Pregunta 1.A y Conjetura 1.B son problemas abiertos con estrategia | alta para aprendices bayesianos (E1–E4); baja para SGD hasta resolver 1.B | media: predice $\lambda/n$, pero sólo asintóticamente en $n$ | alta: no usa estructura categórica (C11 es sólo interpretación) | media: el RLCT de redes no lineales es difícil |
 | P2. Geometría de la parametrización | baja: el núcleo es de Li et al. y Amid–Warmuth; el criterio de Codazzi y el corolario de precondicionadores son pequeños | media: geometría hessiana clásica en coordenadas, sin teoría nueva | alta: Proposiciones 2.1 y 2.4 y Corolario 2.2 demostrados; el Ejemplo 2.3(c) se corrigió (sesgo ponderado, C36) y el alcance de 2.3(b) se acotó (C34) | baja: caso cuadrado | media: Conjetura 2.A y Pregunta 2.B son concretas pero locales | media: explica el sesgo implícito de la clase conmutante | alta en esa clase: predice el interpolador elegido, incluido el peso por la inicialización (C36) | alta: sólo usa geometría diferencial en $\mathbb R^d$ | alta para 2.B (álgebra lineal de tensores); media para 2.A (requiere control de trayectorias) |
 | P3. Estabilidad en el espacio de funciones | media: la noción de solución estable es de Nacson et al.; la invariancia (C40), la inercia funcional (C42) y la refutación (C44) son observaciones propias | media: sistemas dinámicos discretos de dimensión baja; los resultados son cuentas exactas | alta en los modelos tratados, con $c\ne0$ y la conclusión de 3.3 condicionada a la convergencia (C41–C42) | media: los modelos explícitos son lineales; C38 cubre ReLU de una capa con una condición necesaria | alta: la Pregunta 3.A abre un problema dinámico concreto (C70) | media: responde a la objeción de Dinh et al., pero no cubre el borde de estabilidad | media: escala $1/\eta$ de la norma de estabilidad, sólo como cota necesaria | alta: no usa estructura categórica | alta para 3.A en el modelo escalar (dinámica de intervalo); media para 3.B (falta la suficiencia) |
 | P4. Topología módulo simetrías | media: el mecanismo estadístico de C54 en un modelo resoluble no lo encontré en lo leído | media: topología de fibras y concentración de medidas empíricas, sin herramientas pesadas | alta: todo demostrado en el modelo lineal, incluido el lema de concentración (C55), con la realización probabilística explícita | baja: modelo lineal con un grupo continuo grande | alta: Conjetura 4.A es contrastable | media: separa tres fenómenos y explica uno | media: predice la dependencia de la barrera con el ancho en el modelo lineal; en el no lineal sólo vía 4.A | alta: usa topología y probabilidad, no categorías | media: 4.A exige describir los límites del flujo no lineal y se apoya en la hipótesis C71 |
@@ -1509,11 +1555,13 @@ La novedad se evalúa con lo leído; ninguna celda afirma originalidad.
   $[-1,1]^2$, tiene $K\propto(ab)^2$ y $\lambda=\tfrac12$ (Proposición 1.4(a)
   con $k=2$), no $\tfrac12+\tfrac12$ [DEMOSTRADO-AQUÍ · L4-C64]. Lo mismo vale
   con verdad $c\ne0$ y prior uniforme en $[-R,R]$ y $[-R,R]^2$ con $R>\max(|c|,\sqrt{|c|})$:
-  $\lambda=\tfrac12$ para $y=ax$ y, por la Proposición 1.5(b) (el punto
+  $\lambda=\tfrac12$ para $y=ax$ y, por la Proposición 1.5(b) (C76; el punto
   $(\sqrt{|c|},\pm\sqrt{|c|})$ de la fibra es interior), también para $y=b(ax)$.
   Con $c\ne0$ el defecto, $\tfrac12$, es la mitad de la dimensión de la fibra
-  $\{ab=c\}$, que es la órbita de la simetría de interfaz $(a,b)\mapsto(ta,b/t)$
-  (dos órbitas, una por rama de la hipérbola); con $c=0$ la fibra es la unión
+  $\{ab=c\}$, que es unión de órbitas de la simetría de interfaz
+  $(a,b)\mapsto(ta,b/t)$: bajo $t>0$ son dos órbitas, una por rama de la
+  hipérbola; bajo $t\in\mathbb R^\times$ es una sola, porque $t=-1$ intercambia
+  las ramas (como distingue C50 para $h=1$); con $c=0$ la fibra es la unión
   de los dos ejes, el origen es una órbita propia (un punto fijo) y esa
   descripción no se aplica, aunque el defecto también es $\tfrac12$. En
   general, en puntos donde vale la Proposición 1.5, conjeturo sin prueba que el
@@ -1608,3 +1656,28 @@ la versión de borde de la Proposición 1.5 queda refutada (C74) y el Ejemplo
     de las constantes en la Conjetura 2.A, cada una con lo que la refutaría.
 15. Aplicada. Evaluación: cada celda tiene su justificación. Se revisaron
     «todo demostrado» y la solidez de P1–P3 y las madureces (punto 17 de P1–P3).
+
+### Cierre
+
+Cierre de los cinco errores de la re-verificación (`obs/F2-L4-r1.md`), sin
+demostraciones nuevas. Las once precisiones (P1–P11) pasan a la Fase III.
+
+- E1 (C26). Ajustado: la multiplicidad con verdad $0$ se afirma sólo para el
+  prior uniforme en la bola centrada en el origen (Proposición 1.4(b)), con el
+  ejemplo de $[1,2]\times[-1,1]$ como advertencia; P1, Corolario 1.6.
+- E2 (C65). Ajustado: dos órbitas bajo $t>0$, una bajo $t\in\mathbb R^\times$;
+  «Abandonado y negativo», resultados negativos.
+- E3 (uso global de C15). Degradado: C15 (Lema 1.1) pasa a argumento parcial M2,
+  con el hueco de la cota inferior descrito tras su demostración; arrastra a C17
+  (Lema 1.2), C20 (Teorema 1.3) y C21 (ahora sólo la Proposición 1.5(a)), los
+  tres argumento parcial M2. La Proposición 1.5(b), cuya prueba no usa esos
+  lemas, queda como C76 demostrado aquí; C26, C64 y C65 dependen de C76 en lugar
+  de C21. C74 se ajusta (el polo se lee directamente de la integral del disco,
+  sin el Lema 1.1) y conserva su etiqueta. Se actualizan Resumen, P1.2, P1.17 y
+  Evaluación.
+- E4 (C43). Ajustado: la conjetura pide $\eta<2$ y la cota
+  $c\,(\frac1\eta-\frac12)$, que conserva el umbral absoluto del paso, y registra
+  el contraejemplo de la versión anterior; P3, Conjetura 3.B (y P3.12).
+- E5 (P1.8). Ajustado: el recorrido del autovalor a lo largo de una órbita
+  distingue $a,b\ne0$, exactamente uno nulo y el origen, y el de la fibra
+  distingue $c\ne0$ y $c=0$; P1, punto 8.
