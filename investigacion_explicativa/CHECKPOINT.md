@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T18:11:49-03:00
+Programa `prog-01` · actualizado: 2026-11-27T18:13:17-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -14,7 +14,7 @@ Programa `prog-01` · actualizado: 2026-11-27T18:11:49-03:00
 
 ## Próximo paso
 
-- Nada pendiente de la coordinadora; esperar a los agentes en curso.
+- V5-S: verificación terminada: leer el veredicto en investigacion_explicativa/verificacion/F5-S.md
 
 ## Tareas
 
@@ -38,7 +38,7 @@ Programa `prog-01` · actualizado: 2026-11-27T18:11:49-03:00
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | congelado | 2 | 4a03c0bedc7b4264806344d548d4bc14afffe3ca | congelado en inv/prog-01/L5-dictamen |
 | V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | cerrado | 2 | ff49b992237f798fe9c548033c9aeb6a7b195af7 | cerrado (veredicto: observaciones) |
 | F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | verificando | 2 | c2588ca2290260b4d813957536143dce964d0c86 | esperar la verificación cruzada V5-S |
-| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | en_curso | 2 | c4f37192af7eb0a63c6ce09f2df4d84ee6f252f6 | en curso desde 2026-11-27T18:11:49-03:00 |
+| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | entregado | 2 | cca3c4366036895a1e0574b394f10f25b48d9abc | leer veredicto (investigacion_explicativa/verificacion/F5-S.md): aprobado -> congelar; si no -> corregir |
 
 ## Notas
 
@@ -59,5 +59,5 @@ Programa `prog-01` · actualizado: 2026-11-27T18:11:49-03:00
 - V3-consolidada: dispatch ctx_2a6886977c3e
 - F4-L5: Cierre de coordinación tras la ronda única: se excluye la igualdad general con S/2 por compacidad o finitud (E2); antecedente global de L4-C76 parcial, con M3 para la prueba delimitada (E14). Ver F4-L5-r1.md.
 - V4-L5: 12 resueltos y 2 parciales. Ver alcance para síntesis en verificacion/F4-L5-r1.md
-- F5-S: Ronda única de 10 ajustes de alcance y trazabilidad. Dispatch ctx_484f3c24e9f5
-- V5-S: Comprobación de los diez ajustes de síntesis en c2588ca. Dispatch ctx_98cc1bcdd76c
+- F5-S: Cierre de coordinación de la ronda única con las tres salvedades vinculantes de verificacion/F5-S-cierre.md.
+- V5-S: 7 puntos resueltos, 2 precisiones incorporadas, 3 salvedades localizadas. Ver F5-S-r1.md.
