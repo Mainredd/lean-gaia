@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T17:44:11-03:00
+Programa `prog-01` · actualizado: 2026-11-27T17:49:49-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -14,7 +14,7 @@ Programa `prog-01` · actualizado: 2026-11-27T17:44:11-03:00
 
 ## Próximo paso
 
-- Nada pendiente de la coordinadora; esperar a los agentes en curso.
+- V4-L5: verificación terminada: leer el veredicto en investigacion_explicativa/verificacion/F4-L5.md
 
 ## Tareas
 
@@ -36,7 +36,7 @@ Programa `prog-01` · actualizado: 2026-11-27T17:44:11-03:00
 | F3-L4 | 3 | revision | L4 | 2 | codex / gpt-6.2-astra / medium | congelado | 2 | c05c2420defec853f9bb1bc35dc3529cf8bb2b7b | congelado en inv/prog-01/L4-revision |
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | verificando | 2 | 4a03c0bedc7b4264806344d548d4bc14afffe3ca | esperar la verificación cruzada V4-L5 |
-| V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | en_curso | 2 | 226c8f42d2aed33b9fd629aa75cce54020a6d730 | en curso desde 2026-11-27T17:44:11-03:00 |
+| V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | entregado | 2 | ff49b992237f798fe9c548033c9aeb6a7b195af7 | leer veredicto (investigacion_explicativa/verificacion/F4-L5.md): aprobado -> congelar; si no -> corregir |
 | F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | pendiente | 0 | — | esperar la fase 5 |
 | V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | pendiente | 0 | — | esperar las entregas de F5-S |
 
@@ -57,6 +57,6 @@ Programa `prog-01` · actualizado: 2026-11-27T17:44:11-03:00
 - F3-L3: dispatch ctx_b35ea3d2c054
 - F3-L4: retomado con Astra medio desde b3b6430 (B1 por Opus high, detenido por cuota; autorizado por Leo); dispatch ctx_a31efb386418 (retry de ctx_9d7f174def40)
 - V3-consolidada: dispatch ctx_2a6886977c3e
-- F4-L5: Ronda única tras V4-L5; 14 errores sujetos a ajuste o degradación. Dispatch ctx_d809e800cea6
-- V4-L5: Comprobación puntual de E1–E14 sobre la corrección 4a03c0b. Dispatch ctx_4bdfde75ec4a
+- F4-L5: Cierre de coordinación tras la ronda única: se excluye la igualdad general con S/2 por compacidad o finitud (E2); antecedente global de L4-C76 parcial, con M3 para la prueba delimitada (E14). Ver F4-L5-r1.md.
+- V4-L5: 12 resueltos y 2 parciales. Ver alcance para síntesis en verificacion/F4-L5-r1.md
 - V5-S: Sólo trazabilidad entre dictamen, matriz y claims.
