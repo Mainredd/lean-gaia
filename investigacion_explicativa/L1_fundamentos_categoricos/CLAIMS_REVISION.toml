@@ -1,14 +1,242 @@
-# Claims de L1 — Fase III.
-# Una entrada [[claim]] por afirmación sustantiva de INFORME_REVISION.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L1-R07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L1-R01"                 # L1-R01, L1-R02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS_REVISION.toml o REFERENCIAS.toml; `establecido` exige al menos una
+[[claim]]
+id = "L1-R01"
+resumen = "La cota geométrica exige una probabilidad de palabra uniforme, garantizada por la ley común de soporte completo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12","L1-C13"]
+seccion = "Fe de erratas, error 1"
+referencias = []
+
+[[claim]]
+id = "L1-R02"
+resumen = "El certificado da un umbral de pérdida en la red de prueba y puede omitir el máximo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C20"]
+seccion = "Fe de erratas, error 2"
+referencias = []
+
+[[claim]]
+id = "L1-R03"
+resumen = "La corrección permanente de C12 incorpora salida y solicitud en cada continuación."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12"]
+seccion = "Fe de erratas, precisiones"
+referencias = []
+
+[[claim]]
+id = "L1-R04"
+resumen = "La celda que selecciona un estado fijo es sección entre conjuntos y puede carecer de retracción compatible."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C09","L1-C11","L1-C23"]
+seccion = "Fe de erratas, precisiones"
+referencias = []
+
+[[claim]]
+id = "L1-R05"
+resumen = "Con borde identidad la clase Lipschitz requiere L al menos uno, incluido el caso de igualdad."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C19"]
+seccion = "Fe de erratas, precisiones"
+referencias = []
+
+[[claim]]
+id = "L1-R06"
+resumen = "Las seis aristas M1 condicionan el olvido, las operaciones o el experimento al que se aplica cada prueba."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C01","L1-C03","L1-C07","L1-C15","L1-C05","L1-C09","L1-C12","L1-C17","L1-C26"]
+seccion = "Fe de erratas, dependencias"
+referencias = []
+
+[[claim]]
+id = "L1-R07"
+resumen = "Alcance conservado de los resultados negativos y de representación, y rebaja de su interpretación dinámica."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C02","L1-C04","L1-C14","L1-C17","L1-C21","L1-C22","L1-C25","L1-C27","L1-C29","L1-C30"]
+seccion = "Revisión del propio informe"
+referencias = []
+
+[[claim]]
+id = "L1-R08"
+resumen = "Un difeomorfismo triangular con variable libre refuta la necesidad de conmutación para selección variacional de L2-C44."
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión de L2"
+referencias = []
+
+[[claim]]
+id = "L1-R09"
+resumen = "La expresión vectorial de L2-C45 puede predecir diferencias en una coordenada fijada por las etiquetas."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L1-R08"]
+seccion = "Revisión de L2"
+referencias = []
+
+[[claim]]
+id = "L1-R10"
+resumen = "Para gradientes de datos inicialmente ortonormales, la diferencia de predictores a segundo orden usa el corchete proyectado sobre el núcleo de DH."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión de L2, coeficiente"
+referencias = []
+
+[[claim]]
+id = "L1-R11"
+resumen = "En el ejemplo de L2-C43 la salida libre vale ε²ab c/(1+c) más un resto cúbico para pesos fijos."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-R10","L2-C41","L2-C42"]
+seccion = "Revisión de L2, caso abierto"
+referencias = []
+
+[[claim]]
+id = "L1-R12"
+resumen = "La condición de métrica hessiana caracteriza trayectorias bajo todas las pérdidas; para controlar dos extremos aproximadamente hacen falta datos comunes."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C27","L4-C34","L4-C35","L2-C41","L1-R08","L1-R10"]
+seccion = "Revisión de L4"
+referencias = []
+
+[[claim]]
+id = "L1-R13"
+resumen = "En el ejemplo de L3, variar la métrica cambia el extremo y reponderar la única observación no lo cambia."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C04","L3-C05","L3-C06"]
+seccion = "Revisión de L3"
+referencias = []
+
+[[claim]]
+id = "L1-R14"
+resumen = "Alcance de las cotas de control, del riesgo condicional y de la comparación de diccionarios de L3."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L3-C07","L3-C09","L3-C11","L3-C13","L3-C17","L3-C18","L3-C19"]
+seccion = "Revisión de L3"
+referencias = ["DK11"]
+
+[[claim]]
+id = "L1-R15"
+resumen = "Los certificados laxos, la geometría de fibras y las comparaciones dirigidas responden a observables diferentes; la minimalidad universal no se sigue."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L1-C01","L1-C05","L2-C50","L2-C52","L2-C53","L2-C55","L2-C56","L4-C64","L4-C66","L4-C76"]
+seccion = "Qué olvida cada descripción"
+referencias = []
+
+[[claim]]
+id = "L1-R16"
+resumen = "Una intervención en actualizaciones y otra en el borde distinguen los olvidos concretos y exhiben descripciones ordinarias suficientes."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C11","L1-C17","L1-C18"]
+seccion = "Qué olvida cada descripción"
+referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-R17"
+resumen = "Spivak ya define exactamente las celdas dirigidas de L1-C26 e identifica los hom con categorías de coálgebras."
+estatus = "establecido"
+madurez = "M3"
+depende_de = ["L1-C26"]
+seccion = "Qué olvida cada descripción"
+referencias = ["Spivak22"]
+
+[[claim]]
+id = "L1-R18"
+resumen = "El tiempo de enseñanza binaria contiene la familia de sincronización cuadrática y admite una cota superior triangular en el número de estados exteriores."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C08","L1-C12","L1-C28"]
+seccion = "Duración"
+referencias = ["Ananichev17"]
+
+[[claim]]
+id = "L1-R19"
+resumen = "Los antecedentes hallados sobre topología y aproximación Lipschitz dejan pendiente el problema con borde exacto, profundidad fija y norma euclídea conjunta."
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L1-C19","L1-C21","L1-C27"]
+seccion = "Antecedentes"
+referencias = ["Batson21","Eckstein20","Anil19"]
+
+[[claim]]
+id = "L1-R20"
+resumen = "La condición hessiana de integrabilidad y el criterio matricial de conmutación ya aparecen en trabajos sobre descenso espejo."
+estatus = "establecido"
+madurez = "M3"
+depende_de = ["L4-C27","L4-C33","L4-C67"]
+seccion = "Antecedentes"
+referencias = ["GWS21","Li22"]
+
+[[claim]]
+id = "L1-R21"
+resumen = "Existen antecedentes de reponderación experimental en clasificación y de repetibilidad cinemática con caminos prescritos."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Antecedentes"
+referencias = ["BL19","RM93"]
+
+[[claim]]
+id = "L1-R22"
+resumen = "La comparación de la expansión local y la pregunta de pesos constantes con la bibliografía de control y aprendizaje es parcial."
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L1-R10","L1-R21"]
+seccion = "Antecedentes"
+referencias = ["Li22","RM93","BL19"]
+
+[[claim]]
+id = "L1-R23"
+resumen = "El límite de Bregman y la selección progresiva por varianza explicada tienen antecedentes con hipótesis explícitas."
+estatus = "establecido"
+madurez = "M3"
+depende_de = ["L3-C01","L3-C13"]
+seccion = "Antecedentes"
+referencias = ["GLSS18","DK11"]
+
+[[claim]]
+id = "L1-R24"
+resumen = "Evaluación M y E por intervención, distinguiendo adquisición, capacidad, selección, inferencia de riesgo y geometría de composición."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-R01","L1-R03","L1-R05","L1-R10","L1-R11","L1-R12","L1-R13","L1-R14","L1-R15","L1-R16","L1-R18","L1-R19","L2-C53","L3-C09","L3-C10","L3-C11","L4-C36","L4-C64"]
+seccion = "Puente explicativo"
+referencias = []
+
+[[claim]]
+id = "L1-R25"
+resumen = "¿Equivale la independencia local del extremo bajo pesos diagonales positivos en una caja a la involutividad de la distribución de los datos para un difeomorfismo?"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L1-R08","L1-R10","L1-R11","L1-R22"]
+seccion = "P3, puntos 1–17"
+referencias = ["Li22","RM93","LaValle06","BL19"]
+
+[[claim]]
+id = "L1-R26"
+resumen = "La involutividad basta localmente y en un punto con filas ortonormales la invariancia de los extremos obliga a que los corchetes estén en la distribución."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-R10"]
+seccion = "P3, punto 9"
+referencias = ["LaValle06"]
+
+[[claim]]
+id = "L1-R27"
+resumen = "Evaluación separada de la recíproca abierta, el mecanismo suficiente y el contraste particular en predicción."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-R11","L1-R22","L1-R25","L1-R26"]
+seccion = "Evaluación de la pregunta derivada"
+referencias = []
