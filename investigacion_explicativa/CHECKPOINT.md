@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T13:31:56-03:00
+Programa `prog-01` · actualizado: 2026-11-27T13:33:29-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -14,14 +14,14 @@ Programa `prog-01` · actualizado: 2026-11-27T13:31:56-03:00
 
 ## Próximo paso
 
-- Nada pendiente de la coordinadora; esperar a los agentes en curso.
+- F2-L3: lista para lanzar (codex / gpt-6.2-astra / high)
 
 ## Tareas
 
 | Tarea | Fase | Tipo | Rol | Lote | Agente / modelo / esfuerzo | Estado | Intentos | Último commit | Próximo paso |
 |---|---|---|---|---|---|---|---|---|---|
 | F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | verificando | 2 | e34f0c1 | esperar la verificación cruzada V2-L1 |
-| V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | en_curso | 2 | — | en curso desde 2026-11-27T13:31:56-03:00 |
+| V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
 | F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T13:14:35-03:00 |
 | V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F2-L2 pase la verificación mecánica |
 | F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | lanzar (crear_espacio.sh) |
