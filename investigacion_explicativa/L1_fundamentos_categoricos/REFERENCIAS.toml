@@ -5,7 +5,7 @@ titulo = "GAIA: Categorical Foundations of Generative AI"
 anio = 2024
 archivo = "fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
 arxiv = "2402.18732v1"
-ubicacion = "pp. 9–10, figura 6 y discusión de los horns y de Sing"
+ubicacion = "p. 7, figura 6 y discusión de los horns internos y externos (Λ²₀ e inversa izquierda). En pp. 9–10, complejo singular y afirmación de unicidad de las extensiones"
 verificacion = "verificada"
 
 [[referencia]]

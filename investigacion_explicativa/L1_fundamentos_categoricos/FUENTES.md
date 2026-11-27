@@ -4,7 +4,7 @@
 
 La ubicación señala el pasaje consultado. Las dos entradas del proyecto documentan la formulación previa de la pregunta.
 
-- **Gaia24** · Sridhar Mahadevan. *GAIA: Categorical Foundations of Generative AI* (2024). pp. 9–10, figura 6 y discusión de los horns y de Sing. [Fuente](https://arxiv.org/pdf/2402.18732v1)
+- **Gaia24** · Sridhar Mahadevan. *GAIA: Categorical Foundations of Generative AI* (2024). p. 7, figura 6 y discusión de los horns internos y externos (Λ²₀ e inversa izquierda). En pp. 9–10, complejo singular y afirmación de unicidad de las extensiones. [Fuente](https://arxiv.org/pdf/2402.18732v1)
 - **AGI26** · Sridhar Mahadevan. *Categories for AGI. Volume I of the Categorical AI Research Program* (2026). Geometric Transformers, pp. 87–89, ejemplos 13–14 y texto después de la definición 40. [Fuente](../../fuentes/Mahadevan%202026%20-%20Categories%20for%20AGI%20\(borrador%202026-08-27\).pdf)
 - **Ruta** · Proyecto lean-gaia. *lean-gaia* (2026). Conclusión, apartados 1, 3 y 4, en la copia base del informe. [Fuente](../../README.md)
 - **P30** · Proyecto lean-gaia. *Preguntas abiertas* (2026). Tabla de preguntas, fila P30, en la copia base del informe. [Fuente](../../PREGUNTAS.md)

@@ -36,16 +36,16 @@ referencias = ["Leinster03"]
 
 [[claim]]
 id = "L1-C05"
-resumen = "El paso de un grupoide de aprendices a sus clases olvida simetrías de los estados."
+resumen = "El conjunto abstracto de componentes tomado aprendiz por aprendiz no determina |Aut(F)|, que sí está bien definido sobre [F] en Learn."
 estatus = "demostrado_aqui"
 madurez = "M3"
-depende_de = ["L1-C03"]
+depende_de = ["L1-C01","L1-C03"]
 seccion = "Mapa del terreno"
 referencias = []
 
 [[claim]]
 id = "L1-C06"
-resumen = "El 2-tipo de la 3-esfera pierde el grado de sus autoaplicaciones."
+resumen = "La truncación de Postnikov conserva los grupos hasta su grado de corte. En S³ se anulan π₁ y π₂, y el grado identifica π₃ con ℤ."
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -117,10 +117,10 @@ referencias = []
 
 [[claim]]
 id = "L1-C14"
-resumen = "Para dos aprendices binarios con k estados cada uno se obtiene una cota cuártica, sin determinar su orden óptimo."
+resumen = "Determinar el orden de crecimiento de M(k) sobre todos los pares admisibles de aprendices binarios con k estados cada uno."
 estatus = "argumento_parcial"
-madurez = "M3"
-depende_de = ["L1-C12"]
+madurez = "M1"
+depende_de = ["L1-C28"]
 seccion = "P1, 10–13"
 referencias = []
 
@@ -180,10 +180,10 @@ referencias = []
 
 [[claim]]
 id = "L1-C21"
-resumen = "La cota poblacional se transfiere a redes de profundidad fija pero su alcanzabilidad asintótica queda abierta."
+resumen = "Determinar si el riesgo ínfimo converge al óptimo de C19 al crecer la anchura para cada profundidad fija d ≥ 3."
 estatus = "argumento_parcial"
-madurez = "M3"
-depende_de = ["L1-C19"]
+madurez = "M1"
+depende_de = ["L1-C27","L1-C29"]
 seccion = "P2, 10–13"
 referencias = []
 
@@ -238,5 +238,32 @@ resumen = "Una red ReLU de una capa oculta calibrada exactamente por la identida
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L1-C19"]
-seccion = "P2, 10–11"
+seccion = "P2, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C28"
+resumen = "El máximo M(k) existe y está acotado por k²(k²−1)."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12"]
+seccion = "P1, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C29"
+resumen = "A profundidad fija d ≥ 3, el riesgo ínfimo de las redes admisibles es al menos 1/(6L⁴) a cada anchura y es finito para anchura al menos ocho."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C19"]
+seccion = "P2, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C30"
+resumen = "Lectura de π₃(S³) como información de una familia de homotopías en el modelo por ∞-grupoides."
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L1-C06"]
+seccion = "Mapa del terreno"
 referencias = []
