@@ -20,7 +20,7 @@ Programa `prog-01` · actualizado: 2026-11-27T13:33:29-03:00
 
 | Tarea | Fase | Tipo | Rol | Lote | Agente / modelo / esfuerzo | Estado | Intentos | Último commit | Próximo paso |
 |---|---|---|---|---|---|---|---|---|---|
-| F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | verificando | 2 | e34f0c1 | esperar la verificación cruzada V2-L1 |
+| F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | congelado | 2 | e34f0c10e1d375fb39155c3265263db47af3bb1b | congelado en inv/prog-01/L1-independiente |
 | V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
 | F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T13:14:35-03:00 |
 | V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F2-L2 pase la verificación mecánica |
