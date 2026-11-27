@@ -64,3 +64,4 @@ La base es el commit recibido en cada intento. Para la Fase II se reconstruyó d
 | 2026-11-27T17:50:23-03:00 | F5-S | antigravity | gemini-4-neon-high | — | ctx_44c9629ee464 | 5b5257ab3fb4a9cc712a90975d16007ee7395415 |
 | 2026-11-27T18:03:01-03:00 | V5-S | codex | gpt-6.2-astra | medium | ctx_9f94e61db84d | 00fdbbaeb07957f059f369b06a4cb68b8809d1cb |
 | 2026-11-27T18:06:09-03:00 | F5-S | antigravity | gemini-4-neon-high | — | ctx_484f3c24e9f5 | 00fdbbaeb07957f059f369b06a4cb68b8809d1cb |
+| 2026-11-27T18:11:49-03:00 | V5-S | codex | gpt-6.2-astra | medium | ctx_98cc1bcdd76c | c4f37192af7eb0a63c6ce09f2df4d84ee6f252f6 |
