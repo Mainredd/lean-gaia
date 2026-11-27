@@ -2,10 +2,12 @@
 # bloque. La coordinadora lo lee para saber si la entrega terminó.
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 2
-estado = "en_progreso"
-bloques_completos = []
-bloque_actual = "B1"
+estado = "completado"
+bloques_completos = ["B1", "B2", "B3", "B4", "B5"]
+bloque_actual = "—"
 pendientes = []
+# Ronda de corrección 1: 15 observaciones de obs/F2-L4.md aplicadas (ver «Respuesta a la verificación» en el informe).
+# Cierre: errores E1–E5 de obs/F2-L4-r1.md ajustados o degradados (subsección «Cierre»); precisiones P1–P11 a la Fase III.
 plan = [
   "B1: mapa del terreno y fuentes primarias",
   "B2: primeras propuestas",

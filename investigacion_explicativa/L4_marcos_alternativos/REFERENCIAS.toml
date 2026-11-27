@@ -1,16 +1,328 @@
 # Referencias de L4 — Fase II.
 # Una entrada [[referencia]] por referencia citada. Vista legible: FUENTES.md.
-# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
-# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
-# existencia la comprueba maquinaria/verificar_referencias.py):
-#
-# [[referencia]]
-# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
-# autores = ["Apellido, Nombre"]
-# titulo = "<título exacto>"
-# anio = 2024
-# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
-# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
-# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
-# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
-# verificacion = "pendiente"          # verificada | pendiente
+# «verificada»: se leyó el PDF (arXiv o fuentes/) y se anota la ubicación.
+
+[[referencia]]
+clave = "dinh2017sharp"
+autores = ["Dinh, Laurent", "Pascanu, Razvan", "Bengio, Samy", "Bengio, Yoshua"]
+titulo = "Sharp Minima Can Generalize For Deep Nets"
+anio = 2017
+arxiv = "1703.04933"
+ubicacion = "§3: Definición 5 (transformación α-scale); §4.2: Teorema 4 (en un mínimo con hessiano no nulo, norma espectral del hessiano arbitrariamente grande)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "belkin2018reconciling"
+autores = ["Belkin, Mikhail", "Hsu, Daniel", "Ma, Siyuan", "Mandal, Soumik"]
+titulo = "Reconciling modern machine learning practice and the bias-variance trade-off"
+anio = 2018
+arxiv = "1812.11118"
+ubicacion = "Resumen y Figura 1(b) (curva de doble descenso)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "hastie2019surprises"
+autores = ["Hastie, Trevor", "Montanari, Andrea", "Rosset, Saharon", "Tibshirani, Ryan J."]
+titulo = "Surprises in High-Dimensional Ridgeless Least Squares Interpolation"
+anio = 2019
+arxiv = "1903.08560"
+ubicacion = "Teorema 1, Proposición 2 y ecuación (8) (riesgo de predicción en exceso del estimador de mínima norma; entradas de coordenadas i.i.d. centradas, varianza uno y momento 4+η finito)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "woodworth2020kernel"
+autores = ["Woodworth, Blake", "Gunasekar, Suriya", "Lee, Jason D.", "Moroshko, Edward", "Savarese, Pedro", "Golan, Itay", "Soudry, Daniel", "Srebro, Nathan"]
+titulo = "Kernel and Rich Regimes in Overparametrized Models"
+anio = 2020
+arxiv = "2002.09277"
+ubicacion = "Teorema 1 (u±(0) = α1, si el límite interpola es el minimizador de Q_α) y Teorema 2; §5, ec. (10) y Teorema 3 (modelo firmado w₊^D − w₋^D con inicialización α1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "chizat2018global"
+autores = ["Chizat, Lénaïc", "Bach, Francis"]
+titulo = "On the Global Convergence of Gradient Descent for Over-parameterized Models using Optimal Transport"
+anio = 2018
+arxiv = "1805.09545"
+ubicacion = "Hipótesis 3.2 y Teorema 3.3 (2-homogeneidad, soporte inicial que separa esferas, convergencia en W_2 ⇒ minimizador global); Apéndice C (argumento de escape)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "garipov2018loss"
+autores = ["Garipov, Timur", "Izmailov, Pavel", "Podoprikhin, Dmitrii", "Vetrov, Dmitry", "Wilson, Andrew Gordon"]
+titulo = "Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs"
+anio = 2018
+arxiv = "1802.10026"
+ubicacion = "Resumen y Figura 1 (caminos poligonales y de Bézier de pérdida baja)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "draxler2018essentially"
+autores = ["Draxler, Felix", "Veschgini, Kambis", "Salmhofer, Manfred", "Hamprecht, Fred A."]
+titulo = "Essentially No Barriers in Neural Network Energy Landscape"
+anio = 2018
+arxiv = "1803.00885"
+ubicacion = "Resumen y §2 (caminos por Automated Nudged Elastic Band)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "freeman2016topology"
+autores = ["Freeman, C. Daniel", "Bruna, Joan"]
+titulo = "Topology and Geometry of Half-Rectified Network Optimization"
+anio = 2016
+arxiv = "1611.01540"
+ubicacion = "Proposición 2.2 (redes lineales: subniveles conexos si n_j > min(n_1, n_K)); Teorema 2.4 (caso ReLU)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "entezari2021role"
+autores = ["Entezari, Rahim", "Sedghi, Hanie", "Saukh, Olga", "Neyshabur, Behnam"]
+titulo = "The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks"
+anio = 2021
+arxiv = "2110.06296"
+ubicacion = "§1 (contribuciones) y §3 (conjetura principal y resultado teórico para una capa oculta ancha)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "cohen2021gradient"
+autores = ["Cohen, Jeremy M.", "Kaur, Simran", "Li, Yuanzhi", "Kolter, J. Zico", "Talwalkar, Ameet"]
+titulo = "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability"
+anio = 2021
+arxiv = "2103.00065"
+ubicacion = "§1 y Figura 1 (afilamiento progresivo y agudeza que se estaciona en 2/η)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "damian2022selfstabilization"
+autores = ["Damian, Alex", "Nichani, Eshaan", "Lee, Jason D."]
+titulo = "Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability"
+anio = 2022
+arxiv = "2209.15594"
+ubicacion = "Resumen y Teorema 1 (dinámica predicha cerca del borde de estabilidad)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "wang2021large"
+autores = ["Wang, Yuqing", "Chen, Minshuo", "Zhao, Tuo", "Tao, Molei"]
+titulo = "Large Learning Rate Tames Homogeneity: Convergence and Balancing Effect"
+anio = 2021
+arxiv = "2110.03677"
+ubicacion = "§3, problema (3); Teorema 3.1 (convergencia) y Teorema 3.2 (equilibrio: ‖x‖²+‖y‖² ≤ 2/h)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "watanabe2012wbic"
+autores = ["Watanabe, Sumio"]
+titulo = "A Widely Applicable Bayesian Information Criterion"
+anio = 2012
+arxiv = "1208.6338"
+ubicacion = "§3: condiciones fundamentales (1)–(4), Teorema 1 (representación estándar), definición del RLCT y su multiplicidad, ecs. (18)–(19); Teorema 2 (desarrollo de la energía libre)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "watanabe2010asymptotic"
+autores = ["Watanabe, Sumio"]
+titulo = "Asymptotic Equivalence of Bayes Cross Validation and Widely Applicable Information Criterion in Singular Learning Theory"
+anio = 2010
+arxiv = "1004.2316"
+ubicacion = "Definición de la función zeta y del RLCT, ecs. (89)–(91); ec. (99) (E[B_g] = λ/n + o(1/n) con β = 1); §7 (invariancia birracional)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "xu2017information"
+autores = ["Xu, Aolin", "Raginsky, Maxim"]
+titulo = "Information-theoretic analysis of generalization capability of learning algorithms"
+anio = 2017
+arxiv = "1705.07809"
+ubicacion = "Teorema 1 (cota por información mutua, pérdida σ-subgaussiana)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "fong2017backprop"
+autores = ["Fong, Brendan", "Spivak, David I.", "Tuyéras, Rémy"]
+titulo = "Backprop as Functor: A compositional perspective on supervised learning"
+anio = 2017
+arxiv = "1711.10455"
+ubicacion = "§II: equivalencia de aprendices por biyecciones y Proposición II.4 (categoría Learn); Definición III.1 (categoría Para) y Teorema III.2 (funtor L_{ε,e}: Para → Learn)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "mahadevan2024gaia"
+autores = ["Mahadevan, Sridhar"]
+titulo = "GAIA: Categorical Foundations of Generative AI"
+anio = 2024
+arxiv = "2402.18732"
+archivo = "fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
+ubicacion = "Resumen, p. 1 (organización simplicial de módulos, llenado de cuernos, coálgebras, extensiones de Kan)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "lau2023local"
+autores = ["Lau, Edmund", "Furman, Zach", "Wang, George", "Murfet, Daniel", "Wei, Susan"]
+titulo = "The Local Learning Coefficient: A Singularity-Aware Complexity Measure"
+anio = 2023
+arxiv = "2308.12108"
+ubicacion = "Definición 1 (LLC); Apéndice A (λ = inf de los RLCT locales sobre W0); Apéndice C (invariancia por difeomorfismo local); Apéndice I, Teorema 1 (fórmula de Aoyagi para redes lineales profundas) y Figura I.1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "aoyagi2024consideration"
+autores = ["Aoyagi, Miki"]
+titulo = "Consideration on the learning efficiency of multiple-layered neural networks with linear units"
+anio = 2024
+doi = "10.1016/j.neunet.2024.106132"
+ubicacion = "No se leyó la fuente: la fórmula se toma de su reproducción en lau2023local, Apéndice I; falta cotejar enunciado e hipótesis en el artículo"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "aoyagi2005stochastic"
+autores = ["Aoyagi, Miki", "Watanabe, Sumio"]
+titulo = "Stochastic complexities of reduced rank regression in Bayesian estimation"
+anio = 2005
+doi = "10.1016/j.neunet.2005.03.014"
+ubicacion = "No se leyó la fuente (sin versión abierta); falta localizar el teorema principal sobre el RLCT de la regresión de rango reducido"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "watanabe2009algebraic"
+autores = ["Watanabe, Sumio"]
+titulo = "Algebraic Geometry and Statistical Learning Theory"
+anio = 2009
+doi = "10.1017/CBO9780511800474"
+ubicacion = "Libro no leído; falta cotejar el caso «mínimamente singular» (Proposición 1.5) y los teoremas 2.4, 6.5, 6.6 y 7.1 citados en otras fuentes"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "li2022implicit"
+autores = ["Li, Zhiyuan", "Wang, Tianhao", "Lee, Jason D.", "Arora, Sanjeev"]
+titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
+anio = 2022
+arxiv = "2207.04036"
+ubicacion = "Hipótesis 3.5; Teorema 3.9 (sesgo implícito del flujo espejo con L(w) = L̃(Zw)); Definición 4.1 (parametrización conmutante); Teorema 4.9 (conmutante y regular ⇒ flujo espejo); Teorema 4.10, Conjetura 4.11, Corolarios 4.12 (UUᵀ) y 4.13; §4.1 (caso cuadrático)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "gunasekar2018characterizing"
+autores = ["Gunasekar, Suriya", "Lee, Jason", "Soudry, Daniel", "Srebro, Nathan"]
+titulo = "Characterizing Implicit Bias in Terms of Optimization Geometry"
+anio = 2018
+arxiv = "1802.08246"
+ubicacion = "Teorema 1 (el límite del descenso espejo que interpola minimiza D_ψ(w, w(0)))"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "amid2020reparameterizing"
+autores = ["Amid, Ehsan", "Warmuth, Manfred K."]
+titulo = "Reparameterizing Mirror Descent as Gradient Descent"
+anio = 2020
+arxiv = "2002.10487"
+ubicacion = "§3, Teorema 2 (condición H_F⁻¹ = J_q H_G⁻¹ J_qᵀ) y Ejemplos 2–5 (EGU como GD con q(u) = u²/4)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "du2018algorithmic"
+autores = ["Du, Simon S.", "Hu, Wei", "Lee, Jason D."]
+titulo = "Algorithmic Regularization in Learning Deep Homogeneous Models: Layers are Automatically Balanced"
+anio = 2018
+arxiv = "1806.00900"
+ubicacion = "Teorema 2.1 (conservación de ‖W^(h)[i,:]‖² − ‖W^(h+1)[:,i]‖² bajo flujo de gradiente) y Teorema 2.2 (caso lineal)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "shima2007geometry"
+autores = ["Shima, Hirohiko"]
+titulo = "The Geometry of Hessian Structures"
+anio = 2007
+doi = "10.1142/6241"
+ubicacion = "Libro no leído; falta localizar la caracterización de métricas hessianas por la simetría de ∂g (condición de Codazzi)"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "nacson2023implicit"
+autores = ["Nacson, Mor Shpigel", "Mulayoff, Rotem", "Ongie, Greg", "Michaeli, Tomer", "Soudry, Daniel"]
+titulo = "The Implicit Bias of Minima Stability in Multivariate Shallow ReLU Networks"
+anio = 2023
+arxiv = "2306.17499"
+ubicacion = "§2: Definición 1 (estabilidad lineal del sistema linealizado de SGD, en esperanza) y Lema 1 (condición necesaria λ_max ≤ 2/η con lotes uniformes independientes); §3: Definición 3 (solución estable) y Teorema 1 (nudos fuera de los datos: ‖f‖_{R,g} ≤ 1/η − 1/2); Teorema 3 y párrafo previo (condición suficiente para GD)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "mulayoff2020unique"
+autores = ["Mulayoff, Rotem", "Michaeli, Tomer"]
+titulo = "Unique Properties of Flat Minima in Deep Networks"
+anio = 2020
+arxiv = "2002.04710"
+ubicacion = "§4: hipótesis A1–A2 y Teorema 1 (agudeza de los mínimos más planos de redes lineales profundas, ec. (17)) y discusión sobre el paso máximo"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "venturi2018spurious"
+autores = ["Venturi, Luca", "Bandeira, Afonso S.", "Bruna, Joan"]
+titulo = "Spurious Valleys in Two-layer Neural Network Optimization Landscapes"
+anio = 2018
+arxiv = "1802.06384"
+ubicacion = "§3.1.1, Teorema 11 (redes lineales de cualquier profundidad y ancho: sin valles espurios)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "nguyen2019connected"
+autores = ["Nguyen, Quynh"]
+titulo = "On Connected Sublevel Sets in Deep Learning"
+anio = 2019
+arxiv = "1901.07417"
+ubicacion = "Hipótesis 2.1, 2.2 y 2.4; Teorema 3.2 (rango(X) = N, anchos n_1 > … > n_L: subniveles conexos); Teorema 4.2 (capa ancha n_k ≥ N: sin valles locales malos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "simsek2021geometry"
+autores = ["Şimşek, Berfin", "Ged, François", "Jacot, Arthur", "Spadaro, Francesco", "Hongler, Clément", "Gerstner, Wulfram", "Brea, Johanni"]
+titulo = "Geometry of the Loss Landscape in Overparameterized Neural Networks: Symmetries and Invariances"
+anio = 2021
+arxiv = "2105.12221"
+ubicacion = "Resumen; §3, Teorema 3.1 (estructura de la variedad de expansión); §4, Corolario 4.1 (dos capas, ancho m > r*: variedad de expansión de mínimos globales conexa); §5, ec. (8) y párrafo siguiente (varias capas, mínimo único salvo permutaciones)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "villani2009optimal"
+autores = ["Villani, Cédric"]
+titulo = "Optimal Transport"
+anio = 2009
+doi = "10.1007/978-3-540-71050-9"
+ubicacion = "Subtítulo: «Old and New» (Crossref registra sólo el título). Libro no leído para este informe; falta localizar el teorema de que W_p metriza la convergencia débil más la de p-momentos (cap. 6) y el resultado de convergencia casi segura de medidas empíricas"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "mei2018mean"
+autores = ["Mei, Song", "Montanari, Andrea", "Nguyen, Phan-Minh"]
+titulo = "A Mean Field View of the Landscape of Two-Layers Neural Networks"
+anio = 2018
+arxiv = "1804.06561"
+ubicacion = "Teorema 3 (bajo A1–A3, a tiempo fijo, SGD con N neuronas aproxima la dinámica distribucional (7) cuando N → ∞ y ε_N → 0 con relaciones de escala explícitas); Teoremas 5–6"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "nguyen2020rigorous"
+autores = ["Nguyen, Phan-Minh", "Pham, Huy Tuan"]
+titulo = "A Rigorous Framework for the Mean Field Limit of Multilayer Neural Networks"
+anio = 2020
+arxiv = "2001.11443"
+ubicacion = "§1, Teorema 2 (dos capas, soporte completo: convergencia global, enunciado informal atribuido a Chizat–Bach, bajo condiciones de regularidad y convergencia) y discusión de la no linealidad del límite"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "pilanci2020neural"
+autores = ["Pilanci, Mert", "Ergen, Tolga"]
+titulo = "Neural Networks are Convex Regularizers: Exact Polynomial-time Convex Optimization Formulations for Two-layer Networks"
+anio = 2020
+arxiv = "2002.10553"
+ubicacion = "Teorema 1 (el programa convexo (8) y el problema no convexo (2) con m ≥ m* tienen el mismo valor óptimo)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "zhang2018tropical"
+autores = ["Zhang, Liwen", "Naitzat, Gregory", "Lim, Lek-Heng"]
+titulo = "Tropical Geometry of Deep Neural Networks"
+anio = 2018
+arxiv = "1805.07091"
+ubicacion = "§5, Teorema 5.2 (caracterización tropical: las redes son mapas racionales tropicales) y Teorema 5.4"
+verificacion = "verificada"
