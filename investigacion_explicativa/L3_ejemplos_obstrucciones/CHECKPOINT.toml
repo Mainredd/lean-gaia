@@ -1,6 +1,6 @@
 fase = 2
 estado = "en_progreso"
-bloques_completos = ["B1"]
-bloque_actual = "B2"
-pendientes = ["Desarrollar el ejemplo de reparametrización y su intervalo exacto."]
+bloques_completos = ["B1","B2"]
+bloque_actual = "B3"
+pendientes = ["Calcular el riesgo minimax para datos fijos y el valor de nuevas consultas."]
 plan = ["B1: delimitar los observables y leer las fuentes","B2: construir y acotar la ambigüedad de la trayectoria de predicción","B3: calcular el riesgo condicional y el valor de nuevas etiquetas","B4: contrastar las propuestas y registrar resultados negativos","B5: revisar demostraciones y registros y verificar la entrega"]

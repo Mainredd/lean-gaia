@@ -24,3 +24,39 @@ madurez = "M1"
 depende_de = []
 seccion = "Mapa del terreno"
 referencias = []
+
+[[claim]]
+id = "L3-C04"
+resumen = "El bloque K determina las salidas de entrenamiento para toda etiqueta y el bloque cruzado determina la salida de prueba mediante una integral explícita."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P1, resultado de trayectoria"
+referencias = []
+
+[[claim]]
+id = "L3-C05"
+resumen = "Es falsa la suficiencia de la clase funcional y la trayectoria completa de entrenamiento para fijar una predicción de prueba."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L3-C04"]
+seccion = "P1, ejemplo y refutación"
+referencias = []
+
+[[claim]]
+id = "L3-C06"
+resumen = "Con cotas espectrales fijas, el conjunto compatible de predicciones tiene centro cero y radio exacto calculable con el bloque K."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C04"]
+seccion = "P1, intervalo exacto"
+referencias = []
+
+[[claim]]
+id = "L3-C07"
+resumen = "Dos cotas para la salida con métrica de velocidad acotada coinciden en un autoespacio y dejan abierto el óptimo general."
+estatus = "argumento_parcial"
+madurez = "M3"
+depende_de = ["L3-C04","L3-C06"]
+seccion = "P1, dificultad y estrategia"
+referencias = []
