@@ -29,7 +29,13 @@
 
 ## Resumen del dictamen
 
-*(Se completará tras los bloques B2–B4.)*
+Este dictamen evalúa de forma independiente (tercera familia de modelos, sin autoría ni verificación previa) los ocho informes de las Fases II y III (`285` claims, `143` referencias, `16` propuestas más la pregunta derivada `L4-R13`), todas las verificaciones en `verificacion/` y los programas numéricos en `scratch/`. Sus conclusiones principales son cinco:
+
+1. **Verificación y resolución de `F3-consolidada.md` y `V2b` (`L5-C02`, `L5-C03`).** Todas las referencias de los ocho informes existen sin discrepancias (`0/143` fallos en `verificar_referencias.py`). Se confirman íntegramente los 5 errores y 9 precisiones de `F3-consolidada.md` y los hallazgos de `F2-L1-astra.md` y `F2-L3-astra.md` (los de `V2b` fueron bien reparados en F3, salvo el exceso sobre necesidad introducido en el resumen TOML de `L1-R01`). Destaca que la Precisión `L2-P1` (contraejemplo de Astra) **refuta `L2-P5.A` (`L2-R26`)** tal como fue enunciada, al faltar inyectividad de $DG$.
+2. **Cierres y refutaciones propios de L5 (`L5-C04`–`L5-C08`).** L5 demuestra: (i) el **Teorema L5.1 (`L5-C04`)**, que cierra la Conjetura `L1-P3` (`L1-R25`) para matriz de Gram correlacionada arbitraria $K_0 \succ 0$ con sólo $n$ vectores de pesos bajo inmersión ($\ker DG(x_0)=0$), unifica `L1-R10`, `L2-R27`, `L3-R10` y `L4-R13` vía $\Pi_{\mathrm{obl}} DG = DG P$, y explica geométricamente el contraejemplo de Astra a `L2-P5.A`; (ii) la **escisión de `L2-C36` (P1.A)**: su versión EDP local es **falsa para todo $n \ge 3$** (`L5-C05`, contraejemplo $h(y)=\sqrt{y_1^2+y_2^2+y_3^2}$), mientras que la **recíproca estadística global de `L2-C35` es verdadera para todo $n \ge 1$** sin la hipótesis «armónica o cuadrática» ni conexión de $U$ (`L5-C06`); (iii) la **ruptura discreta de la involutividad (`L5-C07`)**: ya en $n=1$ conmutativo, el GD discreto con paso $h > 0$ da sesgo $x_{2,\infty} = \frac{1-hc}{2-hc}\varepsilon^2 + O(|\varepsilon|^3)$ dependiente de $c$ y con cambio de signo en $hc=1$, mostrando que `L1-P3`/`L2-P5` son estrictamente fenómenos de tiempo continuo; y (iv) que `L3-R11` ya prueba la Conjetura 2.A de L4 (`L4-C35` sube a M3) y que $\operatorname{Lip}(\eta)=2$ restringe el régimen no vacío de `L2-R14(b)` a $L \ge 2$ (`L5-C08`).
+3. **Antecedentes primarios omitidos por todos los roles (`L5-C09`).** L5 halló tres antecedentes directos no detectados en F2/F3: **Bushnaq (2024)** (`Bushnaq24`) para el Teorema 1.3 de L4-P1 ($\frac{r}{2} \le \lambda \le \frac{r}{2} + \frac{d-r}{4}$), **Ferbach et al. (AISTATS 2024)** (`Ferbach24`, `arXiv:2310.19103`) para LMC vía transporte óptimo y Wasserstein en L4-P4, y **Rystsov (1997)** (`Rystsov97`) para la cota $n(n-1)/2$ en autómatas sincronizantes con sumidero (`L1-R18`).
+4. **Brecha entre madurez matemática (M3) y poder explicativo (E0–E4) (`L5-C14`, `L5-C15`).** El programa produjo varios resultados M3 genuinos y formalizables, pero **ninguna propuesta alcanza todavía E4** en redes reales: los resultados más sólidos son E1–E2 o E3 en modelos idealizados/continuos/lineales. En particular, la teoría de categorías estricta de `Gaia24`/`AGI26` no sostuvo ningún teorema explicativo nuevo sobre aprendizaje profundo.
+5. **Programa recomendado (`L5-C20`, `L5-C21`).** Se proponen cuatro líneas con criterios explícitos de selección: prioridad explicativa para **Línea A** (paso discreto × reponderación × borde de estabilidad, `L3-P3`/`L5-C07`) y **Línea B** (sonda empírico–teórica de ruido de etiquetas, `L2-P1`/`L5-C06`), prioridad de formalización para un núcleo M3 estricto (**Línea C**: `L5-C04`, `L3-R11`/`L4-C35`, `L2-P1`+`L5-C05`/`C06`, `L5-C07`, `L1-P2`+`L2-R14`, `L3-P1`/`P2`, `L4-C74`), y descarte o postergación de propuestas M1–M2, refutadas o ya cubiertas por la literatura (`L4-P1` Teo. 1.3, `L4-P4`, `L4-P5`, `L1-P1`).
 
 ## Verificación declarada y resolución de errores de auditoría
 
@@ -281,10 +287,135 @@ Adicionalmente, se confirman como antecedentes clásicos ya reconocidos parcialm
 
 ## Contradicciones, hipótesis ocultas y conclusiones injustificadas
 
+[ARGUMENTO-PARCIAL · L5-C16] **Diagnóstico transversal de contradicciones, supuestos tácitos y sesgos de genealogía.**
+
+### 1. Contradicciones entre entregas (resueltas y residuales)
+
+- **Conmutatividad frente a involutividad (`L2-C44`/`C45` vs. `L1-R08`–`R10`, `L2-R08`, `L3-R08`/`R10`, `L4-R08`–`R09`):** resuelta de forma definitiva en convergencia bifamiliar (GPT y Claude) y cerrada al caso correlacionado por `L5-C04`. La condición correcta en flujo continuo es la involutividad (bajo inmersión), y el desplazamiento proyecta el corchete por $DG(x_0) P = \Pi_{\mathrm{obl}} DG(x_0)$.
+- **Rango fila completo de $DH$ frente a inyectividad de $DG$ (`L2-P5.A` vs. `L1-P3` y `F3-consolidada` `L2-P1`):** `L2-P5.A` (`L2-R26`) omitió la condición de difeomorfismo local que `L1-P3` (`L1-R25`) sí incluyó; el contraejemplo de Astra refuta `L2-P5.A` y `L5-C04` demuestra que la hipótesis exacta es $\ker DG(x_0) = \{0\}$ (inmersión).
+- **Estatuto de la Conjetura 2.A de L4 (`L4-C35`):** `F3-L4` la mantuvo en M1 como abierta, mientras que `L3-R11` la había demostrado íntegramente en el mismo lote de Fase III; `L5-C08` resuelve la descoordinación y la eleva a M3.
+- **Estatuto de la Conjetura P1.A de L2 (`L2-C36`):** L2 enunció la implicación EDP local y la recíproca estadística global como si la segunda dependiera de la primera; `L5-C05` y `L5-C06` demuestran que la primera es falsa en $n \ge 3$ y la segunda es verdadera en todo $n \ge 1$.
+- **Escalas explicativas incompatibles entre Fase II y Fase III:** L2 y L4 usaron escalas locales E1–E4 en Fase II donde L4 calificó al RLCT de «E4 en Bayes» y L2 calificó teorías lineales/homogéneas de «E4»; en la escala unificada de `PROTOCOLO_FASES_III_V.md` (que exige predicción contrastada y confirmada en redes o tareas reales para E4), **ninguna propuesta llega a E4**.
+
+### 2. Hipótesis ocultas recurrentes en el programa
+
+1. **Tiempo continuo ($h \to 0^+$) en el sesgo implícito (`L1-P3`, `L2-P5`, `L4-P2`, `L4-R13`):** toda la teoría de involutividad y de simetría de Codazzi supone flujo gradiente continuo. Como demuestra `L5-C07`, un paso discreto finito $h > 0$ introduce un término diagonal $A_{ii}(c, h)$ que rompe la independencia de la ponderación incluso para $n = 1$ en modelos conmutativos y cambia el signo del sesgo al cruzar $hc = 1$.
+2. **Inyectividad / ausencia de sobreparametrización degenerada (`L2-P5.A`, `L4-P2`):** exigir $D = d$ difeomorfismo (o $\ker DG = 0$) excluye las redes neuronales reales ($D \gg d$), donde $\ker DG$ tiene dimensión macroscópica y absorbe direcciones transversales del flujo (`L2-P1`).
+3. **Factibilidad e interpolante de norma finita (`L2-R22`, `L2-P5.C`, `L2-R11` sobre `Xu21`):** suponer $y \in \operatorname{im} Z$ es automático sólo en $n = 2$ con rango completo; y suponer existencia de un interpolante finito $B(x_0, c, y)$ falla tanto en factorización matricial profunda (`RazinCohen20` Cor. 1) como en clasificación separable con pérdida exponencial (`Xu21` Prop. 1), donde los pesos divergen a infinito.
+4. **Regularidad global y crecimiento polinomial en todo $\mathbb{R}^n$ (`L2-P1`):** la diferencia entre el contraejemplo local `L5-C05` y el teorema global `L5-C06` revela que la sonda $R(t)$ explota esencialmente el carácter *global* del núcleo gaussiano sobre $\mathbb{R}^n$ y la suavidad sin singularidades (H2), no una propiedad puramente local alrededor de $\mu$.
+5. **Supervisión exacta, ausencia de ruido y linealidad exacta (`L1-P2`, `L3-P1`, `L3-P2`):** las obstrucciones de `L1-P2` presuponen borde $S^3$ certificado con constante $L$ controlada (y son casi invisibles al muestreo aleatorio a $L = 4$, `L3-R12`); las cotas exactas de `L3-P1` y `L3-P2` presuponen modelos lineales sin ruido y diccionarios/precondicionadores idealizados.
+6. **Equilibrio de Gibbs bayesiano frente a dinámica de SGD (`L4-P1`):** la teoría singular de Watanabe (`Watanabe09`, `Lau23`) gobierna la posterior bayesiana asintótica; extrapolar $\lambda$ a mínimos seleccionados por SGD presupone la Conjetura 1.B (`L4-C25`, M1), sin respaldo demostrado.
+
+### 3. Conclusiones injustificadas y sesgo genealógico
+
+- **Omisión de antecedentes en L4 (`L4-P1`, `L4-P4`) y L1 (`L1-P1`):** la ausencia de búsqueda bibliográfica sistemática en `F3-L4` dejó presentados como avances propios el Teorema 1.3 (`Bushnaq24`) y el programa OT–Wasserstein para LMC (`Ferbach24`), así como la cota $n(n-1)/2$ en `L1-R18` (`Rystsov97`).
+- **Sobreextensión en resúmenes TOML (`L1-R01`, `L2-R05`, `L2-R11`, `L3-R11`):** cuatro de las incidencias de `F3-consolidada` nacieron al comprimir un teorema válido en un resumen TOML más fuerte que la prueba (omitiendo $d \ge 3$, «fuera del origen», compacidad, pequeñez de $\delta$, o convirtiendo suficiencia en necesidad).
+- **Asimetría de auditoría ligada a familia de modelos:** en Fase II, `V2-L1` y `V2-L3` (Opus) aprobaron errores reales que luego detectó `V2b` (Astra); inversamente, en Fase III `L1`, `L3`, B2–B5 de `L4` y `V3-consolidada` pertenecieron a la misma familia GPT. La auditoría independiente de L5 (familia Gemini) confirma que los hallazgos de `V2b` y `V3-consolidada` eran matemáticamente fundados, pero también evidencia que la familia GPT pasó por alto la brecha de antecedentes de `Bushnaq24`/`Ferbach24`, el cierre de `L1-P3` para $K_0 \neq I_n$, la escisión de `L2-C36` y la ruptura discreta de `L3-P3` en $n = 1$.
+
+---
+
 ## Discrepancias que se mantienen
+
+[HIPÓTESIS-DE-TRABAJO · L5-C17] **Discrepancias científicas abiertas (no resueltas por consenso).** Descartadas las discrepancias ya zanjadas por demostración o contraejemplo, persisten seis desacuerdos legítimos cuyo peso depende de evidencia aún incompleta o de prioridades científicas:
+
+1. **D1 · Utilidad explicativa del lenguaje categórico (`Gaia24`, `AGI26`, `L1-P1`, `L2-P3`, `L4-C66`).**
+   - *A favor de mantener una capa categórica:* organiza de manera uniforme composiciones de aprendices, lentes y actualizaciones (`Fong19`, `Cruttwell22`, `Spivak22`), y sirve como lenguaje contable para precisar qué estructura olvida cada abstracción (`L1-R15`–`R17`).
+   - *En contra (deflacionismo explicativo):* en los ocho informes, **ningún teorema con contenido predictivo sobre aprendizaje** requirió un teorema no trivial de teoría de categorías; `L1-P1` se redujo a semigrupos finitos (`L1-R16`) y `L2-P3` probó que las cotas estrictamente composicionales pierden cancelaciones esenciales entre capas. (Nota genealógica: `L2-C80` y `L4-C66` son una sola línea Claude, pero `L1-R16` aporta una línea GPT convergente.)
+   - *Balance de L5:* la carga de la prueba recae hoy sobre el enfoque categórico: para superar E0–E1 necesitaría un resultado *laxo* o homotópico que no se reduzca a reformular teoremas geométricos/analíticos ya conocidos.
+2. **D2 · Relevancia para ML de las obstrucciones topológicas calibradas (`L1-P2`, `L2-R14` vs. `L3-R12`).**
+   - *A favor:* son teoremas exactos, independientes del optimizador y revelan que el grado (y más allá, $\pi_3(S^2)$ de Hopf) obstruye la interpolación suave de bajo Lipschitz; además generalizan la rigidez de redes ReLU de una capa (`L1-C18`).
+   - *En contra:* el defecto se concentra en una bola de volumen $(2L)^{-4}$, indetectable por muestreo aleatorio moderado ya para $L = 4$ (`L3-R12`), y las tareas reales de aprendizaje no imponen condiciones de borde topológico certificado.
+   - *Balance de L5:* ambos lados tienen razón en planos distintos: `L1-P2`+`L2-R14` es matemática limpia (M3) pero de alcance explicativo acotado (E2) salvo que se conecte con representaciones reales de variedades de datos.
+3. **D3 · Enfoque local de corchetes (`L1-P3`/`L2-P5`/`L5-C04`), enfoque global de Codazzi (`L4-P2`/`L3-R11`) y dinámica discreta (`L3-P3`/`L5-C07`).**
+   - *Enfoque local continuo:* ofrece equivalencia exacta (involutividad $\iff$ invariancia) y predicción con signo en orden $\varepsilon^2$ sin conocer $\ell$ ni restringirse a $D = d$, pero sólo cerca de $y = H(x_0)$ y en $h \to 0^+$.
+   - *Enfoque global continuo (Codazzi):* controla desplazamientos finitos mediante un potencial de Bregman aproximado (`L3-R11`), pero exige difeomorfismo $D = d$ y una cota previa de longitud $\ell$, y puede ser muy laxo.
+   - *Enfoque discreto:* demuestra (`L5-C07`) que el paso finito $h > 0$ destruye la equivalencia continua incluso en $n = 1$ conmutativo, desplazando el fenómeno relevante hacia la interacción entre paso, curvatura y pesos.
+   - *Balance de L5:* en tiempo continuo los dos primeros enfoques son complementarios; la discrepancia verdaderamente abierta es cuánto de la geometría continua sobrevive en entrenamiento discreto con pasos prácticos cerca del borde de estabilidad.
+4. **D4 · Alcance explicativo del RLCT (`L4-P1` vs. la brecha hacia SGD).**
+   - *A favor:* es el único invariante de complejidad efectiva verdaderamente invariante por reparametrizaciones suaves con teoría asintótica rigurosa (`Watanabe09`, `Lau23`).
+   - *En contra:* su validez para SGD real (Conjetura 1.B, `L4-C25`) sigue en M1; el ruido de SGD es dependiente del estado y degenerado, y no hay teorema que iguale el exponente efectivo de SGD al RLCT bayesiano.
+   - *Balance de L5:* discrepancia empírica y teórica genuina; debe tratarse como problema abierto de largo plazo, no como explicación ya establecida del aprendizaje profundo.
+5. **D5 · Utilidad de la agudeza de fibra `s(f)` (`L4-P3` vs. `L2-R12`/`L2-R21`).**
+   - *A favor:* elimina la dependencia espúria de reescalamientos denunciada por Dinh et al.
+   - *En contra:* `L2-R21` y `L4-C44` muestran que el ínfimo de fibra puede no alcanzarse, depende del conjunto de realizaciones admisibles y sólo capta estabilidad lineal local, sin seleccionar entre interpolantes estables ni ligar por sí solo con generalización (`L4-C43` sigue en M1).
+6. **D6 · Criterio estratégico del programa: teoremas exactos en modelos cerrados (L1/L3) frente a diagnósticos para fenómenos reales de redes profundas (L2/L4).**
+   - No es una contradicción lógica sino una tensión metodológica sobre dónde invertir esfuerzo; el programa de investigación propuesto más abajo ofrece líneas separadas para que las personas del proyecto elijan explícitamente el equilibrio deseado.
+
+---
 
 ## Conexiones y oportunidades de unificación
 
+[ARGUMENTO-PARCIAL · L5-C18] **Tres ejes de unificación estructural entre los cuatro investigadores.**
+
+1. **Síntesis completa del sesgo implícito bajo reponderación (unifica L1, L2, L3, L4 y L5).** Los resultados dispersos sobre flujo espejo, Codazzi, corchetes proyectados y paso discreto forman una sola jerarquía ordenada de menor a mayor generalidad:
+   - *Nivel 1 (global, $D=d$, flujo espejo para toda pérdida dependiente del tiempo):* simetría de Codazzi $T_{ijk} = 0$ (`L4-P2`, `Li22`, `Gunasekar21`), y su versión cuantitativa robusta $|w_\infty - \tilde{w}| \le C\varepsilon\ell$ (`L3-R11` / `L4-C35`, M3).
+   - *Nivel 2 (local, flujo continuo autónomo con pesos constantes, todo $D, d, n$ y todo Gram $K_0 \succ 0$):* expansión de Lyapunov y proyección unificada $\Pi_{\mathrm{obl}} DG(x_0)[V_k, V_j](x_0) = DG(x_0) P [V_k, V_j](x_0)$ (`L1-R10`, `L2-R04`, `L3-R10`, `L4-R13`, **`L5-C04`**, M3), cuya anulación equivale a involutividad bajo inmersión (`L1-P3`, `L2-P5` corregida).
+   - *Nivel 3 (entrenamiento discreto a paso finito $h > 0$):* aparición del término simétrico/diagonal controlado por $A_{ij}(C, h) = 1 - \frac{c_j}{c_i + c_j - h c_i c_j}$ (`L3-P3`, probado para $n=1$ en **`L5-C07`**), que acopla el sesgo implícito directamente con la dinámica de estabilidad lineal ($hc_i \approx 1$–$2$, conectando con `L4-P3`).
+2. **La aplicación de realización $\Phi : \Theta \to \mathcal{F}$ como objeto unificador sin sobrecarga categórica.** Casi todo el contenido fértil del programa son preguntas geométricas o analíticas sobre una sola aplicación $\Phi$ (sin requerir bicategorías ni fibraciones):
+   - *Geometría de las fibras $\Phi^{-1}(f)$:* invariancia de agudeza de fibra `s(f)` (`L4-P3`), singularidades y RLCT de $W_0 = \Phi^{-1}(f^*)$ (`L4-P1`), y cancelación entre capas (`L2-P3`).
+   - *Topología de la imagen y extensiones:* grado y clase de Hopf (`L1-P2`, `L2-R14`).
+   - *Geometría diferencial empujada $\Phi_*$:* distribuciones $\mathcal{D}$, corchetes proyectados y tensor de Codazzi (`L1-P3`, `L2-P5`, `L4-P2`, `L4-R13`, `L5-C04`).
+   - *Respuesta global del predictor entrenado $y \mapsto \hat{f}_y = \Phi(\theta_\infty(y))$:* la sonda del semigrupo del calor `L2-P1` (`L5-C06`) mide directamente cuándo la optimización deja de quedar confinada al plano tangente lineal $D\Phi(\theta_0)$ (régimen NTK) y explora la curvatura no lineal de $\Phi$ (aprendizaje de rasgos).
+3. **Laxitud de la composicionalidad (`L2-P3`, `L2-R24`, `L4-P1`).** Una observación conceptual compartida por L2 y L4 (confirmada por L5) es que los invariantes relevantes del aprendizaje profundo son sistemáticamente **laxos** bajo composición: tanto $\operatorname{Lip}(f \circ g) \le \operatorname{Lip}(f)\operatorname{Lip}(g)$ como la subaditividad/degeneración del RLCT (`L4-P1`) muestran que las redes eficaces operan precisamente lejos de la igualdad composicional estricta. Cualquier formalización futura de «composicionalidad en aprendizaje» debería estudiar desigualdades laxas y medidas de cancelación, no funtores estrictos.
+
+---
+
 ## Matemática pura y explicación del aprendizaje
 
+[HIPÓTESIS-DE-TRABAJO · L5-C19] **Separación explícita de ambos aportes (ambos legítimos).** Mezclar interés matemático puro con poder explicativo sobre aprendizaje automático distorsiona las decisiones de investigación. El programa produjo resultados valiosos en ambos ejes, pero en conjuntos distintos de propuestas:
+
+- **Resultados de interés genuino para la matemática pura** (valen por sí mismos y son aptos para publicación matemática o formalización, aunque no expliquen redes profundas reales):
+  1. **Teorema L5.1 (`L5-C04`):** caracterización de la involutividad de una distribución de rango $n$ mediante $n$ deformaciones diagonales constantes de un flujo gradiente y una identidad de Lyapunov.
+  2. **Dicotomía local/global para funciones biarmónicas con cuadrado biarmónico (`L5-C05` + `L5-C06`):** contraejemplo analítico local $h(y)=\sqrt{y_1^2+y_2^2+y_3^2}$ en $n \ge 3$ frente a rigidez global tipo Liouville bajo crecimiento polinomial en todo $n \ge 1$ (dejando abierto un problema limpio de EDP local en $\mathbb{R}^2$).
+  3. **Geometría hessiana aproximada (`L3-R11` / `L4-C35`):** cota cuantitativa explícita por doble integración radial que controla la cercanía a un flujo espejo mediante el tensor de Codazzi y la longitud, más la caracterización de redes diagonales en grado 2 (`L4-C67`, abierta en grado $\ge 3$).
+  4. **Geometría analítica real en frontera (`L4-C74`):** disco tangente con RLCT $\lambda = 3/4$ refutando la extensión ingenua de subvariedades suaves al borde.
+  5. **Topología cuantitativa y recuperación óptima (`L1-P2`+`L2-R14`, `L3-P1`, `L3-P2`):** cotas explícitas de grado/Hopf con $\operatorname{Lip}(\eta)=2$, completación espectral con velocidad acotada y minimax condicional en Hilbert.
+
+- **Resultados y líneas que contribuyen realmente a explicar el aprendizaje automático** (donde el reto principal ya no es sólo demostrar teoremas en modelos de juguete, sino cruzar de E2 a E3–E4):
+  1. **Sonda de ruido de etiquetas $R(t)$ (`L2-P1` + `L5-C06`):** hoy es la candidata más cercana a un diagnóstico experimental de caja negra capaz de distinguir régimen de núcleo (NTK) de aprendizaje de rasgos con una predicción cuantitativa falsable ($V$ sin etiquetas).
+  2. **Sensibilidad discreta a paso × ponderación (`L3-P3` + `L5-C07`):** ataca directamente el algoritmo real (GD discreto a paso finito) y conecta el sesgo implícito con el fenómeno empírico del borde de estabilidad ($hc \approx 1$–$2$).
+  3. **Obstrucciones negativas útiles (`L2-P3`, `L1-P3`/`L2-P5`, `L4-C44`/`L2-R21`):** descartan atajos explicativos falsos —certificados estrictamente composicionales, regularizadores variacionales universales, o agudeza no invariante— y acotan qué preguntas sí están bien planteadas.
+  4. **Frontera abierta de largo alcance (`L2-P4`, `L4-P1` Conjetura 1.B):** leyes de escala con aprendizaje de rasgos y relación RLCT–SGD; son preguntas explicativas centrales, pero su estado actual es todavía conjetural (M1).
+
+---
+
 ## Propuesta de programa de investigación
+
+[HIPÓTESIS-DE-TRABAJO · L5-C20] **Cuatro líneas estratégicas diferenciadas y criterios de elección.** En lugar de imponer un único camino, se proponen cuatro líneas complementarias para decisión del equipo humano del proyecto:
+
+1. **Línea A · Dinámica discreta del sesgo implícito: paso finito, ponderación y borde de estabilidad (`L3-P3` + `L5-C07` + `L5-C04`).**
+   - *Objetivos:* (i) extender la prueba de `L5-C07` a la expansión multivariada uniforme en $(C, h)$ con Gram correlacionado $K_0 \succ 0$ (`L3-R17`); (ii) estudiar la competencia entre el término simétrico/diagonal dependiente del paso $h$ y el término antisimétrico de corchetes de Lie; (iii) contrastar el cambio de signo al cruzar $h\lambda_{\max}(CK_0) \approx 1$ en redes no lineales entrenadas con GD y SGD de lote grande.
+   - *Hito de falsación:* medir en una red real de 2–3 capas si la dirección predicha por $A_{ij}(C, h)$ coincide en signo con la diferencia entre interpolantes reponderados a pasos crecientes.
+   - *Riesgo:* medio (la extensión a SGD con ruido de minilote puede requerir análisis estocástico adicional).
+
+2. **Línea B · Diagnóstico empírico–teórico de regímenes de entrenamiento mediante ruido de etiquetas (`L2-P1` + `L5-C06`).**
+   - *Objetivos:* (i) ejecutar el experimento discriminante de `L2-C37` (Conjetura P1.B) en redes de dos capas (NTK vs. μP sobre objetivos de índice único con $k^* = 2, 3$), buscando cruzar a **E4**; (ii) cerrar teóricamente `L2-C37`(a)/`L2-C38` (cota de aproximación red–linealización uniforme en etiquetas gaussianas de norma no acotada); (iii) diseñar una variante práctica para clasificación con entropía cruzada y pasos discretos.
+   - *Hito de falsación:* si una red en μP que claramente aprende rasgos exhibe $N(R) \approx 0$ indistinguible del ruido de Monte Carlo, la sonda perdería utilidad práctica en ese régimen.
+   - *Riesgo:* bajo–medio; es la vía más corta y verificable hacia un resultado E3–E4 real.
+
+3. **Línea C · Núcleo matemático puro y formalización en Lean (geometría de parametrizaciones, biarmónicas y topología cuantitativa).**
+   - *Objetivos:* (i) formalizar los candidatos M3 listados abajo (en orden de relación valor/esfuerzo: `L5-C07`, `L3-R11`/`L4-C35`, `L5-C04`, `L2-P1`+`L5-C05`/`C06`, `L3-P1`/`P2`, `L1-P2`+`L2-R14`, `L4-C74`); (ii) resolver dos problemas puros bien acotados que emergieron del programa: la cuestión EDP local en un disco de $\mathbb{R}^2$ para `L2-C36` y la Pregunta 2.B de L4 (parametrizaciones polinomiales homogéneas conmutantes de grado $\ge 3$) junto con una medida global de no-integrabilidad para submersiones $D > d$ (`L4-R13`).
+   - *Riesgo:* bajo para la formalización de teoremas ya cerrados en M3; medio para los dos problemas puros abiertos.
+
+4. **Línea D · Teoría profunda de largo alcance (RLCT bajo SGD y leyes de escala con rasgos: `L4-P1` Conjetura 1.B, `L2-P4`).**
+   - *Objetivos:* abordar la brecha entre medida estacionaria de SGD con ruido anisotrópico y la energía libre bayesiana (`L4-C25`), y acoplar complejidad de salto («leap») con decaimiento espectral (`L2-C64`–`C65`).
+   - *Riesgo:* alto (M1 actual, terreno muy competitivo y literatura ya densa: `Bushnaq24`, `Lau23`, `Bordelon20`, Abbe et al. 2023). Sólo recomendable como investigación exploratoria a largo plazo tras consolidar A, B o C.
+
+### Criterios para elegir entre líneas
+
+| Prioridad del equipo | Línea recomendada | Por qué |
+|---|---|---|
+| **Maximizar impacto explicativo en ML real (llegar a E4)** | **B + A** | `L2-P1` (sonda $R(t)$) es contrastable de inmediato en redes reales; `L3-P3`+`L5-C07` ataca el efecto real del paso discreto en el borde de estabilidad. |
+| **Producir resultados formales sólidos en Lean a corto plazo** | **C** | Agrupa teoremas ya cerrados en M3, autocontenidos y con antecedentes verificados, sin depender de experimentos ni conjeturas abiertas. |
+| **Contribuir con teoremas originales de matemática pura** | **C (parte abierta) + A (teoría)** | `L5-C04`, la dicotomía local/global `L5-C05`–`C06` (y el caso abierto $n=2$), `L3-R11`/`L4-C35`, Pregunta 2.B y la expansión uniforme discreta `L3-P3` son los puntos con mayor potencial de originalidad tras la auditoría de antecedentes. |
+| **Evitar trabajo redundante con literatura ya publicada** | **Descartar `L1-P1`, `L4-P4`, `L4-P5` y `L4-P1` Teo. 1.3** | Ya cubiertos por `Spivak22`/`Rystsov97`, `Ferbach24`, `ChizatBach18` y `Bushnaq24`. |
+
+### Clasificación de candidatos para eventual formalización
+
+[ARGUMENTO-PARCIAL · L5-C21] **Criterio estricto para formalización: madurez M3 + prueba autocontenida sin huecos + antecedentes verificados.** Los resultados se dividen en tres categorías explícitas (sujetas a auditoría adversarial de `V4-L5` sobre todo M3):
+
+| Categoría | Candidatos | Justificación y condición exacta |
+|---|---|---|
+| **1. Maduros y recomendados para formalizar (M3, antecedentes verificados, alto valor)** | **(a) `L5-C04` + núcleo `L1-P3`/`L2-P5`/`L3-R10` + `L2-R22` (con $y \in \operatorname{im} Z$)**;<br>**(b) `L3-R11` / `L4-C35` + núcleo `L4-P2` (`L4-C27`, `C33`, `C67`)**;<br>**(c) `L2-P1` núcleo (`L2-C30`–`C35`, `C72`–`C73`) + `L5-C05` + `L5-C06`**;<br>**(d) `L5-C07` (ruptura discreta en $n=1$)**;<br>**(e) `L1-P2` núcleo (`L1-C17`–`C19`, `L1-R02`, `R05`) + `L2-R14` ($L \ge 2$, `L5-C08`)**;<br>**(f) `L3-P1` núcleo (`L3-C04`–`C07`, `C17`, `R02`, `R09`) y `L3-P2` núcleo (`L3-C08`–`C11`, `C18`, `C20`, `R01`, `R03`)**;<br>**(g) `L4-C74` (disco tangente $\lambda = 3/4$) y `L4-C76`** | Todos son **M3** con pruebas verificadas línea a línea y antecedentes documentados. Orden sugerido por costo de formalización en Lean (de menor a mayor infraestructura requerida): `(d)` y `(f)` (álgebra lineal / series geométricas), `(b)` (integración radial + convexidad fuerte), `(g)` (cálculo integral Beta), `(a)` (EDO + Lyapunov + Frobenius local), `(c)` (semigrupo gaussiano + analiticidad entera), `(e)` (requiere grado topológico / Hopf o formulación condicional al grado). |
+| **2. No maduros para formalizar (M0–M2 o con huecos abiertos)** | `L4-P1` Lemas 1.1–1.2, Teorema 1.3 y Corolario 1.6 (`L4-C15`, `C17`, `C20`, `C26`: brecha en Lema 1.1 + ya probado en `Bushnaq24`); `L4-P1` Pregunta 1.A y Conjetura 1.B (`L4-C25`); `L2-P1` Conjeturas P1.B/P1.C (`L2-C37`–`C38`); `L2-P4` (`L2-C63`–`C65`); `L3-P3` versión multivariada uniforme (`L3-R17`–`R18`); `L4-P2` Pregunta 2.B; `L4-P3` Conjetura 3.B (`L4-C43`); `L4-R13` versión global $D > d$; `L1-P1` continuo (`L1-C14`); `L1-P2` profundidad $\ge 2$ (`L1-C21`); `L2-P5.C` (`L2-C46`, mal planteada en `RazinCohen20`) | No alcanzan M3: formalizarlos hoy exigiría inventar demostraciones aún inexistentes o fijar definiciones prematuras que pueden fallar empíricamente. |
+| **3. Refutados o no prioritarios por redundancia bibliográfica** | *Refutados:* `L2-C44`, `L2-C45`, `L2-P5.A` (sin inmersión), `L2-C36` (EDP local en $n \ge 3$), `L1-R01` (necesidad uniforme en resumen TOML).<br>*Redundantes pese a núcleos M3:* `L1-P1` finito (`Spivak22`/`Rystsov97`), `L4-P4` (`Ferbach24`), `L4-P5` (`ChizatBach18`), `L2-P3` núcleo elemental (`Path-SGD`) | De los refutados sólo conviene formalizar, si sirve como guarda, sus contraejemplos (`L1-R08`/`L3-R08`, `L5-C05`, contraejemplo de Astra a `L2-P5.A`). Los redundantes reproducen resultados ya publicados sin aportar capacidad explicativa adicional ni teoremas propios nuevos. |

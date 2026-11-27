@@ -3,11 +3,10 @@
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 4
 estado = "en_progreso"
-bloques_completos = ["B1", "B2", "B3"]
-bloque_actual = "B4"
+bloques_completos = ["B1", "B2", "B3", "B4"]
+bloque_actual = "B5"
 pendientes = [
-  "B4: contradicciones, hipótesis ocultas, discrepancias abiertas, unificaciones, matemática pura vs ML y programa de investigación",
-  "B5: revisión interna, verificar_investigacion.py en verde y cierre",
+  "B5: revisión interna exhaustiva de pruebas, citas y formato; verificar_investigacion.py en verde y cierre",
 ]
 plan = [
   "B1: lectura de los ocho informes y del registro de claims",

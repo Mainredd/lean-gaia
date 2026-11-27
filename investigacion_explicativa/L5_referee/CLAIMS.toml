@@ -135,3 +135,57 @@ madurez = "M1"
 depende_de = ["L5-C14"]
 seccion = "Evaluación por propuesta"
 referencias = []
+
+[[claim]]
+id = "L5-C16"
+resumen = "Diagnóstico transversal de contradicciones, hipótesis ocultas (tiempo continuo h->0+, inyectividad DG, factibilidad/norma finita, regularidad global H2, equilibrio Gibbs vs SGD) y sesgos genealógicos entre familias"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C01", "L5-C03", "L5-C04", "L5-C05", "L5-C06", "L5-C07", "L5-C08", "L5-C09"]
+seccion = "Contradicciones, hipótesis ocultas y conclusiones injustificadas"
+referencias = ["RazinCohen20", "Xu21", "Watanabe09", "Lau23", "Bushnaq24", "Ferbach24", "Rystsov97"]
+
+[[claim]]
+id = "L5-C17"
+resumen = "Seis discrepancias abiertas que se mantienen sin resolución por consenso: utilidad del lenguaje categórico, relevancia muestral de obstrucciones topológicas, continuo vs discreto en sesgo implícito, RLCT vs SGD, alcance de agudeza de fibra y criterio estratégico del programa"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14", "L5-C16"]
+seccion = "Discrepancias que se mantienen"
+referencias = ["Gaia24", "AGI26", "Fong19", "Cruttwell22", "Spivak22", "Watanabe09", "Lau23"]
+
+[[claim]]
+id = "L5-C18"
+resumen = "Tres ejes de unificación estructural: jerarquía de tres niveles del sesgo bajo reponderación (Codazzi global -> Lyapunov/involutividad local -> ruptura discreta), mapa de realización como eje común sin sobrecarga categórica, y laxitud de la composicionalidad"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C04", "L5-C06", "L5-C07", "L5-C08", "L5-C14"]
+seccion = "Conexiones y oportunidades de unificación"
+referencias = ["Li22", "Gunasekar21"]
+
+[[claim]]
+id = "L5-C19"
+resumen = "Separación entre aportes legítimos de matemática pura (Teorema L5.1, dicotomía biarmónica local/global, Codazzi cuantitativo, disco tangente RLCT, topología cuantitativa) y contribuciones explicativas sobre aprendizaje automático (sonda L2-P1, paso discreto L3-P3 y obstrucciones negativas)"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14", "L5-C18"]
+seccion = "Matemática pura y explicación del aprendizaje"
+referencias = []
+
+[[claim]]
+id = "L5-C20"
+resumen = "Propuesta de programa de investigación en cuatro líneas estratégicas (A: dinámica discreta y borde de estabilidad; B: sonda empírico-teórica de ruido de etiquetas; C: núcleo M3 formalizable y dos problemas puros abiertos; D: frontera RLCT-SGD y leyes de escala) con criterios explícitos de selección"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14", "L5-C17", "L5-C18", "L5-C19"]
+seccion = "Propuesta de programa de investigación"
+referencias = ["Bushnaq24", "Ferbach24", "Bordelon20", "Lau23", "Spivak22", "Rystsov97", "ChizatBach18"]
+
+[[claim]]
+id = "L5-C21"
+resumen = "Clasificación de candidatos para formalización en tres categorías: siete bloques maduros en M3 con antecedentes verificados (L5-C04/L1-P3/L2-R22, L3-R11/L4-C35, L2-P1+L5-C05/C06, L5-C07, L1-P2+L2-R14, L3-P1/P2, L4-C74/C76), candidatos no maduros M0-M2, y refutados o redundantes"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C03", "L5-C04", "L5-C05", "L5-C06", "L5-C07", "L5-C08", "L5-C09", "L5-C14"]
+seccion = "Propuesta de programa de investigación"
+referencias = ["Bushnaq24", "Ferbach24", "Rystsov97", "Spivak22", "ChizatBach18", "RazinCohen20"]
