@@ -33,7 +33,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C03"
-resumen = "Lema 0.1: si la clase pulveriza 2n puntos, toda cota de la brecha que dependa sólo de (H, n) y valga para toda distribución es ≥ 1/4"
+resumen = "Lema 0.1: si H pulveriza 2n puntos, todo algoritmo tiene riesgo esperado ≥ 1/4 en alguna D_f; si además interpola, su brecha esperada es ≥ 1/4, y toda cota B(H,n) de la brecha esperada de algoritmos interpolantes válida para todas las distribuciones es ≥ 1/4"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
@@ -60,16 +60,16 @@ referencias = ["nagarajan2019uniform"]
 
 [[claim]]
 id = "L2-C06"
-resumen = "PAC-Bayes optimizado y compresión dan cotas no vacías, pero para un predictor modificado (estocástico o comprimido)"
+resumen = "Optimizando una cota PAC-Bayes sobre una red estocástica se obtiene un certificado numérico no vacío en una variante binaria de MNIST; certifica la red estocástica, no la entrenada"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
 seccion = "§1.1"
-referencias = ["dziugaite2017nonvacuous", "arora2018compression"]
+referencias = ["dziugaite2017nonvacuous"]
 
 [[claim]]
 id = "L2-C07"
-resumen = "Estabilidad uniforme implica generalización en esperanza; SGD convexo suave es estable; en no convexo la constante crece con los pasos"
+resumen = "Estabilidad uniforme ⇒ generalización en esperanza (T. 2.2); SGD con η_t ≤ 2/β en pérdidas convexas, β-suaves y Lipschitz es estable con constante ≤ (2L²/n)Ση_t (T. 3.8); en no convexo, pérdida en [0,1] y pasos no crecientes η_t ≤ c/t, la cota superior crece con T (T. 3.12), no necesariamente la constante óptima"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -78,7 +78,7 @@ referencias = ["hardt2016train", "bousquet2002stability"]
 
 [[claim]]
 id = "L2-C08"
-resumen = "Sobreajuste benigno en regresión lineal caracterizado por rangos efectivos; doble descenso y su asintótica exacta"
+resumen = "T. 4 de Bartlett et al.: cota superior del riesgo del interpolador de norma mínima (sesgo + ruido en k*/n + n/R_k*), cota inferior del término de ruido y peor caso sobre la señal; sucesión benigna definida por tres límites (§3.1); doble descenso y su asintótica exacta"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -96,7 +96,7 @@ referencias = ["feldman2020memorization"]
 
 [[claim]]
 id = "L2-C10"
-resumen = "Expresividad resuelta (aproximación universal con tasas, separaciones por profundidad, expresividad de muestra finita); no explica la selección"
+resumen = "Expresividad resuelta (Barron: error L²(μ) en una bola acotada de orden 2rC_f/√m; separaciones por profundidad; expresividad de muestra finita); no explica la selección"
 estatus = "establecido"
 madurez = "M3"
 depende_de = ["L2-C04"]
@@ -105,7 +105,7 @@ referencias = ["barron1993universal", "telgarsky2016depth", "zhang2017rethinking
 
 [[claim]]
 id = "L2-C11"
-resumen = "Sesgo implícito exacto: margen máximo en logística separable, KKT en redes homogéneas, hiperentropía en redes diagonales, flujo espejo con parametrización conmutativa"
+resumen = "Sesgo implícito exacto bajo las hipótesis de cada teorema: margen máximo en logística separable, direcciones KKT en redes homogéneas (Lyu–Li T. 4.4), hiperentropía en redes diagonales, flujo espejo con parametrización regular, conmutativa y Supuesto 3.5 (Li et al. T. 4.9)"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -132,7 +132,7 @@ referencias = ["dinh2017sharp", "keskar2017large"]
 
 [[claim]]
 id = "L2-C14"
-resumen = "Régimen NTK/perezoso: núcleo constante en ancho infinito, cercanía O(n^{-1/2}) a la linealización, efecto de escala, peor rendimiento práctico"
+resumen = "Régimen NTK/perezoso: núcleo constante y dinámica de núcleo en ancho infinito (con costo cuadrático, solución explícita, §5); a ancho m grande, con λ_min del núcleo límite > 0 y paso chico, distancia O(m^{-1/2}) a la linealización con probabilidad cercana a 1 sobre la inicialización; efecto de escala; peor rendimiento práctico"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -141,7 +141,7 @@ referencias = ["jacot2018ntk", "lee2019wide", "chizat2019lazy"]
 
 [[claim]]
 id = "L2-C15"
-resumen = "Campo medio: flujo de Wasserstein en dos capas, convergencia global bajo hipótesis; μP conserva aprendizaje de rasgos en ancho infinito"
+resumen = "Campo medio: flujo de Wasserstein en dos capas; si el flujo converge y el soporte inicial separa dos esferas, el límite es minimizador global (Chizat–Bach T. 3.3); μP conserva aprendizaje de rasgos en ancho infinito"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -150,7 +150,7 @@ referencias = ["mei2018meanfield", "chizat2018global", "yang2021feature"]
 
 [[claim]]
 id = "L2-C16"
-resumen = "Separaciones rigurosas entre modelos linealizados y redes que aprenden rasgos en alta dimensión"
+resumen = "Separaciones: RF con N ≤ d^{ℓ+1−δ} sólo ajusta grado ≤ ℓ (Ghorbani T. 1) y NT con N = o(d^{ℓ+1}) grado ≤ ℓ+1 (T. 2); el Algoritmo 1 de Damian et al. aprende polinomios de bajo rango con n ≳ d²r + dr^p (T. 1, cota superior), contra la cota inferior d^p para RF/NTK; no cubre núcleos diseñados con las direcciones relevantes"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -159,7 +159,7 @@ referencias = ["ghorbani2021linearized", "damian2022representations"]
 
 [[claim]]
 id = "L2-C17"
-resumen = "Borde de estabilidad: la agudeza se estabiliza en torno a 2/η; autoestabilización como mecanismo en un modelo"
+resumen = "Borde de estabilidad: afilado progresivo (§3.1) y agudeza que se estabiliza en torno a 2/η (§3.2); autoestabilización como mecanismo en un modelo"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -168,7 +168,7 @@ referencias = ["cohen2021eos", "damian2023selfstab"]
 
 [[claim]]
 id = "L2-C18"
-resumen = "Redes lineales profundas: dinámica exacta con mesetas y transiciones rápidas"
+resumen = "Redes lineales profundas con entradas blanqueadas y condiciones iniciales desacopladas: soluciones exactas por modo con mesetas y transiciones rápidas"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -177,7 +177,7 @@ referencias = ["saxe2014exact"]
 
 [[claim]]
 id = "L2-C19"
-resumen = "Límites del aprendizaje por gradiente: paridades, SQ, universalidad de SGD vs GD, exponente de información, escalera fusionada, complejidad de salto"
+resumen = "Límites del gradiente: varianza ≤ G(w)²/|H| para familias ortogonales; paridades no eficientemente aprendibles por SQ; universalidad de SGD con red e inicialización construidas vs. GD con ruido y recursos polinomiales; exponente de información; escalera fusionada; complejidad de salto (Conj. 1 general; garantías probadas para el Algoritmo 1 con datos gaussianos; cotas inferiores CSQ/GD ruidoso)"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -216,7 +216,7 @@ id = "L2-C23"
 resumen = "Tabla de estado por fenómeno (satisfactoria / parcial / abierto) según la escalera E0–E4"
 estatus = "argumento_parcial"
 madurez = "M1"
-depende_de = ["L2-C01", "L2-C05", "L2-C06", "L2-C08", "L2-C11", "L2-C12", "L2-C16", "L2-C17", "L2-C19", "L2-C20", "L2-C21", "L2-C22"]
+depende_de = ["L2-C01", "L2-C05", "L2-C06", "L2-C08", "L2-C11", "L2-C12", "L2-C16", "L2-C17", "L2-C19", "L2-C20", "L2-C21", "L2-C22", "L2-C76"]
 seccion = "§1.8"
 referencias = []
 
@@ -231,7 +231,7 @@ referencias = ["bartlett2020benign", "hastie2022surprises", "bahri2021explaining
 
 [[claim]]
 id = "L2-C25"
-resumen = "U2: simetría → leyes de conservación → hoja del flujo; con parametrización conmutativa el sesgo implícito es un potencial de Bregman"
+resumen = "U2: simetría diferenciable con la condición del T. 1 de Kunin et al. → ley de conservación → hoja del flujo; con parametrización regular, conmutativa y Supuesto 3.5, flujo espejo y sesgo de Bregman"
 estatus = "argumento_parcial"
 madurez = "M1"
 depende_de = ["L2-C11"]
@@ -276,7 +276,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C30"
-resumen = "Teorema P1.1: regla afín en las etiquetas ⇒ curva de respuesta al ruido R(t)=B+tV, con V calculable sin etiquetas; observabilidad por inyección de ruido"
+resumen = "Teorema P1.1: regla afín en las etiquetas ⇒ R(t)=B+tV, con V calculable sin etiquetas; observabilidad por inyección de ruido con ruido original gaussiano centrado isotrópico independiente y promedio sobre ambos ruidos (centro y_obs si las etiquetas están fijadas; ruido de prueba con media condicional cero)"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
@@ -285,7 +285,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C31"
-resumen = "Teorema P1.2: flujo gradiente con núcleo tangente constante, o modelo linealizado con GD, da regla afín; N(R)>0 ⇒ el núcleo se mueve en un conjunto de etiquetas de medida positiva"
+resumen = "Teorema P1.2: fijado el tiempo de parada T, flujo gradiente con núcleo tangente constante, o modelo linealizado con GD y número de pasos fijado, da regla afín (dependiente de T); N(R)>0 en [t0,t1] con t0>0 ⇒ el núcleo se mueve en un conjunto de etiquetas de medida positiva"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L2-C30"]
@@ -294,16 +294,16 @@ referencias = []
 
 [[claim]]
 id = "L2-C32"
-resumen = "Proposición P1.3: R'(t)=½EΔg, R''(t)=¼EΔ²g, y ½Δg = sensibilidad a etiquetas + término de curvatura"
+resumen = "Proposición P1.3: bajo H2, R'(t)=½EΔg y R''(t)=¼EΔ²g; bajo H3 (regularidad C² del predictor y mayorante local en L²), ½Δg = sensibilidad a etiquetas + término de curvatura"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
 seccion = "§P1.6"
-referencias = ["stein1981estimation", "efron2004estimation"]
+referencias = []
 
 [[claim]]
 id = "L2-C33"
-resumen = "Umbralización y descenso por signo sobre un modelo lineal dan curvas no afines: la sonda detecta no linealidad en las etiquetas, no sólo aprendizaje de rasgos"
+resumen = "Umbralización y·1{|y|>τ} (n=1, μ=0): la curva de respuesta al ruido no es afín"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L2-C30"]
@@ -321,7 +321,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C35"
-resumen = "Proposición P1.4: para reglas deterministas que no conocen f*, afinidad para una clase rica de objetivos ⇒ predicciones y riesgo biarmónicos; si son armónicas o cuadráticas, o si n = 1, afines"
+resumen = "Proposición P1.4: para reglas deterministas que no conocen f*, afinidad para una clase rica de objetivos con valores en un abierto conexo U ⇒ predicciones y riesgo biarmónicos en U; si son armónicas o cuadráticas, o si n = 1, afines en U"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L2-C32"]
@@ -384,7 +384,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C43"
-resumen = "En el ejemplo no conmutativo, w2∞(c)=ε²ab·c/(1+c)+O(ε³): el límite depende del peso, luego ningún potencial lo explica (falta controlar el resto)"
+resumen = "En el ejemplo no conmutativo, cálculo a primer orden w2∞(c)=ε²ab·c/(1+c)+O(ε³); si vale, el límite depende del peso y ningún potencial lo explica (falta una cota del resto integrable en el tiempo y la existencia del límite)"
 estatus = "argumento_parcial"
 madurez = "M2"
 depende_de = ["L2-C41", "L2-C42"]
@@ -393,7 +393,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C44"
-resumen = "Conjetura P2.A: sesgo variacional para toda ponderación ⇔ campos de los datos conmutativos en el conjunto alcanzable (G analítica, inicialización genérica)"
+resumen = "Conjetura P2.A: sesgo variacional para toda ponderación ⇔ campos de los datos conmutativos en el conjunto alcanzable (G analítica, inicialización genérica); ninguna dirección demostrada (Li et al. T. 4.9 aplicado a ZG da flujo espejo sólo en las predicciones)"
 estatus = "conjetura"
 madurez = "M1"
 depende_de = ["L2-C41", "L2-C25"]
@@ -420,7 +420,7 @@ referencias = ["razin2020norms"]
 
 [[claim]]
 id = "L2-C50"
-resumen = "Proposición P3.1: un certificado sólido por capas sobreestima en al menos la razón de cancelación; para identidades mal condicionadas, exponencialmente en la profundidad"
+resumen = "Proposición P3.1: un certificado sólido por capas cumple C(p) ≥ Π Lip(ℓ_i) (cociente sólo con denominador positivo y finito); para identidades mal condicionadas, sobreestimación exponencial en la profundidad"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
@@ -438,7 +438,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C52"
-resumen = "Proposición P3.3: simetrías de interfaz de redes ReLU; las simetrías del compuesto no vienen de las de las capas; el ínfimo en la órbita es sólido e invariante"
+resumen = "Proposición P3.3: simetrías de interfaz de redes ReLU preservan f_W; para pesos fijos la primera capa cambia sii la imagen de σ(W1·) no está en el subespacio fijo de D; como familias, ni α_{1,D} ni α_{2,D} son simetrías de su capa si D ≠ I; el ínfimo en la órbita es sólido e invariante"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
@@ -465,7 +465,7 @@ referencias = ["neyshabur2015norm"]
 
 [[claim]]
 id = "L2-C55"
-resumen = "Proposición P3.5: en Para, la simetría de interfaz es una 2-celda del compuesto cuyos factores no son simetrías de los componentes"
+resumen = "Proposición P3.5: en Para (2-celda (P,f)⇒(Q,f∘(α×1)) con componente α:Q→P), α_D es simetría de la familia compuesta y sus factores no son simetrías de las familias componentes si D ≠ I"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L2-C52"]
@@ -492,9 +492,9 @@ referencias = ["bartlett2017spectral", "neyshabur2015norm"]
 
 [[claim]]
 id = "L2-C58"
-resumen = "Conjetura P3.B: toda regla composicional sólida con decoraciones de dimensión o(h) tiene razón de cancelación no acotada en profundidad"
+resumen = "Conjetura P3.B (imprecisa): toda regla composicional sólida y admisible con decoraciones de dimensión o(h) tiene razón de cancelación no acotada en profundidad; falta definir las reglas admisibles"
 estatus = "conjetura"
-madurez = "M1"
+madurez = "M0"
 depende_de = ["L2-C50"]
 seccion = "§P3.6"
 referencias = []
@@ -510,7 +510,7 @@ referencias = ["michaud2023quantization"]
 
 [[claim]]
 id = "L2-C61"
-resumen = "Proposición P4.1: umbrales acotados no cambian el exponente; umbrales ∝ k^β lo llevan a α/(α+1+β); umbral uniforme ⇒ dependencia sólo de D/τ"
+resumen = "Proposición P4.1: con 0<τ−≤τ+<∞ uniformes, umbrales acotados no cambian el exponente α/(α+1); umbrales ∝ k^β lo llevan a α/(α+1+β), con constantes explícitas para D ≥ ζτ+; umbral τu_k con τ>0 ⇒ dependencia sólo de D/τ"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
@@ -519,7 +519,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C62"
-resumen = "Complejidad de muestras de SGD en línea Θ̃(d^{max(Leap−1,1)}) (probada para una clase) y conjetura Θ̃(d^{max(Leap/2,1)}) para ERM"
+resumen = "Algoritmo 1 de Abbe et al. (SGD en línea por capas, datos gaussianos): Θ̃(d^{Leap−1}) pasos bastan para monomios y ciertas sumas (T. 1–2, Cor. 1–2); la necesidad para SGD en línea es la Conj. 1 (cotas inferiores sólo CSQ/GD ruidoso, Obs. 2); conjetura Θ̃(d^{max(Leap/2,1)}) para ERM"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -528,7 +528,7 @@ referencias = ["abbe2023leap"]
 
 [[claim]]
 id = "L2-C63"
-resumen = "Hipótesis P4.H: en multitask sparse parity multiépoca, τ_k ≍ d^{max(ℓ_k/2,1)} e independencia entre cuantos"
+resumen = "Hipótesis P4.H: en multitask sparse parity multiépoca, c−·d^{max(ℓ_k/2,1)} ≤ τ_k(d) ≤ c+·d^{max(ℓ_k/2,1)}(log d)^q con constantes independientes de k y d, e independencia entre cuantos"
 estatus = "hipotesis_de_trabajo"
 madurez = "M1"
 depende_de = ["L2-C62"]
@@ -537,7 +537,7 @@ referencias = ["michaud2023quantization", "abbe2023leap"]
 
 [[claim]]
 id = "L2-C64"
-resumen = "Conjetura P4.A: con paridades de tamaño uniforme las curvas colapsan contra D/d^{max(ℓ/2,1)} y el exponente no depende de d ni de ℓ"
+resumen = "Conjetura P4.A: con paridades de tamaño uniforme, exponente α/(α+1) a d fijo y colapso contra D/d^{max(ℓ/2,1)} salvo un factor C(log d)^{qα/(α+1)}; el colapso exacto exigiría τ_k(d)=s(d)u_k y no se afirma"
 estatus = "conjetura"
 madurez = "M2"
 depende_de = ["L2-C61", "L2-C63"]
@@ -546,7 +546,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C65"
-resumen = "Conjetura P4.B: si la dificultad se acopla al rango (ℓ_k ≈ 2γ log_d k) el exponente es α/(α+1+γ): el exponente mide el acoplamiento frecuencia–dificultad"
+resumen = "Conjetura P4.B: si ℓ_k = 2⌈γ log_d k⌉ (truncado a ℓ_k ≤ d), el exponente efectivo en la ventana de D bajo k_max(d) es α/(α+1+γ): el exponente mide el acoplamiento frecuencia–dificultad; límite conjunto en (d,D) pendiente"
 estatus = "conjetura"
 madurez = "M2"
 depende_de = ["L2-C61", "L2-C63"]
@@ -555,11 +555,11 @@ referencias = []
 
 [[claim]]
 id = "L2-C70"
-resumen = "La invariancia del exponente (P4.1) no se extiende a cuantos con estructura en escalera: el umbral siguiente cae y el exponente puede aumentar"
+resumen = "La invariancia del exponente (P4.1) no se extiende a cuantos con estructura en escalera: el umbral siguiente cae y P4.1 no se aplica; que el exponente cambie (o aumente) no está calculado"
 estatus = "argumento_parcial"
 madurez = "M1"
 depende_de = ["L2-C61"]
-seccion = "Abandonado y negativo, 4"
+seccion = "§P4.8; Abandonado y negativo, 4"
 referencias = ["abbe2022staircase"]
 
 [[claim]]
@@ -597,3 +597,57 @@ madurez = "M0"
 depende_de = ["L2-C27", "L2-C44", "L2-C65", "L2-C37"]
 seccion = "Respuestas, 10"
 referencias = []
+
+[[claim]]
+id = "L2-C39"
+resumen = "La sensibilidad a las etiquetas E‖∇_y f̂‖² es análoga, no igual, a los grados de libertad de Efron: para un suavizador lineal S, df = tr(S) (con normalización 1/σ²) y la sensibilidad sumada es tr(SᵀS)"
+estatus = "analogia"
+madurez = "M0"
+depende_de = ["L2-C32"]
+seccion = "§P1.6"
+referencias = ["efron2004estimation", "stein1981estimation"]
+
+[[claim]]
+id = "L2-C72"
+resumen = "Descenso por signo sobre ½(θ−y)² desde 0: la regla no es afín; la curva puede serlo (con un paso y μ=f*=0, R(t)=η² para t>0)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P1.8"
+referencias = []
+
+[[claim]]
+id = "L2-C73"
+resumen = "Con volteos independientes de probabilidad p sobre etiquetas ±1 y pérdida cuadrática, una regla afín da (e0 − 2p⟨s,μ⟩)² + 4p(1−p)‖s‖²: polinomio de grado ≤ 2 en p"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P1.10"
+referencias = []
+
+[[claim]]
+id = "L2-C74"
+resumen = "En las fuentes revisadas no aparece un observable barato, de caja negra y con respaldo teórico del régimen de entrenamiento; el diagnóstico que aparece (distancia del núcleo tangente empírico a su valor inicial) exige acceso a los parámetros (alcance: las fuentes de FUENTES.md)"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C14"]
+seccion = "§1.4; §P1.2"
+referencias = ["lee2019wide"]
+
+[[claim]]
+id = "L2-C75"
+resumen = "El producto Π‖D_i W_i D_{i−1}^{-1}‖ (normas ℓ_p de entradas o por unidad) es homogéneo de grado 0 en cada D_i, luego no convexo en las D_i salvo que sea constante; su logaritmo es convexo en log D_i"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C53"]
+seccion = "§P3.10"
+referencias = []
+
+[[claim]]
+id = "L2-C76"
+resumen = "Las cotas por compresión certifican la red comprimida; su comparación con cotas por normas (§6) ignora factores de profundidad y logarítmicos y no es un certificado numérico no vacío"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.1"
+referencias = ["arora2018compression"]
