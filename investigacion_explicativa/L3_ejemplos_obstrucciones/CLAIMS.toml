@@ -60,3 +60,48 @@ madurez = "M3"
 depende_de = ["L3-C04","L3-C06"]
 seccion = "P1, dificultad y estrategia"
 referencias = []
+
+[[claim]]
+id = "L3-C08"
+resumen = "Se refuta una garantía uniforme de riesgo pequeño por interpolación con un par de verdades en dimensión dos."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L3-C09"]
+seccion = "P2, ejemplo mínimo"
+referencias = []
+
+[[claim]]
+id = "L3-C09"
+resumen = "En una bola con etiquetas lineales exactas el riesgo minimax condicional es el radio residual al cuadrado por el autovalor superior del segundo momento comprimido."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C02"]
+seccion = "P2, radio condicional"
+referencias = ["foucart2024"]
+
+[[claim]]
+id = "L3-C10"
+resumen = "El riesgo minimax con k consultas deterministas se alcanza con diseño fijo y admite fórmulas para consultas libres y para diccionarios finitos."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C09"]
+seccion = "P2, valor de las consultas"
+referencias = []
+
+[[claim]]
+id = "L3-C11"
+resumen = "Tres direcciones en dimensión tres refutan la optimalidad universal del diseño secuencial de horizonte uno."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L3-C10"]
+seccion = "P2, contraejemplo de diseño"
+referencias = []
+
+[[claim]]
+id = "L3-C12"
+resumen = "Se plantea el exceso aditivo extremo del diseño secuencial de rango uno con una cota de coherencia."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L3-C10","L3-C11"]
+seccion = "P2, dificultad y estrategia"
+referencias = []
