@@ -123,3 +123,39 @@ madurez = "M2"
 depende_de = ["L2-C45","L3-R08","L3-R10"]
 seccion = "Contraste 3"
 referencias = []
+
+[[claim]]
+id = "L3-R15"
+resumen = "Evaluación M × E de cada mecanismo y discrepancias sobre observabilidad, distancia, necesidad y error de prueba."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L3-R04","L3-R06","L3-R08","L3-R09","L3-R10","L3-R11","L3-R12","L3-R13","L3-R14","L3-R16","L3-R17","L3-R18"]
+seccion = "Eje C, abandonado y evaluación"
+referencias = []
+
+[[claim]]
+id = "L3-R16"
+resumen = "Búsqueda comparada por hipótesis y observable; antecedentes directos para subcasos y cotejos pendientes para las extensiones."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = []
+seccion = "Eje D"
+referencias = ["li2022","zhai2023","batson2021","neyshabur2015","suzuki2026","costabel2008","davis1982","herzet2012","even2023","shamir1988","das2011","gunasekar2018","foucart2024"]
+
+[[claim]]
+id = "L3-R17"
+resumen = "Pregunta por convergencia y expansión discreta del contraste uniformes en los pesos positivos y pasos alejados del umbral dos."
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L3-R10","L3-R16","L3-R18"]
+seccion = "P3"
+referencias = ["even2023","zhai2023"]
+
+[[claim]]
+id = "L3-R18"
+resumen = "La suma geométrica de los residuos linealizados da A_ij; falta controlar los términos no lineales hasta el límite."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L3-R10"]
+seccion = "P3, punto 9"
+referencias = []
