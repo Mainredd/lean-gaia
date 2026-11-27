@@ -312,7 +312,389 @@ sin etiquetas y lo que no— atraviesa las propuestas P1 y P4.
 
 ## Propuestas
 
-*(B2–B3.)*
+### P1. La curva de respuesta al ruido de etiquetas como sonda del régimen de aprendizaje
+
+**1. Título.** Afinidad del riesgo en la varianza del ruido: un observable que separa el régimen de
+suavizador lineal (U1) del aprendizaje no lineal en las etiquetas.
+
+**2. Fenómeno o problema de origen.** La teoría mejor entendida del mapa (U1: núcleos, redes
+linealizadas, sobreajuste benigno) vale sólo cuando el predictor es afín en las etiquetas (L2-C14,
+L2-C24), y no hay un observable de caja negra, barato y con respaldo teórico, que diga si una red
+concreta está o no en ese régimen. Los diagnósticos usuales (distancia del núcleo tangente a su valor
+inicial) exigen acceso a los parámetros y no se conectan con una predicción sobre el riesgo.
+
+**3. Motivación matemática.** Si el predictor es afín en $y$, el riesgo medio es un polinomio de grado
+uno en la varianza del ruido; la ecuación del calor convierte las derivadas de la curva en promedios de
+laplacianos iterados de la pérdida como función de las etiquetas. La no afinidad es entonces un testigo
+cuantitativo de no linealidad, observable con una sola intervención (inyectar ruido gaussiano).
+
+**4. Definiciones y estructuras.** Diseño fijo $X = (x_1,\dots,x_n)$, objetivo $f^*$,
+$\mu = f^*(X) \in \mathbb R^n$, etiquetas $y = \mu + \sqrt t\, Z$ con $Z \sim N(0, I_n)$. Una *regla de
+aprendizaje* es $A: (X, y, \xi) \mapsto \hat f_{y,\xi}$, con $\xi$ la aleatoriedad interna
+(inicialización, orden de los datos). Para una distribución de prueba $P$ sobre entradas,
+
+$$g(y) := \mathbb E_\xi\, \mathbb E_{x\sim P}\big(\hat f_{y,\xi}(x) - f^*(x)\big)^2, \qquad R(t) := \mathbb E_Z\, g(\mu + \sqrt t Z).$$
+
+$R$ es la *curva de respuesta al ruido*. La regla es *afín* si
+$\hat f_{y,\xi}(x) = a_\xi(x) + \langle s_\xi(x), y\rangle$ para todo $y$, con $a_\xi, s_\xi$ que no
+dependen de $y$. El *índice de no afinidad* en $[t_0,t_1]$ es
+$N(R) := \inf_{a,b}\sup_{t\in[t_0,t_1]} |R(t) - a - bt|$.
+
+*Observabilidad.* Si las etiquetas de entrenamiento ya tienen ruido de varianza desconocida $\sigma_0^2$
+y se inyecta ruido gaussiano independiente de varianza $\delta$, la curva observada es
+$\delta \mapsto R(\sigma_0^2 + \delta)$, que es afín en $\delta$ si y sólo si $R$ lo es en
+$[\sigma_0^2, \infty)$; si el riesgo se mide contra etiquetas de prueba con ruido independiente de
+varianza $\sigma_0^2$, la curva sólo se desplaza en la constante $\sigma_0^2$. No hace falta conocer
+$f^*$.
+
+**5. Hipótesis.** (H1) $\mathbb E\,\hat f_{y,\xi}(x)^2 < \infty$ uniformemente en $y$ sobre compactos y
+con crecimiento polinomial en $y$. (H2) Para las identidades diferenciales, $g \in C^4$ con derivadas de
+crecimiento polinomial.
+
+**6. Preguntas y conjeturas.**
+
+*Teorema P1.1.* Si la regla es afín, entonces $R(t) = B + tV$ con
+$B = \mathbb E_\xi \mathbb E_x (a_\xi(x) + \langle s_\xi(x),\mu\rangle - f^*(x))^2$ y
+$V = \mathbb E_\xi \mathbb E_x \lVert s_\xi(x)\rVert^2$. La pendiente $V$ se calcula con datos sin
+etiquetar (las entradas de entrenamiento y de prueba) y la regla. Además las afirmaciones de
+*Observabilidad* valen [DEMOSTRADO-AQUÍ · L2-C30].
+
+*Demostración.* Para $\xi$ y $x$ fijos, $\hat f_{y,\xi}(x) - f^*(x) = e + \sqrt t\langle s, Z\rangle$
+con $e = a_\xi(x) + \langle s_\xi(x),\mu\rangle - f^*(x)$ y $s = s_\xi(x)$. Como $\mathbb E Z = 0$ y
+$\mathbb E ZZ^\top = I$, $\mathbb E_Z(e + \sqrt t\langle s,Z\rangle)^2 = e^2 + t\lVert s\rVert^2$;
+integrando en $x$ y $\xi$ (Fubini, por H1) sale la fórmula. $s_\xi$ depende sólo de $X$, $\xi$ y la
+regla. Observabilidad: la suma de dos gaussianas independientes centradas de varianzas $\sigma_0^2$ y
+$\delta$ es gaussiana de varianza $\sigma_0^2+\delta$; y con ruido de prueba independiente
+$\varepsilon'$, $\mathbb E(\hat f - f^* - \varepsilon')^2 = \mathbb E(\hat f - f^*)^2 + \sigma_0^2$. ∎
+
+*Teorema P1.2 (núcleo constante ⇒ afinidad).* (a) Sea $f(x;\theta)$ un modelo diferenciable entrenado
+por flujo gradiente sobre $\tfrac12\lVert f(X;\theta) - y\rVert^2$ desde $\theta_0$ fijo. Sea
+$K_t(x,x') = \langle \nabla_\theta f(x;\theta_t), \nabla_\theta f(x';\theta_t)\rangle$ el núcleo tangente
+a lo largo de la trayectoria. Si para todo $y$ en un conjunto $E \subseteq \mathbb R^n$ se cumple
+$K_t(x, x_j) = K_0(x, x_j)$ para todo $t \ge 0$, todo $j$, todo $x_i$ y $P$-casi todo $x$, entonces
+existe una regla afín que coincide con $\hat f_{y,T}$ para todo $y \in E$ y todo tiempo de parada $T$
+fijo (incluido $T = \infty$ si $K_0(X,X) \succ 0$). (b) Para el modelo linealizado
+$f_0(x) + \langle\nabla f_0(x), \theta - \theta_0\rangle$ entrenado por descenso de gradiente discreto con
+cualquier cronograma de pasos, momento o decaimiento de pesos fijados de antemano, la regla es afín.
+(c) En consecuencia, si $N(R) > 0$ para una regla del tipo (a) con $\theta_0$ fijo, el conjunto de
+etiquetas para las que el núcleo tangente se mueve durante el entrenamiento tiene medida gaussiana
+positiva [DEMOSTRADO-AQUÍ · L2-C31].
+
+*Demostración.* (a) Con $r_t = f(X;\theta_t) - y$ y $J_t = \nabla_\theta f(X;\theta_t)$,
+$\tfrac{d}{dt} f(x;\theta_t) = -\nabla_\theta f(x;\theta_t)^\top J_t^\top r_t = -K_t(x,X)\, r_t$. Si el
+núcleo es constante, $\dot r_t = -K_0(X,X) r_t$, luego $r_t = e^{-tK_0(X,X)} r_0$ con
+$r_0 = f_0(X) - y$, y
+$f(x;\theta_T) = f_0(x) - K_0(x,X)\int_0^T e^{-sK_0(X,X)}ds\,(f_0(X) - y)$, afín en $y$ con
+coeficientes que dependen sólo de $\theta_0$ y $X$; si $K_0(X,X) \succ 0$ la integral converge cuando
+$T\to\infty$. (b) La actualización es
+$\theta_{k+1} = \theta_k - \eta_k J_0^\top(f_0(X) + J_0(\theta_k - \theta_0) - y) + (\text{términos lineales fijados})$,
+una recurrencia afín en $(\theta_k, y)$; por inducción $\theta_k$ es afín en $y$ y también la predicción.
+(c) Si el conjunto $E$ de etiquetas con núcleo constante tuviera medida gaussiana completa, por (a)
+$\hat f_y$ coincidiría en casi todo $y$ con una regla afín y, por el Teorema P1.1 (las esperanzas no ven
+conjuntos de medida nula), $R$ sería afín, contra $N(R) > 0$. ∎
+
+Corolario cuantitativo trivial: si se sabe que $\sup_{t\in[t_0,t_1]}|R_{\rm red}(t) - R_{\rm lin}(t)| \le \varepsilon$
+para la red y su linealización, entonces $N(R_{\rm red}) \le \varepsilon$; un índice observado mayor que
+$\varepsilon$ certifica que la red salió del régimen linealizado en ese rango de ruido (incluido en L2-C31).
+
+*Proposición P1.3 (identidades del calor).* Bajo H2,
+$R'(t) = \tfrac12\mathbb E\,\Delta g(\mu+\sqrt t Z)$ y $R''(t) = \tfrac14\mathbb E\,\Delta^2 g(\mu+\sqrt tZ)$;
+y para una regla determinista
+$\tfrac12\Delta g(y) = \mathbb E_x\big[\lVert\nabla_y \hat f_y(x)\rVert^2 + (\hat f_y(x) - f^*(x))\,\Delta_y \hat f_y(x)\big]$
+[DEMOSTRADO-AQUÍ · L2-C32].
+
+*Demostración.* La densidad $\varphi_t$ de $N(\mu, tI)$ cumple $\partial_t\varphi_t = \tfrac12\Delta\varphi_t$.
+Entonces $R'(t) = \int g\,\partial_t\varphi_t = \tfrac12\int g\,\Delta\varphi_t = \tfrac12\int \Delta g\,\varphi_t$
+integrando por partes dos veces (los términos de borde se anulan porque $\varphi_t$ decae como
+gaussiana y $g$ y sus derivadas crecen polinomialmente; derivar bajo la integral está justificado por
+convergencia dominada). Aplicando lo mismo a $\Delta g$ se obtiene $R''$. Para la última identidad,
+$\partial_i g = 2\mathbb E_x(\hat f - f^*)\partial_i\hat f$ y
+$\partial_i^2 g = 2\mathbb E_x[(\partial_i \hat f)^2 + (\hat f - f^*)\partial_i^2\hat f]$; se suma en $i$. ∎
+
+Lectura: $R'(0^+) = \tfrac12\Delta g(\mu)$ separa una *sensibilidad a las etiquetas*
+$\mathbb E_x\lVert\nabla_y\hat f\rVert^2$ (para una regla afín es exactamente $V$; es la versión
+funcional de los grados de libertad de Stein y Efron, `stein1981estimation`, `efron2004estimation`,
+pendientes) de un *término de curvatura* $\mathbb E_x(\hat f - f^*)\Delta_y\hat f$ que sólo existe fuera
+de U1; y $R''$ mide el bilaplaciano de la pérdida como función de las etiquetas.
+
+*Pregunta P1.A (recíproca).* ¿Una curva afín implica una regla afín? En general no:
+
+*Contraejemplo (oráculo).* Sea $\psi$ con $\mathbb E_x\psi(x)^2 = 1$, $c > 0$ y la regla determinista
+$\hat f_y(x) = f^*(x) + \sqrt{1 + c\lVert y - \mu\rVert^2}\,\psi(x)$. Entonces
+$g(y) = 1 + c\lVert y-\mu\rVert^2$ y $R(t) = 1 + cnt$ es afín, pero $y \mapsto \hat f_y(x)$ no es afín
+(el cuadrado de una función afín tiene parte cuadrática de rango $\le 1$, y $c\lVert y-\mu\rVert^2$ tiene
+rango $n$; para $n=1$, $\sqrt{1+cu^2}$ no es afín). La recíproca ingenua queda refutada
+[REFUTADO · L2-C34]. La regla usa $f^*$: es un oráculo, no un aprendiz.
+
+*Proposición P1.4 (recíproca parcial para aprendices que no conocen el objetivo).* Sea una regla
+determinista que no depende de $f^*$, con $m(y)(x) := \hat f_y(x)$. Supongamos que $P$ no tiene átomos
+en los puntos de $X$, que $R_{f^*}$ es afín en $[0,T]$ para todo objetivo $f^*$ de una clase
+$\mathcal T$ cerrada por $f^* \mapsto f^* + \lambda h$ para todo $\lambda\in\mathbb R$ y todo $h \in L^2(P)$
+nulo en $X$, cuyos valores $\mu = f^*(X)$ cubren un abierto $U$, y que vale H2 para
+$m(\cdot)(x)$ y $\int m(\cdot)(x)^2 dP$. Entonces (i) $y \mapsto m(y)(x)$ es biarmónica en $U$ para
+$P$-casi todo $x$, y $y\mapsto\int m(y)(x)^2dP(x)$ también; (ii) si además para $P$-casi todo $x$ la
+función $m(\cdot)(x)$ es armónica o un polinomio de grado $\le 2$, entonces es afín en $U$
+[DEMOSTRADO-AQUÍ · L2-C35].
+
+*Demostración.* Escribimos $P_t h(\mu) = \mathbb E\,h(\mu+\sqrt tZ)$. Desarrollando el cuadrado,
+$R_{f^*}(t) = P_t m_2(\mu) - 2\int f^*(x)\,P_t m(\cdot)(x)(\mu)\,dP(x) + \int f^{*2}dP$ con
+$m_2 = \int m(\cdot)(x)^2dP$. Reemplazando $f^*$ por $f^* + \lambda h$ con $h$ nulo en $X$ (lo que no
+cambia $\mu$ ni la regla), el coeficiente de $\lambda$ es $-2\int h(x)P_tm(\cdot)(x)(\mu)dP$, que debe
+ser afín en $t$ para todo $h$; como los $h$ nulos en $X$ son densos en $L^2(P)$ ($P$ sin átomos en $X$),
+$t \mapsto P_tm(\cdot)(x)(\mu)$ es afín para $P$-casi todo $x$, y entonces también $P_tm_2(\mu)$. Por
+la Proposición P1.3 aplicada a cada función, $\partial_t^2 P_th = \tfrac14 P_t\Delta^2 h = 0$ en
+$(0,T)$; haciendo $t\to 0^+$ (continuidad), $\Delta^2 h(\mu) = 0$ para todo $\mu \in U$. Esto da (i).
+Para (ii), un cálculo directo da, para $h$ de clase $C^4$,
+$\Delta^2(h^2) = 2h\Delta^2h + 8\nabla h\cdot\nabla\Delta h + 2(\Delta h)^2 + 4\lVert\nabla^2 h\rVert_F^2$.
+Si $h$ es armónica, $\Delta^2(h^2) = 4\lVert\nabla^2h\rVert_F^2$; si $h$ es cuadrática,
+$\nabla\Delta h = 0$ y $\Delta^2(h^2) = 2(\Delta h)^2 + 4\lVert\nabla^2 h\rVert_F^2$. En ambos casos
+$\Delta^2(h^2) \ge 0$ con igualdad sólo si $\nabla^2 h \equiv 0$. Como
+$0 = \Delta^2 m_2 = \int \Delta^2(m(\cdot)(x)^2)\,dP$ (derivación bajo la integral por H2), el
+integrando nulo casi seguro da $\nabla^2_y m(\cdot)(x) = 0$ en $U$, es decir, $m(\cdot)(x)$ afín. ∎
+
+*Conjetura P1.A.* En la Proposición P1.4 la hipótesis «armónica o cuadrática» sobra: si $h_x$ es
+biarmónica en $U$ para $P$-casi todo $x$ y $\int h_x^2\,dP$ también, entonces $h_x$ es afín. Equivalente:
+para una regla determinista que no conoce el objetivo, la afinidad de la curva para una clase rica de
+objetivos caracteriza a las reglas afines [CONJETURA · L2-C36]. El obstáculo es el término cruzado
+$8\nabla h\cdot\nabla\Delta h$, que puede ser negativo.
+
+*Conjetura P1.B (separación de regímenes).* Para redes de dos capas de ancho $m$ entrenadas por flujo
+gradiente sobre pérdida cuadrática con objetivo de índice único de exponente de información $k^*\ge 2$:
+(a) en parametrización NTK, $N(R)\to 0$ cuando $m\to\infty$ para todo intervalo fijo de ruido; (b) en
+parametrización de campo medio o μP, con $n$ en la ventana del umbral de muestras de L2-C19, $N(R)$
+queda acotado inferiormente cuando $m\to\infty$ [CONJETURA · L2-C37]. Heurística para (b): el ruido de
+etiquetas baja la relación señal-ruido del gradiente y desplaza el umbral de muestras de la fase de
+búsqueda; a $n$ fijo cerca del umbral, aumentar el ruido hace pasar el problema de «aprendido» a «no
+aprendido», y el riesgo salta en vez de crecer linealmente.
+
+*Predicción P1.C (pendiente de la curva).* Para una red en el régimen NTK entrenada hasta interpolar,
+la pendiente observada de la curva debe coincidir con $V = \mathbb E_x\lVert K_0(X,X)^{-1}K_0(X,x)\rVert^2$
+calculada con el núcleo tangente empírico en la inicialización, sin usar etiquetas
+[ARGUMENTO-PARCIAL · L2-C38]. Es exacta para el modelo linealizado (Teoremas P1.1–P1.2); para la red de
+ancho finito falta una cota de aproximación red-linealización uniforme sobre etiquetas gaussianas no
+acotadas (los teoremas de `lee2019wide` están formulados para etiquetas fijas).
+
+**7. Resultados existentes relacionados.** La descomposición sesgo-varianza de suavizadores lineales y
+su uso en interpolación (`bartlett2020benign`, `hastie2022surprises`); el lema de Stein, SURE y los
+grados de libertad como covarianza entre ajuste y etiquetas (`stein1981estimation`,
+`efron2004estimation`, pendientes); el régimen de núcleo y su aproximación a ancho finito
+(`jacot2018ntk`, `lee2019wide`, `chizat2019lazy`); la transición núcleo–rico (`woodworth2020kernel`,
+`kumar2023grokking`); los experimentos de aleatorización de etiquetas (`zhang2017rethinking`), que
+miden el extremo $t\to\infty$ de esta curva para clasificación. No encontré el uso de la afinidad de
+$R$ en la varianza del ruido como prueba de régimen, pero no hice una búsqueda sistemática: no se
+atribuye originalidad.
+
+**8. Ejemplos y contraejemplos.** (a) *Afines:* mínimos cuadrados, cresta, regresión por núcleo con o sin
+cresta, rasgos aleatorios, $k$ vecinos (promedio de etiquetas), modelos linealizados: $R$ afín por
+P1.1–P1.2, con $V$ explícito; para regresión por núcleo con cresta $\lambda$,
+$s(x) = (K(X,X)+\lambda I)^{-1}K(X,x)$. (b) *Umbralización (selección de rasgos mínima):* en el modelo
+de secuencias con $n=1$ y evaluación en el mismo punto, $\hat f_y = y\,\mathbf 1\{|y|>\tau\}$ y $\mu = 0$:
+$R(t) = t\,\mathbb E[Z^2\mathbf 1\{|Z|>\tau/\sqrt t\}] = 2t\,[a\varphi(a) + 1 - \Phi(a)]$ con
+$a = \tau/\sqrt t$ (usando $\int_a^\infty z^2\varphi = a\varphi(a) + 1 - \Phi(a)$). $R(t)/t \to 1$ cuando
+$t\to\infty$ y $R(t) < t$ para todo $t>0$; si $R$ fuera afín, $R(0^+)=0$ y $R(t)/t\to 1$ forzarían
+$R(t) = t$. Luego no es afín. (c) *Optimizador no lineal sobre un modelo lineal:* descenso por signo
+(el límite de Adam con $\varepsilon\to 0$ y sin momento) sobre $\tfrac12(\theta - y)^2$ desde $\theta_0=0$
+con paso $\eta$ y $T$ pasos: $|\theta_T| \le \eta T$ para todo $y$ y $\theta_T$ no es constante en $y$;
+una función afín acotada en $\mathbb R$ es constante, luego la regla no es afín
+[DEMOSTRADO-AQUÍ · L2-C33]. (b) y (c) muestran el alcance real de la sonda: detecta *no linealidad en
+las etiquetas*, que puede venir de aprendizaje de rasgos, de selección adaptativa, del optimizador o de
+una parada dependiente de los datos. Para atribuirla al aprendizaje de rasgos hay que fijar pérdida
+cuadrática, descenso de gradiente simple y cronograma fijo (Teorema P1.2). (d) El oráculo de L2-C34.
+
+**9. Resultados parciales obtenidos.** L2-C30, L2-C31, L2-C32, L2-C33, L2-C35 (demostrados), L2-C34
+(refutación de la recíproca ingenua), L2-C38 (argumento parcial).
+
+**10. Dificultades.** Clasificación: el ruido natural es el volteo de etiquetas y la pérdida 0-1 no es
+suave; el análogo de P1.1 para volteos con pérdida cuadrática sobre $\{\pm 1\}$ es afín en la
+probabilidad de volteo para reglas afines, pero la entropía cruzada rompe la afinidad aun en modelos
+lineales. Costo: cada punto de la curva exige reentrenar con varias semillas de ruido. Varianza de
+Monte Carlo: estimar $N(R)$ con precisión exige controlar la varianza de las estimaciones de $R$.
+Tiempo discreto: P1.2(a) es para flujo continuo; en tiempo discreto la red no linealizada no es afín
+aunque el núcleo cambie poco.
+
+**11. Estrategias de demostración o refutación.** Para P1.A: estudiar funciones biarmónicas con
+cuadrado biarmónico (son analíticas reales; empezar por polinomios homogéneos, donde el término de
+grado máximo de $\Delta^2(h^2)$ debe anularse, y por $n=1$, donde $h$ cúbica con $h^2$ de cuarta
+derivada nula fuerza grado $\le 1$). Para P1.B(a): cotas de aproximación red-linealización con
+dependencia polinomial en $\lVert y\rVert$, integrables contra la gaussiana. Para P1.B(b): usar el
+análisis de fase de búsqueda de `benarous2021online` con la relación señal-ruido como parámetro.
+Refutación: exhibir una red de ancho grande en μP cuya curva sea afín en un objetivo que exige
+aprender rasgos.
+
+**12. Consecuencias de una respuesta positiva.** Un test de caja negra, con una sola intervención, del
+dominio de validez de U1; un índice cuantitativo de «no linealidad en las etiquetas» conectado por
+P1.3 con cantidades de la teoría (sensibilidad y curvatura); y una predicción contrafáctica nivel E3
+(la pendiente $V$ se calcula sin etiquetas y se contrasta con la medida).
+
+**13. Consecuencias de una respuesta negativa.** Si P1.A es falsa, la sonda es unilateral: certifica
+salir de U1 pero no estar en él. Si P1.B(a) es falsa (no afinidad persistente en ancho grande con
+parametrización NTK), la cercanía red-linealización de `lee2019wide` no se extiende al riesgo
+promediado sobre ruido, lo que sería en sí un resultado sobre los límites de U1.
+
+**14. Relevancia matemática independiente.** Caracterizar aplicaciones afines por propiedades del
+semigrupo del calor (una forma de «prueba de linealidad» gaussiana) y la rigidez de funciones
+biarmónicas con cuadrado biarmónico.
+
+**15. Relevancia explicativa para el aprendizaje.** Convierte la frontera de la teoría mejor entendida
+en un observable, separa sensibilidad (efecto varianza) de curvatura (efecto no lineal) en $R'(0)$ y
+permite preguntar empíricamente *dónde* falla U1 en vez de suponerlo.
+
+**16. Referencias.** Verificadas: `bartlett2020benign`, `hastie2022surprises`, `jacot2018ntk`,
+`lee2019wide`, `chizat2019lazy`, `woodworth2020kernel`, `kumar2023grokking`, `zhang2017rethinking`,
+`benarous2021online`. Pendientes: `stein1981estimation`, `efron2004estimation`.
+
+**17. Madurez.** M3 para el núcleo (P1.1–P1.4 demostrados); M1–M2 para P1.A, P1.B y P1.C.
+
+### P2. ¿Cuándo el sesgo implícito es variacional? Conmutatividad restringida a los datos y sensibilidad a la ponderación
+
+**1. Título.** Sesgo implícito variacional contra dependiente del camino: corchetes de Lie de los
+campos de los datos y dependencia de la solución respecto de los pesos de las muestras.
+
+**2. Fenómeno o problema de origen.** El sesgo implícito se explica bien cuando es la minimización de
+un potencial (L2-C11), y la explicación por normas falla en factorizaciones (L2-C12). Falta un criterio
+que diga cuándo existe *algún* potencial —no necesariamente una norma— que seleccione la solución, y qué
+reemplaza al potencial cuando no existe.
+
+**3. Motivación matemática.** Li et al. muestran que la conmutatividad de los campos $\nabla G_i$ da un
+flujo espejo y, recíprocamente, que si el flujo es espejo para toda familia de pérdidas *dependientes
+del tiempo* entonces vale una condición de tipo conmutativo (`li2022mirror`, Teoremas 4.9 y 4.10). En la
+práctica las pérdidas no dependen del tiempo, pero sí se puede cambiar el peso de cada muestra (o el
+orden, o el paso por muestra) sin cambiar el conjunto de interpolantes. Si un potencial explica la
+selección, esos cambios no pueden mover la solución.
+
+**4. Definiciones y estructuras.** Parametrización $G:\mathbb R^D\to\mathbb R^d$, $w = G(x)$; datos
+$z_1,\dots,z_n \in\mathbb R^d$ con predicciones $\langle z_i, w\rangle$; pérdidas ponderadas
+$L_c(w) = \sum_i c_i\,\ell(\langle z_i,w\rangle - y_i)$ con $c\in(0,\infty)^n$ y $\ell$ convexa con mínimo
+único en $0$; interpolantes $I_y = \{w : \langle z_i, w\rangle = y_i\ \forall i\}$. Flujo
+$\dot x = -\nabla_x(L_c\circ G)(x)$, $x(0) = x_0$, y *aplicación de sesgo implícito*
+$B(x_0, c, y) = \lim_{t\to\infty}G(x(t))$ cuando existe y está en $I_y$. El sesgo es *variacional* en una
+familia $\mathcal C$ de pesos si existe $Q_{x_0}:\mathbb R^d\to\mathbb R\cup\{\infty\}$ con
+$B(x_0,c,y) = \arg\min_{I_y} Q_{x_0}$ (único) para todo $c\in\mathcal C$. *Campos de los datos:*
+$V_i(x) = \nabla_x\langle z_i, G(x)\rangle = DG(x)^\top z_i$. La parametrización es *conmutativa
+restringida a los datos* si $[V_i, V_j] = 0$ para todo $i,j$, con $[X,Y] = DY\cdot X - DX\cdot Y$ (la
+convención de `li2022mirror`, Def. 4.1).
+
+**5. Hipótesis.** Existencia del límite e interpolación ($B \in I_y$), lo que se verifica en los ejemplos.
+
+**6. Preguntas y conjeturas.**
+
+*Lema P2.1.* Si el sesgo es variacional en una familia $\mathcal C$ cerrada por cambios de peso,
+entonces $c\mapsto B(x_0,c,y)$ es constante en $\mathcal C$ [DEMOSTRADO-AQUÍ · L2-C41].
+*Demostración.* $I_y$ no depende de $c$ (cada término se anula exactamente en
+$\langle z_i,w\rangle = y_i$ y los pesos son positivos), y $\arg\min_{I_y}Q_{x_0}$ tampoco. ∎
+
+La *sensibilidad a la ponderación* $S(x_0,y) = \sup_{c,c'}\lVert B(x_0,c,y) - B(x_0,c',y)\rVert$ es por lo
+tanto un testigo observable de sesgo no variacional.
+
+*Conjetura P2.A.* Para $G$ analítica e inicialización genérica, el sesgo es variacional en
+$\mathcal C = (0,\infty)^n$ para todo $y$ en un entorno de $\langle z, G(x_0)\rangle$ si y sólo si los
+campos de los datos conmutan en el conjunto alcanzable desde $x_0$ [CONJETURA · L2-C44]. La dirección
+«si» se sigue de `li2022mirror` (Teorema 4.9) aplicado a la parametrización
+$x \mapsto (\langle z_i, G(x)\rangle)_i$ cuando ésta es regular; lo nuevo es la recíproca para pérdidas
+que no dependen del tiempo.
+
+*Conjetura P2.B (fórmula de segundo orden).* Con objetivos pequeños $y = \langle z, G(x_0)\rangle + \varepsilon\eta$,
+pérdida cuadrática y campos ortonormales en $x_0$ ($\langle V_i(x_0),V_j(x_0)\rangle = \delta_{ij}$), la
+parte de $B(x_0,c,y)$ que depende de los pesos es, hasta orden $\varepsilon^2$,
+$$\tfrac{\varepsilon^2}{2}\sum_{i<j}\eta_i\eta_j\,\frac{c_i - c_j}{c_i + c_j}\,DG(x_0)\,[V_i,V_j](x_0) + O(\varepsilon^3).$$
+El factor $(c_i - c_j)/(c_i+c_j)$ es $\Pr[T_j > T_i] - \Pr[T_i > T_j]$ para tiempos exponenciales
+independientes de tasas $c_i, c_j$: la parte no variacional del sesgo es *corchete × asimetría en el
+orden en que se ajustan las muestras* [CONJETURA · L2-C45]. Origen: expansión de tipo
+Baker–Campbell–Hausdorff del flujo no autónomo $\dot x = -\sum_i a_i(t)V_i(x)$ con
+$a_i(t) \approx c_i\varepsilon\eta_i e^{-c_it}$ (residuo de primer orden); se contrasta con el ejemplo de
+abajo.
+
+*Conjetura P2.C.* Los escenarios de Razin–Cohen (`razin2020norms`) no son conmutativos restringidos a los
+datos y exhiben $S > 0$; la sensibilidad a la ponderación, al orden de los datos o al paso por muestra es
+el observable adecuado del sesgo no variacional en redes profundas [CONJETURA · L2-C46].
+
+**7. Resultados existentes relacionados.** `li2022mirror` (Def. 4.1, Teoremas 4.2, 4.9, 4.10);
+`woodworth2020kernel` (Teorema 1); leyes de conservación (`kunin2021mechanics`, `du2018balanced`,
+`marcotte2023conservation`); normas refutadas (`razin2020norms`, `gunasekar2017implicit`,
+`arora2019deepmf`); el principio U2 (L2-C25).
+
+**8. Ejemplos y contraejemplos.**
+
+*(a) Redes diagonales (reproduce `woodworth2020kernel`, Teorema 1, caso $w_0 = 1$).* $x = (u,v)$,
+$G(u,v) = u^{\odot2} - v^{\odot2}$, $u(0)=v(0)=\alpha\mathbf 1$, $L(w) = \tfrac{1}{2}\lVert Zw - y\rVert^2$.
+Entonces $u_iv_i$ se conserva, $w(t) = -2\alpha^2\sinh(4r(t))$ coordenada a coordenada con
+$r(t) = \int_0^t\nabla L(w(s))ds \in \mathrm{fila}(Z)$, y si el límite interpola es el minimizador de
+$Q_\alpha(w) = \alpha^2\sum_i q(w_i/\alpha^2)$, $q(z) = 2 - \sqrt{4+z^2} + z\,\mathrm{arcsinh}(z/2)$,
+sobre $I_y$ [DEMOSTRADO-AQUÍ · L2-C40].
+*Demostración.* $\dot u = -2u\odot\nabla L(w)$, $\dot v = 2v\odot\nabla L(w)$, luego
+$\tfrac{d}{dt}(u_iv_i) = 0$, $u = \alpha e^{-2r}$, $v = \alpha e^{2r}$ y
+$w = \alpha^2(e^{-4r}-e^{4r}) = -2\alpha^2\sinh(4r)$. Como $\nabla L(w) = Z^\top(Zw-y)$, $r(t)$ está en
+el espacio fila de $Z$ (cerrado). En el límite, $\mathrm{arcsinh}(w_\infty/(2\alpha^2)) = -4r_\infty$
+está en el espacio fila: es la condición KKT de $\min Q_\alpha$ sobre $I_y$, porque
+$\nabla Q_\alpha(w)_i = \alpha^2 q'(w_i/\alpha^2)/\alpha^2 = \mathrm{arcsinh}(w_i/(2\alpha^2))$. $Q_\alpha$ es
+estrictamente convexa ($q'' > 0$), así que KKT basta y el minimizador es único. ∎
+Los campos de los datos $V_z = \sum_i z_i\nabla G_i$ conmutan porque cada $\nabla G_i$ actúa en las
+coordenadas $(u_i,v_i)$ y es lineal en ellas: es el caso variacional.
+
+*(b) Un ejemplo no conmutativo mínimo.* $G(x) = (x_1, x_2, x_3 + x_1x_2)$ (un difeomorfismo de
+$\mathbb R^3$ con una interacción multiplicativa, como en una red de dos capas de una neurona).
+Con datos $z_1 = e_1$, $z_2 = e_2$: $V_1 = e_1$, $V_2 = e_2$ son constantes y conmutan. Con datos
+$z_1 = e_1$, $z_3 = e_3$: $V_1 = e_1$, $V_3 = (x_2, x_1, 1)$ y $[V_1,V_3] = DV_3\cdot V_1 = e_2 \ne 0$
+[DEMOSTRADO-AQUÍ · L2-C42]. En el segundo caso, con $x_0 = 0$, pérdida cuadrática y pesos $(c, 1)$,
+$y_1 = \varepsilon a$, $y_3 = \varepsilon b$, el conjunto de interpolantes es
+$\{w_1 = \varepsilon a, w_3 = \varepsilon b\}$ y la coordenada libre del límite es
+$$w_{2,\infty}(c) = \varepsilon^2 ab\,\frac{c}{1+c} + O(\varepsilon^3)$$
+[ARGUMENTO-PARCIAL · L2-C43]. Cálculo: el flujo es $\dot x_1 = -c\,r_1 - r_3x_2$, $\dot x_2 = -r_3x_1$,
+$\dot x_3 = -r_3$ con $r_1 = x_1 - \varepsilon a$, $r_3 = x_3 + x_1x_2 - \varepsilon b$. A primer orden,
+$x_1 = \varepsilon a(1 - e^{-ct})$ y $r_3 = -\varepsilon b e^{-t}$; entonces
+$\dot x_2 = \varepsilon^2ab\,e^{-t}(1-e^{-ct}) + O(\varepsilon^3)$ e integrando,
+$x_2(\infty) = \varepsilon^2ab(1 - \tfrac{1}{1+c})$. Falta el control riguroso del resto $O(\varepsilon^3)$
+uniforme en $t\in[0,\infty)$: la dirección $x_2$ es neutra (no hay contracción que lo dé gratis). Una
+integración numérica de control, hecha fuera del repositorio y no presentada como evidencia (el
+protocolo reserva el cálculo numérico a L3), fue consistente con que $w_{2,\infty}$ varía con $c$. Si el
+resto se controla, por el Lema P2.1 **ningún potencial** $Q_{x_0}$ explica la selección en esta familia
+de pesos, aunque el modelo es un difeomorfismo suave con una sola interacción. Contraste con P2.B: allí
+$c_1 = c$, $c_3 = 1$, $DG(0) = I$, $[V_1,V_3] = e_2$, y la parte dependiente de $c$ predicha es
+$\tfrac{\varepsilon^2}{2}ab\,\tfrac{c-1}{c+1}$, que coincide con $\varepsilon^2ab\big(\tfrac{c}{1+c} - \tfrac12\big)$.
+El ejemplo es una comprobación de la fórmula, no una prueba.
+
+**9. Resultados parciales obtenidos.** L2-C40, L2-C41, L2-C42 (demostrados); L2-C43 (argumento parcial).
+
+**10. Dificultades.** El resto de las expansiones en un sistema con direcciones neutras; la existencia
+del límite (con pérdidas de cola exponencial no hay punto límite sino dirección, y el análogo es la
+dependencia de la dirección límite respecto de los pesos); en redes no lineales la «$w$» natural es el
+vector de valores de la función, de dimensión infinita, y los campos de los datos son los gradientes de
+las predicciones, cuyo corchete es un objeto de segundo orden en los parámetros.
+
+**11. Estrategias de demostración o refutación.** Para P2.A: teorema de Frobenius y de Chow–Rashevskii
+sobre el álgebra de Lie generada por los $V_i$ para describir el conjunto alcanzable, y la expansión
+de P2.B para mostrar que un corchete no nulo da $S > 0$ a segundo orden. Para P2.B: serie de Chen–Fliess
+o Magnus del flujo no autónomo, con los residuos a primer orden como controles. Refutación de P2.A:
+una parametrización no conmutativa con $S = 0$ (corchetes que caen en el núcleo de $DG$ o se cancelan
+en la suma, en línea con la condición $\mathrm{Lie}^{\ge2}\subseteq\ker\partial G$ de Li et al.).
+
+**12. Consecuencias de una respuesta positiva.** Un criterio para decidir si una explicación
+variacional del sesgo implícito es siquiera posible, y una fórmula para la parte no variacional que
+predice el efecto de la ponderación, el currículo y el orden de los datos sobre la solución alcanzada
+(no sólo sobre la velocidad), con signo determinado por qué muestras se ajustan primero.
+
+**13. Consecuencias de una respuesta negativa.** Si hubiera sesgo variacional sin conmutatividad para
+pérdidas autónomas, la recíproca de Li et al. sería un fenómeno de las pérdidas dependientes del
+tiempo, y el sesgo implícito sería «más variacional» de lo que sugieren las normas refutadas: habría
+que buscar potenciales no normados para los escenarios de Razin–Cohen.
+
+**14. Relevancia matemática independiente.** Holonomía de flujos gradiente con varios potenciales,
+expansiones de flujos no autónomos guiados por residuos y geometría subriemanniana de sistemas
+gradiente.
+
+**15. Relevancia explicativa para el aprendizaje.** Separa dos tipos de selección de soluciones: la
+variacional, donde una explicación E4 por un potencial es posible, y la dependiente del camino, donde
+la explicación tiene que ser dinámica (orden de ajuste). Reinterpreta la refutación de las normas
+(L2-C12) como pregunta sobre corchetes.
+
+**16. Referencias.** Verificadas: `li2022mirror`, `woodworth2020kernel`, `razin2020norms`,
+`gunasekar2017implicit`, `arora2019deepmf`, `kunin2021mechanics`, `du2018balanced`,
+`marcotte2023conservation`.
+
+**17. Madurez.** M3 para L2-C40–C42; M2 para P2.B (conjetura con un ejemplo no trivial que la
+reproduce); M1 para P2.A y P2.C.
+
+*(B3: P3 y P4.)*
 
 ## Evaluación de las propuestas
 

@@ -273,3 +273,147 @@ madurez = "M0"
 depende_de = ["L2-C17"]
 seccion = "§2.2"
 referencias = []
+
+[[claim]]
+id = "L2-C30"
+resumen = "Teorema P1.1: regla afín en las etiquetas ⇒ curva de respuesta al ruido R(t)=B+tV, con V calculable sin etiquetas; observabilidad por inyección de ruido"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P1.6"
+referencias = []
+
+[[claim]]
+id = "L2-C31"
+resumen = "Teorema P1.2: flujo gradiente con núcleo tangente constante, o modelo linealizado con GD, da regla afín; N(R)>0 ⇒ el núcleo se mueve en un conjunto de etiquetas de medida positiva"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C30"]
+seccion = "§P1.6"
+referencias = []
+
+[[claim]]
+id = "L2-C32"
+resumen = "Proposición P1.3: R'(t)=½EΔg, R''(t)=¼EΔ²g, y ½Δg = sensibilidad a etiquetas + término de curvatura"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P1.6"
+referencias = ["stein1981estimation", "efron2004estimation"]
+
+[[claim]]
+id = "L2-C33"
+resumen = "Umbralización y descenso por signo sobre un modelo lineal dan curvas no afines: la sonda detecta no linealidad en las etiquetas, no sólo aprendizaje de rasgos"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C30"]
+seccion = "§P1.8"
+referencias = []
+
+[[claim]]
+id = "L2-C34"
+resumen = "La recíproca ingenua (curva afín ⇒ regla afín) es falsa: contraejemplo con un oráculo que usa f*"
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L2-C30"]
+seccion = "§P1.6"
+referencias = []
+
+[[claim]]
+id = "L2-C35"
+resumen = "Proposición P1.4: para reglas deterministas que no conocen f*, afinidad para una clase rica de objetivos ⇒ predicciones y riesgo biarmónicos; si son armónicas o cuadráticas, afines"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C32"]
+seccion = "§P1.6"
+referencias = []
+
+[[claim]]
+id = "L2-C36"
+resumen = "Conjetura P1.A: biarmónica con cuadrado (integrado) biarmónico ⇒ afín; la afinidad de la curva caracteriza a las reglas afines que no conocen el objetivo"
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L2-C35"]
+seccion = "§P1.6"
+referencias = []
+
+[[claim]]
+id = "L2-C37"
+resumen = "Conjetura P1.B: N(R)→0 en parametrización NTK al crecer el ancho; N(R) acotado inferiormente en campo medio/μP cerca del umbral de muestras de índice único"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L2-C31", "L2-C19"]
+seccion = "§P1.6"
+referencias = ["lee2019wide", "benarous2021online"]
+
+[[claim]]
+id = "L2-C38"
+resumen = "Predicción P1.C: en régimen NTK la pendiente de la curva coincide con V calculado con el núcleo tangente empírico, sin etiquetas"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C30", "L2-C31"]
+seccion = "§P1.6"
+referencias = ["lee2019wide", "jacot2018ntk"]
+
+[[claim]]
+id = "L2-C40"
+resumen = "Redes diagonales: u_i v_i se conserva y el límite interpolante minimiza la hiperentropía Q_α (reproduce Woodworth et al., Teorema 1)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P2.8"
+referencias = ["woodworth2020kernel"]
+
+[[claim]]
+id = "L2-C41"
+resumen = "Lema P2.1: sesgo variacional en una familia cerrada por pesos ⇒ el límite no depende de los pesos de las muestras"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P2.6"
+referencias = []
+
+[[claim]]
+id = "L2-C42"
+resumen = "G(x)=(x1,x2,x3+x1x2): campos de datos e1,e2 conmutan; con e1,e3 el corchete es e2 ≠ 0"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§P2.8"
+referencias = []
+
+[[claim]]
+id = "L2-C43"
+resumen = "En el ejemplo no conmutativo, w2∞(c)=ε²ab·c/(1+c)+O(ε³): el límite depende del peso, luego ningún potencial lo explica (falta controlar el resto)"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C41", "L2-C42"]
+seccion = "§P2.8"
+referencias = []
+
+[[claim]]
+id = "L2-C44"
+resumen = "Conjetura P2.A: sesgo variacional para toda ponderación ⇔ campos de los datos conmutativos en el conjunto alcanzable (G analítica, inicialización genérica)"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L2-C41", "L2-C25"]
+seccion = "§P2.6"
+referencias = ["li2022mirror"]
+
+[[claim]]
+id = "L2-C45"
+resumen = "Conjetura P2.B: la parte dependiente de los pesos es (ε²/2)Σ η_iη_j (c_i−c_j)/(c_i+c_j) DG[V_i,V_j]: corchete × asimetría del orden de ajuste"
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L2-C43"]
+seccion = "§P2.6"
+referencias = []
+
+[[claim]]
+id = "L2-C46"
+resumen = "Conjetura P2.C: los escenarios de Razin–Cohen no son conmutativos restringidos a los datos y muestran sensibilidad a la ponderación"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L2-C12", "L2-C44"]
+seccion = "§P2.6"
+referencias = ["razin2020norms"]
