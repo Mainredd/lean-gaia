@@ -31,7 +31,7 @@ Programa `prog-01` · actualizado: 2026-11-27T16:18:11-03:00
 | V2b-L1 | 2 | verificacion_secundaria | L1 | 1 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | V2b-L3 | 2 | verificacion_secundaria | L3 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | congelado | 1 | 8d78f897b275b2ac83634198bb4ad694b1e3ad6a | congelado en inv/prog-01/L1-revision |
-| F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | verificando | 1 | 17494cc | esperar la verificación cruzada V3-consolidada |
+| F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | congelado | 1 | 17494cc7e320c1ec337f169137ae686ffb98588c | congelado en inv/prog-01/L2-revision |
 | F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | verificando | 1 | 81c14ca | esperar la verificación cruzada V3-consolidada |
 | F3-L4 | 3 | revision | L4 | 2 | codex / gpt-6.2-astra / medium | verificando | 2 | c05c242 | esperar la verificación cruzada V3-consolidada |
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
