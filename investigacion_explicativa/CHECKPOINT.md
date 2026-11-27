@@ -14,7 +14,7 @@ Programa `prog-01` · actualizado: 2026-11-27T16:18:11-03:00
 
 ## Próximo paso
 
-- Nada pendiente de la coordinadora; esperar a los agentes en curso.
+- la fase 3 está completa: avanzar a la siguiente
 
 ## Tareas
 
@@ -33,7 +33,7 @@ Programa `prog-01` · actualizado: 2026-11-27T16:18:11-03:00
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | congelado | 1 | 8d78f897b275b2ac83634198bb4ad694b1e3ad6a | congelado en inv/prog-01/L1-revision |
 | F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | congelado | 1 | 17494cc7e320c1ec337f169137ae686ffb98588c | congelado en inv/prog-01/L2-revision |
 | F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | congelado | 1 | 81c14ca6a12bdecd576998326595152c8c02fe99 | congelado en inv/prog-01/L3-revision |
-| F3-L4 | 3 | revision | L4 | 2 | codex / gpt-6.2-astra / medium | verificando | 2 | c05c242 | esperar la verificación cruzada V3-consolidada |
+| F3-L4 | 3 | revision | L4 | 2 | codex / gpt-6.2-astra / medium | congelado | 2 | c05c2420defec853f9bb1bc35dc3529cf8bb2b7b | congelado en inv/prog-01/L4-revision |
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | pendiente | 0 | — | esperar la fase 4 |
 | V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | pendiente | 0 | — | esperar las entregas de F4-L5 |
