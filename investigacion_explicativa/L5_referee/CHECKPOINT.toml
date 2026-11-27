@@ -2,12 +2,10 @@
 # bloque. La coordinadora lo lee para saber si la entrega terminó.
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 4
-estado = "en_progreso"
-bloques_completos = ["B1", "B2", "B3", "B4"]
-bloque_actual = "B5"
-pendientes = [
-  "B5: revisión interna exhaustiva de pruebas, citas y formato; verificar_investigacion.py en verde y cierre",
-]
+estado = "completado"
+bloques_completos = ["B1", "B2", "B3", "B4", "B5"]
+bloque_actual = ""
+pendientes = []
 plan = [
   "B1: lectura de los ocho informes y del registro de claims",
   "B2: verificación por muestreo de demostraciones y referencias",
