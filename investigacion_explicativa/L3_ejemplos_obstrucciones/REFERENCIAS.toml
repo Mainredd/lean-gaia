@@ -15,3 +15,12 @@ anio = 2024
 arxiv = "2401.11112"
 ubicacion = "arXiv v1, lema 2, ecuación (12) y primera parte de la prueba"
 verificacion = "verificada"
+
+[[referencia]]
+clave = "das2011"
+autores = ["Das, Abhimanyu", "Kempe, David"]
+titulo = "Submodular meets Spectral: Greedy Algorithms for Subset Selection, Sparse Approximation and Dictionary Selection"
+anio = 2011
+arxiv = "1102.3975"
+ubicacion = "Versión ICML, definición 3.1 y teorema 3.2 (Forward Regression)"
+verificacion = "verificada"

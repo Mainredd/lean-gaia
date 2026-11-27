@@ -4,5 +4,6 @@
 |---|---|---|---|
 | gunasekar2018 | S. Gunasekar, J. Lee, D. Soudry y N. Srebro (2018), *Characterizing Implicit Bias in Terms of Optimization Geometry*, ICML, arXiv:1802.08246. | Teorema 1, ec. (6). Caracterización condicional del interpolante que elige el descenso espejo. [Texto](https://proceedings.mlr.press/v80/gunasekar18a/gunasekar18a.pdf) | Verificada |
 | foucart2024 | S. Foucart y C. Liao (2024), *Radius of Information for Two Intersected Centered Hyperellipsoids and Implications in Optimal Recovery from Inaccurate Data*, arXiv:2401.11112v1. | Lema 2, ec. (12). Cota global por objetos opuestos en el núcleo de observación. [Texto](https://arxiv.org/html/2401.11112v1) | Verificada |
+| das2011 | A. Das y D. Kempe (2011), *Submodular meets Spectral: Greedy Algorithms for Subset Selection, Sparse Approximation and Dictionary Selection*, ICML, arXiv:1102.3975. | Definición 3.1 y teorema 3.2. Garantía de regresión progresiva sobre varianza explicada. [Texto](https://icml.cc/2011/papers/542_icmlpaper.pdf) | Verificada |
 
 No quedaron referencias citadas pendientes de lectura.

@@ -105,3 +105,39 @@ madurez = "M1"
 depende_de = ["L3-C10","L3-C11"]
 seccion = "P2, dificultad y estrategia"
 referencias = []
+
+[[claim]]
+id = "L3-C13"
+resumen = "La regresión progresiva tiene una garantía espectral multiplicativa para varianza explicada, aplicable al objetivo de proyección de rango uno."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Abandonado y negativo"
+referencias = ["das2011"]
+
+[[claim]]
+id = "L3-C14"
+resumen = "Dos verdades lineales bajo una misma ley de entradas de dos átomos dan riesgo minimax esperado exacto (1-p)p^m."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Qué cambia al medir la etiqueta de prueba"
+referencias = []
+
+[[claim]]
+id = "L3-C15"
+resumen = "En la prueba ortogonal, el peor riesgo conjunto es el cuadrado de la suma de los radios de salida y de verdad."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C06","L3-C09"]
+seccion = "Qué cambia al medir la etiqueta de prueba"
+referencias = []
+
+[[claim]]
+id = "L3-C16"
+resumen = "La evaluación cualitativa distingue los modelos resueltos y las extensiones que quedan abiertas."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L3-C06","L3-C07","L3-C09","L3-C10","L3-C11","L3-C12","L3-C13","L3-C14","L3-C15"]
+seccion = "Evaluación de las propuestas"
+referencias = []
