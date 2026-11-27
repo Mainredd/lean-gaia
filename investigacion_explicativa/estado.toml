@@ -24,12 +24,12 @@ rama = "inv/prog-01"
 tag_base = "inv/prog-01-fase1-base"
 commit_base = "52e9c8a"
 repositorio = "https://github.com/Mainredd/lean-gaia.git"
-fase_actual = 3
+fase_actual = 4
 compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 1
-actualizado = "2026-11-27T16:18:11-03:00"
+actualizado = "2026-11-27T16:18:45-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -388,18 +388,20 @@ lote = 1
 agente = "antigravity"
 modelo = "gemini-4-neon-xhigh"
 esfuerzo = ""
-estado = "pendiente"
+estado = "en_curso"
 depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4", "V3-consolidada"]
 verifica = ""
-clon = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F4-L5"
 rama = "inv/prog-01/fase4-L5"
-intentos = 0
-inicio = ""
+intentos = 1
+inicio = "2026-11-27T16:18:45-03:00"
 ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = ""
+nota = "dispatch ctx_1c77a5ac7d06"
+dispatch = "ctx_1c77a5ac7d06"
+base_lanzamiento = "38debd7ccf5bb7e226691fea6a34545914d83d1f"
 
 [[tarea]]
 id = "V4-L5"
