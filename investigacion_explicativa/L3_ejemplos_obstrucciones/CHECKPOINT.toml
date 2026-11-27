@@ -1,15 +1,6 @@
-# Avance del trabajo por bloques. Se actualiza y se commitea al cerrar cada
-# bloque. La coordinadora lo lee para saber si la entrega terminó.
-# estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 2
-estado = "en_progreso"
-bloques_completos = []
-bloque_actual = "B1"
+estado = "completado"
+bloques_completos = ["B1","B2","B3","B4","B5"]
+bloque_actual = ""
 pendientes = []
-plan = [
-  "B1: mapa del terreno y fuentes primarias",
-  "B2: primeras propuestas",
-  "B3: propuestas restantes, ejemplos y contraejemplos",
-  "B4: evaluación de las propuestas y sección de abandonado y negativo",
-  "B5: revisión interna (claims, referencias, FUENTES.md) y verificar_investigacion.py",
-]
+plan = ["B1: delimitar los observables y leer las fuentes","B2: construir y acotar la ambigüedad de la trayectoria de predicción","B3: calcular el riesgo condicional y el valor de nuevas etiquetas","B4: contrastar las propuestas y registrar resultados negativos","B5: revisar demostraciones y registros y verificar la entrega"]

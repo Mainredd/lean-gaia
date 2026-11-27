@@ -1,14 +1,179 @@
-# Claims de L3 — Fase II.
-# Una entrada [[claim]] por afirmación sustantiva de INFORME_INDEPENDIENTE.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L3-C07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L3-C01"                 # L3-C01, L3-C02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios (en la Fase II sólo propios)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS.toml; `establecido` exige al menos una
+[[claim]]
+id = "L3-C01"
+resumen = "Si las iteraciones del descenso espejo discreto convergen a un interpolante, el teorema 1 identifica el límite por su divergencia a la inicialización."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["gunasekar2018"]
+
+[[claim]]
+id = "L3-C02"
+resumen = "La sección por el núcleo da una cota inferior para el error de recuperación en el modelo de Foucart y Liao."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = ["foucart2024"]
+
+[[claim]]
+id = "L3-C03"
+resumen = "Se ensaya un criterio explicativo mediante observables, intervenciones y cantidades de interés fijados."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = []
+seccion = "Mapa del terreno"
+referencias = []
+
+[[claim]]
+id = "L3-C04"
+resumen = "El flujo en parámetros con G constante induce un flujo espejo cuadrático en w, con trayectorias explícitas de entrenamiento y prueba."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P1, antecedente (7) y resultado de trayectoria (9a)"
+referencias = ["gunasekar2018"]
+
+[[claim]]
+id = "L3-C05"
+resumen = "Es falsa la suficiencia de la clase funcional y la trayectoria completa de entrenamiento para fijar una predicción de prueba."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L3-C04"]
+seccion = "P1, ejemplo y refutación"
+referencias = []
+
+[[claim]]
+id = "L3-C06"
+resumen = "Con cotas espectrales fijas, el conjunto compatible de predicciones tiene centro cero y radio exacto calculable con el bloque K."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C04"]
+seccion = "P1, intervalo exacto"
+referencias = []
+
+[[claim]]
+id = "L3-C07"
+resumen = "El mejor valor constante y la integral de los máximos puntuales acotan el óptimo con velocidad limitada y coinciden para etiquetas en un solo autoespacio."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C04","L3-C06"]
+seccion = "P1, dificultad (10)"
+referencias = []
+
+[[claim]]
+id = "L3-C08"
+resumen = "Se refuta una garantía uniforme de riesgo pequeño por interpolación con un par de verdades en dimensión dos."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L3-C09"]
+seccion = "P2, ejemplo mínimo"
+referencias = []
+
+[[claim]]
+id = "L3-C09"
+resumen = "En una bola con etiquetas lineales exactas el riesgo minimax condicional es el radio residual al cuadrado por el autovalor superior del segundo momento comprimido."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C02"]
+seccion = "P2, radio condicional"
+referencias = ["foucart2024"]
+
+[[claim]]
+id = "L3-C10"
+resumen = "El riesgo minimax con k consultas deterministas se alcanza con diseño fijo y admite fórmulas para consultas libres y para diccionarios finitos."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C09"]
+seccion = "P2, valor de las consultas"
+referencias = []
+
+[[claim]]
+id = "L3-C11"
+resumen = "Tres direcciones en dimensión tres refutan la optimalidad universal del diseño secuencial de horizonte uno."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L3-C10"]
+seccion = "P2, contraejemplo de diseño"
+referencias = []
+
+[[claim]]
+id = "L3-C12"
+resumen = "¿Cuál es el supremo del exceso aditivo del diseño secuencial de rango uno para un presupuesto y una cota de coherencia fijos?"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L3-C10","L3-C11"]
+seccion = "P2, dificultad (10)"
+referencias = []
+
+[[claim]]
+id = "L3-C13"
+resumen = "Bajo la hipótesis de invertibilidad de las submatrices de covarianza consideradas, Das y Kempe acotan el R² de Forward Regression en función del R² óptimo."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Abandonado y negativo"
+referencias = ["das2011"]
+
+[[claim]]
+id = "L3-C14"
+resumen = "Dos verdades lineales bajo una misma ley de entradas de dos átomos dan riesgo minimax esperado exacto (1-p)p^m."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Qué cambia al medir la etiqueta de prueba"
+referencias = []
+
+[[claim]]
+id = "L3-C15"
+resumen = "En la prueba ortogonal, el peor riesgo conjunto es el cuadrado de la suma de los radios de salida y de verdad."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C06","L3-C09"]
+seccion = "Qué cambia al medir la etiqueta de prueba"
+referencias = []
+
+[[claim]]
+id = "L3-C16"
+resumen = "La evaluación cualitativa distingue los modelos resueltos y las extensiones que quedan abiertas."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L3-C06","L3-C07","L3-C09","L3-C10","L3-C11","L3-C12","L3-C13","L3-C14","L3-C15","L3-C17","L3-C19"]
+seccion = "Evaluación de las propuestas"
+referencias = []
+
+[[claim]]
+id = "L3-C17"
+resumen = "La velocidad máxima del único completamiento que optimiza punto a punto da el umbral exacto para saturar la cota integral y separa un régimen intermedio estricto."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C06","L3-C07"]
+seccion = "P1, estrategia (11)"
+referencias = []
+
+[[claim]]
+id = "L3-C18"
+resumen = "Para el diseño de rango uno de P2, el riesgo residual es el complemento del R² de la regresión asociada y la regla de un paso selecciona los mismos candidatos que Forward Regression."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C10"]
+seccion = "Abandonado y negativo"
+referencias = ["das2011"]
+
+[[claim]]
+id = "L3-C19"
+resumen = "¿Cuál es la máxima salida a velocidad intermedia cuando hay al menos dos tasas interiores activas?"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L3-C07","L3-C17"]
+seccion = "P1, estrategia (11)"
+referencias = []
+
+[[claim]]
+id = "L3-C20"
+resumen = "En el diseño de rango uno con diccionario ortonormal, el riesgo es uno menos la suma de los coeficientes cuadrados elegidos y la regla de un paso alcanza el óptimo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C10"]
+seccion = "P2, estrategia (11)"
+referencias = []
