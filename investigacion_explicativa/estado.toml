@@ -28,7 +28,7 @@ compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27T13:23:38-03:00"
+actualizado = "2026-11-27T13:29:13-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -42,18 +42,18 @@ lote = 1
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
-estado = "verificando"
+estado = "en_curso"
 depende_de = []
 verifica = ""
 clon = "/home/mainred/orca/investigacion/prog-01/L1"
 rama = "inv/prog-01/fase2-L1"
-intentos = 1
-inicio = "2026-11-27T13:14:35-03:00"
+intentos = 2
+inicio = "2026-11-27T13:29:13-03:00"
 ultimo_commit = "1556408"
 tag = ""
 veredicto = ""
 salida = ""
-nota = "dispatch ctx_0462a9926db1"
+nota = "corrección 1, dispatch ctx_c2f93f249916"
 
 [[tarea]]
 id = "V2-L1"
@@ -64,7 +64,7 @@ lote = 1
 agente = "claude"
 modelo = "claude-opus-5-5"
 esfuerzo = "high"
-estado = "en_curso"
+estado = "entregado"
 depende_de = []
 verifica = "F2-L1"
 clon = "/home/mainred/orca/investigacion/prog-01/V2-L1"
@@ -73,9 +73,9 @@ intentos = 1
 inicio = "2026-11-27T13:23:38-03:00"
 ultimo_commit = ""
 tag = ""
-veredicto = ""
+veredicto = "aprobado"
 salida = "investigacion_explicativa/verificacion/F2-L1.md"
-nota = "dispatch ctx_18a9f3c440fe"
+nota = "7 observaciones; ronda de corrección antes de congelar"
 
 [[tarea]]
 id = "F2-L2"
