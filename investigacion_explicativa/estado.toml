@@ -1,0 +1,474 @@
+# Estado del programa de investigación.
+#
+# Lo escriben sólo la coordinadora o los scripts de maquinaria/ (estado.py,
+# congelar.py). Los investigadores no lo editan. CHECKPOINT.md se genera desde
+# acá con `python3 investigacion_explicativa/maquinaria/checkpoint.py`.
+#
+# Estados de tarea: pendiente | en_curso | entregado | verificando | corregir |
+#                   congelado | cerrado | bloqueado
+#   pendiente   -> en_curso     al lanzar (estado.py marcar ID en_curso)
+#   en_curso    -> entregado    el agente terminó (CHECKPOINT.toml estado = completado)
+#   entregado   -> verificando  pasó verificar_investigacion.py (investigación/revisión/...)
+#   entregado   -> corregir     no pasó, o la verificación cruzada pidió cambios
+#   verificando -> congelado    congelar.py, con la verificación cruzada aprobada
+#   verificación: pendiente -> en_curso -> entregado -> cerrado (veredicto aprobado)
+#                 o vuelve a pendiente si el autor tiene que corregir
+# Una tarea está lista si está pendiente o en corregir, su fase <= fase_actual y
+# todo lo de depende_de está congelado o cerrado. Una verificación está lista si
+# la tarea que verifica está en `verificando`.
+
+[programa]
+id = "prog-01"
+rama = "inv/prog-01"
+tag_base = "inv/prog-01-fase1-base"
+commit_base = "52e9c8a"
+repositorio = "https://github.com/Mainredd/lean-gaia.git"
+fase_actual = 2
+compuerta = "H-I0: autorización de Leo para lanzar las Fases II a V (cerrar con `estado.py compuerta --limpiar`)"
+concurrencia_max = 2
+minutos_sin_commit = 45
+max_rondas_correccion = 2
+actualizado = "2026-11-27"
+
+[rutas]
+clones = "~/orca/investigacion/prog-01"
+
+[[tarea]]
+id = "F2-L1"
+fase = 2
+tipo = "investigacion"
+rol = "L1"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase2-L1"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V2-L1"
+fase = 2
+tipo = "verificacion"
+rol = "L1"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L1"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F2-L1.md"
+nota = ""
+
+[[tarea]]
+id = "F2-L2"
+fase = 2
+tipo = "investigacion"
+rol = "L2"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase2-L2"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V2-L2"
+fase = 2
+tipo = "verificacion"
+rol = "L2"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L2"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F2-L2.md"
+nota = ""
+
+[[tarea]]
+id = "F2-L3"
+fase = 2
+tipo = "investigacion"
+rol = "L3"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase2-L3"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V2-L3"
+fase = 2
+tipo = "verificacion"
+rol = "L3"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L3"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F2-L3.md"
+nota = ""
+
+[[tarea]]
+id = "F2-L4"
+fase = 2
+tipo = "investigacion"
+rol = "L4"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase2-L4"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V2-L4"
+fase = 2
+tipo = "verificacion"
+rol = "L4"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L4"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F2-L4.md"
+nota = ""
+
+[[tarea]]
+id = "F3-L1"
+fase = 3
+tipo = "revision"
+rol = "L1"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase3-L1"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V3-L1"
+fase = 3
+tipo = "verificacion"
+rol = "L1"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F3-L1"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F3-L1.md"
+nota = ""
+
+[[tarea]]
+id = "F3-L2"
+fase = 3
+tipo = "revision"
+rol = "L2"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase3-L2"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V3-L2"
+fase = 3
+tipo = "verificacion"
+rol = "L2"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F3-L2"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F3-L2.md"
+nota = ""
+
+[[tarea]]
+id = "F3-L3"
+fase = 3
+tipo = "revision"
+rol = "L3"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase3-L3"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V3-L3"
+fase = 3
+tipo = "verificacion"
+rol = "L3"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F3-L3"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F3-L3.md"
+nota = ""
+
+[[tarea]]
+id = "F3-L4"
+fase = 3
+tipo = "revision"
+rol = "L4"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase3-L4"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V3-L4"
+fase = 3
+tipo = "verificacion"
+rol = "L4"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F3-L4"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F3-L4.md"
+nota = ""
+
+[[tarea]]
+id = "F4-L5"
+fase = 4
+tipo = "referee"
+rol = "L5"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase4-L5"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = ""
+
+[[tarea]]
+id = "V4-L5"
+fase = 4
+tipo = "verificacion"
+rol = "L5"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F4-L5"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F4-L5.md"
+nota = "Astra además revisa las demostraciones propias del dictamen de L5."
+
+[[tarea]]
+id = "F5-S"
+fase = 5
+tipo = "sintesis"
+rol = "sintesis"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F4-L5"]
+verifica = ""
+clon = ""
+rama = "inv/prog-01/fase5-sintesis"
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = ""
+nota = "MOTOR.md asignaba la síntesis a la coordinadora y la propuesta Neon a L5; se deja con el modelo de L5. A confirmar."
+
+[[tarea]]
+id = "V5-S"
+fase = 5
+tipo = "verificacion"
+rol = "sintesis"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F5-S"
+clon = ""
+rama = ""
+intentos = 0
+inicio = ""
+ultimo_commit = ""
+tag = ""
+veredicto = ""
+salida = "investigacion_explicativa/verificacion/F5-S.md"
+nota = ""

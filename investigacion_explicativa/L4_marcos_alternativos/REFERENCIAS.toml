@@ -1,0 +1,16 @@
+# Referencias de L4 — Fase II.
+# Una entrada [[referencia]] por referencia citada. Vista legible: FUENTES.md.
+# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
+# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
+# existencia la comprueba maquinaria/verificar_referencias.py):
+#
+# [[referencia]]
+# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
+# autores = ["Apellido, Nombre"]
+# titulo = "<título exacto>"
+# anio = 2024
+# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
+# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
+# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
+# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
+# verificacion = "pendiente"          # verificada | pendiente

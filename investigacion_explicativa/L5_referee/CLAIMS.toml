@@ -1,0 +1,14 @@
+# Claims de L5 — Fase IV.
+# Una entrada [[claim]] por afirmación sustantiva de DICTAMEN.md. El id aparece en
+# el informe junto a la etiqueta, p. ej. «[CONJETURA · L5-C07]».
+# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
+#
+# [[claim]]
+# id = "L5-C01"                 # L5-C01, L5-C02, … (dos o tres dígitos)
+# resumen = "<una línea>"
+# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
+#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
+# madurez = "M1"                # M0 | M1 | M2 | M3
+# depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
+# seccion = "<§ del informe>"
+# referencias = []              # claves de REFERENCIAS.toml; `establecido` exige al menos una
