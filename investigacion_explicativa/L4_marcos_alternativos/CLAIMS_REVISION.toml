@@ -12,3 +12,138 @@
 # depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
 # seccion = "<§ del informe>"
 # referencias = []              # claves de REFERENCIAS_REVISION.toml o REFERENCIAS.toml; `establecido` exige al menos una
+
+[[claim]]
+id = "L4-R01"
+resumen = "Alcance de las cotas locales y globales."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C15","L4-C17","L4-C20","L4-C21","L4-C76","L4-C25","L4-C26","L4-C74"]
+referencias = ["watanabe2012wbic"]
+seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R02"
+resumen = "Condiciones de dominio, diferencial y flujo."
+estatus = "establecido"
+madurez = "M2"
+depende_de = ["L4-C36","L4-C05","L4-C29","L4-C75"]
+referencias = ["woodworth2020kernel","chizat2018global","li2022implicit","fong2017backprop"]
+seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R03"
+resumen = "Grado máximo del corchete homogéneo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+referencias = []
+seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R04"
+resumen = "Correcciones de formulación y de evaluación."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L4-C35","L4-C50","L4-C56","L4-C72"]
+referencias = []
+seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R05"
+resumen = "El certificado marcado limita la pérdida y la ley de muestreo controla el acceso."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L1-C12","L1-C13","L1-C19","L1-C20"]
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R06"
+resumen = "El radio compatible de L3 separa predicción e identificación de la verdad."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L3-C05","L3-C06","L3-C13","L3-C15","L3-C17","L3-C18"]
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R07"
+resumen = "Cuantificadores distintos en los dos criterios variacionales."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C41","L2-C44","L4-C34","L4-C35"]
+referencias = ["li2022implicit"]
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R08"
+resumen = "Control uniforme del resto en el ejemplo triangular para cada ponderación fija."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R09"
+resumen = "La fórmula universal sin proyección de L2-C45 falla en una fibra con dirección libre."
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R10"
+resumen = "La componente proyectada es candidata a coeficiente local."
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L4-R08","L4-R09"]
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R11"
+resumen = "La estructura mínima depende del observable y de la intervención."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L1-C18","L1-C19","L2-C56","L2-C81","L4-C11","L4-C75"]
+referencias = []
+seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R12"
+resumen = "Geometría necesaria para trayectoria, selección y riesgo."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L4-R07","L4-R08","L4-R09","L3-C06","L4-C35","L2-C41"]
+referencias = []
+seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R13"
+resumen = "Respuesta local de una predicción libre bajo reponderación."
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L4-R08","L4-R09","L4-R10"]
+referencias = ["li2022implicit","chou2023induce"]
+seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R14"
+resumen = "Alcance de la búsqueda sobre la respuesta por ponderación."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = []
+referencias = ["li2022implicit","woodworth2020kernel","chou2023induce"]
+seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R15"
+resumen = "Balance de las cinco propuestas de L4 y de la nueva pregunta."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L4-R01","L4-R04","L4-R08","L4-R13","L4-C43","L4-C48","L4-C50","L4-C70"]
+referencias = []
+seccion = "Balance de propuestas"

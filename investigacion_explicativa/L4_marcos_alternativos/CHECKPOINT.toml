@@ -1,17 +1,16 @@
 # Avance del trabajo por bloques. Se actualiza y se commitea al cerrar cada
 # bloque. La coordinadora lo lee para saber si la entrega terminó.
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
-fase = 2
+fase = 3
 estado = "completado"
 bloques_completos = ["B1", "B2", "B3", "B4", "B5"]
-bloque_actual = "—"
+bloque_actual = ""
 pendientes = []
-# Ronda de corrección 1: 15 observaciones de obs/F2-L4.md aplicadas (ver «Respuesta a la verificación» en el informe).
-# Cierre: errores E1–E5 de obs/F2-L4-r1.md ajustados o degradados (subsección «Cierre»); precisiones P1–P11 a la Fase III.
+# Fase III: revisión sobre los informes congelados (tag inv/prog-01-fase2-congelada).
 plan = [
-  "B1: mapa del terreno y fuentes primarias",
-  "B2: primeras propuestas",
-  "B3: propuestas restantes, ejemplos y contraejemplos",
-  "B4: evaluación de las propuestas y sección de abandonado y negativo",
-  "B5: revisión interna (claims, referencias, FUENTES.md) y verificar_investigacion.py",
+  "B1: lectura de los cuatro informes y de las verificaciones; búsqueda de antecedentes",
+  "B2: revisión del propio informe (fe de erratas P1–P11 y cierre; propagación de C15, C17, C20, C21)",
+  "B3: revisión de L1, L2 y L3, con cálculos de control en scratch/",
+  "B4: ejes A–D, nuevas preguntas y discrepancias",
+  "B5: revisión interna (claims, referencias, Fuentes) y verificar_investigacion.py",
 ]

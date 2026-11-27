@@ -14,3 +14,12 @@
 # archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
 # ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
 # verificacion = "pendiente"          # verificada | pendiente
+
+[[referencia]]
+clave = "chou2023induce"
+autores = ["Chou, Hung-Hsu", "Maly, Johannes", "Stöger, Dominik"]
+titulo = "How to induce regularization in linear models: A guide to reparametrizing gradient flow"
+anio = 2023
+arxiv = "2308.04921"
+ubicacion = "v3, resumen (comparación técnica pendiente)"
+verificacion = "verificada"

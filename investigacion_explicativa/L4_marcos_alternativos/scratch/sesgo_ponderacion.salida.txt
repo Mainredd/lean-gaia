@@ -1,0 +1,62 @@
+numpy 2.5.4
+== E1: ejemplo de L2 (z1 = e1, z3 = e3, x0 = 0, pesos (c, 1))
+   w2 = coordenada libre del límite; predicción eps^2 a b c/(1+c)
+   a=+1 b=+1 eps=0.200 c=0.5  w2=+1.296244e-02  pred=+1.333333e-02  (w2-pred)/eps^3=-0.0464  residuo=5.6e-15
+   a=+1 b=+1 eps=0.200 c=1.0  w2=+1.935637e-02  pred=+2.000000e-02  (w2-pred)/eps^3=-0.0805  residuo=3.2e-15
+   a=+1 b=+1 eps=0.200 c=2.0  w2=+2.572628e-02  pred=+2.666667e-02  (w2-pred)/eps^3=-0.1175  residuo=2.2e-15
+   a=+1 b=+1 eps=0.200 c=4.0  w2=+3.081836e-02  pred=+3.200000e-02  (w2-pred)/eps^3=-0.1477  residuo=1.9e-15
+   a=+1 b=+1 eps=0.100 c=0.5  w2=+3.309567e-03  pred=+3.333333e-03  (w2-pred)/eps^3=-0.0238  residuo=2.8e-15
+   a=+1 b=+1 eps=0.100 c=1.0  w2=+4.958703e-03  pred=+5.000000e-03  (w2-pred)/eps^3=-0.0413  residuo=1.6e-15
+   a=+1 b=+1 eps=0.100 c=2.0  w2=+6.606274e-03  pred=+6.666667e-03  (w2-pred)/eps^3=-0.0604  residuo=1.1e-15
+   a=+1 b=+1 eps=0.100 c=4.0  w2=+7.924062e-03  pred=+8.000000e-03  (w2-pred)/eps^3=-0.0759  residuo=1.4e-15
+   a=+1 b=+1 eps=0.050 c=0.5  w2=+8.318385e-04  pred=+8.333333e-04  (w2-pred)/eps^3=-0.0120  residuo=1.5e-15
+   a=+1 b=+1 eps=0.050 c=1.0  w2=+1.247402e-03  pred=+1.250000e-03  (w2-pred)/eps^3=-0.0208  residuo=9.1e-16
+   a=+1 b=+1 eps=0.050 c=2.0  w2=+1.662866e-03  pred=+1.666667e-03  (w2-pred)/eps^3=-0.0304  residuo=6.8e-16
+   a=+1 b=+1 eps=0.050 c=4.0  w2=+1.995220e-03  pred=+2.000000e-03  (w2-pred)/eps^3=-0.0382  residuo=7.2e-16
+   a=+1 b=-2 eps=0.200 c=0.5  w2=-2.606925e-02  pred=-2.666667e-02  (w2-pred)/eps^3=+0.0747  residuo=5.9e-15
+   a=+1 b=-2 eps=0.200 c=1.0  w2=-3.889738e-02  pred=-4.000000e-02  (w2-pred)/eps^3=+0.1378  residuo=4.5e-15
+   a=+1 b=-2 eps=0.200 c=2.0  w2=-5.164533e-02  pred=-5.333333e-02  (w2-pred)/eps^3=+0.2110  residuo=3.7e-15
+   a=+1 b=-2 eps=0.200 c=4.0  w2=-6.180005e-02  pred=-6.400000e-02  (w2-pred)/eps^3=+0.2750  residuo=3.5e-15
+   a=+1 b=-2 eps=0.100 c=0.5  w2=-6.628529e-03  pred=-6.666667e-03  (w2-pred)/eps^3=+0.0381  residuo=3.0e-15
+   a=+1 b=-2 eps=0.100 c=1.0  w2=-9.929656e-03  pred=-1.000000e-02  (w2-pred)/eps^3=+0.0703  residuo=2.2e-15
+   a=+1 b=-2 eps=0.100 c=2.0  w2=-1.322554e-02  pred=-1.333333e-02  (w2-pred)/eps^3=+0.1078  residuo=1.9e-15
+   a=+1 b=-2 eps=0.100 c=4.0  w2=-1.585923e-02  pred=-1.600000e-02  (w2-pred)/eps^3=+0.1408  residuo=2.8e-15
+   a=+1 b=-2 eps=0.050 c=0.5  w2=-1.664270e-03  pred=-1.666667e-03  (w2-pred)/eps^3=+0.0192  residuo=1.8e-15
+   a=+1 b=-2 eps=0.050 c=1.0  w2=-2.495581e-03  pred=-2.500000e-03  (w2-pred)/eps^3=+0.0354  residuo=1.4e-15
+   a=+1 b=-2 eps=0.050 c=2.0  w2=-3.326560e-03  pred=-3.333333e-03  (w2-pred)/eps^3=+0.0542  residuo=1.2e-15
+   a=+1 b=-2 eps=0.050 c=4.0  w2=-3.991149e-03  pred=-4.000000e-03  (w2-pred)/eps^3=+0.0708  residuo=1.4e-15
+== E2: P2.B cuando el conjunto de interpolantes no deja libre la dirección del corchete
+   d=n=3, Z=I, eta=[1. 0. 1.]:
+     B(c1)-B(c2) medido   = [ 3.677614e-16  2.588450e-31 -3.469447e-16]   (residuos 7.7e-16, 7.8e-16)
+     P2.B predice         = [0.       0.333333 0.      ]
+   d=n=3, Z=I, eta=[1. 1. 1.]:
+     B(c1)-B(c2) medido   = [ 1.089406e-15  6.938894e-17 -9.575674e-16]   (residuos 9.7e-16, 1.1e-15)
+     P2.B predice         = [0.166667 0.333333 0.      ]
+   d=4, n=3, Z=[e1;e2;e3], eta=[1. 1. 1.]:
+     B(c1)-B(c2) medido   = [ 1.089406e-15  6.938894e-17 -9.575674e-16  0.000000e+00]   (residuos 9.7e-16, 1.1e-15)
+     P2.B predice         = [0.166667 0.333333 0.       0.      ]
+== E3: versión proyectada de P2.B con x0 != 0 (proyección ortogonal frente a oblicua)
+   eps=0.08 c=[3. 1.]: medido/eps^2 = [ 0.018904  0.116754 -0.033027]   (desvío de ortonormalidad 2.2e-16)
+        sin proyectar = [-0.031087  0.191995  0.127632]
+        Pi ortogonal  = [ 0.02208   0.13637  -0.038576]
+        Pi oblicua(P) = [ 0.017854  0.110268 -0.031192]
+   eps=0.08 c=[1. 3.]: medido/eps^2 = [-0.01795  -0.110858  0.031359]   (desvío de ortonormalidad 2.2e-16)
+        sin proyectar = [ 0.031087 -0.191995 -0.127632]
+        Pi ortogonal  = [-0.02208  -0.13637   0.038576]
+        Pi oblicua(P) = [-0.017854 -0.110268  0.031192]
+   eps=0.04 c=[3. 1.]: medido/eps^2 = [ 0.018378  0.113504 -0.032107]   (desvío de ortonormalidad 2.2e-16)
+        sin proyectar = [-0.031087  0.191995  0.127632]
+        Pi ortogonal  = [ 0.02208   0.13637  -0.038576]
+        Pi oblicua(P) = [ 0.017854  0.110268 -0.031192]
+   eps=0.04 c=[1. 3.]: medido/eps^2 = [-0.017911 -0.110618  0.031291]   (desvío de ortonormalidad 2.2e-16)
+        sin proyectar = [ 0.031087 -0.191995 -0.127632]
+        Pi ortogonal  = [-0.02208  -0.13637   0.038576]
+        Pi oblicua(P) = [-0.017854 -0.110268  0.031192]
+   eps=0.02 c=[3. 1.]: medido/eps^2 = [ 0.018116  0.111884 -0.031649]   (desvío de ortonormalidad 2.2e-16)
+        sin proyectar = [-0.031087  0.191995  0.127632]
+        Pi ortogonal  = [ 0.02208   0.13637  -0.038576]
+        Pi oblicua(P) = [ 0.017854  0.110268 -0.031192]
+   eps=0.02 c=[1. 3.]: medido/eps^2 = [-0.017885 -0.110456  0.031245]   (desvío de ortonormalidad 2.2e-16)
+        sin proyectar = [ 0.031087 -0.191995 -0.127632]
+        Pi ortogonal  = [-0.02208  -0.13637   0.038576]
+        Pi oblicua(P) = [-0.017854 -0.110268  0.031192]
