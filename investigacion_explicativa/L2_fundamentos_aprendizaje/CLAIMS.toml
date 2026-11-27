@@ -12,3 +12,264 @@
 # depende_de = []               # ids de claims propios (en la Fase II sólo propios)
 # seccion = "<§ del informe>"
 # referencias = []              # claves de REFERENCIAS.toml; `establecido` exige al menos una
+
+[[claim]]
+id = "L2-C01"
+resumen = "Escalera E0–E4 (descripción, validez, no vacuidad, seguimiento de intervenciones, mecanismo) como criterio de explicación satisfactoria"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = []
+seccion = "§0.1"
+referencias = []
+
+[[claim]]
+id = "L2-C02"
+resumen = "Predecir el riesgo de prueba se resuelve con una muestra reservada; explicar exige factorizar el fenómeno por un estadístico estructural que siga intervenciones"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C01"]
+seccion = "§0.2"
+referencias = []
+
+[[claim]]
+id = "L2-C03"
+resumen = "Lema 0.1: si la clase pulveriza 2n puntos, toda cota de la brecha que dependa sólo de (H, n) y valga para toda distribución es ≥ 1/4"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "§0.3"
+referencias = ["shalev2014understanding"]
+
+[[claim]]
+id = "L2-C04"
+resumen = "Las redes estándar ajustan etiquetas aleatorias; regularización explícita ni necesaria ni suficiente; red ReLU de 2 capas con 2n+d pesos realiza cualquier etiquetado"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.1"
+referencias = ["zhang2017rethinking"]
+
+[[claim]]
+id = "L2-C05"
+resumen = "Hay escenarios con generalización ≤ ε donde toda cota de convergencia uniforme bilateral dependiente del algoritmo es ≥ 1−ε"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.1"
+referencias = ["nagarajan2019uniform"]
+
+[[claim]]
+id = "L2-C06"
+resumen = "PAC-Bayes optimizado y compresión dan cotas no vacías, pero para un predictor modificado (estocástico o comprimido)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.1"
+referencias = ["dziugaite2017nonvacuous", "arora2018compression"]
+
+[[claim]]
+id = "L2-C07"
+resumen = "Estabilidad uniforme implica generalización en esperanza; SGD convexo suave es estable; en no convexo la constante crece con los pasos"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.1"
+referencias = ["hardt2016train", "bousquet2002stability"]
+
+[[claim]]
+id = "L2-C08"
+resumen = "Sobreajuste benigno en regresión lineal caracterizado por rangos efectivos; doble descenso y su asintótica exacta"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.1"
+referencias = ["bartlett2020benign", "belkin2019reconciling", "nakkiran2020deep", "hastie2022surprises"]
+
+[[claim]]
+id = "L2-C09"
+resumen = "Con distribuciones de cola larga, memorizar ejemplos raros es necesario para error casi óptimo"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.1"
+referencias = ["feldman2020memorization"]
+
+[[claim]]
+id = "L2-C10"
+resumen = "Expresividad resuelta (aproximación universal con tasas, separaciones por profundidad, expresividad de muestra finita); no explica la selección"
+estatus = "establecido"
+madurez = "M3"
+depende_de = ["L2-C04"]
+seccion = "§1.2"
+referencias = ["barron1993universal", "telgarsky2016depth", "zhang2017rethinking"]
+
+[[claim]]
+id = "L2-C11"
+resumen = "Sesgo implícito exacto: margen máximo en logística separable, KKT en redes homogéneas, hiperentropía en redes diagonales, flujo espejo con parametrización conmutativa"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.3"
+referencias = ["soudry2018implicit", "lyu2020margin", "woodworth2020kernel", "li2022mirror"]
+
+[[claim]]
+id = "L2-C12"
+resumen = "«El sesgo implícito es minimizar una norma» es falso en general (contraejemplo de Razin–Cohen en completamiento de matrices)"
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+seccion = "§1.3"
+referencias = ["gunasekar2017implicit", "arora2019deepmf", "razin2020norms"]
+
+[[claim]]
+id = "L2-C13"
+resumen = "La agudeza del mínimo no es invariante por reparametrización; la correlación lote grande–agudeza no explica sin parametrización canónica"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.3"
+referencias = ["dinh2017sharp", "keskar2017large"]
+
+[[claim]]
+id = "L2-C14"
+resumen = "Régimen NTK/perezoso: núcleo constante en ancho infinito, cercanía O(n^{-1/2}) a la linealización, efecto de escala, peor rendimiento práctico"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.4"
+referencias = ["jacot2018ntk", "lee2019wide", "chizat2019lazy"]
+
+[[claim]]
+id = "L2-C15"
+resumen = "Campo medio: flujo de Wasserstein en dos capas, convergencia global bajo hipótesis; μP conserva aprendizaje de rasgos en ancho infinito"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.4"
+referencias = ["mei2018meanfield", "chizat2018global", "yang2021feature"]
+
+[[claim]]
+id = "L2-C16"
+resumen = "Separaciones rigurosas entre modelos linealizados y redes que aprenden rasgos en alta dimensión"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.4"
+referencias = ["ghorbani2021linearized", "damian2022representations"]
+
+[[claim]]
+id = "L2-C17"
+resumen = "Borde de estabilidad: la agudeza se estabiliza en torno a 2/η; autoestabilización como mecanismo en un modelo"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.5"
+referencias = ["cohen2021eos", "damian2023selfstab"]
+
+[[claim]]
+id = "L2-C18"
+resumen = "Redes lineales profundas: dinámica exacta con mesetas y transiciones rápidas"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.5"
+referencias = ["saxe2014exact"]
+
+[[claim]]
+id = "L2-C19"
+resumen = "Límites del aprendizaje por gradiente: paridades, SQ, universalidad de SGD vs GD, exponente de información, escalera fusionada, complejidad de salto"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.6"
+referencias = ["shalev2017failures", "kearns1998sq", "abbe2020universality", "benarous2021online", "abbe2022staircase", "abbe2023leap"]
+
+[[claim]]
+id = "L2-C20"
+resumen = "Colapso neuronal, grokking (y su explicación perezoso→rico en un modelo) y aprendizaje en contexto están documentados"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.7"
+referencias = ["papyan2020collapse", "power2022grokking", "kumar2023grokking", "garg2022incontext"]
+
+[[claim]]
+id = "L2-C21"
+resumen = "Leyes de escala empíricas y modelos explicativos parciales (varianza/resolución, espectral resoluble, cuantos)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "§1.7"
+referencias = ["kaplan2020scaling", "bahri2021explaining", "maloney2022solvable", "michaud2023quantization"]
+
+[[claim]]
+id = "L2-C22"
+resumen = "La teoría de adaptación de dominio dice cuándo transfiere una hipótesis pero no por qué el preentrenamiento produce representaciones transferibles: abierto"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = []
+seccion = "§1.7"
+referencias = ["bendavid2010domains"]
+
+[[claim]]
+id = "L2-C23"
+resumen = "Tabla de estado por fenómeno (satisfactoria / parcial / abierto) según la escalera E0–E4"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C01", "L2-C05", "L2-C06", "L2-C08", "L2-C11", "L2-C12", "L2-C16", "L2-C17", "L2-C19", "L2-C20", "L2-C21", "L2-C22"]
+seccion = "§1.8"
+referencias = []
+
+[[claim]]
+id = "L2-C24"
+resumen = "U1: en el régimen de suavizador lineal, sobreajuste benigno, doble descenso y escalas limitadas por resolución son funcionales espectrales del mismo operador"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C08", "L2-C21"]
+seccion = "§2.1"
+referencias = ["bartlett2020benign", "hastie2022surprises", "bahri2021explaining", "maloney2022solvable"]
+
+[[claim]]
+id = "L2-C25"
+resumen = "U2: simetría → leyes de conservación → hoja del flujo; con parametrización conmutativa el sesgo implícito es un potencial de Bregman"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C11"]
+seccion = "§2.1"
+referencias = ["kunin2021mechanics", "du2018balanced", "marcotte2023conservation", "li2022mirror", "woodworth2020kernel"]
+
+[[claim]]
+id = "L2-C26"
+resumen = "U3: exponente de información, escalera y salto son un mismo principio de orden de la primera correlación no nula; mesetas como escapes"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C18", "L2-C19", "L2-C20"]
+seccion = "§2.1"
+referencias = ["benarous2021online", "abbe2022staircase", "abbe2023leap", "saxe2014exact", "kumar2023grokking"]
+
+[[claim]]
+id = "L2-C27"
+resumen = "Regresión explicativa: toda explicación E4 traslada la carga a hipótesis distribucionales que ninguna teoría justifica ni permite verificar antes de entrenar"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C03", "L2-C23"]
+seccion = "§2.3"
+referencias = []
+
+[[claim]]
+id = "L2-C28"
+resumen = "No hay límite tratable que combine profundidad finita, aprendizaje de rasgos y datos estructurados no sintéticos"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C14", "L2-C15", "L2-C16"]
+seccion = "§2.2"
+referencias = []
+
+[[claim]]
+id = "L2-C29"
+resumen = "Convergencia de la optimización no explica qué mínimo se alcanza ni por qué generaliza; el borde de estabilidad viola las hipótesis clásicas"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L2-C17"]
+seccion = "§2.2"
+referencias = []
