@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T16:05:50-03:00
+Programa `prog-01` · actualizado: 2026-11-27T16:09:37-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -33,8 +33,8 @@ Programa `prog-01` · actualizado: 2026-11-27T16:05:50-03:00
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | verificando | 1 | 8d78f89 | esperar la verificación cruzada V3-consolidada |
 | F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | verificando | 1 | 17494cc | esperar la verificación cruzada V3-consolidada |
 | F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | verificando | 1 | 81c14ca | esperar la verificación cruzada V3-consolidada |
-| F3-L4 | 3 | revision | L4 | 2 | codex / gpt-6.2-astra / medium | en_curso | 2 | — | en curso desde 2026-11-27T16:05:50-03:00 |
-| V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar las entregas de F3-L1, F3-L2, F3-L3, F3-L4 |
+| F3-L4 | 3 | revision | L4 | 2 | codex / gpt-6.2-astra / medium | verificando | 2 | c05c242 | esperar la verificación cruzada V3-consolidada |
+| V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | en_curso | 1 | — | en curso desde 2026-11-27T16:09:37-03:00 |
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | pendiente | 0 | — | esperar la fase 4 |
 | V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | pendiente | 0 | — | esperar las entregas de F4-L5 |
 | F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | pendiente | 0 | — | esperar la fase 5 |
@@ -56,6 +56,6 @@ Programa `prog-01` · actualizado: 2026-11-27T16:05:50-03:00
 - F3-L2: autorrefutación L2-R08 a auditar en V3
 - F3-L3: dispatch ctx_b35ea3d2c054
 - F3-L4: retomado con Astra medio desde b3b6430 (B1 por Opus high, detenido por cuota; autorizado por Leo); dispatch ctx_a31efb386418 (retry de ctx_9d7f174def40)
-- V3-consolidada: Auditar pruebas, refutaciones y citas nuevas. Los hallazgos pasan a L5.
+- V3-consolidada: dispatch ctx_2a6886977c3e
 - V4-L5: Auditar demostraciones de L5, propuestas M3 y candidatas a promoción. Una ronda sólo por errores.
 - V5-S: Sólo trazabilidad entre dictamen, matriz y claims.
