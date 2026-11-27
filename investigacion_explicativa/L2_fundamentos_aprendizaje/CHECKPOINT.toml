@@ -3,7 +3,7 @@
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 2
 estado = "completado"
-bloques_completos = ["B1", "B2", "B3", "B4", "B5", "B6"]
+bloques_completos = ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 bloque_actual = "ninguno"
 pendientes = []
 plan = [
@@ -13,4 +13,5 @@ plan = [
   "B4: evaluación de las propuestas y sección de abandonado y negativo",
   "B5: revisión interna (claims, referencias, FUENTES.md) y verificar_investigacion.py",
   "B6: correcciones de la verificación cruzada (ronda 1, 15 observaciones)",
+  "B7: correcciones de la verificación cruzada (ronda 2, 9 observaciones pendientes)",
 ]

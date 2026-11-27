@@ -57,7 +57,7 @@ autores = ["Bartlett, Peter L.", "Long, Philip M.", "Lugosi, Gábor", "Tsigler, 
 titulo = "Benign Overfitting in Linear Regression"
 anio = 2019
 arxiv = "1906.11300"
-ubicacion = "Def. 3 (rangos efectivos r_k y R_k); Teorema 4 (cota superior del riesgo del interpolador de norma mínima con término de sesgo y de ruido; cota inferior del término de ruido y peor caso sobre la señal); §3.1 (definición de sucesión benigna de covarianzas por tres límites); Teorema 6 (ejemplos)"
+ubicacion = "Def. 3 (rangos efectivos r_k y R_k); Teorema 4 (k* con mínimo vacío = ∞; si k* ≥ n/c1, sólo E R ≥ σ²/c; si k* < n/c1, cota superior del riesgo del interpolador de norma mínima con término de sesgo y de ruido, con la hipótesis sobre δ, y cota inferior del término de ruido; peor caso sobre la señal en el modelo gaussiano especificado al final del teorema); §3.1 (definición de sucesión benigna de covarianzas por tres límites); Teorema 6 (ejemplos)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -156,7 +156,7 @@ autores = ["Damian, Alex", "Lee, Jason D.", "Soltanolkotabi, Mahdi"]
 titulo = "Neural Networks can Learn Representations with Gradient Descent"
 anio = 2022
 arxiv = "2206.15144"
-ubicacion = "Teorema 1 (cota superior para su Algoritmo 1: polinomios de grado p en r direcciones con n ≳ d²r + dr^p muestras) y discusión inmediata y contribuciones (comparación con la cota inferior d^p para rasgos aleatorios y NTK)"
+ubicacion = "Supuesto 2 (rank(E∇²f*) = r) y Teorema 1 (cota superior para su Algoritmo 1: polinomios de grado p en r direcciones con n ≳ d²r + dr^p muestras, salvo factores logarítmicos y con dependencia del condicionamiento de ese Hessiano) y discusión inmediata y contribuciones (comparación con la cota inferior d^p para rasgos aleatorios y NTK)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -291,7 +291,7 @@ autores = ["Shalev-Shwartz, Shai", "Shamir, Ohad", "Shammah, Shaked"]
 titulo = "Failures of Gradient-Based Deep Learning"
 anio = 2017
 arxiv = "1703.07950"
-ubicacion = "Teorema 1 (para familias H de funciones ortogonales, la varianza del gradiente respecto del objetivo es ≤ G(w)²/|H|); §2 (paridades: argumento y experimentos)"
+ubicacion = "Teorema 1 (para familias H de funciones ortogonales y normalizadas, con las pérdidas allí consideradas, la varianza del gradiente respecto del objetivo es ≤ G(w)²/|H|); §2 (paridades: argumento y experimentos)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -300,7 +300,7 @@ autores = ["Abbe, Emmanuel", "Sandon, Colin"]
 titulo = "Poly-time universality and limitations of deep learning"
 anio = 2020
 arxiv = "2001.02992"
-ubicacion = "Resumen, resultados (1)–(2): SGD con red de tamaño polinomial e inicialización construida en tiempo polinomial, pasos y tasa polinomiales y posible ruido polinomial es universal; GD con gradientes completos o lotes grandes, recursos polinomiales y al menos ruido polinomial no aprende distribuciones de predictibilidad cruzada superpolinomial; separación con SQ"
+ubicacion = "Resumen, resultados (1)–(2): SGD con red de tamaño polinomial e inicialización construida en tiempo polinomial, pasos y tasa polinomiales y posible ruido polinomial es universal; GD con gradientes completos o lotes grandes, recursos polinomiales y al menos ruido polinomial no aprende distribuciones cuya predictibilidad cruzada decrece más rápido que cualquier potencia inversa (§2.3.1); separación con SQ"
 verificacion = "verificada"
 
 [[referencia]]
@@ -327,7 +327,7 @@ autores = ["Abbe, Emmanuel", "Boix-Adsera, Enric", "Misiakiewicz, Theodor"]
 titulo = "SGD learning on neural networks: leap complexity and saddle-to-saddle dynamics"
 anio = 2023
 arxiv = "2302.11055"
-ubicacion = "Conjetura 1 (si y sólo si general para SGD en línea: Θ̃(d^{max(Leap−1,1)}) pasos; tiempo total Θ̃(d^{max(Leap,2)})); §3, Teoremas 1–2 y Corolarios 1–2 (garantías de éxito para su Algoritmo 1 con datos gaussianos isotrópicos); Proposiciones 1–2 y Observación 2 (cotas inferiores para métodos lineales, CSQ y GD poblacional con ruido, no para SGD en línea); §4 (conjetura Θ̃(d^{max(Leap/2,1)}) para ERM)"
+ubicacion = "Conjetura 1 (si y sólo si general para SGD en línea: Θ̃(d^{max(Leap−1,1)}) pasos; tiempo total Θ̃(d^{max(Leap,2)})); §§3.2–3.3, Teoremas 1–2 y Corolarios 1–2 (Algoritmo 1 con datos gaussianos isotrópicos: T. 1, alineación de la primera capa; Cor. 1, riesgo final para z1⋯zD o He_D(z1), D ≥ 2; T. 2 y Cor. 2, sumas multilineales anidadas de (12) con activación adecuada); Proposiciones 1–2 y Observación 2 (cotas inferiores para métodos lineales, CSQ y GD poblacional con ruido, no para SGD en línea); §4 (conjetura Θ̃(d^{max(Leap/2,1)}) para ERM)"
 verificacion = "verificada"
 
 [[referencia]]

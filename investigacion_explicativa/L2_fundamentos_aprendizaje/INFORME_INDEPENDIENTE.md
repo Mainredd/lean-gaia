@@ -32,8 +32,9 @@ ninguna teoría justifica (§2.3). (4) Cuatro propuestas con resultados parciale
 sonda de caja negra del régimen lineal en las etiquetas (la curva riesgo–varianza del ruido es afín para
 reglas afines, con pendiente calculable sin etiquetas; recíproca parcial y contraejemplo de la ingenua);
 P2, un criterio para saber si el sesgo implícito admite *algún* potencial (sensibilidad a la ponderación
-de las muestras) y un ejemplo no conmutativo donde no lo admite, con una fórmula conjetural «corchete
-de Lie × orden de ajuste»; P3, la incompatibilidad entre certificados estrictamente composicionales y
+de las muestras) y un ejemplo no conmutativo donde, a primer orden y si se prueban la existencia del
+límite interpolante y una cota del resto integrable en el tiempo, no lo admite (sin esas dos piezas,
+L2-C43 sigue parcial), con una fórmula conjetural «corchete de Lie × orden de ajuste»; P3, la incompatibilidad entre certificados estrictamente composicionales y
 solidez, y el papel de las simetrías de interfaz de las redes ReLU (2-celdas de Para), que eliminan
 cancelaciones de escala pero no de signo; P4, que en el modelo de cuantos el exponente de escala mide el
 acoplamiento entre frecuencia y dificultad de las subtareas, con predicciones sobre qué intervenciones lo
@@ -158,12 +159,17 @@ la muestra o el algoritmo. Esto es lo que vuelve inevitable la «regresión expl
   (Teorema 3.12); el teorema no dice que crezca la constante de estabilidad óptima. Antecedente:
   `bousquet2002stability`, pendiente [ESTABLECIDO · L2-C07].
 - En regresión lineal con ruido, el Teorema 4 de `bartlett2020benign` acota el riesgo del interpolador
-  de norma mínima en términos de $k^* = \min\{k : r_k(\Sigma)\ge bn\}$ y de dos rangos efectivos
-  $r_k, R_k$ (Def. 3). La cota superior, con probabilidad $\ge 1-\delta$, suma un término de sesgo
-  (proporcional a $\lVert\theta^*\rVert^2\lVert\Sigma\rVert$) y un término de ruido de orden
-  $k^*/n + n/R_{k^*}(\Sigma)$. La cota inferior separa el término de ruido, $\mathbb E R \ge
-  (\sigma^2/c)(k^*/n + n/R_{k^*}(\Sigma))$, de un peor caso sobre la señal: para cada norma de
-  $\theta^*$ hay un $\theta^*$ con riesgo $\gtrsim\lVert\theta^*\rVert^2\lVert\Sigma\rVert$, con probabilidad $\ge 1/4$,
+  de norma mínima en términos de $k^* = \min\{k : r_k(\Sigma)\ge bn\}$ (con $k^*=\infty$ si el conjunto
+  es vacío) y de dos rangos efectivos $r_k, R_k$ (Def. 3). El teorema distingue dos casos. Si
+  $k^*\ge n/c_1$ (incluido $k^*=\infty$), la conclusión es sólo $\mathbb E R\ge\sigma^2/c$. Si
+  $k^*<n/c_1$, valen dos cotas en términos de $k^*/n + n/R_{k^*}(\Sigma)$: la superior, con probabilidad
+  $\ge 1-\delta$ bajo la hipótesis del teorema sobre $\delta$, suma un término de sesgo (proporcional a
+  $\lVert\theta^*\rVert^2\lVert\Sigma\rVert$) y un término de ruido de ese orden (salvo constantes y un
+  factor que depende de $\delta$); la inferior es $\mathbb E R \ge (\sigma^2/c)(k^*/n + n/R_{k^*}(\Sigma))$
+  y controla sólo el término de ruido. Aparte, el teorema da un peor caso sobre la señal en el modelo
+  gaussiano que especifica al final ($x\sim N(0,\Sigma)$ y ruido gaussiano de varianza
+  $\lVert\theta^*\rVert^2\lVert\Sigma\rVert$): para cada norma de $\theta^*$ hay un $\theta^*$ con riesgo
+  $\gtrsim\lVert\theta^*\rVert^2\lVert\Sigma\rVert$, con probabilidad $\ge 1/4$,
 cuando $r_0(\Sigma)\ge a_2\,n\log(1+r_0(\Sigma))$. A partir
   de esas cotas, los autores llaman *benigna* a una sucesión de covarianzas $\Sigma_n$ con
   $r_0(\Sigma_n)/n \to 0$, $k^*_n/n\to 0$ y $n/R_{k^*_n}(\Sigma_n)\to 0$ (§3.1). No es un «si y sólo
@@ -253,8 +259,11 @@ normas. La pregunta precisa que abre L2-C12 se retoma en P2.
   rasgos aleatorios con $N\le d^{\ell+1-\delta}$ sólo ajusta la proyección del objetivo sobre los
   polinomios de grado $\le\ell$ (`ghorbani2021linearized`, Teorema 1), y el de núcleo tangente con
   $N = o(d^{\ell+1})$ sólo la de grado $\le\ell+1$ (Teorema 2). Para polinomios de grado $p$ que dependen
-  de $r$ direcciones, el Algoritmo 1 de `damian2022representations` (una red de dos capas entrenada por
-  descenso de gradiente) aprende con $n\gtrsim d^2r + dr^p$ muestras (Teorema 1, cota superior); los
+  de $r$ direcciones y cuyo Hessiano esperado tiene rango completo en ellas,
+  $\operatorname{rank}(\mathbb E\nabla^2 f^*) = r$ (Supuesto 2; depender de $r$ direcciones no basta), el
+  Algoritmo 1 de `damian2022representations` (una red de dos capas entrenada por descenso de gradiente)
+  aprende con $n\gtrsim d^2r + dr^p$ muestras (Teorema 1, cota superior; la tasa abreviada omite
+  factores logarítmicos y presupone controlado el condicionamiento de ese Hessiano); los
   autores la contrastan con la cota inferior $d^p$ para rasgos aleatorios y núcleo tangente que citan de
   la literatura. La comparación cubre esos modelos linealizados, no cualquier núcleo: un núcleo
   diseñado con las direcciones relevantes conocidas queda fuera del argumento [ESTABLECIDO · L2-C16].
@@ -283,7 +292,7 @@ búsqueda bibliográfica sistemática, que no hice; el alcance de la afirmación
 
 Para una familia $H$ de objetivos ortogonales en $L^2$, la varianza del gradiente respecto de la
 elección del objetivo es $\le G(w)^2/|H|$, donde $G(w)$ acota la norma del gradiente del predictor
-(`shalev2017failures`, Teorema 1). Para paridades sobre $d$ bits, $|H| = 2^d$; si además $G(w)$ está
+(`shalev2017failures`, Teorema 1, con objetivos normalizados y las pérdidas allí consideradas). Para paridades sobre $d$ bits, $|H| = 2^d$; si además $G(w)$ está
 controlado polinomialmente, la varianza es exponencialmente pequeña en $d$, y los autores argumentan y
 observan experimentalmente (§2) que el gradiente casi no lleva información sobre el objetivo. Las
 paridades no son *eficientemente* aprendibles por consultas estadísticas, ni siquiera bajo la
@@ -293,7 +302,8 @@ aprendible en tiempo polinomial a partir de muestras lo es también por una red 
 entrenada con SGD, con red e inicialización construidas en tiempo polinomial, número de pasos y tasa
 polinomiales y, posiblemente, ruido polinomial. Por otro, GD con gradientes completos o lotes grandes,
 con pasos y rango polinomiales y al menos ruido polinomial, no aprende distribuciones de
-«predictibilidad cruzada» superpolinomial (como las paridades). Esas restricciones de recursos y ruido
+«predictibilidad cruzada» que decrece más rápido que cualquier potencia inversa de $d$ (como las
+paridades). Esas restricciones de recursos y ruido
 delimitan la separación entre SGD y GD/SQ. En modelos de índice único, el número de muestras de SGD en
 línea para salir de la fase de búsqueda es lineal en $d$ si el exponente de información es $k^*=1$,
 casi lineal si $k^*=2$ y del orden de $d^{k^*-1}$ (salvo factores logarítmicos) si $k^*\ge 3$
@@ -304,8 +314,10 @@ sobre redes de tamaño polinomial alcanza riesgo $\le\varepsilon$ *si y sólo si
 $\tilde\Omega(d^{\max(\mathrm{Leap}-1,1)})$, con tiempo total $\tilde\Omega(d^{\max(\mathrm{Leap},2)})$
 (`abbe2023leap`, Conjetura 1). Lo que prueban es una garantía de éxito para su Algoritmo 1 (SGD en
 línea por capas sobre una red de dos capas, datos gaussianos isotrópicos): con
-$\tilde\Theta(d^{\mathrm{Leap}-1})$ pasos de entrenamiento de la primera capa aprende monomios
-(Teorema 1, Corolario 1) y ciertas sumas de monomios (Teorema 2, Corolario 2, enunciado informal). Las
+$\tilde\Theta(d^{\mathrm{Leap}-1})$ pasos de entrenamiento de la primera capa, el Teorema 1 prueba la
+alineación de la primera capa; el riesgo final pequeño se prueba para familias concretas: $z_1\cdots z_D$
+o $\mathrm{He}_D(z_1)$ con $D\ge2$ (Corolario 1) y las sumas multilineales anidadas de su ecuación (12)
+con una activación adecuada (Teorema 2, Corolario 2, enunciado informal). Las
 cotas inferiores con las que lo comparan son para modelos CSQ o GD poblacional con ruido, no para SGD
 en línea (Observación 2). Ver L2-C62
 [ESTABLECIDO · L2-C19].
@@ -447,14 +459,17 @@ $N(R) := \inf_{a,b}\sup_{t\in[t_0,t_1]} |R(t) - a - bt|$.
 
 *Observabilidad.* Supongamos que las etiquetas de entrenamiento son $\mu + \sigma_0Z_0$, con ruido
 original $Z_0\sim N(0,I_n)$ gaussiano, centrado e isotrópico, de varianza $\sigma_0^2$ desconocida; que
-se inyecta $\sqrt\delta\,Z_1$ con $Z_1\sim N(0,I_n)$ independiente de $Z_0$ y de $\xi$; y que se promedia
+se inyecta $\sqrt\delta\,Z_1$ con $Z_1\sim N(0,I_n)$ independiente de $Z_0$; que la semilla $\xi$ es
+independiente del par $(Z_0, Z_1)$ (independencia conjunta: si $\xi$ dependiera de $Z_0$, por ejemplo
+$\xi = \mathrm{sign}\,Z_0$, la curva observada dejaría de ser $R(\sigma_0^2+\delta)$); y que se promedia
 sobre *ambos* ruidos. Entonces la curva observada es $\delta \mapsto R(\sigma_0^2 + \delta)$, que es afín
 en $\delta\ge0$ si y sólo si $R$ lo es en $[\sigma_0^2, \infty)$. Si en cambio las etiquetas originales
 están ya fijadas en un vector observado $y_{\rm obs}$ y sólo se promedia sobre la inyección, la curva
 es $\delta\mapsto\mathbb E\,g(y_{\rm obs}+\sqrt\delta Z_1)$: su centro es $y_{\rm obs}$, no $\mu$. Si el
-riesgo se mide contra etiquetas de prueba $f^*(x) + \varepsilon'$ con $\varepsilon'$ independiente del
-entrenamiento, $\mathbb E[\varepsilon'\mid x] = 0$ y $\mathbb E[\varepsilon'^2\mid x] = \sigma_1^2$
-constante, la curva sólo se desplaza en la constante $\sigma_1^2$. En ningún caso hace falta conocer
+riesgo se mide contra etiquetas de prueba $f^*(x) + \varepsilon'$ con
+$\mathbb E[\varepsilon'\mid x,\text{entrenamiento}] = 0$ y $\mathbb E[\varepsilon'^2] = \sigma_1^2$ (lo que
+vale, por ejemplo, si el par de prueba $(x,\varepsilon')$ es independiente del entrenamiento, incluida
+$\xi$, y $\mathbb E[\varepsilon'\mid x] = 0$), la curva sólo se desplaza en la constante $\sigma_1^2$. En ningún caso hace falta conocer
 $f^*$.
 
 **5. Hipótesis.** (H1) $\mathbb E_\xi\mathbb E_x\,\hat f_{y,\xi}(x)^2 < \infty$ uniformemente en $y$
@@ -660,14 +675,15 @@ atribuye originalidad.
 cresta, rasgos aleatorios, $k$ vecinos (promedio de etiquetas), modelos linealizados: $R$ afín por
 P1.1–P1.2, con $V$ explícito; para regresión por núcleo con cresta $\lambda$,
 $s(x) = (K(X,X)+\lambda I)^{-1}K(X,x)$. (b) *Umbralización (selección de rasgos mínima):* en el modelo
-de secuencias con $n=1$ y evaluación en el mismo punto, $\hat f_y = y\,\mathbf 1\{|y|>\tau\}$ y $\mu = 0$:
+de secuencias con $n=1$ y evaluación en el mismo punto, $\hat f_y = y\,\mathbf 1\{|y|>\tau\}$ con umbral $\tau>0$ y $\mu = 0$:
 $R(t) = t\,\mathbb E[Z^2\mathbf 1\{|Z|>\tau/\sqrt t\}] = 2t\,[a\varphi(a) + 1 - \Phi(a)]$ con
 $a = \tau/\sqrt t$ (usando $\int_a^\infty z^2\varphi = a\varphi(a) + 1 - \Phi(a)$). $R(t)/t \to 1$ cuando
-$t\to\infty$ y $R(t) < t$ para todo $t>0$; si $R$ fuera afín, $R(0^+)=0$ y $R(t)/t\to 1$ forzarían
+$t\to\infty$ y, como $\tau>0$, $R(t) < t$ para todo $t>0$ (con $\tau = 0$ la salida es $y$ y $R(t) = t$); si $R$ fuera afín, $R(0^+)=0$ y $R(t)/t\to 1$ forzarían
 $R(t) = t$. Luego la *curva* no es afín [DEMOSTRADO-AQUÍ · L2-C33]. (c) *Optimizador no lineal sobre un
 modelo lineal:* descenso por signo (Adam con $\beta_1=\beta_2=0$ y $\varepsilon\to 0$) sobre
 $\tfrac12(\theta - y)^2$ desde $\theta_0=0$ con paso $\eta>0$ y $T\ge1$ pasos: $|\theta_T| \le \eta T$
-para todo $y$ y $\theta_T$ no es constante en $y$ ($\theta_1 = \eta\,\mathrm{sign}(y)$); una función afín
+para todo $y$ y $\theta_T$ no es constante en $y$: si $y>\eta T$, cada paso suma $\eta$ y $\theta_T = \eta T$;
+si $y<-\eta T$, $\theta_T = -\eta T$; una función afín
 acotada en $\mathbb R$ es constante, luego la *regla* no es afín. La curva, en cambio, puede ser afín:
 con un paso, $\mu = f^* = 0$ y evaluación en el mismo punto, la salida es
 $\eta\,\mathrm{sign}(\sqrt t Z)$ y $R(t) = \eta^2$ para todo $t>0$, constante en cualquier intervalo
@@ -1162,8 +1178,10 @@ $\tau>0$, la condición $Dp_k\ge\tau u_k$ es $(D/\tau)p_k\ge u_k$. ∎
 
 *Hecho conocido.* Para el Algoritmo 1 de `abbe2023leap` (SGD en línea por capas sobre una red de dos
 capas, datos gaussianos isotrópicos), $\tilde\Theta(d^{\mathrm{Leap}-1})$ pasos, y por lo tanto otras
-tantas muestras, bastan para aprender monomios y ciertas sumas de monomios de salto $\mathrm{Leap}$
-(Teorema 1, Corolario 1; Teorema 2, Corolario 2). Que $\tilde\Theta(d^{\max(\mathrm{Leap}-1,1)})$ sea
+tantas muestras, bastan para alinear la primera capa (Teorema 1) y para riesgo final pequeño en
+familias concretas de salto $\mathrm{Leap}$: $z_1\cdots z_D$ o $\mathrm{He}_D(z_1)$ con $D\ge2$
+(Corolario 1) y las sumas multilineales anidadas de su ecuación (12) con una activación adecuada
+(Teorema 2, Corolario 2). Que $\tilde\Theta(d^{\max(\mathrm{Leap}-1,1)})$ sea
 además necesario para SGD en línea es parte de su Conjetura 1; las cotas inferiores que prueban son
 para modelos CSQ o GD poblacional con ruido (Observación 2). Para minimización del riesgo empírico con
 muestras reusadas conjeturan que $n = \tilde\Theta(d^{\max(\mathrm{Leap}/2,1)})$ es óptimo (§4,
@@ -1195,8 +1213,13 @@ entonces, en la ventana de $D$ descrita abajo, el exponente pasa a ser $\alpha/(
 regla sólo vale para $k\le k_{\max}(d)$, con $k_{\max}(d)$ el mayor $k$ con $2\lceil\gamma\log_dk\rceil\le d$;
 el modelo tiene entonces finitos cuantos con esa regla y P4.1, que es asintótico en $D\to\infty$ sobre
 infinitos cuantos, no se aplica tal cual. Lo que se conjetura es el exponente efectivo en la ventana de
-$D$ en que los índices de frontera $K_\pm(D)$ de la prueba de P4.1 quedan por debajo de $k_{\max}(d)$; con
-P4.H, en esa ventana se aplica el argumento de P4.1(ii) con $\beta = \gamma$, porque
+$D$ en que los índices de frontera $K_\pm(D)$ de la prueba de P4.1 cumplen $K_+\ge1$ y $2K_-\le k_{\max}(d)$.
+La condición $K_-<k_{\max}(d)$ sola no basta para la cota inferior: con $\lfloor K_-\rfloor = k_{\max}-1$
+la cola inferior del modelo truncado tiene un solo término, de orden $k_{\max}^{-(\alpha+1)}$. Con
+$2K_-\le k_{\max}$, en cambio, se suma sólo sobre $K_-<k\le2K_-$ (al menos $\lfloor K_-\rfloor\ge K_-/2$
+términos, cada uno $\ge(2K_-)^{-(\alpha+1)}$), lo que da una cota inferior $\gtrsim K_-^{-\alpha}$; la cota
+superior usa la cola truncada, mayorada por la infinita. Con
+P4.H, en esa ventana se aplica así el argumento de P4.1(ii) con $\beta = \gamma$, porque
 $d^{\lceil\gamma\log_dk\rceil}\in[k^\gamma, d\,k^\gamma]$ (las constantes dependen de $d$ por el factor $d$ y
 por el factor logarítmico de P4.H). La ventana se ensancha cuando $d\to\infty$; la formulación precisa
 del límite conjunto en $(d, D)$ queda pendiente.
@@ -1297,7 +1320,7 @@ global.
 |---|---|---|---|---|---|---|---|---|---|
 | P1. Curva de respuesta al ruido | media — no encontré el uso de la afinidad en la varianza como prueba de régimen, pero no hice búsqueda sistemática y las herramientas (Stein, calor) son clásicas | media — la recíproca toca la rigidez de funciones biarmónicas | alta — el núcleo (P1.1–P1.4) está demostrado y las conjeturas están separadas; la verificación cruzada obligó a agregar hipótesis (H3, conexión de $U$, $t_0>0$) y a cerrar pasos de P1.4, hechos en esta versión | media — regresión con pérdida cuadrática; clasificación y entropía cruzada quedan fuera | alta — abre pruebas empíricas baratas y una pregunta analítica precisa | media — delimita el dominio de U1 pero no explica el régimen rico | alta — predice la pendiente sin etiquetas (P1.C) y la forma de la curva en ambos regímenes | alta — no usa nada de GAIA | alta — experimentos de pocas corridas; P1.A parece abordable |
 | P2. Sesgo implícito variacional | media — Li et al. cubren lo esencial para pérdidas dependientes del tiempo; lo propio es la ponderación y la fórmula de segundo orden | alta — holonomía y expansiones de flujos no autónomos | media — el ejemplo central tiene el resto sin controlar | media — modelos lineales en w = G(x); redes no lineales piden dimensión infinita | alta — conecta corchetes, currículo, orden de datos y fallas de las normas | alta — separa selección variacional de selección dependiente del camino | media — signo y tamaño de la sensibilidad a la ponderación a segundo orden, si P2.B vale | alta — no usa nada de GAIA | media — el resto riguroso es estándar pero no inmediato; P2.A es difícil |
-| P3. Certificados composicionales | baja — cancelaciones y norma de caminos son conocidas; lo propio es la formulación funtorial y las simetrías de interfaz | media — conecta funtores laxos, órbitas y cotas por márgenes | alta — resultados elementales y completos; el enunciado (b) de P3.3 era falso tal como estaba y se corrigió, y P3.B bajó a M0 por falta de definición | media — constante de Lipschitz global; falta la versión restringida a los datos | media — P3.B es una pregunta precisa con varias rutas | media — ubica dónde se pierde la explicación en profundidad | baja — P3.A es empírica y cualitativa | alta — dialoga con marcos composicionales (Para) sin depender de GAIA | alta — P3.A es una medición directa; P3.B media |
+| P3. Certificados composicionales | baja — cancelaciones y norma de caminos son conocidas; lo propio es la formulación funtorial y las simetrías de interfaz | media — conecta funtores laxos, órbitas y cotas por márgenes | alta — resultados elementales y completos; el enunciado (b) de P3.3 era falso tal como estaba y se corrigió, y P3.B bajó a M0 por falta de definición | media — constante de Lipschitz global; falta la versión restringida a los datos | media — P3.B todavía no es una pregunta precisa (falta definir las reglas admisibles; M0, P3, puntos 6 y 17); una vez definidas hay varias rutas | media — ubica dónde se pierde la explicación en profundidad | baja — P3.A es empírica y cualitativa | alta — dialoga con marcos composicionales (Para) sin depender de GAIA | alta — P3.A es una medición directa; P3.B media |
 | P4. Exponentes de escala | baja — combinación directa de dos teorías existentes | baja — la proposición es elemental | media — demostrado dentro del modelo; todo depende de P4.H | baja — tarea sintética específica | media — conecta U3 con leyes de escala | media — traslada el exponente a una propiedad medible de los datos | alta — predicciones nítidas y falsables (colapso, invariancia, cambio de exponente) | alta — no usa nada de GAIA | alta — un experimento sintético estándar |
 
 ## Abandonado y negativo
@@ -1397,3 +1420,18 @@ verificadas.
     inicialización que tiende a cero; factor $1/\sigma^2$ de Efron; «Ben Arous» en `REFERENCIAS.toml` y
     `FUENTES.md`; norma $L^2(\mu)$ y bola acotada en la tasa de Barron (C10). Dónde: §§1.2–1.5, P1, P3;
     `REFERENCIAS.toml`, `FUENTES.md`.
+
+### Ronda 2
+
+Respuesta a las 9 observaciones que la re-verificación dejó pendientes. Todas se aplicaron como
+precisiones de alcance; no se agregaron demostraciones nuevas largas ni se rechazó ninguna.
+
+- **3 (L2-C35).** Aplicada: la ficha separa (i) biarmonicidad de $h_x$ y de $m_2$ y (ii)–(iii) afinidad sólo de las predicciones $h_x$, con el ejemplo $m_2(y)=y^2$; el enunciado de P1.4 ya lo decía.
+- **4 (L2-C33, L2-C72).** Aplicada: P1, punto 8(b), exige $\tau>0$ y anota el caso $\tau=0$; en 8(c) la no constancia de la regla se prueba para todo $T\ge1$ con $y>\eta T$ e $y<-\eta T$; fichas actualizadas.
+- **5 (L2-C30).** Aplicada: P1, punto 4, declara la semilla $\xi$ independiente del par $(Z_0,Z_1)$, con el contraejemplo $\xi=\mathrm{sign}\,Z_0$, y la condición de prueba $\mathbb E[\varepsilon'\mid x,\text{entrenamiento}]=0$, garantizada por un par de prueba independiente.
+- **9 (L2-C08).** Aplicada: §1.1 separa los casos $k^*\ge n/c_1$ (incluido $k^*=\infty$, sólo $\mathbb E R\ge\sigma^2/c$) y $k^*<n/c_1$ (cotas en $k^*/n+n/R_{k^*}$, la superior con la hipótesis sobre $\delta$), y sitúa el peor caso en el modelo gaussiano del final del teorema; ficha y `bartlett2020benign` actualizadas.
+- **10 (Resumen).** Aplicada: el ejemplo no conmutativo de P2 se anuncia con las dos condiciones de P2, punto 8(b) (existencia del límite interpolante y resto integrable en el tiempo).
+- **11 (L2-C16).** Aplicada: §1.4, la ficha y `damian2022representations` agregan $\operatorname{rank}(\mathbb E\nabla^2f^*)=r$ (Supuesto 2), la omisión de factores logarítmicos y la dependencia del condicionamiento.
+- **12 (L2-C19, L2-C62).** Aplicada: «aprende monomios» se restringe a la alineación (T. 1) y a las familias de los Cor. 1 ($z_1\cdots z_D$, $\mathrm{He}_D(z_1)$, $D\ge2$) y Cor. 2 (sumas anidadas de (12)); la cota de Shalev-Shwartz et al. lleva objetivos normalizados y sus pérdidas; en Abbe–Sandon, predictibilidad cruzada que decrece más rápido que cualquier potencia inversa. Fichas y referencias actualizadas.
+- **13 (L2-C65).** Aplicada: la ventana de P4.B exige $K_+\ge1$ y $2K_-\le k_{\max}(d)$, con la cota inferior sumada entre $K_-$ y $2K_-$ y la explicación de por qué $K_-<k_{\max}$ no basta; el exponente en el límite conjunto sigue como conjetura.
+- **14 (Evaluación de P3).** Aplicada: la fila de P3 ya no llama a P3.B «pregunta precisa»; dice que falta definir las reglas admisibles (M0), en concordancia con P3, puntos 6 y 17.

@@ -78,7 +78,7 @@ referencias = ["hardt2016train", "bousquet2002stability"]
 
 [[claim]]
 id = "L2-C08"
-resumen = "T. 4 de Bartlett et al.: cota superior del riesgo del interpolador de norma mínima (sesgo + ruido en k*/n + n/R_k*), cota inferior del término de ruido y peor caso sobre la señal; sucesión benigna definida por tres límites (§3.1); doble descenso y su asintótica exacta"
+resumen = "T. 4 de Bartlett et al.: si k* ≥ n/c1 (incluido k* = ∞), sólo E R ≥ σ²/c; si k* < n/c1, cota superior (con la hipótesis sobre δ) sesgo + ruido en k*/n + n/R_k* y cota inferior del término de ruido; peor caso sobre la señal en el modelo gaussiano del final del teorema; sucesión benigna definida por tres límites (§3.1); doble descenso y su asintótica exacta"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -150,7 +150,7 @@ referencias = ["mei2018meanfield", "chizat2018global", "yang2021feature"]
 
 [[claim]]
 id = "L2-C16"
-resumen = "Separaciones: RF con N ≤ d^{ℓ+1−δ} sólo ajusta grado ≤ ℓ (Ghorbani T. 1) y NT con N = o(d^{ℓ+1}) grado ≤ ℓ+1 (T. 2); el Algoritmo 1 de Damian et al. aprende polinomios de bajo rango con n ≳ d²r + dr^p (T. 1, cota superior), contra la cota inferior d^p para RF/NTK; no cubre núcleos diseñados con las direcciones relevantes"
+resumen = "Separaciones: RF con N ≤ d^{ℓ+1−δ} sólo ajusta grado ≤ ℓ (Ghorbani T. 1) y NT con N = o(d^{ℓ+1}) grado ≤ ℓ+1 (T. 2); el Algoritmo 1 de Damian et al. aprende polinomios de grado p en r direcciones con rank(E∇²f*) = r (Supuesto 2) con n ≳ d²r + dr^p (T. 1, cota superior; tasa abreviada sin factores logarítmicos y con el condicionamiento de ese Hessiano controlado), contra la cota inferior d^p para RF/NTK; no cubre núcleos diseñados con las direcciones relevantes"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -177,7 +177,7 @@ referencias = ["saxe2014exact"]
 
 [[claim]]
 id = "L2-C19"
-resumen = "Límites del gradiente: varianza ≤ G(w)²/|H| para familias ortogonales; paridades no eficientemente aprendibles por SQ; universalidad de SGD con red e inicialización construidas vs. GD con ruido y recursos polinomiales; exponente de información; escalera fusionada; complejidad de salto (Conj. 1 general; garantías probadas para el Algoritmo 1 con datos gaussianos; cotas inferiores CSQ/GD ruidoso)"
+resumen = "Límites del gradiente: varianza ≤ G(w)²/|H| para familias ortogonales con objetivos normalizados y las pérdidas del T. 1 de Shalev-Shwartz et al.; paridades no eficientemente aprendibles por SQ; universalidad de SGD con red e inicialización construidas vs. GD con ruido y recursos polinomiales, que no aprende si la predictibilidad cruzada decrece más rápido que cualquier potencia inversa; exponente de información; escalera fusionada; complejidad de salto (Conj. 1 general; para el Algoritmo 1 con datos gaussianos, alineación de la primera capa (T. 1) y riesgo final para z1⋯zD o He_D(z1), D ≥ 2 (Cor. 1), y las sumas anidadas de (12) con activación adecuada (Cor. 2); cotas inferiores CSQ/GD ruidoso)"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -276,7 +276,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C30"
-resumen = "Teorema P1.1: regla afín en las etiquetas ⇒ R(t)=B+tV, con V calculable sin etiquetas; observabilidad por inyección de ruido con ruido original gaussiano centrado isotrópico independiente y promedio sobre ambos ruidos (centro y_obs si las etiquetas están fijadas; ruido de prueba con media condicional cero)"
+resumen = "Teorema P1.1: regla afín en las etiquetas ⇒ R(t)=B+tV, con V calculable sin etiquetas; observabilidad por inyección de ruido con ruido original gaussiano centrado isotrópico, inyección independiente de él, semilla ξ independiente del par de ruidos de entrenamiento y promedio sobre ambos ruidos (centro y_obs si las etiquetas están fijadas; ruido de prueba con E[ε'|x, entrenamiento]=0, p. ej. par de prueba independiente del entrenamiento)"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
@@ -303,7 +303,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C33"
-resumen = "Umbralización y·1{|y|>τ} (n=1, μ=0): la curva de respuesta al ruido no es afín"
+resumen = "Umbralización y·1{|y|>τ} con τ>0 (n=1, μ=0): la curva de respuesta al ruido no es afín (con τ=0 la salida es y y R(t)=t)"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L2-C30"]
@@ -321,7 +321,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C35"
-resumen = "Proposición P1.4: para reglas deterministas que no conocen f*, afinidad para una clase rica de objetivos con valores en un abierto conexo U ⇒ predicciones y riesgo biarmónicos en U; si son armónicas o cuadráticas, o si n = 1, afines en U"
+resumen = "Proposición P1.4: para reglas deterministas que no conocen f*, afinidad para una clase rica de objetivos con valores en un abierto conexo U ⇒ (i) las predicciones h_x (P-c.t. x) y el segundo momento m_2 son biarmónicos en U; (ii) si cada h_x es armónica o polinomio de grado ≤ 2, o (iii) si n = 1, las predicciones h_x son afines en U (la afinidad no se afirma para m_2: con n = 1 y h_x(y) = y, m_2(y) = y²)"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L2-C32"]
@@ -519,7 +519,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C62"
-resumen = "Algoritmo 1 de Abbe et al. (SGD en línea por capas, datos gaussianos): Θ̃(d^{Leap−1}) pasos bastan para monomios y ciertas sumas (T. 1–2, Cor. 1–2); la necesidad para SGD en línea es la Conj. 1 (cotas inferiores sólo CSQ/GD ruidoso, Obs. 2); conjetura Θ̃(d^{max(Leap/2,1)}) para ERM"
+resumen = "Algoritmo 1 de Abbe et al. (SGD en línea por capas, datos gaussianos): Θ̃(d^{Leap−1}) pasos bastan para alinear la primera capa (T. 1) y para riesgo final en z1⋯zD o He_D(z1), D ≥ 2 (Cor. 1), y en las sumas multilineales anidadas de (12) con activación adecuada (Cor. 2); la necesidad para SGD en línea es la Conj. 1 (cotas inferiores sólo CSQ/GD ruidoso, Obs. 2); conjetura Θ̃(d^{max(Leap/2,1)}) para ERM"
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -546,7 +546,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C65"
-resumen = "Conjetura P4.B: si ℓ_k = 2⌈γ log_d k⌉ (truncado a ℓ_k ≤ d), el exponente efectivo en la ventana de D bajo k_max(d) es α/(α+1+γ): el exponente mide el acoplamiento frecuencia–dificultad; límite conjunto en (d,D) pendiente"
+resumen = "Conjetura P4.B: si ℓ_k = 2⌈γ log_d k⌉ (truncado a ℓ_k ≤ d), el exponente efectivo en la ventana de D con K_+ ≥ 1 y 2K_− ≤ k_max(d) es α/(α+1+γ): el exponente mide el acoplamiento frecuencia–dificultad; límite conjunto en (d,D) pendiente"
 estatus = "conjetura"
 madurez = "M2"
 depende_de = ["L2-C61", "L2-C63"]
@@ -609,7 +609,7 @@ referencias = ["efron2004estimation", "stein1981estimation"]
 
 [[claim]]
 id = "L2-C72"
-resumen = "Descenso por signo sobre ½(θ−y)² desde 0: la regla no es afín; la curva puede serlo (con un paso y μ=f*=0, R(t)=η² para t>0)"
+resumen = "Descenso por signo sobre ½(θ−y)² desde 0 con T ≥ 1 pasos: la regla es acotada y toma los valores ±ηT (y > ηT, y < −ηT), luego no es afín; la curva puede serlo (con un paso y μ=f*=0, R(t)=η² para t>0)"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
