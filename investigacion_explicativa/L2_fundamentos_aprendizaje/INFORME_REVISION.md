@@ -71,7 +71,7 @@ El núcleo del argumento, que la trayectoria queda determinada por la integral d
 *Lema R.6 (integrales primeras).* Supóngase que existe una submersión $\Phi:U\to\mathbb R^{D-n}$ con $D\Phi\cdot V_i=0$ para todo $i$, y que el flujo permanece en $U$ y converge a un interpolante $x_\infty\in U$. Sea $\Lambda=\Phi^{-1}(\Phi(x_0))$. Si $H|_\Lambda$ es inyectiva, entonces $B(x_0,c,y)$ no depende de $c$ [DEMOSTRADO-AQUÍ · L2-R07].
 *Demostración.* $\tfrac{d}{dt}\Phi(x(t))=D\Phi\,\dot x=-\sum_ic_ir_iD\Phi\,V_i=0$, así que $x(t)\in\Lambda$ para todo $t$, y por continuidad de $\Phi$ también $x_\infty\in\Lambda$. El límite es el único punto de $\Lambda$ con $H=y$. ∎
 
-Por el teorema de Frobenius (`lee2013smooth`, pendiente de cotejo), una distribución de rango constante $\Delta=\operatorname{span}\{V_i\}$ que es involutiva admite localmente esas integrales primeras. R.6 no pide conmutatividad, sólo involutividad e inyectividad sobre la hoja.
+Por el teorema de Frobenius (`lee2012smooth`, pendiente de cotejo), una distribución de rango constante $\Delta=\operatorname{span}\{V_i\}$ que es involutiva admite localmente esas integrales primeras. R.6 no pide conmutatividad, sólo involutividad e inyectividad sobre la hoja.
 
 *Refutación R.7.* Sea $G(x)=(x_1,\;x_2+\tfrac12x_1^2,\;x_3)$, un difeomorfismo polinomial de $\mathbb R^3$, con datos $z_1=e_1$, $z_2=e_2$. Entonces $V_1=e_1$ y $V_2=(x_1,1,0)$, y $[V_1,V_2]=DV_2\cdot V_1-DV_1\cdot V_2=e_1\ne0$ en todo punto: los campos de los datos no conmutan en ningún punto del conjunto alcanzable. Sin embargo, para todo $x_0$, todo $y\in\mathbb R^2$ y todo $c\in(0,\infty)^2$, el flujo de la pérdida cuadrática ponderada converge y $B(x_0,c,y)=(y_1,y_2,x_{0,3})$, que no depende de $c$. Esto refuta la dirección «sólo si» de la Conjetura P2.A (L2-C44). También refuta la fórmula P2.B (L2-C45) tal como la enuncié: en $x_0=0$, los campos son ortonormales ($V_1=e_1$, $V_2=e_2$), $DG(0)=I$, y la fórmula predice una dependencia de los pesos igual a $\tfrac{\varepsilon^2}{2}\eta_1\eta_2\tfrac{c_1-c_2}{c_1+c_2}\,e_1+O(\varepsilon^3)$, no nula si $\eta_1\eta_2\ne0$ y $c_1\ne c_2$. La dependencia real es cero. Además, la predicción tiene componente en $e_1$, una dirección fijada por la interpolación [REFUTADO · L2-R08].
 *Demostración.* $\dot x_3=0$ porque $V_1$ y $V_2$ no tienen tercera componente; es el Lema R.6 con $\Phi=x_3$. En la hoja $\{x_3=x_{0,3}\}$, $(x_1,x_2)\mapsto(w_1,w_2)=(x_1,x_2+x_1^2/2)$ es un difeomorfismo de $\mathbb R^2$, propio porque $\lvert x\rvert\to\infty$ implica $\lvert w_1\rvert\to\infty$ o $\lvert w_2\rvert\to\infty$. La función $L_c\circ G$ restringida a la hoja tiene entonces un único punto crítico, el mínimo global $w=(y_1,y_2)$, y subniveles compactos. La trayectoria queda acotada, su conjunto $\omega$-límite está formado por puntos críticos y por lo tanto es ese punto. ∎
@@ -150,3 +150,158 @@ Sobre la Conjetura L4-C35 [CONJETURA · L2-R23]. (i) Para la pregunta estática,
 **Sobre L4-C10, L4-C11 y L4-C66.** Coinciden con mis L2-C25 y L2-C80 (una línea de evidencia). L4-C11 se apoya en que las identificaciones de Learn son biyecciones de conjuntos (L4-C75), lo mismo que usa L1-C05.
 
 **Sobre L4-C28.** Agrego una observación. El RLCT depende de la verdad, es decir, de la distribución, y no sólo de la clase, así que escapa a la obstrucción de mi Lema 0.1 (L2-C03) contra los certificados que sólo miran la clase. Pero lo hace en el régimen bayesiano y asintótico en $n$, no en el interpolante ni para SGD. No le agrego registro propio: es una lectura de L4-C28 y L2-C03.
+
+## Ejes de confrontación
+
+### A. Qué aporta la teoría de categorías y qué estructura mínima hace falta
+
+**Dónde coinciden L1, L2 y L4.** En los tres informes, el contenido explicativo que se demostró vive en invariantes que no son categóricos: el grado, el riesgo Lipschitz y el grafo de transiciones en L1; productos de constantes de Lipschitz, órbitas y corchetes en L2; el RLCT, la métrica empujada y la agudeza de fibra en L4. Los tres usan la misma observación sobre Learn: sus identificaciones son biyecciones de conjuntos (L1-C05, L4-C11, L4-C75). No es una línea de evidencia triple. L2 y L4 son de la misma familia, y L1 llega a resultados compatibles con un método distinto: un criterio de suficiencia de olvidos (L1-C01) aplicado a casos finitos y topológicos.
+
+**Dónde discrepan.** (1) *Qué cuenta como aporte.* L1 hace trabajar al lenguaje: construye la bicategoría de mapas de estados (L1-C26) y mide qué observable sobrevive a cada olvido. Mi criterio (L2-C80) y el de L4 (L4-C66) piden una consecuencia que no se obtenga sin el lenguaje. Es una diferencia de criterio y no se resuelve con una prueba. (2) *Estructura mínima.* Para los fenómenos de mi mapa bastaban grupoides de simetrías, es decir 2-celdas invertibles (L2-C81). L1 usa 2-celdas no invertibles y muestra él mismo que no determinan la entrenabilidad (L1-C11); lo que la decide es un grafo (L1-C12). L4 se queda con espacios métricos de dimensión finita con simetrías. (3) *Fenómenos superiores.* L1-C30 lee $\pi_3(S^3)$ como información superior. R.9 y L2-R15 sostienen que esa dimensión es homotópica, del espacio de salidas, y no la dimensión categórica del marco de aprendices.
+
+**Qué fenómeno discriminaría.** Mi propuesta [ARGUMENTO-PARCIAL · L2-R25]. La estructura homotópica, la parte «superior» que podría reclamar un enfoque categórico, se vuelve indispensable en los problemas de **extensión o levantamiento** con conjuntos de restricciones no contráctiles, como L1-P2 y R.9. En los fenómenos de selección y generalización que estudiamos L2 y L4 no apareció. El discriminante sería un observable de **entrenamiento**, no de representabilidad, que dependa de la clase de obstrucción más allá de los datos métricos. Por ejemplo: en el problema de R.9, con la misma constante de Lipschitz y la misma distribución, ¿cambia el tiempo de entrenamiento, o la meseta del flujo gradiente, entre el borde de Hopf y un borde de grado 1 en $S^3$? Ambos tienen la misma cota inferior de riesgo $1/(6L^4)$, pero clases en grupos de homotopía distintos. Si cambia, la explicación de la dinámica usa información homotópica que la homología no ve (posición más cercana a L1). Si no cambia, la homotopía sólo entra a través de la cota estática (posición de L2 y L4). Para la estructura bicategórica del marco, el discriminante sería un observable de entrenamiento que no se lea en el grafo de transiciones etiquetado de L1-C12 y sí en los datos de composición. En el escenario finito de L1 no lo hay, porque los asociadores sólo reagrupan coordenadas (L2-R16). Falta un caso con geometría.
+
+### B. Las dos P2 (L2 y L4) y lo que dicen L3-C04 a L3-C17
+
+| Aspecto | L4-P2 | L2-P2 (con esta revisión) |
+|---|---|---|
+| Pregunta | ¿El flujo es un flujo espejo para **toda** pérdida? (dinámica) | ¿El límite depende de los pesos para estos datos? (estática) |
+| Escenario | caso cuadrado, $G$ difeomorfismo | datos fijos $Z$; $G$ cuadrada o no |
+| Criterio | conmutatividad de todos los $\nabla G_i$ ⇔ Codazzi (L4-C27) | involutividad de la distribución de los datos e inyectividad en la hoja (L2-R07); conmutatividad como caso con prueba completa (L2-R06) |
+| Resultados negativos | no hay potencial fijo para toda pérdida si $T\ne0$ (L4-C34) | ningún $Q$, ni siquiera uno dependiente de los datos, si $ab\ne0$ (L2-R04); cota $\gtrsim\ell^2$ (L2-R05) |
+| Aporte exclusivo | criterio en coordenadas $w$, precondicionadores (L4-C33), clasificación cuadrática (L4-C67), potenciales explícitos en redes diagonales profundas (L4-C36) | prueba por ponderación, dimensión mínima (L2-R03), contraejemplo a la conmutatividad como criterio (L2-R08), relación con el orden de SGD (L2-R10) |
+
+**¿Se contradicen?** No formalmente. Las dos nociones son distintas: la dinámica implica la estática, y la recíproca es falsa (R.7, R.10, L2-R22). Hay sí una tensión de interpretación que mantengo como discrepancia (D1, D2 abajo). L4-P2, puntos 12 y 13, toma el tensor de Codazzi como la medida de cuánto se aparta el sesgo implícito de un regularizador. R.7 y R.10 muestran que el tensor puede ser no nulo con selección exactamente estática y potencial de Bregman.
+
+**Lo que dice L3.** (1) La clase lineal de L3-P1 es exactamente variacional para los dos criterios. Aun así, el potencial no se identifica con observables de entrenamiento (L3-C05, L3-C06, L2-R17, L2-R18): los criterios de L2 y L4 deciden si hay potencial, no cuál. (2) Con métrica que varía en el tiempo (L3-C07, L3-C17), aparece una fuente de dependencia del camino que ninguna de las dos P2 cubre (L2-R19). (3) L3-C01 (descenso espejo discreto, Gunasekar et al.) es el antecedente común de las dos P2 en tiempo discreto.
+
+Sobre la genealogía: L2 y L4 son de la misma familia, así que el acuerdo en el «hilo de la realización» (L4-C10, L2-C25) cuenta como una línea. Lo que separa las dos P2 está demostrado en R.7, R.10 y L4-C27, y se puede verificar sin confiar en ninguno de los dos autores.
+
+### C. Puente explicativo de las propuestas más prometedoras
+
+Evaluación de niveles en la escala del acuerdo [HIPÓTESIS-DE-TRABAJO · L2-R28]:
+
+| Propuesta (origen) | Fenómeno | Consecuencia o predicción nueva | Nivel | Qué le falta |
+|---|---|---|---|---|
+| P5 de esta revisión (L2) | efecto de la reponderación, el currículo y el orden sobre la solución elegida en regresión sobreparametrizada; Xu et al. lo estudian en clasificación | en regímenes involutivos los pesos no pueden mover el interpolante; en los no involutivos lo mueven a segundo orden, con signo dado por el orden de ajuste. Observable: predicciones en entradas con componente en $\ker Z$ (L2-R17). Alternativa: la medida por $T$ de L4 | E2 (mecanismo demostrado en modelos delimitados: L2-R04, L2-R06, L2-R08); candidato a E3 | redes no lineales (dimensión infinita), entropía cruzada, prueba de P5.B y contraste empírico |
+| L4-P2 | sesgo implícito de reparametrizaciones y precondicionadores | interpolante explícito en la clase conmutante (L4-C36) | E2 | versión relativa a los datos (D1), caso sobreparametrizado |
+| L4-P3 | selección por paso de aprendizaje, «mínimos planos» | en $\langle a,b\rangle x$ la estabilidad no cambia la función aprendida (L4-C42), una consecuencia discriminante frente a «paso grande ⇒ plano ⇒ generaliza» | E2–E3 en el modelo escalar | modelos no lineales; relación de $s(f)$ con la generalización |
+| L1-P2 | error de representación forzado por la topología (autoencoders, `batson2021topological` en L1) | riesgo óptimo $1/(6L^4)$: duplicar $L$ lo divide por 16 (L1-C19) | E2; candidato a E3 | ver si redes entrenadas se acercan al óptimo (L1-C21); dinámica (eje A) |
+| L3-P1 | subespecificación (`damour2020underspecification`, pendiente) | intervalo exacto de predicciones compatibles (L3-C06) | E2 | prueba i.i.d., modelos profundos |
+| L2-P1 (Fase II) | régimen lineal en las etiquetas | pendiente sin etiquetas (L2-C38) | E2; candidato a E3 | experimentos; P1.A |
+| L1-C05 | — | ninguna conectada con un observable de aprendizaje | E0 | un fenómeno que dependa de $\lvert\mathrm{Aut}\rvert$ |
+
+Ninguna llega a E4: no hubo contraste con evidencia independiente en el régimen declarado.
+
+### D. Antecedentes: búsqueda documentada
+
+Fecha de todas las búsquedas: 2026-11-27. Herramienta: buscador web (modo estándar), y luego lectura del PDF de arXiv descargado (`pdftotext`). Para los metadatos, API de arXiv y `doi.org`.
+
+| Afirmación evaluada | Consultas | Fuentes leídas | Resultado próximo y comparación | Antecedentes verificados |
+|---|---|---|---|---|
+| Prueba por ponderación (L2-C41, L2-R02, L2-R04) | «importance weighting implicit bias gradient descent», «Vardi Shamir implicit regularization ReLU square loss explicit function», «implicit bias gradient flow reparametrization involutive distribution Frobenius sample reweighting» | `xu2021importance` §3, Prop. 1; `vardi2021relu` §4, Ts. 4.1–4.2; `byrd2019importance` (sólo el resumen citado por Xu; pendiente) | Xu: los pesos no cambian la dirección de margen máximo (caso variacional). Vardi–Shamir: no hay $R$ independiente de los datos para una neurona ReLU (otro cuantificador). No encontré la combinación con corchetes ni con involutividad | parcial |
+| Insensibilidad en el caso conmutativo (L2-R06) | «beyond infinitesimal mirror descent» y la anterior | `li2022mirror`, Lema 4.7, Lema 4.8, T. 4.9; `azulay2021initialization` §1 | El núcleo es el Lema 4.7 de Li et al.; Azulay et al. observan que la reescritura como descenso espejo infinitesimal es imposible incluso para redes lineales totalmente conectadas | sí |
+| Corchete × orden (P2.B, L2-R10) | «On the origin of implicit regularization in stochastic gradient descent» | `smith2021origin` §2, ecs. (14)–(15) | Término de segundo orden dependiente del orden en SGD discreto; la antisimetría por corchetes es mía pero elemental | parcial |
+| Estático frente a dinámico (L2-R22) | las mismas | `li2022mirror` Cor. 4.13; L4-C27 | No encontré la distinción explícita entre «flujo espejo para toda pérdida» y «límite de Bregman para datos dados» | no |
+| Borde de Hopf (L2-R14) | «Hopf map topological obstruction autoencoder representation learning» | `hatcher2002algebraic` Ej. 4.51 y §4.A; `dehaan2018topological` y `esmaeili2023topological` (pendientes: sólo título y autores) | Hay literatura sobre obstrucciones topológicas en codificadores; no encontré el caso de Hopf con riesgo Lipschitz | no |
+| Agudeza en órbitas (L2-C71) y de fibra (L4-C40) | «minimum sharpness scale-invariant parameter-robustness» | `ibayashi2021minimum` Def. 1; `dinh2017sharp` §4–§5 | Antecedente directo de C71; C40 es una variante con $\lambda_{\max}$ y la fibra entera | sí |
+| Bicategoría de L1-C26 | «bicategory of learners Fong Spivak backprop as functor 2-cells state maps» | `cruttwell2022categorical` Def. 2.3, §6 (leída en la Fase II); `shiebler2021category` (pendiente) | La bicategoría conocida es Para, con 2-celdas en sentido opuesto y sin entrelazar la actualización | parcial |
+| L3-C05 y L3-C12 | ninguna consulta nueva: los cito de memoria | `damour2020underspecification`, `tropp2004greed` (pendientes; metadatos comprobados por API y DOI) | Vecinos identificados, no cotejados | no |
+
+Ninguno de estos valores prueba originalidad. Donde dice «no», la búsqueda no encontró antecedentes, y eso no los excluye.
+
+## Nuevas preguntas
+
+### P5. Involutividad de la distribución de los datos y sensibilidad del sesgo implícito a la ponderación
+
+**1. Título.** Cuándo la reponderación, el currículo o el orden pueden cambiar el interpolante elegido por el flujo gradiente: involutividad de la distribución de los datos.
+
+**2. Fenómeno o problema de origen.** En redes sobreparametrizadas sin regularización, los pesos de importancia tienen poco efecto en la solución final. Byrd y Lipton lo observaron en clasificación, y Xu et al. lo prueban para el margen máximo lineal (L2-R11). En regresión, la pregunta es cuándo la selección del interpolante es estable ante la ponderación y cuándo depende del camino.
+
+**3. Motivación matemática.** L2-R02 reduce la «existencia de algún potencial» a la insensibilidad a la ponderación. L2-R06, L2-R07 y L2-R08 muestran que la conmutatividad de los campos de los datos basta pero no es necesaria. L2-R22 muestra que la noción dinámica de L4-C27 es demasiado fuerte para esta pregunta.
+
+**4. Definiciones y estructuras.** $G:\mathbb R^D\to\mathbb R^d$ analítica, $H=ZG$ con $\operatorname{rango}Z=n$, $V_i=\nabla H_i$, distribución $\Delta(x)=\operatorname{span}\{V_i(x)\}$ de rango $n$. $\Delta$ es *involutiva* en $U$ si $[V_i,V_j](x)\in\Delta(x)$ para $x\in U$. En el caso cuadrado ($D=d$), $\mathbb R^d=DG(x_0)\Delta(x_0)\oplus\ker Z$, porque $Z\,DG(x_0)$ restringida a $\Delta(x_0)$ es la matriz de Gram. Sea $\Pi$ la proyección sobre $\ker Z$ paralela a $DG(x_0)\Delta(x_0)$. Sensibilidad $S$ como en §1.3.
+
+**5. Hipótesis.** Pérdida cuadrática ponderada, pesos en un compacto de $(0,\infty)^n$, objetivos $y=Zw_0+\varepsilon\eta$ con $\varepsilon$ chico, Gram definida positiva cerca de $x_0$, $2\le n\le d-1$ (L2-R03).
+
+**6. Preguntas y conjeturas.** *P5.A.* Para $D=d$ y $x_0$ genérico, $S(x_0,y)=0$ para todo $y$ en un entorno de $Zw_0$ si y sólo si $\Delta$ es involutiva en un entorno de $x_0$ [CONJETURA · L2-R26]. *P5.B.* Si los campos son ortonormales en $x_0$,
+$$B(x_0,c,y)-B(x_0,c',y)=\tfrac{\varepsilon^2}{2}\sum_{i<j}\eta_i\eta_j\Big(\tfrac{c_i-c_j}{c_i+c_j}-\tfrac{c'_i-c'_j}{c'_i+c'_j}\Big)\,\Pi\,DG(x_0)[V_i,V_j](x_0)+O(\varepsilon^3)$$
+[CONJETURA · L2-R27]. *P5.C.* Los escenarios de Razin–Cohen tienen distribución de datos no involutiva y $S>0$ (reformulación de L2-C46).
+
+**7. Resultados existentes relacionados.** `li2022mirror` (Lema 4.7, T. 4.9, T. 4.10, Cor. 4.13); L4-C27 y L4-C34; `xu2021importance`; `vardi2021relu`; `smith2021origin`; `azulay2021initialization`; el teorema de Frobenius (`lee2012smooth`, pendiente).
+
+**8. Ejemplos y contraejemplos.** R.3 (no involutiva, $S>0$, coincide con P5.B porque $\Pi e_2=e_2$); R.7 (no conmutativa pero involutiva, $S=0$; P5.B da 0 porque $DG(0)[V_1,V_2]=e_1\in DG(0)\Delta(0)$); R.10 (conmutativa en los datos, $S=0$, con potencial de Bregman estático); redes diagonales (R.5); los casos de rango de R.2.
+
+**9. Resultados parciales obtenidos.** L2-R02, L2-R03, L2-R04, L2-R05, L2-R06, L2-R07, L2-R08, L2-R10, L2-R17 y L2-R22, demostrados en el texto. El cálculo de control de §1.6.
+
+**10. Dificultades.** La dirección «⇒» de P5.A exige una cota inferior del término de segundo orden en general, y puede haber cancelaciones entre pares. Con $D>d$, el corchete puede caer en $\ker DG$, en línea con la condición $\mathrm{Lie}^{\ge2}\subseteq\ker\partial G$ de Li et al. En redes no lineales, $w$ es de dimensión infinita. Con pérdidas de cola exponencial no hay punto límite sino dirección.
+
+**11. Estrategias de demostración o refutación.** Para «⇐»: el esquema de R.3 (confinamiento, convergencia exponencial, variación de constantes) con objetivos chicos, sumado a R.6 en una carta de Frobenius local. Para P5.B: la misma expansión con los campos transportados a lo largo de la hoja, o una serie de Chen–Fliess con los residuos como controles. Para refutar «⇒»: una $\Delta$ no involutiva en la que el término de P5.B se anule para todo $\eta$ y aparezca un término de orden superior nulo.
+
+**12. Consecuencias de una respuesta positiva.** Un criterio calculable, un álgebra de Lie de los campos de los datos, que dice cuándo la reponderación o el currículo pueden cambiar la solución elegida, y con qué signo.
+
+**13. Consecuencias de una respuesta negativa.** La sensibilidad no estaría gobernada por la geometría de segundo orden de la distribución de los datos, y habría que buscar invariantes globales (holonomía) o de orden superior.
+
+**14. Relevancia matemática independiente.** Integrabilidad de Frobenius y holonomía de sistemas gradiente con varios potenciales; geometría subriemanniana de flujos guiados por residuos.
+
+**15. Relevancia explicativa para el aprendizaje.** Explicaría por qué la reponderación suele no tener efecto en el límite y predeciría dónde sí lo tiene. Observable: predicciones de prueba con componente en $\ker Z$ (L2-R17). Alternativa con la que compararse: la medida por el tensor de Codazzi (L4-C35). Nivel actual: E2 (L2-R28).
+
+**16. Referencias.** Verificadas: `li2022mirror`, `xu2021importance`, `vardi2021relu`, `smith2021origin`, `azulay2021initialization`. Pendientes: `lee2012smooth`, `byrd2019importance`.
+
+**17. Madurez.** M3 para los resultados del punto 9; M2 para P5.B (tres ejemplos no triviales, uno con prueba completa); M1 para P5.A en la dirección «⇒» y para P5.C.
+
+Otras preguntas que surgen y que todavía no tienen la precisión de los 17 puntos:
+
+- (Eje A) En el problema de R.9, ¿el tiempo de entrenamiento o las mesetas del flujo gradiente separan el borde de Hopf de un borde de grado 1, con la misma constante de Lipschitz?
+- (Eje B y L3) ¿Cuál es el observable de prueba mínimo que separa la noción estática de potencial de la dinámica?
+- (L3 y L2-R19) ¿Se escribe por corchetes la dispersión de predicciones que calcula L3-C17 con métrica variable en el tiempo?
+- (L4-C35) La versión transversal y de segundo orden de L2-R23.
+- (L2-C81) ¿Hay un observable de aprendizaje que dependa de «simetrías entre simetrías»? Sigo sin encontrar uno.
+
+## Evaluación de las propuestas
+
+| Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad | Madurez | Nivel explicativo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| P5. Involutividad y ponderación | media — la ponderación tiene antecedentes (Xu, Vardi–Shamir) y la estructura de orden también (Smith); no encontré el criterio de involutividad (eje D) | media — Frobenius y expansiones de flujos no autónomos | alta para los resultados demostrados (R.3 completo, R.7 refuta mi propia conjetura anterior); P5.A y P5.B son conjeturas | baja — modelos de dimensión finita con predicciones lineales en $w$ | alta — conecta ponderación, currículo, orden de SGD y la medida de L4 | media — separa selección estable de selección dependiente del camino en modelos delimitados | media — signo y orden de la sensibilidad, si P5.B vale | alta — no usa nada de GAIA | alta — la dirección «⇐» parece accesible con el esquema de R.3 | M3 / M2 / M1 | E2 |
+
+## Convergencias y discrepancias
+
+**Convergencias, con su argumento.**
+- Una parte grande de lo explicable es geometría de la realización (L4-C10, L2-C25). Misma familia: una línea de evidencia. Lo que la sostiene son pruebas en modelos chicos de los dos informes.
+- La información que decide la entrenabilidad no está en las 2-celdas (L1-C11, L1-C12, L2-R16). Aquí las familias son distintas y los métodos también: L1 en autómatas finitos, yo en simetrías de redes. Es una convergencia con dos líneas, aunque limitada a esos escenarios.
+- Los invariantes explicativos son laxos bajo composición, con defectos en las interfaces (L2-C50, L4-C64, L2-R24). Misma familia: una línea.
+
+**Discrepancias que se mantienen.**
+- **D1 (con L4, L4-C35 y L4-P2 puntos 12 y 13).** L4 mide el apartamiento del sesgo respecto de un regularizador con el tensor de Codazzi completo. Yo sostengo que, para la pregunta del sesgo implícito con datos dados, la medida es la parte transversal de los corchetes de la distribución de los datos (L2-R23). Argumento: R.7 y R.10 tienen $T\ne0$ y selección exactamente insensible, incluso de Bregman en R.10. L4 puede responder que su conjetura cuantifica sobre todos los $Z$; con esa lectura no hay contradicción, pero entonces no habla del sesgo para unos datos dados.
+- **D2 (con L4-P2 punto 9).** «Las únicas parametrizaciones cuadráticas con potencial son diagonales» vale para la noción dinámica, no para la estática (R.10).
+- **D3 (con L1, L1-C01 y L1-C26).** Qué cuenta como aporte de la teoría de categorías: identificar olvidos que pierden información (L1) o producir una consecuencia que no se obtenga sin ella (L2-C80). Es una diferencia de criterio y queda abierta.
+- **D4 (con L1-C30).** L1 lee $\pi_3$ como información categórica superior. Para mí es la dimensión homotópica del espacio de salidas (L2-R15). El fenómeno discriminante está en el eje A.
+- **D5 (con L4-C40 y la sección de preguntas de L4).** L4 dice que la agudeza de fibra cumple su E4. Yo la acepto como invariante del par (parametrización, función), no de la función (L2-R21).
+- **D6 (con mi Fase II).** P2.A en la dirección «sólo si» y P2.B quedan refutadas (L2-R08). Lo dejo a la vista porque cambia lo que propuse.
+
+## Abandonado y negativo
+
+1. **P2.A («sólo si») y P2.B tal como se enunciaron en la Fase II.** Refutadas por R.7. Se reemplazan por P5.A y P5.B.
+2. **L2-C71 como pista propia.** Tiene antecedente directo (L2-R12). Se retira.
+3. **Óptimo Lipschitz para el borde de Hopf.** Intenté trasladar la construcción de L1-C19. La aplicación de Hopf no es 1-Lipschitz y el cono no alcanza la cota. Queda sólo la cota inferior de R.9.
+4. **Prueba de P5.A en la dirección «⇐».** No la hice: hace falta controlar la trayectoria en una carta de Frobenius como en R.3. Queda como estrategia (P5, punto 11), no como resultado.
+5. **Fuentes no leídas.** Shima (para L4-C27), Byrd–Lipton, D'Amour et al., Tropp, el panorama de Shiebler et al. y los dos trabajos sobre obstrucciones topológicas en codificadores quedan como pendientes. No sostienen ningún claim `establecido` ni `demostrado_aqui`.
+6. **Uso de numéricos como evidencia.** El cálculo de §1.6 es control. No se usa como prueba de R.3 ni de R.10.
+
+## Fuentes
+
+Referencias nuevas de `REFERENCIAS_REVISION.toml`. Las de `REFERENCIAS.toml`, por ejemplo `li2022mirror`, `dinh2017sharp`, `cruttwell2022categorical` y `feldman2020memorization`, ya están en `FUENTES.md`.
+
+- `vardi2021relu`: Vardi, G.; Shamir, O. *Implicit Regularization in ReLU Networks with the Square Loss*, 2021 (arXiv 2012.05156). §4, Teoremas 4.1 y 4.2, Observación 4.2. Verificada.
+- `xu2021importance`: Xu, D.; Ye, Y.; Ruan, C. *Understanding the role of importance weighting for deep learning*, 2021 (arXiv 2103.15209). §3, Proposición 1; §4, Proposición 3. Verificada.
+- `byrd2019importance`: Byrd, J.; Lipton, Z. C. *What is the Effect of Importance Weighting in Deep Learning?*, 2019 (arXiv 1812.03372). Pendiente.
+- `azulay2021initialization`: Azulay, S.; Moroshko, E.; Nacson, M. S.; Woodworth, B.; Srebro, N.; Globerson, A.; Soudry, D. *On the Implicit Bias of Initialization Shape: Beyond Infinitesimal Mirror Descent*, 2021 (arXiv 2102.09769). §1 (contribuciones), Teorema 2, Proposición 1. Verificada.
+- `ibayashi2021minimum`: Ibayashi, H.; Hamaguchi, T.; Imaizumi, M. *Minimum sharpness: Scale-invariant parameter-robustness of neural networks*, 2021 (arXiv 2106.12612). Definición 1, ec. (1); Teorema 1. Verificada.
+- `smith2021origin`: Smith, S. L.; Dherin, B.; Barrett, D. G. T.; De, S. *On the Origin of Implicit Regularization in Stochastic Gradient Descent*, 2021 (arXiv 2101.12176). §2, ecs. (1), (14) y (15). Verificada.
+- `hatcher2002algebraic`: Hatcher, A. *Algebraic Topology*, 2002 (Cambridge University Press; edición en línea del autor). Ejemplo 4.51 (p. 380) y §4.A (p. 421). Verificada.
+- `lee2012smooth`: Lee, J. M. *Introduction to Smooth Manifolds*, 2.ª ed., 2012 (DOI 10.1007/978-1-4419-9982-5). Teorema de Frobenius. Pendiente.
+- `shiebler2021category`: Shiebler, D.; Gavranović, B.; Wilson, P. *Category Theory in Machine Learning*, 2021 (arXiv 2106.07032). Pendiente.
+- `damour2020underspecification`: D'Amour, A. et al. *Underspecification Presents Challenges for Credibility in Modern Machine Learning*, 2020 (arXiv 2011.03395). Pendiente.
+- `tropp2004greed`: Tropp, J. A. *Greed is Good: Algorithmic Results for Sparse Approximation*, 2004 (DOI 10.1109/TIT.2004.834793). Pendiente.
+- `dehaan2018topological`: de Haan, P.; Falorsi, L. *Topological Constraints on Homeomorphic Auto-Encoding*, 2018 (arXiv 1812.10783). Pendiente.
+- `esmaeili2023topological`: Esmaeili, B.; Walters, R.; Zimmermann, H.; van de Meent, J.-W. *Topological Obstructions and How to Avoid Them*, 2023 (arXiv 2312.07529). Pendiente.
