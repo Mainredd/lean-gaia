@@ -12,3 +12,39 @@
 # depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
 # seccion = "<§ del informe>"
 # referencias = []              # claves de REFERENCIAS_REVISION.toml o REFERENCIAS.toml; `establecido` exige al menos una
+
+[[claim]]
+id = "L4-R01"
+resumen = "Alcance de las cotas locales y globales."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C15","L4-C17","L4-C20","L4-C21","L4-C76","L4-C25","L4-C26","L4-C74"]
+referencias = ["watanabe2012wbic"]
+seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R02"
+resumen = "Condiciones de dominio, diferencial y flujo."
+estatus = "establecido"
+madurez = "M2"
+depende_de = ["L4-C36","L4-C05","L4-C29","L4-C75"]
+referencias = ["woodworth2020kernel","chizat2018global","li2022implicit","fong2017backprop"]
+seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R03"
+resumen = "Grado máximo del corchete homogéneo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+referencias = []
+seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R04"
+resumen = "Correcciones de formulación y de evaluación."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L4-C35","L4-C50","L4-C56","L4-C72"]
+referencias = []
+seccion = "Fe de erratas"

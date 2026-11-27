@@ -3,8 +3,8 @@
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 3
 estado = "en_progreso"
-bloques_completos = ["B1"]
-bloque_actual = "B2"
+bloques_completos = ["B1", "B2"]
+bloque_actual = "B3"
 pendientes = []
 # Fase III: revisión sobre los informes congelados (tag inv/prog-01-fase2-congelada).
 plan = [
