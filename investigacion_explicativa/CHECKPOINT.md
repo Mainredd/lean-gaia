@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T18:03:01-03:00
+Programa `prog-01` · actualizado: 2026-11-27T18:06:09-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -37,8 +37,8 @@ Programa `prog-01` · actualizado: 2026-11-27T18:03:01-03:00
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | congelado | 2 | 4a03c0bedc7b4264806344d548d4bc14afffe3ca | congelado en inv/prog-01/L5-dictamen |
 | V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | cerrado | 2 | ff49b992237f798fe9c548033c9aeb6a7b195af7 | cerrado (veredicto: observaciones) |
-| F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | verificando | 1 | 00fdbbaeb07957f059f369b06a4cb68b8809d1cb | esperar la verificación cruzada V5-S |
-| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | en_curso | 1 | — | en curso desde 2026-11-27T18:03:01-03:00 |
+| F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | en_curso | 2 | 00fdbbaeb07957f059f369b06a4cb68b8809d1cb | en curso desde 2026-11-27T18:06:09-03:00 |
+| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | pendiente | 1 | c4f37192af7eb0a63c6ce09f2df4d84ee6f252f6 | esperar las entregas de F5-S |
 
 ## Notas
 
@@ -59,5 +59,5 @@ Programa `prog-01` · actualizado: 2026-11-27T18:03:01-03:00
 - V3-consolidada: dispatch ctx_2a6886977c3e
 - F4-L5: Cierre de coordinación tras la ronda única: se excluye la igualdad general con S/2 por compacidad o finitud (E2); antecedente global de L4-C76 parcial, con M3 para la prueba delimitada (E14). Ver F4-L5-r1.md.
 - V4-L5: 12 resueltos y 2 parciales. Ver alcance para síntesis en verificacion/F4-L5-r1.md
-- F5-S: Síntesis final con alcance de E2 y E14 fijado por F4-L5-r1.md. Dispatch ctx_44c9629ee464
-- V5-S: Cotejo final de trazabilidad entre síntesis, dictamen, matriz y claims. Dispatch ctx_9f94e61db84d
+- F5-S: Ronda única de 10 ajustes de alcance y trazabilidad. Dispatch ctx_484f3c24e9f5
+- V5-S: 10 ajustes de alcance o trazabilidad y 2 precisiones; verificacion/F5-S.md
