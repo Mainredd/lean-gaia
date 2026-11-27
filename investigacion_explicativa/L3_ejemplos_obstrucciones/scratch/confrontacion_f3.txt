@@ -1,0 +1,18 @@
+Python 3.14.8 biblioteca estándar; semilla del muestreo 31819
+Borde identidad; control constante: riesgo y detección cero
+L media_MC media_exacta deteccion_MC deteccion_exacta
+1 0.16676884 0.16666667 1.00000 1.00000
+2 0.01044626 0.01041667 0.61900 0.63284
+4 0.00065676 0.00065104 0.06075 0.06059
+G_beta, beta=0, pesos (3,1) y (1,1), eta=(1,1)
+eps w2(3)/eps^2 delta_w1/eps^2 delta_w2/eps^2 residuo_max cambio_refinado/eps^2
+0.16 0.73230790 9.107e-14 0.24273570 1.749e-15 2.687e-09
+0.08 0.74549757 1.821e-13 0.24814905 8.743e-16 2.684e-09
+0.04 0.74886932 3.686e-13 0.24953503 4.441e-16 2.684e-09
+0.02 0.74971701 7.373e-13 0.24988362 2.220e-16 2.684e-09
+G_beta, beta=1, pesos (3,1) y (1,1), eta=(1,1)
+eps w2(3)/eps^2 delta_w1/eps^2 delta_w2/eps^2 residuo_max cambio_refinado/eps^2
+0.16 0.67063903 9.975e-14 0.23447190 1.887e-15 2.714e-09
+0.08 0.71459528 1.952e-13 0.24405843 9.437e-16 2.675e-09
+0.04 0.73345888 3.600e-13 0.24750960 4.233e-16 2.674e-09
+0.02 0.74202885 7.199e-13 0.24887693 2.220e-16 2.678e-09

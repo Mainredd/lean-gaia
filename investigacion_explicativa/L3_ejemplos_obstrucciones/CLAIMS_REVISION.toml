@@ -78,3 +78,48 @@ madurez = "M3"
 depende_de = ["L3-C04","L3-C06"]
 seccion = "Eje B, modelo lineal"
 referencias = []
+
+[[claim]]
+id = "L3-R10"
+resumen = "Con filas ortonormales de DH inicialmente, el contraste de pesos a segundo orden contiene DG P[V_i,V_j] con resto cúbico uniforme en pesos positivos e interpolación local."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Selección local al reponderar"
+referencias = []
+
+[[claim]]
+id = "L3-R11"
+resumen = "Dos integraciones radiales dan una métrica hessiana aproximante y la distancia de L4-C35 bajo sus hipótesis de convergencia."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Control por la geometría de L4"
+referencias = []
+
+[[claim]]
+id = "L3-R12"
+resumen = "En el realizador radial de L1 la prueba aleatoria de 256 entradas detecta el umbral 9/16 en el 6.075% de los lotes con L=4."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L1-C19","L1-C20"]
+seccion = "Contraste 1"
+referencias = []
+
+[[claim]]
+id = "L3-R13"
+resumen = "El ensayo RK4 sobre el ejemplo de L2-C43 a dos pesos se aproxima a los coeficientes previstos en la coordenada libre."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C43","L3-R10"]
+seccion = "Contraste 2"
+referencias = []
+
+[[claim]]
+id = "L3-R14"
+resumen = "Agregar una cizalla medida al ejemplo separa numéricamente el corchete crudo del proyectado."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C45","L3-R08","L3-R10"]
+seccion = "Contraste 3"
+referencias = []
