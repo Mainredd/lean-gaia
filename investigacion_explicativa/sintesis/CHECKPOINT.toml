@@ -1,8 +1,12 @@
 fase = 5
 estado = "en_progreso"
-bloques_completos = []
-bloque_actual = "B1"
-pendientes = []
+bloques_completos = ["B1"]
+bloque_actual = "B2"
+pendientes = [
+  "B2: documentar problemas, conjeturas, discrepancias y resultados negativos",
+  "B3: redactar el programa y el resumen ejecutivo",
+  "B4: verificar trazabilidad y completar el checkpoint",
+]
 plan = [
   "B1: conciliar la matriz con el dictamen y los claims",
   "B2: documentar problemas, conjeturas, discrepancias y resultados negativos",
