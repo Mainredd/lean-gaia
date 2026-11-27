@@ -51,3 +51,75 @@ madurez = "M3"
 depende_de = []
 seccion = "Mapa del terreno"
 referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-C07"
+resumen = "Tres observables distintos precisan la lectura de aprender una inversa en P30."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C01","L1-C03"]
+seccion = "P1, 2–3"
+referencias = []
+
+[[claim]]
+id = "L1-C08"
+resumen = "La composición e identidad de Learn determinan las tablas del aprendiz compuesto."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, 4–5"
+referencias = ["FST19"]
+
+[[claim]]
+id = "L1-C09"
+resumen = "Relleno estricto, comparación invertible, colapso y sección tienen criterios explícitos distintos."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C03","L1-C08"]
+seccion = "P1, 8–9"
+referencias = ["FST19"]
+
+[[claim]]
+id = "L1-C10"
+resumen = "Una actualización que intercambia dos estados correctos separa las dos orientaciones."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C09"]
+seccion = "P1, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C11"
+resumen = "Dos aprendices con idénticos veredictos de relleno pueden diferir en alcanzabilidad desde el mismo estado."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C09"]
+seccion = "P1, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C12"
+resumen = "La accesibilidad individual al mayor conjunto correcto invariante equivale a una palabra común de longitud acotada."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C07","L1-C08"]
+seccion = "P1, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C13"
+resumen = "El muestreo independiente de soporte completo da una cota geométrica para entrar al conjunto correcto invariante."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12"]
+seccion = "P1, 8–9"
+referencias = []
+
+[[claim]]
+id = "L1-C14"
+resumen = "Para dos aprendices binarios con k estados cada uno se obtiene una cota cuártica, sin determinar su orden óptimo."
+estatus = "argumento_parcial"
+madurez = "M3"
+depende_de = ["L1-C12"]
+seccion = "P1, 10–13"
+referencias = []
