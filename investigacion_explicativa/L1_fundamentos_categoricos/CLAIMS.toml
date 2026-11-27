@@ -186,3 +186,39 @@ madurez = "M3"
 depende_de = ["L1-C19"]
 seccion = "P2, 10–13"
 referencias = []
+
+[[claim]]
+id = "L1-C22"
+resumen = "En el complejo singular del intervalo un horn interior presenta varios rellenos aun siendo un complejo de Kan."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L1-C02"]
+seccion = "Abandonado y negativo"
+referencias = ["Gaia24","AGI26"]
+
+[[claim]]
+id = "L1-C23"
+resumen = "La existencia de una sección compatible no garantiza aprendizaje desde cada estado inicial."
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L1-C10","L1-C11"]
+seccion = "Abandonado y negativo"
+referencias = []
+
+[[claim]]
+id = "L1-C24"
+resumen = "Olvidar el borde, ampliar la salida o retirar la regularidad modifican de maneras distintas la barrera de representación."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C17","L1-C19"]
+seccion = "Abandonado y negativo"
+referencias = []
+
+[[claim]]
+id = "L1-C25"
+resumen = "Evaluación cualitativa separada de las dos propuestas dentro de sus hipótesis."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C12","L1-C13","L1-C14","L1-C18","L1-C19","L1-C20","L1-C21"]
+seccion = "Evaluación de las propuestas"
+referencias = []
