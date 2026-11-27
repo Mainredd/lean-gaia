@@ -196,7 +196,8 @@ Es anterior a 2019, pero la incluyo como el mejor ejemplo de caracterización.
 
 **Hecho (2026-11-27).**
 - 16 fichas con el mismo esquema y la tabla resumen.
-- Cinco cuentas propias en `comprobaciones/` (C1–C5), con su salida en `comprobaciones/salidas.txt`.
+- Seis cuentas propias en `comprobaciones/` (C1–C6), con su salida en `comprobaciones/salidas.txt`. Se corren con `python3 -I cN_*.py`, sin dependencias.
+- `DIRECCIONES.md` con tres direcciones (D1–D3).
 - Fuentes leídas desde el PDF: ver `FUENTES.md`.
 
 **Pendiente.**
