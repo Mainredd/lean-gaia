@@ -28,7 +28,7 @@ compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27T13:33:29-03:00"
+actualizado = "2026-11-27T13:33:47-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -130,18 +130,18 @@ lote = 2
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
-estado = "pendiente"
+estado = "en_curso"
 depende_de = []
 verifica = ""
-clon = ""
+clon = "/home/mainred/orca/investigacion/prog-01/L3"
 rama = "inv/prog-01/fase2-L3"
-intentos = 0
-inicio = ""
+intentos = 1
+inicio = "2026-11-27T13:33:47-03:00"
 ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = ""
+nota = "dispatch ctx_ff71f4dd56dc"
 
 [[tarea]]
 id = "V2-L3"
