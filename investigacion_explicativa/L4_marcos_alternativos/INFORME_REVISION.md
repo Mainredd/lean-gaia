@@ -36,3 +36,40 @@ La comparación se centra en la componente de la predicción que queda libre al 
 
 [CONJETURA · L4-R10] El cálculo de Opus en scratch compara el coeficiente del corchete con su proyección a ker Z paralela a im(PZᵀ), P=DG DGᵀ en x₀. Reproducción desde scratch con Python 3.14.8 y NumPy 2.5.4: `python3 sesgo_ponderacion.py`; salida en el .txt homónimo. RK4, h=.005; E1 usa T=80/min(c,1), a=1, b=1 o −2, ε=.2,.1,.05, c=.5,1,2,4. E2 usa ε=.05,T=80 y las variantes impresas. E3 usa x₀=(.6,−.4,.2), dos filas construidas por QR (semilla 20261127), η=(1,1), T=80 y referencia c=(1,1). Con (3,1) al bajar ε de .08 a .02 la segunda componente de la diferencia dividida por ε² pasa de .116754 a .111884; la proyección oblicua da .110268 y la ortogonal .136370. E1 y E2 controlan signos y la dirección observable. Es evidencia numérica de un ejemplo a tiempo finito. No se midió riesgo poblacional.
 
+## Convergencias y discrepancias
+
+[HIPÓTESIS-DE-TRABAJO · L4-R11] **A.** L1 pregunta qué información sobrevive al olvido del borde marcado o a la truncación; el grado en π₃(S³) distingue extensiones que el 2-tipo identifica. L2 pregunta por certificados invariantes bajo cambios de escala entre capas; para un escalar constante en órbitas basta el cociente, aunque éste olvida estabilizadores. L4 pregunta qué función selecciona un algoritmo; un cambio de parametrización preserva la realización y puede cambiar el gradiente euclídeo. Las tres posiciones coinciden al exigir un observable. Discrepan sobre el costo de omitir coherencias porque sus observables son distintos. Ensayo discriminante: entrenar con dos marcas de frontera, una constante y otra identidad, igual cota Lipschitz L≥1, lectura radial y datos uniformes en la bola de dimensión cuatro. Medir pérdida volumétrica y calibración en borde. L1 predice una barrera para identidad aun con optimización perfecta; el mapa constante unitario permite pérdida cero para la otra marca. Cambiar a continuación la métrica manteniendo fija la marca separaría pérdida alcanzable de pérdida alcanzada. La diferencia de grados discrimina al 2-tipo desnudo; una descripción ordinaria enriquecida con el grado sigue disponible. El experimento no establece necesidad universal de categorías superiores.
+
+[HIPÓTESIS-DE-TRABAJO · L4-R12] **B y C.** L4-P2 aporta una pregunta de integrabilidad y estabilidad aproximada de un potencial sobre K. Puede controlar una trayectoria si se controla el error de los campos y el tiempo de integración. Para identificar el interpolante a tiempo infinito falta una estimación uniforme de las colas. L2-P2 aporta la intervención c→c′ con datos e inicialización fijos. En R08, medir la coordenada libre discrimina entre c=1 y c=2 para ab≠0 y ε pequeño. Con una métrica constante positiva el flujo lineal sale de cero por im(PZᵀ), que corta cada fibra interpolante accesible en un único punto: cambiar pesos positivos preserva el límite. Cambiar P puede moverlo manteniendo el mismo bloque observado, como en L3-C05. La cota de L3-C06 concierne a ese segundo experimento. En el primero cambian las velocidades aun con clase y P(x) fijados. Ninguna de las dos intervenciones identifica la etiqueta de prueba. Se mantienen M3/E3 para el ejemplo de ponderación de R08, M1/E1 para la estabilidad aproximada general de C35 y M3/E2 para el radio bajo las restricciones de L3. Falta contrastar el mecanismo con un entrenamiento independiente en el régimen que se quiera explicar.
+
+[CONJETURA · L4-R13] **Pregunta derivada (C).**
+
+1. Respuesta de una predicción fuera de muestra a la ponderación.
+2. Dos ajustes con idénticas etiquetas pueden extrapolar de manera distinta.
+3. La fibra de interpolación obliga a proyectar cualquier diferencia.
+4. Sean G:ℝᵖ→ℝᵈ, H=ZG, J=DG(x₀), P=JJᵀ, Vᵢ=∇Hᵢ y Π=I−PZᵀ(ZPZᵀ)⁻¹Z. Sea B(c) el límite en salida del flujo cuadrático con pesos c desde x₀.
+5. G de clase C⁴ cerca de x₀ interior, DH(x₀)DH(x₀)ᵀ=I, y=H(x₀)+εη, pesos positivos fijos.
+6. ¿Es B(c)−B(1)=ε²ΠJΣᵢ<ⱼ[Vᵢ,Vⱼ](x₀)ηᵢηⱼ(cᵢ−cⱼ)/(2(cᵢ+cⱼ))+O(|ε|³) para ε→0?
+7. Li et al. tratan parametrizaciones conmutativas y equivalencia de flujos.
+8. En R08 el corchete cae en la dirección libre; en R09 la proyección lo anula. Si los pesos son todos iguales sólo cambia el reloj.
+9. R08 resuelve un modelo triangular; E3 distingue dos proyecciones numéricamente.
+10. La variación de segundo orden de los residuos también realimenta los campos.
+11. Expandir las integrales en tiempo en una bola de rango pleno y controlar en L¹ los restos mediante decaimiento exponencial como en R08.
+12. Una respuesta positiva predice signo y magnitud del cambio cuadrático para una sonda lineal q aplicando qᵀ al coeficiente.
+13. Un contraejemplo con filas ortonormales y límite interpolante identificaría información de segundo orden ausente del corchete proyectado.
+14. El problema caracteriza la dependencia del punto final de un flujo sobre una fibra regular.
+15. Permitiría anticipar qué etiquetas de entrenamiento reponderar para mover una predicción libre. El riesgo requiere además la verdad en esa dirección.
+16. Antecedentes parciales en R14.
+17. M2/E3. Hay un coeficiente falsable frente a invariancia o proyección ortogonal y falta la prueba general.
+
+[HIPÓTESIS-DE-TRABAJO · L4-R14] **D.** El 27-11-2026 se buscó en índice web «implicit bias sample weighting gradient flow Lie bracket mirror descent data reweighting interpolation second order oblique projection implicit regularization» y «gradient flow reparametrizing mirror descent commuting parametrizations Lie bracket implicit bias Li Wang Lee Arora». Se cotejaron resultados de arXiv y NeurIPS. Li et al., teorema 4.9, ya proporcionan la identificación espejo bajo el supuesto 3.5 y conmutatividad; Woodworth et al., teorema 1, ya caracterizan un sesgo diagonal dependiente de la escala inicial. Chou, Maly y Stöger estudian elección de reparametrización y regularizadores inducidos; se leyó el resumen primario. La pregunta residual de R13 compara dos pesos con el mismo G no conmutativo. Antecedentes verificados parcialmente: queda cotejar expansiones de sensibilidad del punto final en flujos de mínimos cuadrados. La búsqueda no permite atribuir prioridad.
+
+## Abandonado y negativo
+
+Se retira la fórmula universal sin proyección por el contraejemplo de R09. Se conserva la discrepancia de R11 sobre qué información debe retener una descripción categórica y la de R12 sobre qué intervención identifica la geometría.
+
+## Fuentes
+
+`chou2023induce` — Hung-Hsu Chou, Johannes Maly y Dominik Stöger, *How to induce regularization in linear models: A guide to reparametrizing gradient flow* (2023, v3 de 2026), resumen verificado; comparación técnica pendiente. [arXiv](https://arxiv.org/abs/2308.04921)
+
+Las claves ya registradas por L4 se localizan en FUENTES.md.

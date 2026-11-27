@@ -102,3 +102,39 @@ madurez = "M2"
 depende_de = ["L4-R08","L4-R09"]
 referencias = []
 seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R11"
+resumen = "La estructura mínima depende del observable y de la intervención."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L1-C18","L1-C19","L2-C56","L2-C81","L4-C11","L4-C75"]
+referencias = []
+seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R12"
+resumen = "Geometría necesaria para trayectoria, selección y riesgo."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L4-R07","L4-R08","L4-R09","L3-C06","L4-C35","L2-C41"]
+referencias = []
+seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R13"
+resumen = "Respuesta local de una predicción libre bajo reponderación."
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L4-R08","L4-R09","L4-R10"]
+referencias = ["li2022implicit","chou2023induce"]
+seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R14"
+resumen = "Alcance de la búsqueda sobre la respuesta por ponderación."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = []
+referencias = ["li2022implicit","woodworth2020kernel","chou2023induce"]
+seccion = "Ejes A–D"
