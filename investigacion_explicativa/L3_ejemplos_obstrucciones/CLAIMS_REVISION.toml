@@ -33,3 +33,48 @@ madurez = "M2"
 depende_de = ["L3-C03","L3-C05","L3-C09","L3-C14","L3-C15","L3-C16","L3-R01","L3-R02","L3-R03"]
 seccion = "Balance"
 referencias = ["gunasekar2018","foucart2024","das2011"]
+
+[[claim]]
+id = "L3-R05"
+resumen = "L1 separa un olvido marcado, L2 composición de cotas y L4 invariantes de fibras; sus afirmaciones de suficiencia tienen objetos distintos."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L1-C01","L1-C12","L1-C18","L2-C53","L2-C56","L2-C80","L2-C81","L4-C64","L4-C65","L4-C66"]
+seccion = "Eje A"
+referencias = []
+
+[[claim]]
+id = "L3-R06"
+resumen = "Dos calibraciones de borde permiten comparar el 2-tipo con el grado bajo un mismo control Lipschitz y distinguir ínfimo de riesgo observado."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L1-C13","L1-C17","L1-C18","L1-C19","L1-C20"]
+seccion = "Experimento discriminante"
+referencias = []
+
+[[claim]]
+id = "L3-R07"
+resumen = "El test de un selector común a varios pesos fija datos e inicialización; una métrica espejo común a todas las pérdidas exige más información."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L2-C30","L2-C41","L2-C44","L4-C27","L4-C31","L4-C34","L3-C05"]
+seccion = "Eje B"
+referencias = []
+
+[[claim]]
+id = "L3-R08"
+resumen = "Una cizalla analítica con fibra libre refuta la necesidad de conmutación en P2.A y el corchete sin proyectar de P2.B."
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+seccion = "Eje B, contraejemplo"
+referencias = []
+
+[[claim]]
+id = "L3-R09"
+resumen = "Para una métrica constante los pesos cambian el transitorio pero el límite de prueba es independiente de ellos; variar la métrica admite el diámetro de L3-C06."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C04","L3-C06"]
+seccion = "Eje B, modelo lineal"
+referencias = []

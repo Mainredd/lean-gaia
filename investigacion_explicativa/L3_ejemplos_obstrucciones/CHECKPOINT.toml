@@ -1,6 +1,6 @@
 fase = 3
 estado = "en_progreso"
-bloques_completos = ["B1"]
-bloque_actual = "B2"
-pendientes = ["contraste de marcos y cuantificadores","tres experimentos y estimación local","antecedentes, problema abierto y evaluación"]
+bloques_completos = ["B1","B2"]
+bloque_actual = "B3"
+pendientes = ["tres experimentos y estimación local","antecedentes, problema abierto y evaluación"]
 plan = ["B1: fe de erratas y balance propio","B2: contraste de marcos y cuantificadores","B3: tres experimentos y estimación local","B4: antecedentes, problema abierto y evaluación"]
