@@ -2,7 +2,7 @@
 # bloque. La coordinadora lo lee para saber si la entrega terminó.
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 2
-estado = "en_progreso"
+estado = "completado"
 bloques_completos = ["B1", "B2", "B3", "B4", "B5"]
 bloque_actual = "—"
 pendientes = []
