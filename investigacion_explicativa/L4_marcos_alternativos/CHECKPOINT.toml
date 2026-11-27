@@ -2,9 +2,9 @@
 # bloque. La coordinadora lo lee para saber si la entrega terminó.
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 3
-estado = "en_progreso"
-bloques_completos = ["B1", "B2", "B3", "B4"]
-bloque_actual = "B5"
+estado = "completado"
+bloques_completos = ["B1", "B2", "B3", "B4", "B5"]
+bloque_actual = ""
 pendientes = []
 # Fase III: revisión sobre los informes congelados (tag inv/prog-01-fase2-congelada).
 plan = [

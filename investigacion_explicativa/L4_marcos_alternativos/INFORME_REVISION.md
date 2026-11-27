@@ -73,3 +73,29 @@ Se retira la fórmula universal sin proyección por el contraejemplo de R09. Se 
 `chou2023induce` — Hung-Hsu Chou, Johannes Maly y Dominik Stöger, *How to induce regularization in linear models: A guide to reparametrizing gradient flow* (2023, v3 de 2026), resumen verificado; comparación técnica pendiente. [arXiv](https://arxiv.org/abs/2308.04921)
 
 Las claves ya registradas por L4 se localizan en FUENTES.md.
+## Balance de propuestas
+
+[HIPÓTESIS-DE-TRABAJO · L4-R15] Para las cinco propuestas del informe de L4 se conserva la evaluación bibliográfica de Fase II con los siguientes ajustes de alcance. Los niveles M se refieren a los resultados parciales citados y los E a su consecuencia para el aprendizaje.
+
+| Propuesta | M × E | Fundamento y límite |
+|---|---|---|
+| L4-P1 | M3 × E1 | C76 caracteriza el polo con cero regular interior. R01 deja condicionado el paso al error predictivo y abierta la extensión a soportes tangentes. |
+| L4-P2 | M3 × E2 | C36 caracteriza el criterio límite en el ortante bajo interpolación positiva para cada escala. La versión aproximada de C35 queda en M1/E1. |
+| L4-P3 | M3 × E2 | C70 distingue estabilidad local y comportamiento de las iteraciones en el ejemplo escalar. La suficiencia funcional de C43 queda conjetural incluso restringiendo el paso. |
+| L4-P4 | M3 × E1 | C48 y C50 permiten comparar componentes y simetrías en el modelo bilineal. La existencia de caminos no determina qué cuenca alcanza el entrenamiento. |
+| L4-P5 | M3 × E2 en el régimen de dos capas | La conclusión condicional sobre el óptimo usa la dinámica de medidas de R04. La extensión profunda propuesta sigue en E1. |
+
+Para la pregunta nueva de R13 se desglosa el juicio cualitativo del protocolo.
+
+| Dimensión | Valor y motivo |
+|---|---|
+| Novedad potencial | No evaluable con prioridad bibliográfica, según la búsqueda parcial R14. |
+| Profundidad | Media. El término cuadrático requiere estimar el flujo hasta su límite. |
+| Solidez | Media. R08 resuelve un ejemplo y R09 excluye una fórmula rival. |
+| Generalización | Baja. Se fijan régimen local, pérdida cuadrática y ortonormalidad inicial. |
+| Fertilidad | Alta. Permite variar la métrica, el diseño o la sonda de prueba por separado. |
+| Capacidad explicativa | Media. Relaciona el orden de ajuste con la componente libre en el ejemplo triangular. |
+| Capacidad predictiva | Alta dentro del ejemplo. Se puede medir el coeficiente con dos ponderaciones y una sonda. |
+| Independencia respecto de GAIA | Alta. El cálculo usa únicamente la ecuación de flujo. |
+| Viabilidad | Alta para la pregunta local. La coercividad del gramiano permite controlar las colas temporales. |
+

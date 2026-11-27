@@ -138,3 +138,12 @@ madurez = "M1"
 depende_de = []
 referencias = ["li2022implicit","woodworth2020kernel","chou2023induce"]
 seccion = "Ejes A–D"
+
+[[claim]]
+id = "L4-R15"
+resumen = "Balance de las cinco propuestas de L4 y de la nueva pregunta."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L4-R01","L4-R04","L4-R08","L4-R13","L4-C43","L4-C48","L4-C50","L4-C70"]
+referencias = []
+seccion = "Balance de propuestas"
