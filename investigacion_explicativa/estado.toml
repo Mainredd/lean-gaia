@@ -29,7 +29,7 @@ compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 1
-actualizado = "2026-11-27T15:46:10-03:00"
+actualizado = "2026-11-27T16:05:50-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -336,23 +336,23 @@ fase = 3
 tipo = "revision"
 rol = "L4"
 lote = 2
-agente = "claude"
-modelo = "claude-opus-5-5"
-esfuerzo = "high"
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "medium"
 estado = "en_curso"
 depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
 verifica = ""
 clon = "/home/mainred/orca/investigacion/prog-01/F3-L4"
 rama = "inv/prog-01/fase3-L4"
-intentos = 1
-inicio = "2026-11-27T15:41:59-03:00"
+intentos = 2
+inicio = "2026-11-27T16:05:50-03:00"
 ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = "dispatch ctx_9d7f174def40"
-dispatch = "ctx_9d7f174def40"
-base_lanzamiento = "7b184f1e4cc4a6db22b12466324992f5f79a34a9"
+nota = "retomado con Astra medio desde b3b6430 (B1 por Opus high, detenido por cuota; autorizado por Leo); dispatch ctx_a31efb386418 (retry de ctx_9d7f174def40)"
+dispatch = "ctx_a31efb386418"
+base_lanzamiento = "b3b6430f2034d28956aedf8f77bd062123facfe2"
 
 [[tarea]]
 id = "V3-consolidada"
