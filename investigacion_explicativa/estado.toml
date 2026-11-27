@@ -24,11 +24,11 @@ tag_base = "inv/prog-01-fase1-base"
 commit_base = "52e9c8a"
 repositorio = "https://github.com/Mainredd/lean-gaia.git"
 fase_actual = 2
-compuerta = "F2-L2: decisión de Leo tras 2 rondas (queda 1 observación de redacción)"
+compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27T14:32:55-03:00"
+actualizado = "2026-11-27T14:34:41-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -86,18 +86,18 @@ lote = 1
 agente = "claude"
 modelo = "claude-opus-5-5"
 esfuerzo = "high"
-estado = "verificando"
+estado = "en_curso"
 depende_de = []
 verifica = ""
 clon = "/home/mainred/orca/investigacion/prog-01/L2"
 rama = "inv/prog-01/fase2-L2"
-intentos = 3
-inicio = "2026-11-27T14:17:05-03:00"
+intentos = 4
+inicio = "2026-11-27T14:34:41-03:00"
 ultimo_commit = "77cfc21"
 tag = ""
 veredicto = ""
 salida = ""
-nota = "corrección 2, dispatch ctx_e2d61c2a88b2"
+nota = "ajuste obs. 10, dispatch ctx_e4b2916a7255"
 
 [[tarea]]
 id = "V2-L2"
