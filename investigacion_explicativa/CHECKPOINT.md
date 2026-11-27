@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T13:44:37-03:00
+Programa `prog-01` · actualizado: 2026-11-27T13:46:18-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -24,8 +24,8 @@ Programa `prog-01` · actualizado: 2026-11-27T13:44:37-03:00
 | V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
 | F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | verificando | 1 | 723bd6a | esperar la verificación cruzada V2-L2 |
 | V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | en_curso | 1 | — | en curso desde 2026-11-27T13:44:37-03:00 |
-| F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | verificando | 1 | c4aab32 | esperar la verificación cruzada V2-L3 |
-| V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T13:41:12-03:00 |
+| F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | en_curso | 2 | c4aab32 | en curso desde 2026-11-27T13:46:18-03:00 |
+| V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | cerrado | 1 | — | cerrado (veredicto: aprobado) |
 | F2-L4 | 2 | investigacion | L4 | 2 | claude / claude-opus-5-5 / high | pendiente | 0 | — | lanzar (crear_espacio.sh) |
 | V2-L4 | 2 | verificacion | L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F2-L4 pase la verificación mecánica |
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar la fase 3 |
@@ -47,7 +47,7 @@ Programa `prog-01` · actualizado: 2026-11-27T13:44:37-03:00
 - V2-L1: re-verificación ronda 1, dispatch ctx_e172a69ac625
 - F2-L2: dispatch ctx_3f0e4f0ff64b
 - V2-L2: dispatch ctx_12e8999a160b
-- F2-L3: dispatch ctx_ff71f4dd56dc
+- F2-L3: corrección 1, dispatch ctx_6ea3e058ca7e
 - V2-L3: dispatch ctx_25285f8ec2fb
 - V4-L5: Astra además revisa las demostraciones propias del dictamen de L5.
 - F5-S: MOTOR.md asignaba la síntesis a la coordinadora y la propuesta Neon a L5; se deja con el modelo de L5. A confirmar.
