@@ -24,12 +24,12 @@ rama = "inv/prog-01"
 tag_base = "inv/prog-01-fase1-base"
 commit_base = "52e9c8a"
 repositorio = "https://github.com/Mainredd/lean-gaia.git"
-fase_actual = 4
+fase_actual = 5
 compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 1
-actualizado = "2026-11-27T17:49:50-03:00"
+actualizado = "2026-11-27T17:50:23-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -437,18 +437,20 @@ lote = 1
 agente = "antigravity"
 modelo = "gemini-4-neon-high"
 esfuerzo = ""
-estado = "pendiente"
+estado = "en_curso"
 depende_de = ["F4-L5"]
 verifica = ""
-clon = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F5-S"
 rama = "inv/prog-01/fase5-sintesis"
-intentos = 0
-inicio = ""
+intentos = 1
+inicio = "2026-11-27T17:50:23-03:00"
 ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = ""
+nota = "Síntesis final con alcance de E2 y E14 fijado por F4-L5-r1.md. Dispatch ctx_44c9629ee464"
+dispatch = "ctx_44c9629ee464"
+base_lanzamiento = "5b5257ab3fb4a9cc712a90975d16007ee7395415"
 
 [[tarea]]
 id = "V5-S"
