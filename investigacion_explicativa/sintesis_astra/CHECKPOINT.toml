@@ -1,0 +1,5 @@
+fase = 5
+estado = "en_progreso"
+hecho = ["Cotejo del dictamen y de las dos reservas de F4-L5-r1"]
+pendientes = ["Matriz, programa y documentos de síntesis"]
+proximo_paso = "Registrar las propuestas con el alcance de cada resultado"
