@@ -1,14 +1,128 @@
 # Claims de L4 — Fase II.
-# Una entrada [[claim]] por afirmación sustantiva de INFORME_INDEPENDIENTE.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L4-C07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L4-C01"                 # L4-C01, L4-C02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios (en la Fase II sólo propios)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS.toml; `establecido` exige al menos una
+# Una entrada [[claim]] por afirmación sustantiva de INFORME_INDEPENDIENTE.md.
+
+[[claim]]
+id = "L4-C01"
+resumen = "Criterio operativo de explicación: invariante, teorema que lo liga a un observable, predicción contrafáctica e invariancia ante cambios de descripción"
+estatus = "hipotesis_de_trabajo"
+madurez = "M0"
+depende_de = []
+seccion = "Mapa del terreno, M0"
+referencias = []
+
+[[claim]]
+id = "L4-C02"
+resumen = "La transformación α-scale no cambia la función de una red ReLU de una capa oculta y vuelve arbitrariamente grande la norma espectral del hessiano en un mínimo"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M0"
+referencias = ["dinh2017sharp"]
+
+[[claim]]
+id = "L4-C03"
+resumen = "Riesgo límite del estimador de mínima norma en regresión lineal isótropa: σ²γ/(1−γ) si γ<1 y r²(1−1/γ)+σ²/(γ−1) si γ>1"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F1)"
+referencias = ["hastie2019surprises", "belkin2018reconciling"]
+
+[[claim]]
+id = "L4-C04"
+resumen = "Con β = u₊² − u₋², el flujo de gradiente desde escala α converge al minimizador de la hiperentropía Q_α sobre {Xβ = y}, que interpola entre ℓ2 y ℓ1"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F2)"
+referencias = ["woodworth2020kernel"]
+
+[[claim]]
+id = "L4-C05"
+resumen = "En campo medio, para redes de dos capas homogéneas, si el flujo de Wasserstein con soporte inicial separador converge, el límite es un minimizador global"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F3)"
+referencias = ["chizat2018global"]
+
+[[claim]]
+id = "L4-C06"
+resumen = "El descenso por gradiente con paso η en redes reales suele operar en el borde de estabilidad: la agudeza sube hasta ≈ 2/η y se estaciona ahí (hecho empírico)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F5)"
+referencias = ["cohen2021gradient", "damian2022selfstabilization"]
+
+[[claim]]
+id = "L4-C07"
+resumen = "Energía libre bayesiana en modelos singulares: F_n = nL_n(w0) + λ log n − (m−1) log log n + O_p(1), con λ el RLCT y m su multiplicidad"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F6)"
+referencias = ["watanabe2012wbic"]
+
+[[claim]]
+id = "L4-C08"
+resumen = "El error de generalización bayesiano esperado (β = 1) es λ/n + o(1/n)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F6)"
+referencias = ["watanabe2010asymptotic"]
+
+[[claim]]
+id = "L4-C09"
+resumen = "Cota de Xu–Raginsky: con pérdida σ-subgaussiana, el error de generalización esperado es a lo sumo sqrt(2σ² I(S;W)/n)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M2"
+referencias = ["xu2017information"]
+
+[[claim]]
+id = "L4-C10"
+resumen = "Buena parte de lo que se sabe explicar del aprendizaje profundo es geometría de la aplicación de realización R: Θ → F (fibras, singularidades, métrica empujada, hessiano normal)"
+estatus = "hipotesis_de_trabajo"
+madurez = "M0"
+depende_de = []
+seccion = "Mapa del terreno, M3"
+referencias = []
+
+[[claim]]
+id = "L4-C11"
+resumen = "Las construcciones categóricas leídas (Para/Learn, GAIA) abstraen el espacio de parámetros y olvidan métrica, rango de dR y singularidades, que es la información que usan los resultados explicativos de este informe"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C10"]
+seccion = "Mapa del terreno, M3"
+referencias = ["fong2017backprop", "mahadevan2024gaia"]
+
+[[claim]]
+id = "L4-C12"
+resumen = "Redes lineales con capas ocultas más anchas que min(n_1, n_K): todos los conjuntos de subnivel del riesgo cuadrático son conexos"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F4)"
+referencias = ["freeman2016topology"]
+
+[[claim]]
+id = "L4-C13"
+resumen = "Conectividad empírica de modos y conjetura de Entezari et al.: módulo permutaciones no hay barrera lineal entre soluciones de SGD (lo establecido es la formulación y el apoyo empírico)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F4)"
+referencias = ["entezari2021role", "garipov2018loss", "draxler2018essentially"]
+
+[[claim]]
+id = "L4-C14"
+resumen = "Factorización escalar min ½(μ − xyᵀ)²: con paso h grande pero acotado, GD converge para casi toda inicialización a un mínimo global con ‖x‖²+‖y‖² ≤ 2/h"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F5)"
+referencias = ["wang2021large"]

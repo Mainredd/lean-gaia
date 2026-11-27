@@ -1,13 +1,28 @@
 # L4 — Fuentes
 
-<!-- Vista legible de REFERENCIAS.toml. Cada clave de REFERENCIAS.toml aparece acá
-(verificar_investigacion.py lo comprueba). «Verificada» = se leyó la fuente
-primaria y se indica dónde. -->
+Vista legible de `REFERENCIAS.toml` (se regenera desde ese archivo). «Verificada» = se leyó la fuente primaria (PDF de arXiv o archivo de `fuentes/`) y se indica dónde.
 
 ## Verificadas
 
 | Clave | Referencia (autores, título, año) | Ubicación (sección, teorema, página) | Identificador (arXiv, DOI o archivo) |
 |---|---|---|---|
+| `dinh2017sharp` | Dinh et al., *Sharp Minima Can Generalize For Deep Nets*, 2017 | §4: Definición 5 (transformación α-scale) y Teorema 4 (norma espectral del hessiano arbitrariamente grande) | arXiv:1703.04933 |
+| `belkin2018reconciling` | Belkin et al., *Reconciling modern machine learning practice and the bias-variance trade-off*, 2018 | Resumen y Figura 1(b) (curva de doble descenso) | arXiv:1812.11118 |
+| `hastie2019surprises` | Hastie et al., *Surprises in High-Dimensional Ridgeless Least Squares Interpolation*, 2019 | Teorema 1 y ecuación (8) (riesgo límite del estimador de mínima norma, caso isótropo) | arXiv:1903.08560 |
+| `woodworth2020kernel` | Woodworth et al., *Kernel and Rich Regimes in Overparametrized Models*, 2020 | Teorema 1 (w0 = 1, minimizador de Q_α) y Teorema 2 (límite ℓ1 cuando α → 0) | arXiv:2002.09277 |
+| `chizat2018global` | Chizat, Bach, *On the Global Convergence of Gradient Descent for Over-parameterized Models using Optimal Transport*, 2018 | Teorema 3.3 (convergencia global bajo las Hipótesis 3.2 y separación del soporte inicial) | arXiv:1805.09545 |
+| `garipov2018loss` | Garipov et al., *Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs*, 2018 | Resumen y Figura 1 (caminos poligonales y de Bézier de pérdida baja) | arXiv:1802.10026 |
+| `draxler2018essentially` | Draxler et al., *Essentially No Barriers in Neural Network Energy Landscape*, 2018 | Resumen y §2 (caminos por Automated Nudged Elastic Band) | arXiv:1803.00885 |
+| `freeman2016topology` | Freeman, Bruna, *Topology and Geometry of Half-Rectified Network Optimization*, 2016 | Proposición 2.2 (redes lineales: subniveles conexos si n_j > min(n_1, n_K)); Teorema 2.4 (caso ReLU) | arXiv:1611.01540 |
+| `entezari2021role` | Entezari et al., *The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks*, 2021 | §1 (contribuciones) y §3 (conjetura principal y resultado teórico para una capa oculta ancha) | arXiv:2110.06296 |
+| `cohen2021gradient` | Cohen et al., *Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability*, 2021 | §1 y Figura 1 (afilamiento progresivo y agudeza que se estaciona en 2/η) | arXiv:2103.00065 |
+| `damian2022selfstabilization` | Damian, Nichani, Lee, *Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability*, 2022 | Resumen y Teorema 1 (dinámica predicha cerca del borde de estabilidad) | arXiv:2209.15594 |
+| `wang2021large` | Wang et al., *Large Learning Rate Tames Homogeneity: Convergence and Balancing Effect*, 2021 | §3, problema (3); Teorema 3.1 (convergencia) y Teorema 3.2 (equilibrio: ‖x‖²+‖y‖² ≤ 2/h) | arXiv:2110.03677 |
+| `watanabe2012wbic` | Watanabe, *A Widely Applicable Bayesian Information Criterion*, 2012 | Definición del RLCT y su multiplicidad, ecs. (18)–(19); Teorema 2 (desarrollo de la energía libre) | arXiv:1208.6338 |
+| `watanabe2010asymptotic` | Watanabe, *Asymptotic Equivalence of Bayes Cross Validation and Widely Applicable Information Criterion in Singular Learning Theory*, 2010 | Definición de la función zeta y del RLCT, ecs. (89)–(91); ec. (99) (E[B_g] = λ/n + o(1/n) con β = 1); §7 (invariancia birracional) | arXiv:1004.2316 |
+| `xu2017information` | Xu, Raginsky, *Information-theoretic analysis of generalization capability of learning algorithms*, 2017 | Teorema 1 (cota por información mutua, pérdida σ-subgaussiana) | arXiv:1705.07809 |
+| `fong2017backprop` | Fong, Spivak, Tuyéras, *Backprop as Functor: A compositional perspective on supervised learning*, 2017 | Definición III.1 (categoría Para) y Teorema III.2 (funtor L_{ε,e}: Para → Learn) | arXiv:1711.10455 |
+| `mahadevan2024gaia` | Mahadevan, *GAIA: Categorical Foundations of Generative AI*, 2024 | Resumen, p. 1 (organización simplicial de módulos, llenado de cuernos, coálgebras, extensiones de Kan) | arXiv:2402.18732; `fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf` |
 
 ## Pendientes de verificación
 

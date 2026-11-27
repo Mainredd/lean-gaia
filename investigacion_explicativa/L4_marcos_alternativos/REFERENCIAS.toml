@@ -1,16 +1,157 @@
 # Referencias de L4 — Fase II.
 # Una entrada [[referencia]] por referencia citada. Vista legible: FUENTES.md.
-# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
-# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
-# existencia la comprueba maquinaria/verificar_referencias.py):
-#
-# [[referencia]]
-# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
-# autores = ["Apellido, Nombre"]
-# titulo = "<título exacto>"
-# anio = 2024
-# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
-# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
-# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
-# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
-# verificacion = "pendiente"          # verificada | pendiente
+# «verificada»: se leyó el PDF (arXiv o fuentes/) y se anota la ubicación.
+
+[[referencia]]
+clave = "dinh2017sharp"
+autores = ["Dinh, Laurent", "Pascanu, Razvan", "Bengio, Samy", "Bengio, Yoshua"]
+titulo = "Sharp Minima Can Generalize For Deep Nets"
+anio = 2017
+arxiv = "1703.04933"
+ubicacion = "§4: Definición 5 (transformación α-scale) y Teorema 4 (norma espectral del hessiano arbitrariamente grande)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "belkin2018reconciling"
+autores = ["Belkin, Mikhail", "Hsu, Daniel", "Ma, Siyuan", "Mandal, Soumik"]
+titulo = "Reconciling modern machine learning practice and the bias-variance trade-off"
+anio = 2018
+arxiv = "1812.11118"
+ubicacion = "Resumen y Figura 1(b) (curva de doble descenso)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "hastie2019surprises"
+autores = ["Hastie, Trevor", "Montanari, Andrea", "Rosset, Saharon", "Tibshirani, Ryan J."]
+titulo = "Surprises in High-Dimensional Ridgeless Least Squares Interpolation"
+anio = 2019
+arxiv = "1903.08560"
+ubicacion = "Teorema 1 y ecuación (8) (riesgo límite del estimador de mínima norma, caso isótropo)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "woodworth2020kernel"
+autores = ["Woodworth, Blake", "Gunasekar, Suriya", "Lee, Jason D.", "Moroshko, Edward", "Savarese, Pedro", "Golan, Itay", "Soudry, Daniel", "Srebro, Nathan"]
+titulo = "Kernel and Rich Regimes in Overparametrized Models"
+anio = 2020
+arxiv = "2002.09277"
+ubicacion = "Teorema 1 (w0 = 1, minimizador de Q_α) y Teorema 2 (límite ℓ1 cuando α → 0)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "chizat2018global"
+autores = ["Chizat, Lénaïc", "Bach, Francis"]
+titulo = "On the Global Convergence of Gradient Descent for Over-parameterized Models using Optimal Transport"
+anio = 2018
+arxiv = "1805.09545"
+ubicacion = "Teorema 3.3 (convergencia global bajo las Hipótesis 3.2 y separación del soporte inicial)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "garipov2018loss"
+autores = ["Garipov, Timur", "Izmailov, Pavel", "Podoprikhin, Dmitrii", "Vetrov, Dmitry", "Wilson, Andrew Gordon"]
+titulo = "Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs"
+anio = 2018
+arxiv = "1802.10026"
+ubicacion = "Resumen y Figura 1 (caminos poligonales y de Bézier de pérdida baja)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "draxler2018essentially"
+autores = ["Draxler, Felix", "Veschgini, Kambis", "Salmhofer, Manfred", "Hamprecht, Fred A."]
+titulo = "Essentially No Barriers in Neural Network Energy Landscape"
+anio = 2018
+arxiv = "1803.00885"
+ubicacion = "Resumen y §2 (caminos por Automated Nudged Elastic Band)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "freeman2016topology"
+autores = ["Freeman, C. Daniel", "Bruna, Joan"]
+titulo = "Topology and Geometry of Half-Rectified Network Optimization"
+anio = 2016
+arxiv = "1611.01540"
+ubicacion = "Proposición 2.2 (redes lineales: subniveles conexos si n_j > min(n_1, n_K)); Teorema 2.4 (caso ReLU)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "entezari2021role"
+autores = ["Entezari, Rahim", "Sedghi, Hanie", "Saukh, Olga", "Neyshabur, Behnam"]
+titulo = "The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks"
+anio = 2021
+arxiv = "2110.06296"
+ubicacion = "§1 (contribuciones) y §3 (conjetura principal y resultado teórico para una capa oculta ancha)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "cohen2021gradient"
+autores = ["Cohen, Jeremy M.", "Kaur, Simran", "Li, Yuanzhi", "Kolter, J. Zico", "Talwalkar, Ameet"]
+titulo = "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability"
+anio = 2021
+arxiv = "2103.00065"
+ubicacion = "§1 y Figura 1 (afilamiento progresivo y agudeza que se estaciona en 2/η)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "damian2022selfstabilization"
+autores = ["Damian, Alex", "Nichani, Eshaan", "Lee, Jason D."]
+titulo = "Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability"
+anio = 2022
+arxiv = "2209.15594"
+ubicacion = "Resumen y Teorema 1 (dinámica predicha cerca del borde de estabilidad)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "wang2021large"
+autores = ["Wang, Yuqing", "Chen, Minshuo", "Zhao, Tuo", "Tao, Molei"]
+titulo = "Large Learning Rate Tames Homogeneity: Convergence and Balancing Effect"
+anio = 2021
+arxiv = "2110.03677"
+ubicacion = "§3, problema (3); Teorema 3.1 (convergencia) y Teorema 3.2 (equilibrio: ‖x‖²+‖y‖² ≤ 2/h)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "watanabe2012wbic"
+autores = ["Watanabe, Sumio"]
+titulo = "A Widely Applicable Bayesian Information Criterion"
+anio = 2012
+arxiv = "1208.6338"
+ubicacion = "Definición del RLCT y su multiplicidad, ecs. (18)–(19); Teorema 2 (desarrollo de la energía libre)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "watanabe2010asymptotic"
+autores = ["Watanabe, Sumio"]
+titulo = "Asymptotic Equivalence of Bayes Cross Validation and Widely Applicable Information Criterion in Singular Learning Theory"
+anio = 2010
+arxiv = "1004.2316"
+ubicacion = "Definición de la función zeta y del RLCT, ecs. (89)–(91); ec. (99) (E[B_g] = λ/n + o(1/n) con β = 1); §7 (invariancia birracional)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "xu2017information"
+autores = ["Xu, Aolin", "Raginsky, Maxim"]
+titulo = "Information-theoretic analysis of generalization capability of learning algorithms"
+anio = 2017
+arxiv = "1705.07809"
+ubicacion = "Teorema 1 (cota por información mutua, pérdida σ-subgaussiana)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "fong2017backprop"
+autores = ["Fong, Brendan", "Spivak, David I.", "Tuyéras, Rémy"]
+titulo = "Backprop as Functor: A compositional perspective on supervised learning"
+anio = 2017
+arxiv = "1711.10455"
+ubicacion = "Definición III.1 (categoría Para) y Teorema III.2 (funtor L_{ε,e}: Para → Learn)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "mahadevan2024gaia"
+autores = ["Mahadevan, Sridhar"]
+titulo = "GAIA: Categorical Foundations of Generative AI"
+anio = 2024
+arxiv = "2402.18732"
+archivo = "fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
+ubicacion = "Resumen, p. 1 (organización simplicial de módulos, llenado de cuernos, coálgebras, extensiones de Kan)"
+verificacion = "verificada"
