@@ -28,7 +28,7 @@ compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27T13:49:27-03:00"
+actualizado = "2026-11-27T13:51:42-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -152,7 +152,7 @@ lote = 2
 agente = "claude"
 modelo = "claude-opus-5-5"
 esfuerzo = "high"
-estado = "en_curso"
+estado = "cerrado"
 depende_de = []
 verifica = "F2-L3"
 clon = "/home/mainred/orca/investigacion/prog-01/V2-L3"

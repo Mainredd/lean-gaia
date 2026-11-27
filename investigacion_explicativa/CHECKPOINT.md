@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T13:49:27-03:00
+Programa `prog-01` · actualizado: 2026-11-27T13:51:42-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -14,7 +14,7 @@ Programa `prog-01` · actualizado: 2026-11-27T13:49:27-03:00
 
 ## Próximo paso
 
-- Nada pendiente de la coordinadora; esperar a los agentes en curso.
+- F2-L4: lista para lanzar (claude / claude-opus-5-5 / high)
 
 ## Tareas
 
@@ -25,7 +25,7 @@ Programa `prog-01` · actualizado: 2026-11-27T13:49:27-03:00
 | F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | verificando | 1 | 723bd6a | esperar la verificación cruzada V2-L2 |
 | V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | en_curso | 1 | — | en curso desde 2026-11-27T13:44:37-03:00 |
 | F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | verificando | 2 | 69b3236 | esperar la verificación cruzada V2-L3 |
-| V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | en_curso | 2 | — | en curso desde 2026-11-27T13:49:27-03:00 |
+| V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
 | F2-L4 | 2 | investigacion | L4 | 2 | claude / claude-opus-5-5 / high | pendiente | 0 | — | lanzar (crear_espacio.sh) |
 | V2-L4 | 2 | verificacion | L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F2-L4 pase la verificación mecánica |
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar la fase 3 |
