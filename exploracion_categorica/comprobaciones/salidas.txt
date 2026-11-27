@@ -23,3 +23,7 @@ k_sym con gamma = delta_e (no equivariante): False
 x y x^2 son la misma funcion en Z_2: True
 derivadas formales: d(x) = [1]  d(x^2) = [0, 0]
 regla de la cadena para derivadas formales (todos los grados <= 3): True
+=== c6_invariancia_optimizadores.py
+SGD           conmuta con -> rotacion 90 grados: si; escala diag (2, 1/3): no; lineal general: no
+signSGD       conmuta con -> rotacion 90 grados: si; escala diag (2, 1/3): no; lineal general: no
+Gauss-Newton  conmuta con -> rotacion 90 grados: si; escala diag (2, 1/3): si; lineal general: si
