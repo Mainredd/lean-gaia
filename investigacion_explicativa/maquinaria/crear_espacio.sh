@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Crea el espacio aislado de un investigador: un clon de una sola ref.
 #
-# Uso: crear_espacio.sh <rol> <destino> [--fase N] [--base TAG] [--url URL]
+# Uso: crear_espacio.sh <rol> <destino> [--fase N] [--base TAG] [--url URL] [--verificador CLON_AUTOR]
 #
 #   rol      L1..L4 (fases 2 y 3), L5 (fase 4) o sintesis (fase 5)
 #   destino  directorio nuevo (no tiene que existir, o tiene que estar vacío)
 #   --fase   2 por defecto
 #   --base   tag de partida; por defecto el cierre de la fase anterior:
 #            fase 2 -> inv/<prog>-fase1-base, fase N -> inv/<prog>-fase(N-1)-congelada
+#   --verificador  copia la rama entregada del clon local del autor, conservando su base
 #   --url    repositorio de origen; por defecto $INV_REPO_URL o el de GitHub
 #
 # El clon:
@@ -27,12 +28,13 @@ uso() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 
 [[ $# -ge 2 ]] || uso
 ROL=$1; DESTINO=$2; shift 2
-FASE=2; BASE=""; URL="${INV_REPO_URL:-https://github.com/Mainredd/lean-gaia.git}"
+AUTOR=""; FASE=2; BASE=""; URL="${INV_REPO_URL:-https://github.com/Mainredd/lean-gaia.git}"
 PROG="${INV_PROGRAMA:-prog-01}"
 while [[ $# -gt 0 ]]; do
   case $1 in
     --fase) FASE=$2; shift 2 ;;
     --base) BASE=$2; shift 2 ;;
+    --verificador) AUTOR=$2; shift 2 ;;
     --url)  URL=$2;  shift 2 ;;
     *) uso ;;
   esac
@@ -53,7 +55,17 @@ if [[ -e $DESTINO && -n "$(ls -A "$DESTINO" 2>/dev/null)" ]]; then
   echo "error: $DESTINO ya existe y no está vacío" >&2; exit 1
 fi
 
-git -c advice.detachedHead=false clone --quiet --single-branch --branch "$BASE" --no-tags "$URL" "$DESTINO"
+if [[ -n $AUTOR ]]; then
+  AUTOR=$(cd "$AUTOR" && pwd)
+  BASE_SHA=$(git -C "$AUTOR" rev-parse --verify "refs/tags/${BASE}^{commit}")
+  git clone --quiet --no-local --single-branch --no-tags --branch "$RAMA" "$AUTOR" "$DESTINO"
+  git -C "$DESTINO" merge-base --is-ancestor "$BASE_SHA" HEAD
+  git -C "$DESTINO" fetch --quiet --no-tags origin "refs/tags/$BASE:refs/tags/$BASE"
+else
+  git -c advice.detachedHead=false clone --quiet --no-local --single-branch --branch "$BASE" --no-tags "$URL" "$DESTINO"
+  BASE_SHA=$(git -C "$DESTINO" rev-parse HEAD)
+  git -C "$DESTINO" switch --quiet -c "$RAMA"
+fi
 cd "$DESTINO"
 
 if [[ $ROL == sintesis ]]; then CARP=investigacion_explicativa/sintesis
@@ -62,22 +74,22 @@ if [[ -z $CARP || ! -d $CARP ]]; then
   echo "error: el tag $BASE no tiene la carpeta del rol $ROL" >&2; exit 1
 fi
 
-BASE_SHA=$(git rev-parse HEAD)
-git switch --quiet -c "$RAMA"
 
 # Sin refspec de fetch: `git fetch` no trae ramas; sin push.
 git config --unset-all remote.origin.fetch || true
 git remote set-url --push origin no-push
 # Por si el clon trajo refs remotas, se borran (sólo quedan la rama y el tag base).
-git for-each-ref --format='%(refname)' refs/remotes | while read -r r; do git update-ref -d "$r"; done
+git for-each-ref --format='%(refname)' refs/remotes | while read -r r; do git update-ref --no-deref -d "$r"; done
 
 git config inv.programa "$PROG"
 git config inv.fase "$FASE"
 git config inv.rol "$ROL"
 git config inv.base "$BASE_SHA"
 git config inv.base-tag "$BASE"
-git config user.name "inv $PROG $ROL"
-git config user.email "inv-$PROG-$ROL@localhost.invalid"
+IDENTIDAD="$ROL"
+if [[ -n $AUTOR ]]; then IDENTIDAD="verificador-$ROL"; fi
+git config user.name "inv $PROG $IDENTIDAD"
+git config user.email "inv-$PROG-$IDENTIDAD@localhost.invalid"
 
 echo "Espacio creado: $(pwd)"
 echo "  rama:   $RAMA"

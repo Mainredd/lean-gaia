@@ -17,7 +17,7 @@ import unittest
 from pathlib import Path
 
 MAQ = Path(__file__).resolve().parents[1]
-INV = MAQ.parent
+FIXTURE = MAQ / "tests/fixtures/estado.toml"
 sys.path.insert(0, str(MAQ))
 import comun as C  # noqa: E402
 import motor  # noqa: E402
@@ -70,11 +70,19 @@ def crear_origen(dirbase: Path) -> tuple[Path, Path]:
     git(trabajo, "add", "-A")
     git(trabajo, "commit", "-q", "-m", "main")
     git(trabajo, "switch", "-q", "-c", "inv/prog-01")
-    shutil.copytree(INV, trabajo / C.CARPETA,
-                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.tmp"))
-    # estado de prueba: sin compuerta, con clones dentro del directorio temporal
-    ruta_estado = trabajo / C.CARPETA / "estado.toml"
-    est = C.leer_toml(ruta_estado)
+    inv = trabajo / C.CARPETA
+    shutil.copytree(MAQ, inv / "maquinaria", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    (inv / "verificacion").mkdir()
+    for rol in C.ROLES_FASE[2]:
+        carpeta = trabajo / C.carpeta_rol(rol)
+        carpeta.mkdir()
+        for nombre in ("CLAIMS.toml", "REFERENCIAS.toml", "PROTOCOLO.md", "FUENTES.md",
+                       "INFORME_INDEPENDIENTE.md", *C.ARCHIVOS_FASE3):
+            (carpeta / nombre).touch()
+        (carpeta / "CHECKPOINT.toml").write_text(
+            'fase = 2\nestado = "en_progreso"\nbloques_completos = []\nbloque_actual = ""\npendientes = []\n')
+    ruta_estado = inv / "estado.toml"
+    est = C.leer_toml(FIXTURE)
     est["programa"]["compuerta"] = ""
     est["rutas"]["clones"] = str(dirbase / "clones")
     C.escribir_estado(est, ruta_estado)
@@ -90,6 +98,15 @@ def crear_origen(dirbase: Path) -> tuple[Path, Path]:
 
 def crear_espacio(origen: Path, rol: str, destino: Path, fase: int = 2):
     return sh("bash", MAQ / "crear_espacio.sh", rol, destino, "--fase", fase, "--url", f"file://{origen}")
+
+
+def formato_propuesta():
+    criterios = ("Novedad potencial", "Profundidad", "Solidez", "Generalización", "Fertilidad",
+                 "Capacidad explicativa", "Capacidad predictiva", "Independencia de GAIA", "Viabilidad")
+    return ("\n## Propuestas\n### P1. Ejemplo\n" +
+            "".join(f"**{i}. Apartado.** Desarrollo.\n" for i in range(2, 18)) +
+            "\n## Evaluación de las propuestas\n| Propuesta | " + " | ".join(criterios) + " |\n" +
+            "|---" * 10 + "|\n| P1 |" + " media — caso acotado |" * 9 + "\n")
 
 
 def escribir_entrega(clon: Path, rol: str, fase: int = 2, completado: bool = True, commit: bool = True):
@@ -109,6 +126,7 @@ def escribir_entrega(clon: Path, rol: str, fase: int = 2, completado: bool = Tru
         f'[[claim]]\nid = "{rol}-{letra}02"\nresumen = "relleno"\nestatus = "conjetura"\n'
         f'madurez = "M0"\ndepende_de = {dep}\nseccion = "S1"\nreferencias = []\n')
     (c / ni).write_text(f"# informe\n\n[ESTABLECIDO · {rol}-{letra}01] [CONJETURA · {rol}-{letra}02]\n"
+                        + (formato_propuesta() if fase == 2 else "")
                         + ("\n## Fuentes\n\n- prueba2024\n" if fase == 3 else ""))
     if fase != 3:
         (c / nv).write_text("# Fuentes\n\n| prueba2024 | x | p. 1 | fuentes/libro.pdf |\n")
@@ -125,22 +143,21 @@ def verificar(clon: Path, rol: str, fase: int = 2, *extra):
 
 
 class TestEstado(unittest.TestCase):
-    def test_estado_real_valido_y_compuerta(self):
-        est = C.cargar_estado(INV / "estado.toml")
+    def test_estado_inicial_y_compuerta(self):
+        est = C.cargar_estado(FIXTURE)
         self.assertEqual(est["programa"]["concurrencia_max"], 2)
         self.assertEqual(est["programa"]["commit_base"], "52e9c8a")
         por = {t["id"]: t for t in est["tarea"]}
         self.assertEqual(por["F2-L1"]["modelo"], "gpt-6.2-astra")
         self.assertEqual(por["F2-L2"]["modelo"], "claude-opus-5-5")
         self.assertEqual(por["V2-L1"]["agente"], "claude")
-        self.assertEqual(por["V4-L5"]["agente"], "codex")
         self.assertEqual([por[f"F2-L{k}"]["lote"] for k in (1, 2, 3, 4)], [1, 1, 2, 2])
         # Con la compuerta abierta, el precheck no despierta a nadie.
-        p = py(MAQ / "precheck.py", "--estado", INV / "estado.toml")
+        p = py(MAQ / "precheck.py", "--estado", FIXTURE)
         self.assertEqual(p.returncode, 1, p.stdout)
 
     def test_ida_y_vuelta_toml(self):
-        est = C.leer_toml(INV / "estado.toml")
+        est = C.leer_toml(FIXTURE)
         with tempfile.TemporaryDirectory() as d:
             r = Path(d) / "estado.toml"
             est["tarea"][0]["nota"] = 'comillas "y" barras \\ y ñ'
@@ -148,7 +165,7 @@ class TestEstado(unittest.TestCase):
             self.assertEqual(C.leer_toml(r), est)
 
     def test_validar_estado_detecta_errores(self):
-        est = C.leer_toml(INV / "estado.toml")
+        est = C.leer_toml(FIXTURE)
         est["tarea"][0]["estado"] = "inventado"
         est["tarea"][1]["depende_de"] = ["NO-EXISTE"]
         errores = C.validar_estado(est)
@@ -157,15 +174,18 @@ class TestEstado(unittest.TestCase):
 
     def test_checkpoint_regenerado_coincide(self):
         import checkpoint
-        est = C.cargar_estado(INV / "estado.toml")
-        self.assertEqual(checkpoint.generar(est), (INV / "CHECKPOINT.md").read_text(encoding="utf-8"))
+        est = C.cargar_estado(FIXTURE)
+        with tempfile.TemporaryDirectory() as d:
+            salida = Path(d) / "CHECKPOINT.md"
+            py(MAQ / "checkpoint.py", "--estado", FIXTURE, "--salida", salida, ok=True)
+            self.assertEqual(checkpoint.generar(est), salida.read_text())
 
 
 class TestPrecheck(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp(dir=_TMP))
         self.ruta = self.d / "estado.toml"
-        self.est = C.leer_toml(INV / "estado.toml")
+        self.est = C.leer_toml(FIXTURE)
         self.est["programa"]["compuerta"] = ""
         self.est["rutas"]["clones"] = str(self.d / "clones")
 
@@ -259,6 +279,78 @@ class TestPrecheck(unittest.TestCase):
         p = py(MAQ / "precheck.py", "--estado", self.ruta)
         self.assertEqual(p.returncode, 0)
         self.assertIn("ERROR", p.stdout)
+
+    def test_prioridad_y_limite_de_correccion(self):
+        import estado
+        autor = self.t("F2-L3")
+        auditor = self.t("V2-L3")
+        autor.update(estado="verificando", intentos=3)
+        auditor.update(estado="entregado", veredicto="aprobado")
+        with self.assertRaisesRegex(SystemExit, "sólo los errores"):
+            estado.marcar(self.est, autor["id"], "corregir")
+        auditor["veredicto"] = "observaciones"
+        estado.marcar(self.est, autor["id"], "corregir")
+        self.t("F2-L4")["estado"] = "verificando"
+        self.assertEqual([t["id"] for t in motor.listas(self.est)[:2]], ["F2-L3", "V2-L4"])
+        estado.marcar(self.est, autor["id"], "en_curso")
+        self.assertEqual((autor["rondas_correccion"], auditor["veredicto"]), (1, ""))
+        estado.marcar(self.est, autor["id"], "entregado")
+        estado.marcar(self.est, autor["id"], "corregir")
+        self.assertEqual(autor["estado"], "bloqueado")
+        autor["estado"] = "verificando"
+        estado.marcar(self.est, auditor["id"], "entregado", veredicto="observaciones")
+        self.assertEqual(autor["estado"], "bloqueado")
+        rc, datos = self.correr()
+        self.assertTrue(any(a["motivo"] == "bloqueada" and "coordinadora" in a["mensaje"]
+                            for a in datos["acciones"]))
+
+    def test_lotes_y_verificacion_consolidada(self):
+        import estado
+        self.est["programa"]["fase_actual"] = 3
+        revisiones = []
+        for k in (1, 2, 3, 4):
+            t = dict(self.t(f"F2-L{k}"), id=f"F3-L{k}", fase=3, tipo="revision")
+            revisiones.append(t)
+        ids = [t["id"] for t in revisiones]
+        v = dict(self.t("V2-L1"), id="V3-consolidada", verifica=ids, depende_de=ids,
+                 fase=3, sin_rondas=True)
+        self.est["tarea"] = revisiones + [v]
+        self.assertFalse(C.validar_estado(self.est))
+        self.assertEqual([t["id"] for t in motor.listas(self.est)], ids[:2])
+        revisiones[0]["estado"] = "verificando"
+        self.assertEqual(motor.listas(self.est), [revisiones[1]])
+        revisiones[1]["estado"] = "verificando"
+        self.assertEqual(motor.listas(self.est), revisiones[2:])
+        for t in revisiones[2:]:
+            t["estado"] = "verificando"
+        self.assertEqual(motor.listas(self.est), [v])
+        estado.marcar(self.est, v["id"], "entregado", veredicto="observaciones")
+        for tid in (ids[0], v["id"]):
+            with self.assertRaisesRegex(SystemExit, "no abre rondas"):
+                estado.marcar(self.est, tid, "corregir")
+
+    def test_auditoria_secundaria(self):
+        t = self.t("V2-L1")
+        t.update(tipo="verificacion_secundaria", depende_de=["F2-L2"])
+        self.t("F2-L1")["estado"] = "congelado"
+        self.assertFalse(motor.lista(self.est, t))
+        self.t("F2-L2")["estado"] = "congelado"
+        self.assertTrue(motor.lista(self.est, t))
+
+    def test_registrar_lanzamiento_y_reintento(self):
+        c = self.clon_falso("F2-L1")
+        C.escribir_estado(self.est, self.ruta)
+        args = (MAQ / "estado.py", "--estado", self.ruta, "marcar", "F2-L1")
+        for _ in range(2):
+            py(*args, "en_curso", "--nota", "dispatch ctx_test", "--clon", c, ok=True)
+        registro = self.d / "PROVENIENCIA.md"
+        sha = git(c, "rev-parse", "HEAD").stdout.strip()
+        self.assertEqual(registro.read_text().count(f"| ctx_test | {sha} |"), 1)
+        self.assertIn("F2-L1 | codex | gpt-6.2-astra | high", registro.read_text())
+        py(*args, "en_curso", "--dispatch", "ctx_reinicio", "--base", sha, ok=True)
+        self.assertEqual(registro.read_text().count(f"| ctx_reinicio | {sha} |"), 1)
+        t = C.tarea(C.cargar_estado(self.ruta), "F2-L1")
+        self.assertEqual((t["intentos"], t.get("rondas_correccion", 0)), (2, 0))
 
 
 class TestFlujo(unittest.TestCase):
@@ -391,6 +483,29 @@ class TestFlujo(unittest.TestCase):
         p = verificar(c3, "L2", 3)
         self.assertEqual(p.returncode, 0, p.stdout)
         self.assertIn("MANIFEST_FASE2.sha256 intacto", p.stdout)
+        # La consolidada cubre cuatro entregas. Ni la primera puede congelarse
+        # sin auditoría, ni las anteriores a la cuarta pueden cerrar V3.
+        revisiones = {"L2": c3}
+        for rol in ("L1", "L3", "L4"):
+            revisiones[rol] = self.nuevo(rol, "F3-" + rol, fase=3)
+            escribir_entrega(revisiones[rol], rol, fase=3)
+        for rol in revisiones:
+            py(M / "estado.py", "marcar", f"F3-{rol}", "verificando", ok=True)
+        git(self.trabajo, "commit", "-q", "-am", "revisiones verificadas")
+        def congelar_revision(rol):
+            return py(M / "congelar.py", "--fase", 3, "--rol", rol, "--clon", revisiones[rol])
+        self.assertIn("falta la auditoría consolidada", congelar_revision("L1").stderr)
+        informe = self.trabajo / C.CARPETA / "verificacion/F3-consolidada.md"
+        informe.write_text("Veredicto: observaciones\nHallazgo para L5.\n")
+        py(M / "estado.py", "marcar", "V3-consolidada", "entregado", "--veredicto", "observaciones", ok=True)
+        git(self.trabajo, "add", "-A")
+        git(self.trabajo, "commit", "-q", "-m", "auditoría conjunta")
+        for i, rol in enumerate(revisiones):
+            cierre = congelar_revision(rol)
+            self.assertEqual(cierre.returncode, 0, cierre.stderr)
+            est = C.cargar_estado(self.trabajo / C.CARPETA / "estado.toml")
+            self.assertEqual(C.tarea(est, "V3-consolidada")["estado"], "entregado" if i < 3 else "cerrado")
+        self.assertFalse(C.comprobar_manifiesto(self.trabajo, 3))
         # Tocar el propio informe congelado: lo detecta el manifiesto.
         f = c3 / C.carpeta_rol("L2") / "INFORME_INDEPENDIENTE.md"
         f.write_text(f.read_text() + "\nretoque\n")
@@ -398,6 +513,112 @@ class TestFlujo(unittest.TestCase):
         p = verificar(c3, "L2", 3)
         self.assertEqual(p.returncode, 1)
         self.assertIn("cambió desde el congelamiento de la fase 2", p.stdout)
+
+    def test_verificador_clona_la_entrega_y_acota_excepciones(self):
+        autor = self.nuevo("L1", "autor-verificado")
+        escribir_entrega(autor, "L1")
+        c = self.d / "verificador"
+        sh("bash", MAQ / "crear_espacio.sh", "L1", c, "--verificador", autor)
+        self.assertEqual(git(c, "rev-parse", "HEAD").stdout, git(autor, "rev-parse", "HEAD").stdout)
+        self.assertEqual(git(c, "for-each-ref", "refs/remotes").stdout, "")
+        self.assertEqual(git(c, "config", "inv.base").stdout, git(autor, "config", "inv.base").stdout)
+        (c / "borrador.md").write_text("notas")
+        git(c, "update-ref", "refs/remotes/origin/prueba", "HEAD")
+        self.assertRechaza(c, "L1", "refs ajenas")
+        self.assertEqual(verificar(c, "L1", 2, "--verificador").returncode, 0)
+        (c / C.carpeta_rol("L1") / "borrador.md").touch()
+        self.assertIn("cambios sin commit", verificar(c, "L1", 2, "--verificador").stdout)
+        (c / C.carpeta_rol("L1") / "borrador.md").unlink()
+        (c / "AGENTS.md").write_text("cambio versionado")
+        self.assertIn("cambios sin commit", verificar(c, "L1", 2, "--verificador").stdout)
+
+    def test_etiquetas_referencias_dependencias_y_estructura(self):
+        import verificar_investigacion as V
+        c = self.nuevo("L3", "controles")
+        escribir_entrega(c, "L3")
+        carpeta = c / C.carpeta_rol("L3")
+        informe = carpeta / C.INFORME_FASE[2]
+        informe.write_text(informe.read_text().replace("[ESTABLECIDO", "[INTUICIÓN")
+                           .replace("[CONJETURA · L3-C02]", "L3-C02 [CONJETURA · L3-C99]")
+                           .replace("**12. Apartado.**", "**Apartado.**")
+                           .replace("media — caso acotado", "alta", 1))
+        ref = carpeta / C.REFERENCIAS_FASE[2]
+        ref.write_text(ref.read_text().replace('"verificada"', '"pendiente"'))
+        def controles():
+            inf = V.Informe(2, "L3", c)
+            V.verificar_registro(inf, c, 2, "L3", False)
+            return "\n".join(inf.errores)
+        errores = controles()
+        for diagnostico in ("inexistente L3-C99", "L3-C02 no aparece con etiqueta", "difiere del estatus",
+                            "sólo con referencias pendientes", "faltan puntos de la propuesta: [12]",
+                            "novedad sin calificación y justificación"):
+            self.assertIn(diagnostico, errores)
+        f = carpeta / C.CLAIMS_FASE[2]
+        f.write_text(f.read_text().replace('estatus = "establecido"', 'estatus = "demostrado_aqui"')
+                     .replace('"M1"', '"M3"').replace('depende_de = []', 'depende_de = ["L3-C02"]', 1))
+        self.assertIn("dependencia L3-C02", controles())
+        with informe.open("a") as archivo:
+            archivo.write("\nDependencia declarada: L3-C01 <- L3-C02 — Sólo bajo esta conjetura.\n")
+        self.assertNotIn("dependencia L3-C02", controles())
+
+    def test_formas_de_numerar_y_justificar(self):
+        import formato
+        texto = formato_propuesta().replace("**2. Apartado.** Desarrollo.\n**3. Apartado.**",
+                                             "**2–3. Dos apartados.**").replace("**9. Apartado.**", "**Resultado (9a).**")
+        self.assertFalse(formato.propuestas(texto, True))
+        self.assertTrue(formato.propuestas(texto.replace("| Viabilidad |", "| Costo |"), True))
+        self.assertTrue(formato.propuestas(texto.replace("| P1 |", "| P2 |"), True))
+        self.assertTrue(formato.propuestas(texto.split("## Evaluación")[0], True))
+
+    def test_sintesis_con_registros_de_todas_las_fases(self):
+        import csv
+        import verificar_investigacion as V
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            carpeta = raiz / C.carpeta_rol("sintesis")
+            carpeta.mkdir(parents=True)
+            for nombre in ("CONJETURAS", "DISCREPANCIAS", "PROBLEMAS_ABIERTOS", "PROGRAMA_INVESTIGACION",
+                           "RESULTADOS_NEGATIVOS", "RESUMEN_EJECUTIVO"):
+                (carpeta / f"{nombre}.md").write_text("# Documento\n<!-- ejemplo -->\n## Sección\n- Origen:\n")
+            (carpeta / "CHECKPOINT.toml").write_text(
+                'fase = 5\nestado = "en_progreso"\nbloques_completos = []\nbloque_actual = "B1"\npendientes = []\n')
+            (carpeta / "MATRIZ_PROPUESTAS.csv").write_text(",".join(V.COLUMNAS_MATRIZ) + "\n")
+            def revisar():
+                inf = V.Informe(5, "sintesis", raiz)
+                V.verificar_registro(inf, raiz, 5, "sintesis", False)
+                return "\n".join(inf.errores)
+            errores = revisar()
+            for md in carpeta.glob("*.md"):
+                self.assertIn(md.name, errores)
+                md.write_text(md.read_text() + "\nUn resultado con su alcance.\n")
+            self.assertIn("la entrega no está completada", errores)
+            self.assertIn("falta al menos una propuesta", errores)
+            ck = carpeta / "CHECKPOINT.toml"
+            ck.write_text(ck.read_text().replace("en_progreso", "completado"))
+            ids = []
+            for fase, rol in ((2, "L1"), (3, "L2"), (4, "L5")):
+                reg = raiz / C.carpeta_rol(rol) / C.CLAIMS_FASE[fase]
+                reg.parent.mkdir(parents=True)
+                ids.append(rol + ("-R01" if fase == 3 else "-C01"))
+                reg.write_text(f'[[claim]]\nid = "{ids[-1]}"\n')
+            fila = dict.fromkeys(V.COLUMNAS_MATRIZ, "texto")
+            fila.update(claims="; ".join(ids), madurez="M3", nivel_explicativo="E0", antecedentes_verificados="parcial")
+            matriz = carpeta / "MATRIZ_PROPUESTAS.csv"
+            def matriz_con_fila():
+                with matriz.open("w", newline="") as f:
+                    w = csv.DictWriter(f, fieldnames=V.COLUMNAS_MATRIZ)
+                    w.writeheader()
+                    w.writerow(fila)
+            matriz_con_fila()
+            self.assertEqual(revisar(), "")
+            fila.update(claims="L4-R99", madurez="M5", nivel_explicativo="E5", antecedentes_verificados="")
+            matriz_con_fila()
+            (carpeta / "DISCREPANCIAS.md").unlink()
+            ck.unlink()
+            errores = revisar()
+            for diagnostico in ("L4-R99", "madurez inválido", "nivel_explicativo inválido",
+                                "antecedentes_verificados inválido", "falta DISCREPANCIAS.md", "falta CHECKPOINT.toml"):
+                self.assertIn(diagnostico, errores)
 
 
 class TestReferencias(unittest.TestCase):

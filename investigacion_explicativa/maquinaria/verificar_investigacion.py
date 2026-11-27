@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import io
 import json
 import re
 import sys
@@ -33,10 +32,13 @@ import tomllib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import formato
 import comun as C  # noqa: E402
 
+NIVELES = ("E0", "E1", "E2", "E3", "E4")
 COLUMNAS_MATRIZ = [
-    "id", "titulo", "origen", "claims", "madurez", "novedad", "profundidad", "solidez",
+    "id", "titulo", "origen", "claims", "madurez", "nivel_explicativo", "antecedentes_verificados",
+    "novedad", "profundidad", "solidez",
     "generalizacion", "fertilidad", "capacidad_explicativa", "capacidad_predictiva",
     "independencia_gaia", "viabilidad", "riesgo", "costo_formalizacion", "nota",
 ]
@@ -132,12 +134,37 @@ def _leer(ruta: Path, nombre: str, errores: list[str]) -> dict | None:
         return None
 
 
-def _ids_claims(clon: Path, rol: str, archivo: str) -> set[str]:
-    p = clon / C.carpeta_rol(rol) / archivo
-    try:
-        return {c.get("id") for c in C.leer_toml(p).get("claim", []) if isinstance(c, dict)}
-    except (OSError, tomllib.TOMLDecodeError):
-        return set()
+def catalogo_disponible(clon: Path, fase: int) -> dict:
+    catalogo = {}
+    # En revisiones también se admiten otras revisiones ya presentes en el clon.
+    for f in range(2, min(fase + (fase == 3), 5)):
+        for rol in C.ROLES_FASE[f]:
+            ruta = clon / C.carpeta_rol(rol) / C.CLAIMS_FASE[f]
+            datos = _leer(ruta, ruta.name, []) or {}
+            for c in datos.get("claim", []) if isinstance(datos.get("claim"), list) else []:
+                if isinstance(c, dict) and isinstance(c.get("id"), str):
+                    catalogo[c["id"]] = c
+    return catalogo
+
+
+DEBILES = ("argumento_parcial", "conjetura", "intuicion", "hipotesis_de_trabajo", "analogia")
+
+
+def madurez_dependencias(propios: dict, catalogo: dict, texto: str) -> list[str]:
+    errores = []
+    for cid, claim in propios.items():
+        if (claim.get("estatus"), claim.get("madurez")) != ("demostrado_aqui", "M3"):
+            continue
+        for dep in claim["depende_de"]:
+            if dep not in catalogo:
+                continue
+            base = catalogo[dep]
+            if base.get("estatus") in DEBILES or base.get("madurez") in C.MADUREZ[:-1]:
+                patron = rf"^Dependencia declarada:[ \t]*{re.escape(cid)}[ \t]*(?:<-|←)[ \t]*"
+                patron += rf"{re.escape(dep)}[ \t]*[—:][^\n]*\w"
+                if not re.search(patron, texto, re.M | re.I):
+                    errores.append(f"{cid}: dependencia {dep} ({base.get('estatus')}, {base.get('madurez')}) sin declaración")
+    return errores
 
 
 def _hay_ciclo(claims: list[dict]) -> str | None:
@@ -166,6 +193,7 @@ def verificar_registro(inf: Informe, clon: Path, fase: int, rol: str, parcial: b
     carpeta = clon / C.carpeta_rol(rol)
     if fase == 5:
         verificar_sintesis(inf, clon)
+        verificar_checkpoint(inf, carpeta, fase, parcial)
         return
 
     # --- TOML y esquema ---
@@ -186,29 +214,37 @@ def verificar_registro(inf: Informe, clon: Path, fase: int, rol: str, parcial: b
         avisos += a
         if not e:
             ok.append(f"{nc}: {len(claims)} claims, esquema válido")
+        # Las etapas de análisis usan ids y listas como claves de diccionario;
+        # los errores de tipo ya quedaron en la sección de esquema.
+        claims = [c for c in claims if isinstance(c.get("id"), str)
+                  and all(isinstance(c.get(k), list) and all(isinstance(v, str) for v in c[k])
+                          for k in ("referencias", "depende_de"))]
         if not claims:
             avisos.append(f"{nc} no tiene ningún claim")
     inf.seccion("Esquema de claims y referencias", ok, errores, avisos)
 
     # --- Referencias citadas y dependencias ---
     errores, ok = [], []
-    disponibles = set(claves)
-    if fase == 3:  # en la revisión valen también las referencias propias de la fase 2
-        d2 = _leer(carpeta / "REFERENCIAS.toml", "REFERENCIAS.toml", [])
-        if d2:
-            disponibles |= {r.get("clave") for r in d2.get("referencia", []) if isinstance(r, dict)}
-    propios = {c.get("id") for c in claims}
-    otros: dict[str, set[str]] = {}
-    if fase >= 3:
-        for r in ["L1", "L2", "L3", "L4"]:
-            otros[r] = _ids_claims(clon, r, "CLAIMS.toml") | _ids_claims(clon, r, "CLAIMS_REVISION.toml")
+    refs = {}
+    registros = [dr]
+    if fase == 3:
+        registros.insert(0, _leer(carpeta / "REFERENCIAS.toml", "REFERENCIAS.toml", errores))
+    for registro in registros:
+        if registro and isinstance(registro.get("referencia"), list):
+            refs.update({r["clave"]: r.get("verificacion") for r in registro["referencia"]
+                         if isinstance(r, dict) and isinstance(r.get("clave"), str)})
+    propios = {c["id"]: c for c in claims}
+    catalogo = catalogo_disponible(clon, fase) | propios
     citadas = 0
     for c in claims:
         cid = c.get("id", "?")
         for k in c.get("referencias", []) or []:
             citadas += 1
-            if k not in disponibles:
+            if k not in refs:
                 errores.append(f"{cid}: cita `{k}`, que no está en {nr}")
+        if c.get("estatus") == "establecido" and c.get("referencias") and all(
+                refs.get(k) == "pendiente" for k in c["referencias"]):
+            errores.append(f"{cid}: establecido sólo con referencias pendientes")
         for d in c.get("depende_de", []) or []:
             if d in propios:
                 continue
@@ -217,7 +253,7 @@ def verificar_registro(inf: Informe, clon: Path, fase: int, rol: str, parcial: b
                 errores.append(f"{cid}: `depende_de` contiene {d!r}, que no es un id de claim")
             elif fase == 2:
                 errores.append(f"{cid}: depende de {d}, ajeno o inexistente (en la fase 2 sólo se depende de claims propios)")
-            elif d not in otros.get(m.group(1), set()):
+            elif d not in catalogo:
                 errores.append(f"{cid}: depende de {d}, que no existe")
     ciclo = _hay_ciclo(claims)
     if ciclo:
@@ -231,15 +267,14 @@ def verificar_registro(inf: Informe, clon: Path, fase: int, rol: str, parcial: b
     ni, nv = C.INFORME_FASE[fase], C.VISTA_FUENTES_FASE[fase]
     pi, pv = carpeta / ni, carpeta / nv
     # Los comentarios HTML de las plantillas no cuentan como mención.
-    sin_coment = lambda s: re.sub(r"<!--.*?-->", " ", s, flags=re.S)  # noqa: E731
-    texto_i = sin_coment(pi.read_text(encoding="utf-8")) if pi.exists() else ""
-    texto_v = sin_coment(pv.read_text(encoding="utf-8")) if pv.exists() else ""
+    texto_i = formato.contenido(pi.read_text(encoding="utf-8")) if pi.exists() else ""
+    texto_v = formato.contenido(pv.read_text(encoding="utf-8")) if pv.exists() else ""
     if not pi.exists():
         errores.append(f"falta {ni}")
-    for c in claims:
-        cid = c.get("id")
-        if isinstance(cid, str) and not re.search(rf"(?<![\w-]){re.escape(cid)}(?![\w])", texto_i):
-            errores.append(f"{cid} no aparece en {ni}")
+    errores += formato.etiquetas(texto_i, propios, catalogo, ni)
+    errores += madurez_dependencias(propios, catalogo, texto_i)
+    if fase in (2, 3):
+        errores += formato.propuestas(texto_i, exigir_tabla=(fase == 2 and (not parcial or bool(claims))))
     for k in sorted(claves):
         if not re.search(rf"(?<![\w.:-]){re.escape(k)}(?![\w:-])", texto_v):
             errores.append(f"la referencia `{k}` no aparece en {nv}")
@@ -247,7 +282,10 @@ def verificar_registro(inf: Informe, clon: Path, fase: int, rol: str, parcial: b
         ok.append(f"cada claim aparece en {ni}; cada referencia aparece en {nv}")
     inf.seccion("Trazabilidad", ok, errores)
 
-    # --- CHECKPOINT.toml ---
+    verificar_checkpoint(inf, carpeta, fase, parcial)
+
+
+def verificar_checkpoint(inf: Informe, carpeta: Path, fase: int, parcial: bool) -> None:
     errores, avisos, ok = [], [], []
     ck = _leer(carpeta / "CHECKPOINT.toml", "CHECKPOINT.toml", errores)
     if ck is not None:
@@ -264,23 +302,56 @@ def verificar_registro(inf: Informe, clon: Path, fase: int, rol: str, parcial: b
 
 def verificar_sintesis(inf: Informe, clon: Path) -> None:
     errores, ok = [], []
-    p = clon / C.carpeta_rol("sintesis") / "MATRIZ_PROPUESTAS.csv"
-    if not p.exists():
-        errores.append("falta MATRIZ_PROPUESTAS.csv")
+    carpeta = clon / C.carpeta_rol("sintesis")
+    for nombre in ("PROBLEMAS_ABIERTOS", "CONJETURAS", "DISCREPANCIAS", "RESULTADOS_NEGATIVOS",
+                   "PROGRAMA_INVESTIGACION", "RESUMEN_EJECUTIVO"):
+        ruta = carpeta / (nombre + ".md")
+        if not ruta.is_file():
+            errores.append(f"falta {ruta.name}")
+            continue
+        lineas = formato.contenido(ruta.read_text(encoding="utf-8")).splitlines()
+        if not any(re.search(r"\w", l) and not l.lstrip().startswith("#")
+                   and not l.rstrip().endswith(":") for l in lineas):
+            errores.append(f"{ruta.name}: falta contenido además de la plantilla")
+    p = carpeta / "MATRIZ_PROPUESTAS.csv"
+    if not p.is_file():
+        errores.append(f"falta {p.name}")
     else:
-        filas = list(csv.reader(io.StringIO(p.read_text(encoding="utf-8"))))
-        if not filas or filas[0] != COLUMNAS_MATRIZ:
-            errores.append("MATRIZ_PROPUESTAS.csv: el encabezado no es el de la plantilla")
-        else:
-            malas = [i for i, f in enumerate(filas[1:], 2) if len(f) != len(COLUMNAS_MATRIZ)]
-            if malas:
-                errores.append(f"MATRIZ_PROPUESTAS.csv: filas con cantidad de columnas incorrecta: {malas}")
-            else:
-                ok.append(f"MATRIZ_PROPUESTAS.csv: {len(filas) - 1} filas")
+        catalogo = catalogo_disponible(clon, 5)
+        try:
+            with p.open(encoding="utf-8", newline="") as archivo:
+                lector = csv.DictReader(archivo, strict=True)
+                if lector.fieldnames != COLUMNAS_MATRIZ:
+                    errores.append(f"{p.name}: el encabezado no es el de la plantilla")
+                else:
+                    n = 0
+                    for n, fila in enumerate(lector, 1):
+                        donde = f"{p.name} fila {n + 1}"
+                        if None in fila or None in fila.values():
+                            errores.append(f"{donde}: cantidad incorrecta de columnas")
+                            continue
+                        for col in ("id", "titulo", "origen"):
+                            if not fila[col].strip():
+                                errores.append(f"{donde}: falta {col}")
+                        for col, valores in (("madurez", C.MADUREZ), ("nivel_explicativo", NIVELES),
+                                             ("antecedentes_verificados", ("sí", "no", "parcial"))):
+                            if fila[col].strip() not in valores:
+                                errores.append(f"{donde}: {col} inválido")
+                        ids = re.split(r"[\s,;]+", fila["claims"].strip())
+                        for cid in ids:
+                            if cid not in catalogo:
+                                errores.append(f"{donde}: claim vacío o inexistente {cid!r}")
+                    if not n:
+                        errores.append(f"{p.name}: falta al menos una propuesta")
+                    else:
+                        ok.append(f"{p.name}: {n} propuestas")
+        except csv.Error as exc:
+            errores.append(f"{p.name}: CSV inválido: {exc}")
     inf.seccion("Síntesis", ok, errores)
 
 
-def verificar(fase: int, rol: str, clon: Path, base: str | None = None, parcial: bool = False) -> Informe:
+def verificar(fase: int, rol: str, clon: Path, base: str | None = None, parcial: bool = False,
+              verificador: bool = False) -> Informe:
     clon = Path(clon).resolve()
     inf = Informe(fase, rol, clon)
     if fase not in C.ROLES_FASE or rol not in C.ROLES_FASE[fase]:
@@ -313,6 +384,8 @@ def verificar(fase: int, rol: str, clon: Path, base: str | None = None, parcial:
     tag_cfg = C.git(clon, "config", "--get", "inv.base-tag", ok=(0, 1)).strip()
     tag_base = f"refs/tags/{tag_cfg or C.tag_fase(prog, fase - 1)}"
     ajenas = [r for r in refs if r not in (f"refs/heads/{rama}", tag_base, "refs/stash")]
+    if verificador:
+        ajenas = [r for r in ajenas if not r.startswith("refs/remotes/origin/")]
     if ajenas:
         msg = "el clon tiene refs ajenas: " + ", ".join(ajenas)
         (errores if fase == 2 else avisos).append(msg)
@@ -329,6 +402,9 @@ def verificar(fase: int, rol: str, clon: Path, base: str | None = None, parcial:
     errores += problemas_de_rutas(cambiadas, fase, rol)
     sucio = C.git_lista_z(clon, "status", "--porcelain=v1", "-z", "--untracked-files=all")
     sucio = [s for s in sucio if len(s) > 3]
+    if verificador:
+        prefijo = C.carpeta_rol(rol) + "/"
+        sucio = [s for s in sucio if not s.startswith("?? ") or s[3:].startswith(prefijo)]
     if sucio:
         errores.append("cambios sin commit: " + ", ".join(s[3:] for s in sucio[:10])
                        + (" …" if len(sucio) > 10 else ""))
@@ -356,10 +432,11 @@ def main(argv=None) -> int:
     ap.add_argument("--rol", required=True)
     ap.add_argument("--clon", required=True, type=Path)
     ap.add_argument("--base", help="commit o ref base (por defecto, inv.base del clon)")
+    ap.add_argument("--verificador", action="store_true", help="aceptar refs de origin y archivos sueltos fuera del rol")
     ap.add_argument("--parcial", action="store_true", help="no exigir CHECKPOINT.toml completado")
     ap.add_argument("--json", action="store_true", help="salida JSON")
     a = ap.parse_args(argv)
-    inf = verificar(a.fase, a.rol, a.clon, a.base, a.parcial)
+    inf = verificar(a.fase, a.rol, a.clon, a.base, a.parcial, a.verificador)
     print(inf.json() if a.json else inf.texto())
     return 0 if not inf.errores else 1
 

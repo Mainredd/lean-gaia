@@ -4,6 +4,8 @@
 Uso: python3 precheck.py [--estado <estado.toml>] [--json]
 
 Sale con 0 sólo si hay trabajo:
+  - una tarea bloqueada que requiere decisión de la coordinadora;
+  - verificaciones y correcciones listas, con prioridad sobre tareas nuevas;
   - una tarea lista (pendiente o en corregir, dependencias cerradas, fase
     alcanzada) y un hueco de concurrencia (programa.concurrencia_max);
   - una tarea en_curso cuyo clon lleva más de programa.minutos_sin_commit sin

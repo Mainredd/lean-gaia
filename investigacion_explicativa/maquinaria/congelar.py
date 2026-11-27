@@ -68,17 +68,23 @@ def congelar(fase: int, rol: str, clon: Path, repo: Path, sin_veredicto=False, p
         raise Error("el repo tiene cambios sin commit: " + ", ".join(s[3:] for s in sucio))
 
     # 2. Tarea y verificación cruzada
-    tareas = [t for t in estado["tarea"] if t["fase"] == fase and t["rol"] == rol and t["tipo"] != "verificacion"]
+    tareas = [t for t in estado["tarea"] if t["fase"] == fase and t["rol"] == rol and not C.es_verificacion(t)]
     if len(tareas) != 1:
         raise Error(f"no hay una única tarea de fase {fase} y rol {rol} en estado.toml")
     t = tareas[0]
-    verifs = [v for v in estado["tarea"] if v.get("verifica") == t["id"]]
+    verifs = [v for v in estado["tarea"] if t["id"] in C.objetivos_verificacion(v) and v["tipo"] == "verificacion"]
     tag_r = C.tag_rol(prog, rol, fase)
     ya_tag = existe_ref(repo, f"refs/tags/{tag_r}")
     if t["estado"] != "verificando" and not (t["estado"] == "congelado" and ya_tag):
         raise Error(f"{t['id']} está en `{t['estado']}`; se congela desde `verificando`")
     if not sin_veredicto:
         for v in verifs:
+            if len(C.objetivos_verificacion(v)) > 1 and v.get("sin_rondas"):
+                if (v["estado"] not in {"entregado", "cerrado"} or
+                        v.get("veredicto") not in {"aprobado", "observaciones"} or
+                        not (repo / v["salida"]).is_file()):
+                    raise Error(f"falta la auditoría consolidada {v['id']} con su veredicto")
+                continue
             if v.get("veredicto") != "aprobado":
                 raise Error(f"la verificación {v['id']} no tiene veredicto = \"aprobado\" "
                             f"(tiene {v.get('veredicto')!r}); usar --sin-veredicto para saltearlo")
@@ -136,8 +142,9 @@ def congelar(fase: int, rol: str, clon: Path, repo: Path, sin_veredicto=False, p
         t = C.tarea(estado, t["id"])
         E.marcar(estado, t["id"], "congelado", commit=sha)
         t["tag"] = tag_r
-        for v in [v for v in estado["tarea"] if v.get("verifica") == t["id"]]:
-            if v["estado"] in ("entregado", "pendiente", "en_curso"):
+        for v in [v for v in estado["tarea"] if t["id"] in C.objetivos_verificacion(v) and v["tipo"] == "verificacion"]:
+            if (v["estado"] in ("entregado", "pendiente", "en_curso") and
+                    all(C.tarea(estado, d)["estado"] == "congelado" for d in C.objetivos_verificacion(v))):
                 E.marcar(estado, v["id"], "cerrado")
         E.guardar(estado, ruta_estado)
         C.git(repo, "add", str(ruta_estado), str(ruta_estado.parent / "CHECKPOINT.md"))
