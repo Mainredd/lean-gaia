@@ -1,6 +1,6 @@
 fase = 5
 estado = "completado"
-bloques_completos = ["B1", "B2", "B3", "B4"]
+bloques_completos = ["B1", "B2", "B3", "B4", "R1"]
 bloque_actual = ""
 pendientes = []
 plan = [
@@ -8,4 +8,5 @@ plan = [
   "B2: documentar problemas, conjeturas, discrepancias y resultados negativos",
   "B3: redactar el programa y el resumen ejecutivo",
   "B4: verificar trazabilidad y completar el checkpoint",
+  "R1: ronda única de corrección editorial y de trazabilidad (obs/F5-S.md)",
 ]

@@ -29,7 +29,7 @@ Inventario consolidado de problemas abiertos que permanecen sin resolución al c
 ## Problema 4. Cierre del Lema 1.1, cálculo de RLCT en redes no lineales y puente dinámico hacia SGD (`L4-P1`)
 
 - **Origen:** `L4-C15`, `L4-C17`, `L4-C20`, `L4-C21`, `L4-C25`, `L4-C26`, `L4-C28`, `L4-R01`, `L5-C09`, `L5-C13`, `L5-C14`, `L5-C20`; `F2-L4-cierre.md`, `F4-L5.md` E13–E14, `F4-L5-r1.md` E13–E14; filas `L4-P1-cota` y `L4-P1-nucleo`.
-- **Madurez:** M2 en el hueco técnico del Lema 1.1 (`L4-C15`, que arrastra a `C17`, `C20`, `C21`, `C26`); M1 en Pregunta 1.A y Conjetura 1.B (`L4-C25`).
+- **Madurez:** M2 en el hueco técnico del Lema 1.1 (`L4-C15`, que arrastra a `C17`, `C20`, `C21`) y en la condición (4) de Watanabe pendiente en `L4-C26` (dependiente de `C19`, `C76`, `C08`); M1 en Pregunta 1.A y Conjetura 1.B (`L4-C25`).
 - **Enunciado:** Reúne tres problemas de distinta dificultad:
   1. *(Técnico, M2)* Completar la mitad de divergencia del Lema 1.1 (`L4-C15`) justificando que el cubo de la carta de resolución de singularidades que realiza el mínimo $\lambda$ interseca $g^{-1}(W)$ con medida no nula y verificar la condición (4) de Watanabe en `L4-C26`; y cotejar `Watanabe09` para fijar el estatus bibliográfico exacto de `L4-C76` (hoy `parcial` según `F4-L5-r1.md` E14).
   2. *(Pregunta 1.A, M1)* Para $f_w(x) = \sum_{i=1}^h a_i \tanh(b_i x)$ con ruido gaussiano, $x \sim \mathcal{N}(0, 1)$ y verdad realizable con $h^* < h$ neuronas, calcular explícitamente el RLCT $\lambda(h, h^*)$ y su multiplicidad $m(h, h^*)$.
