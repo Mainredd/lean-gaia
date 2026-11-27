@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**28 probados y 6 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**33 probados y 1 enunciado sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -24,13 +24,13 @@ Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con l
 - **Mathlib:** Ya está: `CategoryTheory.Endofunctor.Coalgebra`.
 - **Issue:** [#28](https://github.com/Mainredd/lean-gaia/issues/28)
 
-### 📝 T2. Compatibilidad simplicial–coalgebraica
+### ✅ T2. Compatibilidad simplicial–coalgebraica
 
 Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Simplicial.CompatibilidadSimplicialCoalgebraica`](LeanGaia/Enunciados/Simplicial/CompatibilidadSimplicial.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Simplicial.compatibilidadSimplicialCoalgebraica`](LeanGaia/Pruebas/Simplicial/CompatibilidadSimplicial.lean)
 - **Fuente:** Informe, §7 T2 (prioridad muy alta)
 - **Mathlib:** `SimplicialObject` existe; la correspondencia no.
 - **Depende de:** T1
@@ -98,13 +98,13 @@ Sea $X$ un conjunto simplicial, $\pi : \int X \to \Delta^{op}$ la proyección de
 - **Depende de:** Q6.1
 - **Issue:** [#91](https://github.com/Mainredd/lean-gaia/issues/91)
 
-### 📝 Q6.3. Cuándo una coálgebra por grado viene de una por símplice
+### ✅ Q6.3. Cuándo una coálgebra por grado viene de una por símplice
 
 Sea $F : \mathrm{Type} \to \mathrm{Type}$, $X$ un conjunto simplicial, $\pi$ y $\mathrm{Lan}_\pi$ como en Q6.2, y $S$ un objeto simplicial en $\mathrm{Coalg}(F)$ con conjunto simplicial subyacente $US$ y estructuras $c_n : S_n \to F(S_n)$. Son equivalentes: (a) $S \cong \mathrm{Lan}_\pi M$ para algún $M : \int X \to \mathrm{Coalg}(F)$; (b) hay un morfismo de conjuntos simpliciales $q : US \to X$ cuyas fibras son subcoálgebras: para todo $n$, todo $\sigma \in X_n$ y todo $s \in S_n$ con $q_n(s) = \sigma$, $c_n(s)$ está en la imagen de $F(\iota_\sigma) : F(q_n^{-1}(\sigma)) \to F(S_n)$, donde $\iota_\sigma$ es la inclusión de la fibra. Además, si vale (b), se puede tomar como $M$ el diagrama de fibras: $M([n], \sigma) = q_n^{-1}(\sigma)$, con la estructura de coálgebra y los operadores simpliciales de $S$ restringidos.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Coalgebras.CoalgebraPorGradoDesdeFibras`](LeanGaia/Enunciados/Simplicial/CoalgebraPorGradoDesdeFibras.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Coalgebras.coalgebraPorGradoDesdeFibras`](LeanGaia/Pruebas/Simplicial/CoalgebraPorGradoDesdeFibras.lean)
 - **Fuente:** Informe §5.3 («¿Bajo qué condiciones se relacionan ambas construcciones?» y «¿Puede la segunda reconstruirse a partir de la primera mediante fibras?»). Reconstrucción propia: versión coalgebraica de la equivalencia entre diagramas sobre $\int X$ y conjuntos simpliciales sobre $X$
 - **Mathlib:** `CategoryOfElements.π`, `overEquivPresheafCostructuredArrow` y `CategoryOfElements.costructuredArrowYonedaEquivalence` (diagramas sobre los elementos de $X$ frente a prehaces sobre $X$, sin coálgebras). En `Type`, $F(\iota_\sigma)$ es inyectiva si la fibra no es vacía, porque $\iota_\sigma$ tiene inversa a izquierda.
 - **Depende de:** Q6.2
@@ -268,13 +268,13 @@ Sea $K$ un complejo simplicial abstracto con vértices en $V$ (una familia de su
 - **Mathlib:** `PreAbstractSimplicialComplex` y `AbstractSimplicialComplex` (`Mathlib.AlgebraicTopology.SimplicialComplex.Basic`; las caras son `Finset`), `Functor.Initial` (comas `CostructuredArrow` conexas), `Functor.Initial.isLimitWhiskerEquiv`, `Functor.Initial.hasLimit_of_comp`, `Functor.Initial.comp_hasLimit`, `Functor.sections`, `Monotone.functor`, `IsConnected`. No están el poset de caras como categoría ni este resultado.
 - **Issue:** [#149](https://github.com/Mainredd/lean-gaia/issues/149)
 
-### 📝 Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
+### ✅ Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
 
 Sea $C$ una categoría con objeto terminal y pullbacks, y $F : C \to C$ un endofuntor que preserva pullbacks (la hipótesis de T5 para ensamblar un par de módulos $P_1 \to P_{12} \leftarrow P_2$). (1) $F$ preserva el límite de todo diagrama $J \to C$ con $J$ finita y conexa; en particular preserva igualadores y el límite de cualquier ciclo finito de módulos e interfaces. No se pide que $F$ preserve el objeto terminal. (2) En consecuencia, para toda $J$ finita y conexa y todo diagrama $D : J \to \mathrm{Coalg}(F)$, $D$ tiene límite en $\mathrm{Coalg}(F)$ y el olvido $U : \mathrm{Coalg}(F) \to C$ lo preserva: el límite en $C$ de los estados tiene una única estructura de coálgebra compatible con las proyecciones, y con ella es el límite de $D$ (la conclusión de T5, sin suponer que $F$ preserva ese límite). Interpretación: en cuanto a la dinámica, la hipótesis por pares alcanza para el ensamblaje global de toda arquitectura conexa finita, con o sin ciclos; por Q15.1 vale para el funtor de aprendices $F_{A,B}$, que preserva pullbacks y no el terminal. Lo que un ciclo puede obstruir es que haya estados globales (Q16.2, Q16.3), no la dinámica sobre ellos. «Conexa» no se puede quitar: $F_{A,B}$ no preserva productos (Q15.1).
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`LimitesConexos.PullbacksAlcanzanParaLimitesConexosFinitos`](LeanGaia/Enunciados/Gluing/LimitesConexosFinitos.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`LimitesConexos.pullbacksAlcanzanParaLimitesConexosFinitos`](LeanGaia/Pruebas/Gluing/LimitesConexosFinitos.lean)
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «¿La compatibilidad por pares es suficiente para la compatibilidad global?») y §7 T5. El hecho (1) es conocido (folklore: en una categoría con objeto terminal, preservar pullbacks equivale a preservar límites conexos finitos). Reconstrucción propia: la prueba por la categoría rebanada sobre $F(1)$ y la aplicación a coálgebras. Contexto: Paré, *Simply connected limits* (Canad. J. Math. 42, 1990); Carboni y Johnstone, *Connected limits, familial representability and Artin glueing* (Math. Structures Comput. Sci. 5, 1995)
 - **Mathlib:** `Limits.preservesFiniteLimits_of_preservesTerminal_and_pullbacks` (preservar terminal y pullbacks da todos los límites finitos), `Over.post` (el funtor inducido en las rebanadas), `Over.preservesLimitsOfShape_forget_of_isConnected` y `Over.createsLimitsOfShapeForgetOfIsConnected` (el olvido de una rebanada preserva y crea límites conexos), `IsConnected`, `FinCategory`, `PreservesLimitsOfShape`, `WalkingCospan`. `DinamicasSobreLimites` (T5) da el paso (2). No está el enunciado «preservar pullbacks implica preservar límites conexos finitos».
 - **Depende de:** T5
@@ -335,13 +335,13 @@ Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A 
 - **Depende de:** A5
 - **Issue:** [#102](https://github.com/Mainredd/lean-gaia/issues/102)
 
-### 📝 Q13.1. La unicidad hace compatible el levantamiento
+### ✅ Q13.1. La unicidad hace compatible el levantamiento
 
 Sean $F : C \to C$ un endofuntor, $U : \mathrm{Coalg}(F) \to C$ el olvido y, en $\mathrm{Coalg}(F)$, morfismos $i : A \to B$, $p : X \to Y$ y un cuadrado conmutativo $u : A \to X$, $v : B \to Y$ con $u \cdot p = i \cdot v$ (composición en orden diagramático, como `≫`). Supongamos que $U i$ tiene levantamientos *a lo sumo únicos* contra $F(U p)$: si $m, m' : UB \to F(UX)$ cumplen $Ui \cdot m = Ui \cdot m'$ y $m \cdot F(Up) = m' \cdot F(Up)$, entonces $m = m'$. (1) Todo levantamiento subyacente $\ell : UB \to UX$ ($Ui \cdot \ell = Uu$, $\ell \cdot Up = Uv$) es un morfismo de coálgebras: $c_B \cdot F(\ell) = \ell \cdot c_X$. En particular el cuadrado tiene levantamiento en $\mathrm{Coalg}(F)$ si y sólo si su imagen por $U$ lo tiene. (2) Si además $Ui$ tiene levantamientos únicos contra $Up$ (existencia y unicidad), entonces todo cuadrado de $i$ contra $p$ en $\mathrm{Coalg}(F)$ tiene un único levantamiento de coálgebras. (3) Para $F = \mathrm{id}_C$ basta que $Ui$ tenga levantamientos únicos contra $Up$: la ortogonalidad en $C$ implica la ortogonalidad en $\mathrm{Coalg}(\mathrm{id}_C)$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`LevantamientosUnicos.UnicidadHaceCompatibleElLevantamiento`](LeanGaia/Enunciados/Lifting/UnicidadLevantamiento.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`LevantamientosUnicos.unicidadHaceCompatibleElLevantamiento`](LeanGaia/Pruebas/Lifting/UnicidadLevantamiento.lean)
 - **Fuente:** Informe §5.5 («¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que también preserve la estructura coalgebraica? […] debe verificarse adicionalmente $c_B \circ \ell = F(\ell) \circ c_A$»; «condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad»). Reconstrucción propia: la condición suficiente por unicidad. T9 muestra que sin unicidad la conclusión falla
 - **Mathlib:** `Endofunctor.Coalgebra`, `Coalgebra.forget`, `Coalgebra.Hom` (campo `h`), `CommSq`, `CommSq.HasLift`, `CommSq.LiftStruct`, `HasLiftingProperty`. No está el resultado de transferencia de levantamientos únicos a coálgebras. T1 da la categoría de coálgebras.
 - **Depende de:** T1
@@ -365,7 +365,7 @@ Con $F = \mathrm{id}$ sobre $\mathrm{SSet}$ (un sistema dinámico es un conjunto
 Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id}_C$. Para $Z$ en $C$, la coálgebra de trayectorias es $R(Z) = (\prod_{n \in \mathbb N} Z, \mathrm{desplazamiento})$, con $(z_0, z_1, \dots) \mapsto (z_1, z_2, \dots)$. (1) $R$ es un funtor $C \to \mathrm{Coalg}(\mathrm{id}_C)$ adjunto a derecha del olvido $U$: un morfismo de coálgebras $(A, a) \to R(Z)$ es lo mismo que un morfismo $A \to Z$ (la trayectoria $n \mapsto a^n \cdot h$, en orden diagramático). (2) Para todo morfismo de coálgebras $i$ y todo $q : Z \to W$ en $C$, $i$ tiene la propiedad de levantamiento a izquierda contra $R(q)$ en $\mathrm{Coalg}(\mathrm{id}_C)$ si y sólo si $Ui$ la tiene contra $q$ en $C$. (3) En $\mathrm{SSet}$: si $Z$ es un complejo de Kan, para todo horn $\Lambda^n_k \subseteq \Delta^n$ (interno o externo) con dinámicas $a$, $b$ compatibles con la inclusión, todo morfismo de coálgebras $(\Lambda^n_k, a) \to R(Z)$ se extiende a un morfismo de coálgebras $(\Delta^n, b) \to R(Z)$. Interpretación: si el destino es un espacio de trayectorias libre, la dinámica no agrega restricciones; las obstrucciones (T9, Q13.2) vienen de una dinámica no libre en el destino.
 
 - **Estado:** Probado
-- **Enunciado en Lean:** —
+- **Enunciado en Lean:** [`Trayectorias.CoalgebrasDeTrayectorias`](LeanGaia/Enunciados/Lifting/CoalgebrasDeTrayectorias.lean)
 - **Prueba en Lean:** [`Trayectorias.coalgebrasDeTrayectorias`](LeanGaia/Pruebas/Lifting/CoalgebrasDeTrayectorias.lean)
 - **En el paper:** [`paper/resultados/Q13.3.tex`](paper/resultados/Q13.3.tex)
 - **Fuente:** Informe §5.5 («Aquí aparecen posibles conexiones con sistemas de factorización débil, categorías de modelos y estructuras de fibración»). Reconstrucción propia: la coálgebra cofree de $\mathrm{id}_C$ y el transporte de levantamientos por adjunción
@@ -453,13 +453,13 @@ $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos.
 - **Depende de:** A3
 - **Issue:** [#39](https://github.com/Mainredd/lean-gaia/issues/39)
 
-### 📝 A5. Learn y retropropagación
+### ✅ A5. Learn y retropropagación
 
 `Learn` con su relación de equivalencia completa, y las leyes de funtor monoidal simétrico fuerte de la retropropagación de Fong–Spivak–Tuyéras, con derivadas, sobre representantes euclídeos de `Para` módulo isometrías afines. No es el funtor publicado: con el cociente por biyecciones diferenciables la retropropagación no está bien definida. Sin fidelidad (falsa) ni inyectividad en objetos.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Retropropagacion.RetropropagacionFuntorial`](LeanGaia/Enunciados/Foundations/Retropropagacion.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Retropropagacion.retropropagacionFuntorial`](LeanGaia/Pruebas/Foundations/Retropropagacion.lean)
 - **Fuente:** Fong–Spivak–Tuyéras; libro
 - **Mathlib:** No hay `Learn` ni `Para`.
 - **Issue:** [#37](https://github.com/Mainredd/lean-gaia/issues/37)

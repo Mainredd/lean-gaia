@@ -8,15 +8,18 @@ puede deducir sin escribir prosa:
 - history.md (enunciados y pruebas integrados, por fecha),
 - paper/generado/*.tex (estado y resultados para el paper).
 
-El estado de cada objetivo se deduce del código Lean (ver el encabezado de
-hoja-de-ruta.toml). Uso:
+El estado de cada objetivo sale del entorno compilado y verificado de Lean.
+Lake actualiza los módulos importados antes de leer el catálogo. Uso:
 
     python3 scripts/hoja_de_ruta.py          # reescribe todos los archivos
     python3 scripts/hoja_de_ruta.py --check  # falla si alguno está desactualizado
 """
+import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -45,32 +48,20 @@ ESTADOS = {
 class Decl:
     nombre: str  # nombre completo
     archivo: str  # ruta relativa a la raíz
-    objetivo: str = ""  # para teoremas: nombre (posiblemente corto) de la Prop que prueba
 
 
-def recorrer(carpeta: str, patron: str) -> list[Decl]:
-    """Declaraciones que cumplen `patron` (grupo 1: nombre; grupo 2 opcional: tipo)."""
-    salida = []
-    for archivo in sorted((RAIZ / carpeta).rglob("*.lean")):
-        pila: list[str] = []
-        rel = archivo.relative_to(RAIZ).as_posix()
-        for linea in archivo.read_text(encoding="utf-8").splitlines():
-            if m := re.match(r"\s*namespace\s+([\w.]+)", linea):
-                pila.append(m.group(1))
-            elif re.match(r"\s*end\s+([\w.]+)\s*$", linea) and pila:
-                pila.pop()
-            elif m := re.match(patron, linea):
-                ns = ".".join(pila)
-                nombre = f"{ns}.{m.group(1)}" if ns else m.group(1)
-                objetivo = m.group(2) if m.lastindex and m.lastindex >= 2 else ""
-                salida.append(Decl(nombre, rel, objetivo))
-    return salida
-
-
-def candidatos(ns_teorema: str, objetivo: str) -> set[str]:
-    """Nombres completos a los que puede referirse `objetivo` desde el espacio de `ns_teorema`."""
-    partes = ns_teorema.split(".")[:-1]  # el espacio de nombres del teorema
-    return {objetivo} | {".".join(partes[:i] + [objetivo]) for i in range(len(partes) + 1)}
+def catalogo_lean() -> tuple[dict[str, Decl], dict[str, Decl]]:
+    with tempfile.TemporaryDirectory() as directorio:
+        ruta = Path(directorio) / "catalogo.json"
+        subprocess.run(["lake", "lean", "scripts/Verificar.lean"], cwd=RAIZ, check=True,
+                       env={**os.environ, "LEAN_GAIA_CATALOGO": str(ruta)})
+        catalogo = json.loads(ruta.read_text(encoding="utf-8"))
+    enunciados = {d["nombre"]: Decl(**d) for d in catalogo["enunciados"]}
+    pruebas = {}
+    # Si hay varias pruebas del mismo objetivo, enlazar siempre la misma.
+    for p in sorted(catalogo["pruebas"], key=lambda p: p["nombre"]):
+        pruebas.setdefault(p["objetivo"], Decl(p["nombre"], p["archivo"]))
+    return enunciados, pruebas
 
 
 @dataclass
@@ -89,20 +80,14 @@ class Objetivo:
 
 
 def analizar(datos: dict) -> list[Objetivo]:
-    enunciados = {d.nombre: d for d in recorrer(
-        "LeanGaia/Enunciados", r"\s*def\s+([\w']+)(?:\.\{[^}]*\})?\s*:\s*Prop\b")}
-    pruebas = recorrer(
-        "LeanGaia/Pruebas", r"\s*theorem\s+([\w'.]+)\s*:\s*([\w'.]+?)(?:\.\{[^}]*\})?\s*:=")
+    enunciados, pruebas = catalogo_lean()
     objetivos = []
     for o in datos["objetivo"]:
         obj = Objetivo(o)
         lean = o.get("lean", "")
-        if lean:
-            obj.enunciado = enunciados.get(lean)
-            for t in pruebas:
-                if lean in candidatos(t.nombre, t.objetivo):
-                    obj.prueba = t
-                    break
+        obj.enunciado = enunciados.get(lean)
+        if obj.enunciado:
+            obj.prueba = pruebas.get(lean)
         if obj.prueba:
             obj.estado = "probado"
         elif obj.enunciado:
@@ -207,9 +192,10 @@ def generar_readme(datos: dict, objs: list[Objetivo]) -> str:
 
 def generar_contents(datos: dict, objs: list[Objetivo]) -> str:
     probados = sum(1 for o in objs if o.estado == "probado")
-    con_enunciado = sum(1 for o in objs if o.estado in ("probado", "aprobado"))
+    sin_prueba = sum(1 for o in objs if o.estado == "aprobado")
+    enunciados = "enunciado" if sin_prueba == 1 else "enunciados"
     l = [AVISO_MD, "", "# Catálogo de resultados", ""]
-    l.append(f"**{probados} probados y {con_enunciado - probados} enunciados sin prueba, de {len(objs)} objetivos.** "
+    l.append(f"**{probados} probados y {sin_prueba} {enunciados} sin prueba, de {len(objs)} objetivos.** "
              "Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. "
              "Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que "
              "se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).")
