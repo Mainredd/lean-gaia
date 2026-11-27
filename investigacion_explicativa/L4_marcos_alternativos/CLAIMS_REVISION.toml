@@ -48,3 +48,57 @@ madurez = "M1"
 depende_de = ["L4-C35","L4-C50","L4-C56","L4-C72"]
 referencias = []
 seccion = "Fe de erratas"
+
+[[claim]]
+id = "L4-R05"
+resumen = "El certificado marcado limita la pérdida y la ley de muestreo controla el acceso."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L1-C12","L1-C13","L1-C19","L1-C20"]
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R06"
+resumen = "El radio compatible de L3 separa predicción e identificación de la verdad."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L3-C05","L3-C06","L3-C13","L3-C15","L3-C17","L3-C18"]
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R07"
+resumen = "Cuantificadores distintos en los dos criterios variacionales."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C41","L2-C44","L4-C34","L4-C35"]
+referencias = ["li2022implicit"]
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R08"
+resumen = "Control uniforme del resto en el ejemplo triangular para cada ponderación fija."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R09"
+resumen = "La fórmula universal sin proyección de L2-C45 falla en una fibra con dirección libre."
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+referencias = []
+seccion = "Revisión cruzada"
+
+[[claim]]
+id = "L4-R10"
+resumen = "La componente proyectada es candidata a coeficiente local."
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L4-R08","L4-R09"]
+referencias = []
+seccion = "Revisión cruzada"
