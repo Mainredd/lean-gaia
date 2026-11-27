@@ -57,3 +57,45 @@ Informe independiente de fundamentos categóricos, fase II. Autoría de la explo
 **14–15. Relevancia.** [DEMOSTRADO-AQUÍ · L1-C12] C12 conecta un problema de comparación de flechas con alcanzabilidad robusta en un autómata con observaciones. [DEMOSTRADO-AQUÍ · L1-C11] C11 da una intervención sobre la actualización que cambia el éxito desde el mismo estado inicial manteniendo los mismos veredictos de relleno. Son predicciones de reconstrucción exacta en un conjunto finito completamente especificado. La pregunta estadística sobre una distribución desconocida queda abierta.
 
 **16–17. Fuentes y madurez.** P30, Ruta, FST19 y CDL24, verificadas en los pasajes de `FUENTES.md`. M3 para la caracterización finita y sus ejemplos. M1 para el orden óptimo de M(k).
+
+### P2. Cuánto error cuesta extender una representación calibrada en la frontera
+
+**2–3. Fenómeno y motivación.** [HIPÓTESIS-DE-TRABAJO · L1-C15] Una tarea de representación puede supervisar la orientación de un vector sólo en la frontera del dominio y pedir norma unitaria en todas partes. La pregunta es si calibrar bien la frontera obliga a equivocarse en alguna entrada interior y en qué medida afecta al riesgo de población. La familia de tareas que sigue permite variar una sola condición observada y mantener fijo el espacio de salidas.
+
+**4–5. Definiciones e hipótesis.** Las entradas z pertenecen a la bola euclídea cerrada D⁴ de radio uno. La representación continua h(z) toma valores en ℝ⁴. La cabeza escalar devuelve ‖h(z)‖², tiene objetivo 1 y pérdida ℓ(v) = (‖v‖²−1)². Una segunda cabeza observa las cuatro coordenadas cuando z = u pertenece a la frontera S³ y allí exige h(u) = b(u), con b: S³ → S³ continua. Son dos canales observables de supervisión. La familia admite todas las funciones continuas con ese borde. Para el riesgo medio usaremos la medida uniforme de volumen sobre D⁴ y una constante de Lipschitz L ≥ 1 respecto de las métricas euclídeas. La restricción de borde se impone por separado, aunque su medida de volumen sea cero.
+
+**6. Pregunta precisa.** ¿Cuánto vale B(b) = inf_{h|∂ = b} max_{z ∈ D⁴} ℓ(h(z))? Para b(u) = u, ¿cuánto vale el ínfimo de la pérdida media si Lip(h) ≤ L? ¿Se puede decidir si B(b) es cero a partir del 2-tipo del espacio de salidas admisibles y de la marca de borde truncada?
+
+**7. Antecedentes.** [ESTABLECIDO · L1-C16] Batson, Haaf, Kahn y Roberts estudian errores de reconstrucción de autoencoders con cuello de botella. En §6 presentan ensayos sobre S⁴, S⁵ y SU(2), con perfiles de pérdida de reconstrucción. Aquí el dominio de h es una bola, el borde está supervisado y la pérdida interior es escalar. La conexión con ese trabajo es la búsqueda de una región de error forzada por la topología. El cálculo de grado usado abajo procede de Hatcher02. [Batson21, §6, figura 10 · Hatcher02, corolario 4.25]
+
+**8–9. Ejemplos, contraejemplo y resultados.**
+
+[DEMOSTRADO-AQUÍ · L1-C17] B(b) sólo toma dos valores. Vale cero si el grado de b es cero y vale uno para cualquier otro grado. Ambos ínfimos se alcanzan.
+
+*Prueba.* Un mapa de la esfera a sí misma se extiende a la bola con valores en la esfera exactamente si es nulhomotópico: leer una extensión sobre radios da la homotopía a su valor central y una homotopía a una constante da la extensión sobre el cono. Para S³ la clasificación por grado de C06 se aplica también a homotopías libres: se puede ajustar la imagen del punto base por un camino y las elecciones difieren por la acción del grupo fundamental trivial. Por tanto para grado cero hay una extensión de norma uno, con pérdida cero. Para grado distinto de cero, si h evitara el origen, h/‖h‖ extendería b en la esfera. Así h se anula en algún punto, donde ℓ = 1. El cono euclídeo h(ru) = r b(u), con h(0) = 0, permanece en la bola y tiene pérdida máxima exactamente uno.
+
+[DEMOSTRADO-AQUÍ · L1-C18] Sea 0 ≤ t < 1 y X_t = {v ∈ ℝ⁴ : ℓ(v) ≤ t}. El observable «existe extensión del borde b a D⁴ con imagen en X_t» distingue b(u)=u del borde constante b(u)=e₁. Los dos problemas se vuelven equivalentes al aplicar la truncación de Postnikov τ≤2 al diagrama marcado S³ → X_t y S³ ↪ D⁴. En cambio, el grado de la marca, recuperable del mapa inducido en π₃ tras retracción, decide el observable completo en esta familia.
+
+*Prueba.* X_t es la corona cerrada de radios √(1−√t) y √(1+√t), que para t = 0 coincide con S³. Interpolar linealmente el radio hasta uno da una retracción por deformación que fija las salidas del borde. Por C06, S³ y X_t tienen 2-tipo de un punto, al igual que D⁴. Los mapas al punto dan una equivalencia de cada diagrama truncado con el diagrama constante terminal. C17 prueba que los veredictos originales son distintos. En grado tres la composición del borde con la retracción actúa sobre π₃(S³) por multiplicación por su grado (C06), cuyo valor nulo equivale a extensión. Así falla una truncación precisa al comparar ∞-grupoides hasta equivalencia. Una categoría ordinaria de espacios que conserve los mapas topológicos, o el grupo de homología en grado tres con su mapa inducido, también pueden retener la distinción. Para la segunda descripción basta que el grado sea el multiplicador sobre la clase fundamental.
+
+[DEMOSTRADO-AQUÍ · L1-C19] Para el borde identidad y Lip(h) ≤ L, el riesgo medio óptimo bajo la ley uniforme es exactamente **1/(6L⁴)**. Para el borde constante el óptimo es cero.
+
+*Prueba.* C17 fuerza un cero z₀. Para todo u del borde, 1 = ‖h(u)−h(z₀)‖ ≤ L‖u−z₀‖, así que la bola de radio 1/L centrada en z₀ cabe en D⁴. A distancia r ≤ 1/L del cero se tiene ‖h(z)‖ ≤ Lr ≤ 1, de donde ℓ(h(z)) ≥ (1−L²r²)². Integrar en capas y dividir por el volumen de D⁴ da
+\[
+  \int_0^{1/L}4r^3(1-L^2r^2)^2\,dr
+  = L^{-4}\int_0^1 4s^3(1-s^2)^2\,ds
+  = (6L^4)^{-1}.
+\]
+La aplicación h(z) = proj_{D⁴}(Lz) alcanza la cota. Es L-Lipschitz: para la proyección radial P sobre la bola, (x−P x)·(y−P x) ≤ 0 para todo y en la bola, pues x−P x es cero o una normal exterior. Aplicar la desigualdad en x y x′ con y = P x′ e y = P x respectivamente y sumar da ‖P x−P x′‖² ≤ (x−x′)·(P x−P x′), de donde P es 1-Lipschitz. En el borde h(u)=u, dentro de la bola de radio 1/L se alcanza la cota radial de la integral y fuera la pérdida se anula. Para el otro borde h ≡ e₁ tiene riesgo cero.
+
+[DEMOSTRADO-AQUÍ · L1-C20] Hay un certificado finito con supervisión imperfecta. Sean N una δ-red euclídea de S³, M una ε-red de D⁴, Lip(h) ≤ L y ‖h(u)−u‖ ≤ η en N. Si η+(L+1)δ < 1 y Lε < 1, algún punto de M tiene pérdida al menos (1−L²ε²)².
+
+*Prueba.* Para cualquier v del borde, elegir u ∈ N a distancia ≤ δ y usar la desigualdad triangular da ‖h(v)−v‖ ≤ η+(L+1)δ. El segmento de v a h(v) está en la bola abierta de radio uno alrededor de v y evita cero. Normalizar los segmentos da una homotopía del borde normalizado a la identidad. Si h nunca se anulara, su normalización daría una extensión de ese mapa de grado uno. Tomar un punto de M a distancia ≤ ε de un cero y aplicar la cota Lipschitz concluye. La densidad de las redes y el valor de L son supuestos medibles del certificado.
+
+**10–11. Dificultad y estrategia de refutación.** [ARGUMENTO-PARCIAL · L1-C21] Para una arquitectura concreta, el problema abierto es medir la brecha entre el riesgo óptimo de su clase y 1/(6L⁴). Una versión precisa: para redes ReLU h: ℝ⁴ → ℝ⁴ de profundidad fija d ≥ 2, anchura a lo sumo m, borde identidad exacto y Lip(h|D⁴) ≤ L con L > 1, ¿tiende el ínfimo, cuando m crece, al valor de C19? Se admite la realización de la identidad mediante unidades positivas y negativas, de modo que la clase es no vacía para m suficientemente grande. C19 da la cota inferior para cada m. Para probar la igualdad en el límite hace falta construir aproximantes a la proyección que satisfagan simultáneamente el borde y la cota de Lipschitz. Una aproximación uniforme por sí sola no controla esas dos restricciones. Para refutarla haría falta una brecha uniforme en m a una profundidad especificada.
+
+**12–13. Consecuencias de las respuestas.** [ARGUMENTO-PARCIAL · L1-C21] La igualdad asintótica aislaría una componente del error medio que persiste aun al ensanchar la red. Una brecha positiva certificaría una limitación adicional de la clase arquitectónica con las restricciones especificadas. Ambas alternativas se refieren al mejor predictor admisible; estimar por entrenamiento su distancia al ínfimo es otro experimento.
+
+**14–15. Relevancia.** [DEMOSTRADO-AQUÍ · L1-C18] El problema de extensión detecta una marca que desaparece al truncar. [DEMOSTRADO-AQUÍ · L1-C19] La predicción cuantitativa combina esa obstrucción con calibración, regularidad y masa de entradas cerca de un cero. Al duplicar el presupuesto L, el riesgo óptimo en la clase continua Lipschitz para el borde identidad se divide por dieciséis. La conclusión atañe al riesgo poblacional de esta distribución y clase. [DEMOSTRADO-AQUÍ · L1-C20] Un conjunto de prueba suficientemente denso puede detectar el error máximo mediante el certificado explícito.
+
+**16–17. Fuentes y madurez.** Hatcher02 y Batson21, verificadas. M3 para la barrera, la fórmula de riesgo y el certificado. M1 para la brecha a profundidad fija.

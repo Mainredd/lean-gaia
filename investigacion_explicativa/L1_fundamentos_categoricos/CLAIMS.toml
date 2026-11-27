@@ -123,3 +123,66 @@ madurez = "M3"
 depende_de = ["L1-C12"]
 seccion = "P1, 10–13"
 referencias = []
+
+[[claim]]
+id = "L1-C15"
+resumen = "La calibración de frontera y la lectura radial en el volumen definen una prueba de extensión de representaciones."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C01"]
+seccion = "P2, 2–3"
+referencias = []
+
+[[claim]]
+id = "L1-C16"
+resumen = "Batson y colaboradores estudian pérdidas de autoencoders en esferas de dimensión superior y en SU(2)."
+estatus = "establecido"
+madurez = "M2"
+depende_de = []
+seccion = "P2, 7"
+referencias = ["Batson21","Hatcher02"]
+
+[[claim]]
+id = "L1-C17"
+resumen = "El coste minimax de extender una marca es cero o uno según sea nulo o no su grado."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C06","L1-C15"]
+seccion = "P2, 8–9"
+referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-C18"
+resumen = "La truncación de Postnikov en grado dos identifica problemas marcados de extensión con respuestas opuestas."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C06","L1-C17"]
+seccion = "P2, 8–9 y 14–15"
+referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-C19"
+resumen = "Con borde identidad y cota Lipschitz L el riesgo medio uniforme óptimo es 1/(6L⁴)."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C17"]
+seccion = "P2, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C20"
+resumen = "Dos redes finitas de puntos y la regularidad Lipschitz certifican un error interior pese a ruido en el borde."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C06","L1-C17"]
+seccion = "P2, 8–9 y 14–15"
+referencias = []
+
+[[claim]]
+id = "L1-C21"
+resumen = "La cota poblacional se transfiere a redes de profundidad fija pero su alcanzabilidad asintótica queda abierta."
+estatus = "argumento_parcial"
+madurez = "M3"
+depende_de = ["L1-C19"]
+seccion = "P2, 10–13"
+referencias = []

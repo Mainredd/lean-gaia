@@ -1,6 +1,6 @@
 fase = 2
 estado = "en_progreso"
-bloques_completos = ["B1","B2"]
-bloque_actual = "B3"
-pendientes = ["Construir una prueba discriminante para la truncación en grado dos."]
+bloques_completos = ["B1","B2","B3"]
+bloque_actual = "B4"
+pendientes = ["Contrastar los resultados con los olvidos y cambios de arquitectura que eliminan su efecto."]
 plan = ["B1: contraste de fuentes y criterio de comparación","B2: inversas de aprendices y alcanzabilidad","B3: extensión continua y truncación de subniveles","B4: controles negativos y evaluación","B5: cotejo de afirmaciones y verificación"]
