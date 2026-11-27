@@ -8,7 +8,7 @@ autores = ["Dinh, Laurent", "Pascanu, Razvan", "Bengio, Samy", "Bengio, Yoshua"]
 titulo = "Sharp Minima Can Generalize For Deep Nets"
 anio = 2017
 arxiv = "1703.04933"
-ubicacion = "§4: Definición 5 (transformación α-scale) y Teorema 4 (norma espectral del hessiano arbitrariamente grande)"
+ubicacion = "§3: Definición 5 (transformación α-scale); §4.2: Teorema 4 (en un mínimo con hessiano no nulo, norma espectral del hessiano arbitrariamente grande)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -26,7 +26,7 @@ autores = ["Hastie, Trevor", "Montanari, Andrea", "Rosset, Saharon", "Tibshirani
 titulo = "Surprises in High-Dimensional Ridgeless Least Squares Interpolation"
 anio = 2019
 arxiv = "1903.08560"
-ubicacion = "Teorema 1 y ecuación (8) (riesgo límite del estimador de mínima norma, caso isótropo)"
+ubicacion = "Teorema 1, Proposición 2 y ecuación (8) (riesgo de predicción en exceso del estimador de mínima norma; entradas de coordenadas i.i.d. centradas, varianza uno y momento 4+η finito)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -35,7 +35,7 @@ autores = ["Woodworth, Blake", "Gunasekar, Suriya", "Lee, Jason D.", "Moroshko, 
 titulo = "Kernel and Rich Regimes in Overparametrized Models"
 anio = 2020
 arxiv = "2002.09277"
-ubicacion = "Teorema 1 (w0 = 1, minimizador de Q_α) y Teorema 2 (límite ℓ1 cuando α → 0)"
+ubicacion = "Teorema 1 (u±(0) = α1, si el límite interpola es el minimizador de Q_α) y Teorema 2; §5, ec. (10) y Teorema 3 (modelo firmado w₊^D − w₋^D con inicialización α1)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -44,7 +44,7 @@ autores = ["Chizat, Lénaïc", "Bach, Francis"]
 titulo = "On the Global Convergence of Gradient Descent for Over-parameterized Models using Optimal Transport"
 anio = 2018
 arxiv = "1805.09545"
-ubicacion = "Teorema 3.3 (convergencia global bajo las Hipótesis 3.2 y separación del soporte inicial)"
+ubicacion = "Hipótesis 3.2 y Teorema 3.3 (2-homogeneidad, soporte inicial que separa esferas, convergencia en W_2 ⇒ minimizador global); Apéndice C (argumento de escape)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -116,7 +116,7 @@ autores = ["Watanabe, Sumio"]
 titulo = "A Widely Applicable Bayesian Information Criterion"
 anio = 2012
 arxiv = "1208.6338"
-ubicacion = "Definición del RLCT y su multiplicidad, ecs. (18)–(19); Teorema 2 (desarrollo de la energía libre)"
+ubicacion = "§3: condiciones fundamentales (1)–(4), Teorema 1 (representación estándar), definición del RLCT y su multiplicidad, ecs. (18)–(19); Teorema 2 (desarrollo de la energía libre)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -143,7 +143,7 @@ autores = ["Fong, Brendan", "Spivak, David I.", "Tuyéras, Rémy"]
 titulo = "Backprop as Functor: A compositional perspective on supervised learning"
 anio = 2017
 arxiv = "1711.10455"
-ubicacion = "Definición III.1 (categoría Para) y Teorema III.2 (funtor L_{ε,e}: Para → Learn)"
+ubicacion = "§II: equivalencia de aprendices por biyecciones y Proposición II.4 (categoría Learn); Definición III.1 (categoría Para) y Teorema III.2 (funtor L_{ε,e}: Para → Learn)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -198,7 +198,7 @@ autores = ["Li, Zhiyuan", "Wang, Tianhao", "Lee, Jason D.", "Arora, Sanjeev"]
 titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
 anio = 2022
 arxiv = "2207.04036"
-ubicacion = "Definición 4.1 (parametrización conmutante); Teorema 3.9 (sesgo implícito del flujo espejo); Teorema 4.9 (conmutante ⇒ flujo espejo); Teorema 4.10, Conjetura 4.11, Corolarios 4.12 (UUᵀ) y 4.13; §4.1 (caso cuadrático)"
+ubicacion = "Hipótesis 3.5; Teorema 3.9 (sesgo implícito del flujo espejo con L(w) = L̃(Zw)); Definición 4.1 (parametrización conmutante); Teorema 4.9 (conmutante y regular ⇒ flujo espejo); Teorema 4.10, Conjetura 4.11, Corolarios 4.12 (UUᵀ) y 4.13; §4.1 (caso cuadrático)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -243,7 +243,7 @@ autores = ["Nacson, Mor Shpigel", "Mulayoff, Rotem", "Ongie, Greg", "Michaeli, T
 titulo = "The Implicit Bias of Minima Stability in Multivariate Shallow ReLU Networks"
 anio = 2023
 arxiv = "2306.17499"
-ubicacion = "§2: Definición 1 y Lema 1 (condición necesaria λ_max ≤ 2/η para GD y SGD); §3: Definición 3 (solución estable) y Teorema 1 (cota ‖f‖_{R,g} ≤ 1/η − 1/2); Teorema 3 (condición suficiente)"
+ubicacion = "§2: Definición 1 (estabilidad lineal del sistema linealizado de SGD, en esperanza) y Lema 1 (condición necesaria λ_max ≤ 2/η con lotes uniformes independientes); §3: Definición 3 (solución estable) y Teorema 1 (nudos fuera de los datos: ‖f‖_{R,g} ≤ 1/η − 1/2); Teorema 3 y párrafo previo (condición suficiente para GD)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -252,7 +252,7 @@ autores = ["Mulayoff, Rotem", "Michaeli, Tomer"]
 titulo = "Unique Properties of Flat Minima in Deep Networks"
 anio = 2020
 arxiv = "2002.04710"
-ubicacion = "Teorema 1 (agudeza de los mínimos más planos de redes lineales profundas, ec. (17)) y discusión sobre el paso máximo"
+ubicacion = "§4: hipótesis A1–A2 y Teorema 1 (agudeza de los mínimos más planos de redes lineales profundas, ec. (17)) y discusión sobre el paso máximo"
 verificacion = "verificada"
 
 [[referencia]]
@@ -270,7 +270,7 @@ autores = ["Nguyen, Quynh"]
 titulo = "On Connected Sublevel Sets in Deep Learning"
 anio = 2019
 arxiv = "1901.07417"
-ubicacion = "Hipótesis 2.1; Teorema 3.2 (rango(X) = N, anchos n_1 > … > n_L: subniveles conexos); Teorema 4.2 (capa ancha n_k ≥ N: sin valles locales malos)"
+ubicacion = "Hipótesis 2.1, 2.2 y 2.4; Teorema 3.2 (rango(X) = N, anchos n_1 > … > n_L: subniveles conexos); Teorema 4.2 (capa ancha n_k ≥ N: sin valles locales malos)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -279,7 +279,7 @@ autores = ["Şimşek, Berfin", "Ged, François", "Jacot, Arthur", "Spadaro, Fran
 titulo = "Geometry of the Loss Landscape in Overparameterized Neural Networks: Symmetries and Invariances"
 anio = 2021
 arxiv = "2105.12221"
-ubicacion = "Resumen; §3, Teorema 3.1 (estructura de la variedad de expansión); §4, Corolario 4.1 (con ancho m > r*, la variedad de expansión de mínimos globales es conexa)"
+ubicacion = "Resumen; §3, Teorema 3.1 (estructura de la variedad de expansión); §4, Corolario 4.1 (dos capas, ancho m > r*: variedad de expansión de mínimos globales conexa); §5, ec. (8) y párrafo siguiente (varias capas, mínimo único salvo permutaciones)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -297,7 +297,7 @@ autores = ["Mei, Song", "Montanari, Andrea", "Nguyen, Phan-Minh"]
 titulo = "A Mean Field View of the Landscape of Two-Layers Neural Networks"
 anio = 2018
 arxiv = "1804.06561"
-ubicacion = "Teorema 3 (SGD con N neuronas aproxima la dinámica distribucional (7)); Teoremas 5–6"
+ubicacion = "Teorema 3 (bajo A1–A3, a tiempo fijo, SGD con N neuronas aproxima la dinámica distribucional (7) cuando N → ∞ y ε_N → 0 con relaciones de escala explícitas); Teoremas 5–6"
 verificacion = "verificada"
 
 [[referencia]]
@@ -306,7 +306,7 @@ autores = ["Nguyen, Phan-Minh", "Pham, Huy Tuan"]
 titulo = "A Rigorous Framework for the Mean Field Limit of Multilayer Neural Networks"
 anio = 2020
 arxiv = "2001.11443"
-ubicacion = "§1, Teorema 2 (dos capas, soporte completo: convergencia global, enunciado informal) y discusión de la no linealidad del límite multicapa"
+ubicacion = "§1, Teorema 2 (dos capas, soporte completo: convergencia global, enunciado informal atribuido a Chizat–Bach, bajo condiciones de regularidad y convergencia) y discusión de la no linealidad del límite"
 verificacion = "verificada"
 
 [[referencia]]
