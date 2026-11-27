@@ -1,9 +1,8 @@
 fase = 5
 estado = "en_progreso"
-bloques_completos = ["B1", "B2"]
-bloque_actual = "B3"
+bloques_completos = ["B1", "B2", "B3"]
+bloque_actual = "B4"
 pendientes = [
-  "B3: redactar el programa y el resumen ejecutivo",
   "B4: verificar trazabilidad y completar el checkpoint",
 ]
 plan = [
