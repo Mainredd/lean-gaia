@@ -47,6 +47,12 @@ def fase_completa(estado: dict) -> bool:
     return bool(de_fase) and all(t["estado"] in C.TERMINALES for t in de_fase) and hay_siguiente
 
 
+def _head(clon: Path) -> str:
+    import subprocess
+    r = subprocess.run(["git", "-C", str(clon), "rev-parse", "HEAD"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
 def ultimo_commit(clon: Path) -> int | None:
     p = subprocess.run(["git", "-C", str(clon), "log", "-1", "--format=%ct"], capture_output=True, text=True)
     if p.returncode != 0 or not p.stdout.strip():
@@ -95,6 +101,10 @@ def acciones(estado: dict, ruta_estado: Path | None = None, inspeccionar_clones:
                 salida.append(("sin_clon", t["id"], f"en curso pero no hay clon en {clon}"))
                 continue
             ck = checkpoint_clon(clon, t)
+            previo = (t.get("ultimo_commit") or "").strip()
+            if ck and ck.get("estado") == "completado" and previo and _head(clon).startswith(previo):
+                # Ronda de corrección: el completado es de la entrega anterior.
+                ck = None
             if ck and ck.get("estado") == "completado":
                 salida.append(("terminada", t["id"], "CHECKPOINT.toml del clon dice completado: marcar entregado"))
                 continue
