@@ -107,7 +107,11 @@ def congelar(fase: int, rol: str, clon: Path, repo: Path, sin_veredicto=False, p
         raise Error(f"no existe el tag {tag_base} en este repo")
     base_clon = C.git(clon, "config", "--get", "inv.base", ok=(0, 1)).strip()
     if base_clon and existe_ref(repo, base_clon) != base:
-        raise Error(f"el clon nació de {base_clon}, no de {tag_base} ({base})")
+        b2 = existe_ref(repo, base_clon)
+        # Se admite una base posterior (p. ej. inv/<prog>-fase3-base) si desciende del cierre de la fase anterior.
+        if not b2 or not C.es_ancestro(repo, base, b2):
+            raise Error(f"el clon nació de {base_clon}, no de {tag_base} ({base}) ni de un descendiente")
+        base = b2
     if not C.es_ancestro(repo, base, sha):
         raise Error(f"la entrega no desciende de {tag_base}")
     errores = V.problemas_de_rutas(V.rutas_cambiadas(repo, base, sha), fase, rol)
