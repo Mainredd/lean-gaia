@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T15:45:51-03:00
+Programa `prog-01` · actualizado: 2026-11-27T15:46:10-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -31,7 +31,7 @@ Programa `prog-01` · actualizado: 2026-11-27T15:45:51-03:00
 | V2b-L1 | 2 | verificacion_secundaria | L1 | 1 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | V2b-L3 | 2 | verificacion_secundaria | L3 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | verificando | 1 | 8d78f89 | esperar la verificación cruzada V3-consolidada |
-| F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T15:22:43-03:00 |
+| F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | verificando | 1 | 17494cc | esperar la verificación cruzada V3-consolidada |
 | F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | verificando | 1 | 81c14ca | esperar la verificación cruzada V3-consolidada |
 | F3-L4 | 3 | revision | L4 | 2 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T15:41:59-03:00 |
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar las entregas de F3-L1, F3-L2, F3-L3, F3-L4 |
@@ -53,7 +53,7 @@ Programa `prog-01` · actualizado: 2026-11-27T15:45:51-03:00
 - V2b-L1: Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III.
 - V2b-L3: Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III.
 - F3-L1: dispatch ctx_54dec83341dc
-- F3-L2: dispatch ctx_556048bba061
+- F3-L2: autorrefutación L2-R08 a auditar en V3
 - F3-L3: dispatch ctx_b35ea3d2c054
 - F3-L4: dispatch ctx_9d7f174def40
 - V3-consolidada: Auditar pruebas, refutaciones y citas nuevas. Los hallazgos pasan a L5.
