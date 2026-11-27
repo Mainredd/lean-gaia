@@ -1,14 +1,63 @@
-# Claims de L1 — Fase III.
-# Una entrada [[claim]] por afirmación sustantiva de INFORME_REVISION.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L1-R07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L1-R01"                 # L1-R01, L1-R02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS_REVISION.toml o REFERENCIAS.toml; `establecido` exige al menos una
+[[claim]]
+id = "L1-R01"
+resumen = "La cota geométrica exige una probabilidad de palabra uniforme, garantizada por la ley común de soporte completo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12","L1-C13"]
+seccion = "Fe de erratas, error 1"
+referencias = []
+
+[[claim]]
+id = "L1-R02"
+resumen = "El certificado da un umbral de pérdida en la red de prueba y puede omitir el máximo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C20"]
+seccion = "Fe de erratas, error 2"
+referencias = []
+
+[[claim]]
+id = "L1-R03"
+resumen = "La corrección permanente de C12 incorpora salida y solicitud en cada continuación."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C12"]
+seccion = "Fe de erratas, precisiones"
+referencias = []
+
+[[claim]]
+id = "L1-R04"
+resumen = "La celda que selecciona un estado fijo es sección entre conjuntos y puede carecer de retracción compatible."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C09","L1-C11","L1-C23"]
+seccion = "Fe de erratas, precisiones"
+referencias = []
+
+[[claim]]
+id = "L1-R05"
+resumen = "Con borde identidad la clase Lipschitz requiere L al menos uno, incluido el caso de igualdad."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C19"]
+seccion = "Fe de erratas, precisiones"
+referencias = []
+
+[[claim]]
+id = "L1-R06"
+resumen = "Las seis aristas M1 condicionan el olvido, las operaciones o el experimento al que se aplica cada prueba."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C01","L1-C03","L1-C07","L1-C15","L1-C05","L1-C09","L1-C12","L1-C17","L1-C26"]
+seccion = "Fe de erratas, dependencias"
+referencias = []
+
+[[claim]]
+id = "L1-R07"
+resumen = "Alcance conservado de los resultados negativos y de representación, y rebaja de su interpretación dinámica."
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L1-C02","L1-C04","L1-C14","L1-C17","L1-C21","L1-C22","L1-C25","L1-C27","L1-C29","L1-C30"]
+seccion = "Revisión del propio informe"
+referencias = []
+

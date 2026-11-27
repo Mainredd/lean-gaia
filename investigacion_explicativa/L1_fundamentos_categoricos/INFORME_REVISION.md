@@ -1,44 +1,31 @@
-# L1 — Informe de revisión (Fase III)
+# L1 — Qué cambia al intervenir sobre el entrenamiento
 
-<!-- Plantilla. Se escribe en la Fase III, sobre los informes congelados
-(tag inv/prog-01-fase2-congelada, verificacion/MANIFEST_FASE2.sha256).
-INFORME_INDEPENDIENTE.md, CLAIMS.toml, REFERENCIAS.toml y FUENTES.md no se
-modifican: los cambios de posición van acá. -->
+Fase III, revisión de fundamentos categóricos. Autor: Codex, familia GPT, GPT-6.2 Astra, esfuerzo asignado high. Base recibida: `7b184f1`, con los informes, claims y referencias congelados de L1–L4 y las verificaciones de Fase II. Las revisiones de L1 y L3 pasaron por Opus 5.5 y luego por Astra (V2b). Las de L2 y L4 pasaron por Astra, con cierre de redacción de L2 por la coordinadora. Los autores de L1 y L3 comparten familia, al igual que los de L2 y L4. En esta revisión el respaldo de cada contraste es una construcción explícita o una fuente identificada. Los niveles E son los del acuerdo de fases III–V, incluso donde los informes usan la misma letra para otra escala.
 
-- Rol: L1 — Fundamentos categóricos
-- Agente / modelo / esfuerzo: <!-- completar -->
-- Registro: claims en `CLAIMS_REVISION.toml` (L1-R01, …), referencias nuevas en `REFERENCIAS_REVISION.toml` (vista: sección «Fuentes» de este archivo), avance en `CHECKPOINT.toml` (fase = 3).
+## Revisión del propio informe y fe de erratas
 
-## Resumen
+**Error 1, alcance probabilístico.** [DEMOSTRADO-AQUÍ · L1-R01] Corrijo el registro de L1-C13. Dado un alfabeto finito, una palabra común de longitud positiva $m$ y ejemplos independientes **con la misma ley de soporte completo**, la probabilidad $p$ de esa palabra es positiva en cada bloque disjunto de longitud $m$. Una aparición lleva todas las inicializaciones al conjunto cerrado $K$. La independencia de los bloques da $\Pr(\tau>jm)\le(1-p)^j$ y la suma por bloques da $\mathbb E\tau\le m/p$. La palabra vacía da tiempo cero. La hipótesis omitida importa en el ejemplo de V2b: desde 0 sólo una letra lleva al estado absorbente correcto 1. Si en el paso $i\ge1$ su probabilidad es $2^{-(i+1)}$ y las demás se reparten la masa restante, la probabilidad de verla alguna vez es a lo sumo $1/2$. Sostengo la prueba con su ley común y retiro la garantía bajo mero soporte completo independiente.
 
-<!-- Lo principal de la revisión. -->
+**Error 2, alcance del certificado.** [DEMOSTRADO-AQUÍ · L1-R02] Corrijo la consecuencia verbal de L1-C20. Para $h:D^4\to\mathbb R^4$ con $\mathrm{Lip}(h)\le L$, calibración a distancia $\eta$ de la identidad en una $\delta$-red del borde y $\eta+(L+1)\delta<1$, el borde normalizado tiene grado uno (el segmento a la identidad evita cero). Por tanto $h$ tiene un cero. Una $\varepsilon$-red del volumen, con $L\varepsilon<1$, contiene un punto a distancia a lo sumo $\varepsilon$ de ese cero, donde la pérdida es al menos $(1-L^2\varepsilon^2)^2$. Para $h(z)=z$ el máximo 1 se alcanza sólo en 0. Una red finita suficientemente fina puede omitirlo (cubrir el compacto con bolas de radio $\varepsilon$ centradas en puntos distintos de 0). Lo medible es el umbral.
 
-## Revisión de L2
+**Las tres precisiones de V2b.**
 
-<!-- Por claim: «Sobre L2-C04: …» con el claim propio que registra la crítica (L1-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
+- [DEMOSTRADO-AQUÍ · L1-R03] L1-C12 se sostiene precisando la doble observación. $E$ exige salida $a$ y solicitud $c$ para **cada** ejemplo $(a,c)$. La corrección permanente exige además permanecer en $E$ bajo cualquier continuación. En el modelo de un estado con salida identidad, solicitud constante 0 y decodificador identidad, el ejemplo con objetivo 1 excluye al único estado de $E$. Si se quiere medir sólo reconstrucción, se parte del conjunto definido por la salida y se calcula de nuevo su mayor subconjunto cerrado, eliminando estados con sucesor exterior hasta estabilizar.
+- [DEMOSTRADO-AQUÍ · L1-R04] Preciso L1-C09–C11 y el enunciado refutado en L1-C23. La celda dirigida $\mathrm{id}\to H$ elige un estado correcto y fijo por toda transición. Es una sección de la proyección **de conjuntos** $S\to\{*\}$. En L1-C11 la única candidata a retracción en la categoría de flechas fallaría en el estado 0 porque su salida invierte el bit. Cambiar el bucle en 0 por una transición a 1 conserva la celda y cambia la posibilidad de adquirir la inversa desde 0.
+- [DEMOSTRADO-AQUÍ · L1-R05] Corrijo el dominio en la ficha L1-C19: el óptimo $(6L^4)^{-1}$ para ley de volumen uniforme y borde identidad exige $L\ge1$. Dos puntos distintos del borde tienen cociente de distancias uno, de modo que la clase es vacía por debajo. En el extremo $L=1$ la identidad alcanza $1/6$ por integración de $4r^3(1-r^2)^2$ en $[0,1]$. Para $L>1$ la proyección radial de $Lz$ sobre la bola alcanza la cota de L1-C19.
 
-## Revisión de L3
+**Las seis dependencias M1.** [HIPÓTESIS-DE-TRABAJO · L1-R06] Sostengo los cinco resultados M3 bajo las elecciones explícitas siguientes. La validez de los cálculos se puede comprobar en el modelo elegido. Queda condicional su interpretación como respuesta a P30 o como fenómeno de aprendizaje. Las seis aristas del registro congelado se leen así.
 
-<!-- Por claim: «Sobre L3-C04: …» con el claim propio que registra la crítica (L1-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
+Dependencia declarada: L1-C05 <- L1-C01 — La insuficiencia usa el olvido concreto que devuelve el conjunto abstracto de componentes de cada grupoide de representantes. Con uno y dos estados ese conjunto tiene un elemento y las cardinalidades de los grupos de automorfismos difieren.
 
-## Revisión de L4
+Dependencia declarada: L1-C05 <- L1-C03 — El descenso del observable a una flecha de Learn usa precisamente la equivalencia por biyecciones compatibles con implementación, actualización y solicitud. Una biyección así conjuga los dos grupos.
 
-<!-- Por claim: «Sobre L4-C04: …» con el claim propio que registra la crítica (L1-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
+Dependencia declarada: L1-C09 <- L1-C03 — El criterio de comparación adopta mapas de estados del origen al destino que entrelazan las tres operaciones. Con la convención opuesta de Para se intercambian las etiquetas de las dos direcciones. La igualdad en Learn usa biyecciones.
 
-## Revisión del propio informe
+Dependencia declarada: L1-C12 <- L1-C07 — El resultado cuenta una palabra común a todas las inicializaciones y corrección permanente en los dos canales de R03. La interpretación como adquisición de una inversa depende de escoger ese experimento.
 
-<!-- Qué sostiene, qué corrige y qué retira del propio INFORME_INDEPENDIENTE.md, por claim (L1-C…). -->
+Dependencia declarada: L1-C17 <- L1-C15 — El valor minimax 0 o 1 se refiere a todas las extensiones continuas a cuatro coordenadas, con borde esférico fijado y pérdida radial cuadrática en la norma al cuadrado. La supervisión sólo radial o una quinta coordenada permiten los controles de L1-C24.
 
-## Convergencias y discrepancias
+Dependencia declarada: L1-C26 <- L1-C03 — La bicategoría construida toma las funciones de estados compatibles orientadas como en L1-C09. La composición horizontal toma el producto de funciones. La identificación con una lectura de P30 depende de esas ecuaciones y no cubre cambios de señal de retorno.
 
-<!-- Coincidir no es evidencia: indicar el argumento, no el recuento. -->
-
-## Abandonado y negativo
-
-<!-- Con el motivo. -->
-
-## Fuentes
-
-<!-- Vista legible de REFERENCIAS_REVISION.toml: una línea por clave
-(«`clave` — autores, título, año; ubicación; verificada | pendiente»). Las
-referencias de REFERENCIAS.toml ya están en FUENTES.md. -->
+[HIPÓTESIS-DE-TRABAJO · L1-R07] Mantengo la distinción entre la formulación de GAIA y la del borrador en L1-C02, la refutación de unicidad literal en L1-C22 y la diferencia entre estrictificar y truncar en L1-C04–C06. La barrera de L1-C17–C20 y los controles L1-C24, C27 y C29 se refieren al mejor predictor admisible. Degrado la lectura de «alta capacidad explicativa» de L1-C25 cuando el fenómeno pretendido es **selección por entrenamiento**: ninguna de esas optimizaciones sobre funciones identifica la salida de un algoritmo. Las preguntas sobre duración extremal (L1-C14) y profundidad fija (L1-C21) conservan M1. La lectura de $\pi_3$ como familia de homotopías (L1-C30) sigue siendo interpretación.
