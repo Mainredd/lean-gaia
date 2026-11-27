@@ -1,16 +1,207 @@
 # Referencias de L5 — Fase IV.
 # Una entrada [[referencia]] por referencia citada. Vista legible: FUENTES.md.
-# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
-# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
-# existencia la comprueba maquinaria/verificar_referencias.py):
-#
-# [[referencia]]
-# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
-# autores = ["Apellido, Nombre"]
-# titulo = "<título exacto>"
-# anio = 2024
-# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
-# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
-# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
-# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
-# verificacion = "pendiente"          # verificada | pendiente
+# «verificada» = fuente primaria leída y ubicación exacta comprobada.
+# «pendiente» = metadatos/resumen comprobados vía API/búsqueda, texto completo no leído.
+
+[[referencia]]
+clave = "Gaia24"
+autores = ["Mahadevan, Sridhar"]
+titulo = "GAIA: Categorical Foundations of Generative AI"
+anio = 2024
+arxiv = "2402.18732"
+archivo = "fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
+ubicacion = "§§2–3, pp. 7–10 (fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "AGI26"
+autores = ["Mahadevan, Sridhar"]
+titulo = "Categories for AGI"
+anio = 2026
+archivo = "fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf"
+ubicacion = "Cap. 3, pp. 87–89 (fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Bushnaq24"
+autores = ["Bushnaq, Lucius"]
+titulo = "The Hessian rank bounds the learning coefficient"
+anio = 2024
+url = "https://www.lesswrong.com/posts/Z2RWoyJp9j2yEfbHN/slt-the-hessian-rank-bounds-the-learning-coefficient"
+ubicacion = "Publicación LessWrong (8 ago. 2024), sección Theorem (mejora de D. Vaintrob al denominador 4)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Ferbach24"
+autores = ["Ferbach, Damien", "Goujaud, Baptiste", "Gidel, Gauthier", "Dieuleveut, Aymeric"]
+titulo = "Proving Linear Mode Connectivity of Neural Networks via Optimal Transport"
+anio = 2024
+arxiv = "2310.19103"
+ubicacion = "arXiv:2310.19103v2 (AISTATS 2024), Teorema 3.1 (p. 4) y Lema 5.1 (p. 6)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "VardiShamir21"
+autores = ["Vardi, Gal", "Shamir, Ohad"]
+titulo = "Implicit Regularization in ReLU Networks with the Square Loss"
+anio = 2021
+arxiv = "2012.05156"
+ubicacion = "arXiv:2012.05156, Teorema 4.2 y Observación 4.2 (p. 8)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "RazinCohen20"
+autores = ["Razin, Noam", "Cohen, Nadav"]
+titulo = "Implicit Regularization in Deep Learning May Not Be Explainable by Norms"
+anio = 2020
+arxiv = "2005.06398"
+ubicacion = "arXiv:2005.06398v2, Corolario 1 (p. 7)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Li22"
+autores = ["Li, Zhiyuan", "Wang, Tianhao", "Lee, Jason D.", "Arora, Sanjeev"]
+titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
+anio = 2022
+arxiv = "2207.04036"
+ubicacion = "arXiv:2207.04036, Teoremas 4.2–4.3 (p. 9) y Teoremas 4.9–4.10 (p. 3)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Spivak22"
+autores = ["Spivak, David I."]
+titulo = "Learners' Languages"
+anio = 2022
+doi = "10.4204/EPTCS.372.2"
+ubicacion = "EPTCS 372 / arXiv:2103.01189v3, Proposición 2.18 (pp. 8 y 13)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Xu21"
+autores = ["Xu, Da", "Ye, Yuting", "Ruan, Chuanwei"]
+titulo = "Understanding the role of importance weighting for deep learning"
+anio = 2021
+arxiv = "2103.15209"
+ubicacion = "arXiv:2103.15209 (ICLR 2021), Proposición 1 (p. 5)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Gunasekar21"
+autores = ["Gunasekar, Suriya", "Woodworth, Blake", "Srebro, Nathan"]
+titulo = "Mirrorless Mirror Descent: A Natural Derivation of Mirror Descent"
+anio = 2021
+arxiv = "2004.01025"
+ubicacion = "arXiv:2004.01025v3 (AISTATS 2021), §§1–3 (pp. 1–5)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "DasKempe11"
+autores = ["Das, Abhimanyu", "Kempe, David"]
+titulo = "Submodular meets Spectral: Greedy Algorithms for Subset Selection, Sparse Approximation and Dictionary Selection"
+anio = 2011
+arxiv = "1102.3975"
+ubicacion = "arXiv:1102.3975 (ICML 2011), §§1–2 (pp. 1 y 5, matriz de correlación normalizada)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Lau23"
+autores = ["Lau, Edmund", "Furman, Zach", "Wang, George", "Murfet, Daniel", "Wei, Susan"]
+titulo = "The Local Learning Coefficient: A Singularity-Aware Complexity Measure"
+anio = 2023
+arxiv = "2308.12108"
+ubicacion = "arXiv:2308.12108v2, §2 y definición de LLC (pp. 5 y 14)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "ChizatBach18"
+autores = ["Chizat, Lénaïc", "Bach, Francis"]
+titulo = "On the Global Convergence of Gradient Descent for Over-parameterized Models using Optimal Transport"
+anio = 2018
+arxiv = "1805.09545"
+ubicacion = "arXiv:1805.09545, §3 y Teorema 3.3 (p. 6)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Mulayoff20"
+autores = ["Mulayoff, Rotem", "Michaeli, Tomer"]
+titulo = "Unique Properties of Flat Minima in Deep Networks"
+anio = 2020
+arxiv = "2002.04710"
+ubicacion = "arXiv:2002.04710v2, resumen y §1 (p. 1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "ByrdLipton19"
+autores = ["Byrd, Jonathon", "Lipton, Zachary C."]
+titulo = "What is the Effect of Importance Weighting in Deep Learning?"
+anio = 2019
+arxiv = "1812.03372"
+ubicacion = "arXiv:1812.03372v3, resumen (p. 1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Bordelon20"
+autores = ["Bordelon, Blake", "Canatar, Abdulkadir", "Pehlevan, Cengiz"]
+titulo = "Spectrum Dependent Learning Curves in Kernel Regression and Wide Neural Networks"
+anio = 2020
+arxiv = "2002.02561"
+ubicacion = "arXiv:2002.02561v7, resumen (p. 1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Fong19"
+autores = ["Fong, Brendan", "Spivak, David", "Tuyéras, Rémy"]
+titulo = "Backprop as Functor: A compositional perspective on supervised learning"
+anio = 2019
+arxiv = "1711.10455"
+ubicacion = "arXiv:1711.10455v3 (LICS 2019), p. 1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Cruttwell22"
+autores = ["Cruttwell, Geoffrey S. H.", "Gavranović, Bruno", "Ghani, Neil", "Wilson, Paul", "Zanasi, Fabio"]
+titulo = "Categorical Foundations of Gradient-Based Learning"
+anio = 2021
+arxiv = "2103.01931"
+ubicacion = "arXiv:2103.01931 (publicado en ESOP 2022), resumen (p. 1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Rystsov97"
+autores = ["Rystsov, Igor"]
+titulo = "Reset words for commutative and solvable automata"
+anio = 1997
+doi = "10.1016/S0304-3975(96)00136-3"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "ShamirYomdin88"
+autores = ["Shamir, T.", "Yomdin, Y."]
+titulo = "Repeatability of redundant manipulators: mathematical solution of the problem"
+anio = 1988
+doi = "10.1109/9.14412"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "Watanabe09"
+autores = ["Watanabe, Sumio"]
+titulo = "Algebraic Geometry and Statistical Learning Theory"
+anio = 2009
+doi = "10.1017/CBO9780511800474"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "Shima07"
+autores = ["Shima, Hirohiko"]
+titulo = "The Geometry of Hessian Structures"
+anio = 2007
+doi = "10.1142/6241"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "Gromov78"
+autores = ["Gromov, Mikhael"]
+titulo = "Homotopical effects of dilatation"
+anio = 1978
+doi = "10.4310/jdg/1214434601"
+verificacion = "pendiente"

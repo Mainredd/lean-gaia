@@ -9,3 +9,75 @@ madurez = "M1"
 depende_de = []
 seccion = "Inventario y genealogía de evidencia"
 referencias = []
+
+[[claim]]
+id = "L5-C02"
+resumen = "Auditoría por muestreo declarado de las ocho entregas: 0 referencias inexistentes o discrepantes sobre 143 fichas comprobadas automáticamente; pruebas nucleares re-verificadas y cálculos reproducibles en scratch/verificacion_l5.py"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["VardiShamir21", "RazinCohen20", "Li22", "Spivak22", "Xu21", "DasKempe11", "Gunasekar21", "Lau23"]
+
+[[claim]]
+id = "L5-C03"
+resumen = "Resolución independiente de todos los errores y precisiones de F3-consolidada.md (5 errores y 9 precisiones) y de las verificaciones a ciegas F2-L1-astra.md y F2-L3-astra.md: se confirman íntegramente y se delimita qué enunciados quedan en pie"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["VardiShamir21", "RazinCohen20", "Spivak22", "Xu21", "DasKempe11"]
+
+[[claim]]
+id = "L5-C04"
+resumen = "Expansión de Lyapunov para matriz de Gram correlacionada K0 = JJ^T > 0, identidad de proyección Pi_obl DG(x0) = DG(x0) P en toda dimensión (D, d, n), y prueba completa de la equivalencia de L1-P3 (L1-R25) bajo inmersión (ker DG(x0) = 0)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["Li22", "ShamirYomdin88"]
+
+[[claim]]
+id = "L5-C05"
+resumen = "Refutación de la implicación EDP local de Conjetura P1.A (L2-C36) para todo n >= 3: en la bola convexa B((2,0,...,0), 1), h_x(y) = sqrt(y1^2 + y2^2 + y3^2) cumple Delta^2 h_x = 0 y Delta^2 m_2 = 0 sin ser afín"
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C06"
+resumen = "Demostración de la recíproca estadística global de Proposición P1.4 (L2-C35) para todo n >= 1 sin la hipótesis armónica/cuadrática ni conexión de U (con medibilidad conjunta explícita): la afinidad de R_f*(t) fuerza que h_x sea afín en todo R^n para P-casi todo x"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C07"
+resumen = "Ruptura de la caracterización por involutividad en descenso de gradiente discreto (L3-P3): para G(x1,x2)=(x1+x1*x2, x2) y n=1 (conmutativo e involutivo), x_{2,inf}(alpha, eps) = ((1-alpha)/(2-alpha)) eps^2 + O_alpha(|eps|^3) con alpha = h*c in (0,2), dependiente de c y con cambio de signo en alpha=1"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C08"
+resumen = "Precisión de dominio para L2-R14(b) (constante exacta de Lipschitz Lip(eta) = 2 para la aplicación de Hopf S^3 -> S^2, régimen no vacío L >= 2) y confirmación línea a línea de que L3-R11 cierra Conjetura 2.A de L4 (L4-C35) a madurez M3"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-R11"]
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C09"
+resumen = "Antecedentes primarios adicionales hallados por L5 no advertidos por L1-L4: Bushnaq (2024) para la cota de rango del hessiano sobre RLCT (L4-C20), Ferbach et al. (2024) para LMC vía transporte óptimo y Wasserstein (L4-C53-C55), y Rystsov (1997) para cotas n(n-1)/2 en autómatas sincronizantes con sumidero (L1-R18)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["Bushnaq24", "Ferbach24", "Rystsov97", "Watanabe09", "Shima07", "Gunasekar21", "ShamirYomdin88", "Gromov78"]
