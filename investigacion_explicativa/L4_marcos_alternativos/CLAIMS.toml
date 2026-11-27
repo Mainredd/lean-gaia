@@ -318,9 +318,234 @@ referencias = []
 
 [[claim]]
 id = "L4-C36"
-resumen = "Ejemplo 2.3(a),(c): u⊙u da la divergencia KL generalizada; la red diagonal profunda equilibrada es flujo espejo con ψ_L = −L/(2(L−2)) Σ w^{2/L} y sesgo ℓ1 al anular la inicialización"
+resumen = "Ejemplo 2.3(a),(c): u⊙u da la divergencia KL generalizada; la red diagonal de profundidad p equilibrada es flujo espejo con ψ_p = −p/(2(p−2)) Σ w^{2/p} y sesgo ℓ1 al anular la inicialización"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L4-C33"]
 seccion = "P2, punto 9, Ejemplo 2.3"
 referencias = ["woodworth2020kernel", "du2018algorithmic"]
+
+[[claim]]
+id = "L4-C37"
+resumen = "Condición necesaria de estabilidad lineal para GD y SGD con lotes uniformes: λ_max(∇²L(θ*)) ≤ 2/η"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 3"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C38"
+resumen = "Las soluciones estables de redes ReLU de una capa oculta tienen norma de estabilidad (Δf en el dominio de Radon, ponderada) a lo sumo 1/η − 1/2"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 7"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C39"
+resumen = "Los mínimos más planos de redes lineales profundas tienen λ_max = 2m σ_max(T)^{2(1−1/m)} y se vuelven más agudos con la profundidad"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 7"
+referencias = ["mulayoff2020unique"]
+
+[[claim]]
+id = "L4-C40"
+resumen = "Proposición 3.1: la agudeza de fibra s(f) es invariante por las simetrías de la realización y de la pérdida, y la estabilidad del límite obliga a s(f) ≤ 2/η"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C37"]
+seccion = "P3, punto 9, Proposición 3.1"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C41"
+resumen = "Proposición 3.2: en ⟨a,b⟩x, s(cx) = 2|c| y hay mínimos estables sii η ≤ 1/|c|; en la cadena de profundidad k, s = k|c|^{2−2/k}; el desequilibrio cumple D_{k+1} = (1 − η²e_k²) D_k"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 9, Proposición 3.2"
+referencias = ["mulayoff2020unique", "wang2021large"]
+
+[[claim]]
+id = "L4-C42"
+resumen = "Proposición 3.3: en ⟨a,b⟩x la selección por estabilidad cambia el parámetro pero no la función aprendida (inercia funcional)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C41"]
+seccion = "P3, punto 9, Proposición 3.3"
+referencias = []
+
+[[claim]]
+id = "L4-C43"
+resumen = "Conjetura 3.B: para redes ReLU de dos capas, la condición necesaria de estabilidad de Nacson et al. es suficiente salvo constantes independientes de n"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C38"]
+seccion = "P3, punto 6, Conjetura 3.B"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C44"
+resumen = "Proposición 3.4: es falso que el límite del descenso con paso η (si converge) minimice L sobre la región linealmente estable; contraejemplo en ⟨a,b⟩x con 1/η < c < 2/η"
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L4-C41"]
+seccion = "P3, punto 9, Proposición 3.4"
+referencias = []
+
+[[claim]]
+id = "L4-C45"
+resumen = "Las redes lineales de cualquier profundidad y ancho no tienen valles espurios para la pérdida cuadrática"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 7"
+referencias = ["venturi2018spurious"]
+
+[[claim]]
+id = "L4-C46"
+resumen = "Nguyen: con activación estrictamente monótona y sobreyectiva, rango(X) = N y anchos piramidales, todo subnivel es conexo; con una capa de ancho ≥ N, sin valles locales malos"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 7"
+referencias = ["nguyen2019connected"]
+
+[[claim]]
+id = "L4-C47"
+resumen = "Şimşek et al.: agregar una neurona por capa conecta en una sola variedad los mínimos aislados que difieren por permutaciones"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 7"
+referencias = ["simsek2021geometry"]
+
+[[claim]]
+id = "L4-C48"
+resumen = "Proposición 4.1: para (⟨a,b⟩ − c)², los subniveles por debajo de c² son S^{h−1}×R^h×intervalo: conexos sii h ≥ 2; la hipótesis de Freeman–Bruna es justa y hay subniveles disconexos sin valles espurios"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.1"
+referencias = ["freeman2016topology"]
+
+[[claim]]
+id = "L4-C49"
+resumen = "Proposición 4.2: {a_1⋯a_k = c} tiene 2^{k−1} componentes ≅ R^{k−1}, permutadas simple y transitivamente por los cambios de signo de producto 1"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.2"
+referencias = []
+
+[[claim]]
+id = "L4-C50"
+resumen = "Proposición 4.3: el cociente de un subnivel es conexo sii el grupo es transitivo sobre sus componentes; la fibra de ⟨a,b⟩ es una órbita de GL(h), y de GL⁺(h) sii h ≥ 2"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.3"
+referencias = []
+
+[[claim]]
+id = "L4-C51"
+resumen = "En redes ReLU la conexión de mínimos permutados no viene de la transitividad de un grupo continuo de simetrías sino de direcciones nuevas en la fibra que no son simetrías"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C50", "L4-C47"]
+seccion = "P4, punto 9, tras la Proposición 4.3"
+referencias = ["simsek2021geometry"]
+
+[[claim]]
+id = "L4-C52"
+resumen = "Proposición 4.4: entre dos puntos de la fibra de ⟨a,b⟩x la barrera lineal es (S − 2c)²/16 con S = ⟨a,b'⟩ + ⟨a',b⟩; para soluciones equilibradas, (⟨a,a'⟩ − c)²/4"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.4"
+referencias = []
+
+[[claim]]
+id = "L4-C53"
+resumen = "Conjetura 4.A: en redes de dos capas no lineales, la barrera lineal módulo permutaciones entre límites del flujo desde escala chica tiende a 0 con el ancho y es positiva para m = r + 1"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C54"]
+seccion = "P4, punto 6, Conjetura 4.A"
+referencias = ["entezari2021role", "simsek2021geometry"]
+
+[[claim]]
+id = "L4-C54"
+resumen = "Proposición 4.5: en ⟨a,b⟩x con inicialización chica, la barrera lineal entre dos límites del flujo tiende a c²/4 sin simetrías y a 0 módulo permutaciones con signo cuando h → ∞"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C52", "L4-C55"]
+seccion = "P4, punto 9, Proposición 4.5"
+referencias = []
+
+[[claim]]
+id = "L4-C55"
+resumen = "La medida empírica de h muestras i.i.d. de una ley con segundo momento finito converge a ella en W_2 casi seguramente"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, tras la Proposición 4.5"
+referencias = ["villani2009optimal"]
+
+[[claim]]
+id = "L4-C56"
+resumen = "Mei–Montanari–Nguyen: SGD sobre redes de dos capas con N neuronas aproxima la dinámica distribucional (flujo de Wasserstein) cuando N → ∞"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 3"
+referencias = ["mei2018mean"]
+
+[[claim]]
+id = "L4-C57"
+resumen = "Pilanci–Ergen: el entrenamiento de redes ReLU de dos capas con decaimiento de pesos tiene el mismo valor óptimo que un programa cónico convexo finito"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 7"
+referencias = ["pilanci2020neural"]
+
+[[claim]]
+id = "L4-C58"
+resumen = "Proposición 5.1: el riesgo es convexo en la medida de neuronas, y el riesgo de mezclas de cualquier familia paramétrica también: la convexidad por levantamiento lineal es barata"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 9, Proposición 5.1"
+referencias = []
+
+[[claim]]
+id = "L4-C59"
+resumen = "Proposición 5.2: el riesgo de campo medio no es convexo a lo largo de geodésicas de Wasserstein (ejemplo con tanh)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 9, Proposición 5.2"
+referencias = []
+
+[[claim]]
+id = "L4-C60"
+resumen = "Lema 5.3: V ≥ 0 en todo Θ y V = 0 en el soporte implican minimizador global; con 2-homogeneidad, la estacionariedad de Wasserstein da V = 0 en el soporte"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C58"]
+seccion = "P5, punto 9, Lema 5.3"
+referencias = []
+
+[[claim]]
+id = "L4-C61"
+resumen = "En el teorema de Chizat–Bach la hipótesis topológica sobre la inicialización sirve para obtener V ≥ 0 fuera del soporte; falta reproducir el argumento de escape"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C60", "L4-C05"]
+seccion = "P5, punto 9, tras el Lema 5.3"
+referencias = ["chizat2018global"]

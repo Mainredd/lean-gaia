@@ -3,9 +3,9 @@
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 2
 estado = "en_progreso"
-bloques_completos = ["B1", "B2"]
-bloque_actual = "B3"
-pendientes = ["B3: P3 (estabilidad dinámica), P4 (topología módulo simetrías), P5 (campo medio y levantamientos convexos)", "Resumen del informe: se completa en B5"]
+bloques_completos = ["B1", "B2", "B3"]
+bloque_actual = "B4"
+pendientes = ["B4: tabla de evaluación y sección de abandonado y negativo", "Resumen del informe: se completa en B5"]
 plan = [
   "B1: mapa del terreno y fuentes primarias",
   "B2: primeras propuestas",

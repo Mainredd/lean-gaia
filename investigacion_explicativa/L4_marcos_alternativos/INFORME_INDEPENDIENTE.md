@@ -520,16 +520,18 @@ parametrización, en la que una coordenada multiplica a la otra, no es el de
 ningún regularizador fijo. Coincide con que
 $[\nabla G_1,\nabla G_2]=\partial_{u_1}(u_2,u_1)=(0,1)\neq0$
 [DEMOSTRADO-AQUÍ · L4-C34].
-(c) Red diagonal profunda con inicialización equilibrada: $w=u_1\odot\cdots\odot u_L$
-con $u_1(0)=\dots=u_L(0)=v_0>0$. El flujo conserva $u_k=v$ (las diferencias
+(c) Red diagonal profunda con inicialización equilibrada: $w=u_1\odot\cdots\odot u_p$
+(profundidad $p$) con $u_1(0)=\dots=u_p(0)=v_0>0$. El flujo conserva $u_k=v$ (las diferencias
 $u_k^2-u_l^2$ se conservan coordenada a coordenada [du2018algorithmic], y con
-igual inicialización son nulas), y $w'=-L\,w^{2-2/L}\odot\nabla L(w)$, que por el
+igual inicialización son nulas), y $w'=-p\,w^{2-2/p}\odot\nabla L(w)$, que por el
 Corolario 2.2 es un flujo espejo con
-$\psi_L(w)=-\frac{L}{2(L-2)}\sum_iw_i^{2/L}$ para $L\ge3$ (se integra dos veces
-$g_{ii}=L^{-1}w_i^{2/L-2}$). Como
-$\psi_L'(w_0)=w_0^{2/L-1}/(2-L)\to-\infty$ cuando $w_0\to0$, la divergencia $D_{\psi_L}(w,w_0)$ es,
-a primer orden, proporcional a $\sum_iw_i$: sesgo hacia $\ell_1$ en el ortante
-positivo cuando la inicialización tiende a cero, para toda profundidad $L\ge2$.
+$\psi_p(w)=-\frac{p}{2(p-2)}\sum_iw_i^{2/p}$ para $p\ge3$ (se integra dos veces
+$g_{ii}=p^{-1}w_i^{2/p-2}$). Como
+$\psi_p'(w_0)=w_0^{2/p-1}/(2-p)\to-\infty$ cuando $w_0\to0$ (y lo mismo para
+$p=2$, con $\psi_2'=\tfrac14\log w$ salvo constante), la divergencia
+$D_{\psi_p}(w,w_0)=\psi_p(w)-\psi_p(w_0)-\psi_p'(w_0)(w-w_0)$ está dominada por
+$|\psi_p'(w_0)|\sum_iw_i$: sesgo hacia $\ell_1$ en el ortante positivo cuando la
+inicialización tiende a cero, para toda profundidad $p\ge2$.
 Es un caso particular del Teorema 3 de [woodworth2020kernel] y sirve como
 control de la Proposición 2.1 [DEMOSTRADO-AQUÍ · L4-C36].
 
@@ -572,7 +574,526 @@ shima2007geometry.
 **17. Madurez.** M3 para la Proposición 2.1, el Corolario 2.2 y el Ejemplo 2.3;
 M1 para la Conjetura 2.A y la Pregunta 2.B.
 
-<!-- B3: P3, P4, P5. -->
+### P3. Estabilidad dinámica del descenso discreto, leída en el espacio de funciones
+
+**1. Título.** Agudeza mínima de la fibra: qué selecciona el paso de aprendizaje
+y qué no.
+
+**2. Fenómeno de origen.** F5 y el argumento, muy difundido, de que «el
+descenso con paso grande prefiere mínimos planos, y los mínimos planos
+generalizan». El argumento choca con C02: la planitud de un mínimo no es
+invariante.
+
+**3. Motivación matemática.** Un mínimo $\theta^*$ de $L$ es punto fijo de
+$\Phi_\eta(\theta)=\theta-\eta\nabla L(\theta)$, y su linealización
+$I-\eta\nabla^2L(\theta^*)$ tiene radio espectral $\le1$ sólo si
+$\lambda_{\max}(\nabla^2L(\theta^*))\le2/\eta$; para SGD con lotes uniformes vale
+la misma condición necesaria [ESTABLECIDO · L4-C37] [nacson2023implicit]. La
+estabilidad es una propiedad de puntos de $\Theta$; lo que interesa es qué
+restricción impone sobre las funciones.
+
+**4. Definiciones.** Con $R:\Theta\to\mathcal F$ y $\Theta^*=\operatorname{argmin}L$,
+la *agudeza de fibra* de una función $f$ realizable como mínimo es
+$$s(f)=\inf\{\lambda_{\max}(\nabla^2L(\theta)):\ \theta\in\Theta^*,\ R(\theta)=f\}.$$
+Es el ínfimo implícito en la noción de «solución estable» de Nacson et al.:
+$f$ es estable para el paso $\eta$ si algún mínimo que la realiza es linealmente
+estable [nacson2023implicit] (Definición 3).
+
+**5. Hipótesis.** $L$ de clase $C^2$; dinámica determinista salvo que se diga.
+
+**6. Preguntas y conjeturas.**
+
+- *Pregunta 3.A.* La Proposición 3.4 muestra que el límite del descenso no es el
+  minimizador de $L$ sobre la región estable $\mathcal S_\eta$. ¿Qué objeto en el espacio de
+  funciones describe entonces el régimen de borde de estabilidad (C06): un
+  promedio temporal, una medida invariante de $\Phi_\eta$ empujada por $R$, o el
+  flujo proyectado de [damian2022selfstabilization]?
+- *Conjetura 3.B.* Para redes ReLU de dos capas e interpoladores de $n$ puntos,
+  la condición necesaria de Nacson et al. ($\|f\|_{\mathcal R,g}\le\frac1\eta-\frac12$)
+  es también suficiente salvo constantes que no dependen de $n$: todo
+  interpolador con $\|f\|_{\mathcal R,g}\le c/\eta$ es una solución estable
+  [CONJETURA · L4-C43]. Su Teorema 3 da una condición suficiente parcial
+  [nacson2023implicit].
+
+**7. Resultados existentes.** C37; la caracterización de soluciones estables de
+redes ReLU de una capa oculta por una norma ponderada de $\Delta f$ en el dominio
+de Radon, que decrece con $\eta$ [ESTABLECIDO · L4-C38] [nacson2023implicit]; la
+agudeza de los mínimos más planos de redes lineales profundas,
+$\lambda_{\max}=2m\,\sigma_{\max}(T)^{2(1-1/m)}$ con su normalización de la
+pérdida, que crece con la profundidad [ESTABLECIDO · L4-C39] [mulayoff2020unique];
+el equilibrio por paso grande (C14); la conservación del desequilibrio en el
+flujo continuo [du2018algorithmic].
+
+**8. Ejemplos y contraejemplos.** Los de 9.
+
+**9. Resultados parciales.**
+
+*Proposición 3.1 (la agudeza de fibra es invariante).* Si $\gamma:\Theta\to\Theta$
+es una biyección con $R\circ\gamma=R$ y $L\circ\gamma=L$, entonces $s$ no cambia
+al reemplazar $\theta$ por $\gamma(\theta)$ en la definición; en particular $s$
+es invariante por las transformaciones $\alpha$-scale de Dinh et al. Además, si
+$\Phi_\eta$ converge a un mínimo linealmente estable que realiza $f$, entonces
+$s(f)\le2/\eta$ [DEMOSTRADO-AQUÍ · L4-C40].
+
+*Demostración.* $\gamma$ manda la fibra $R^{-1}(f)\cap\Theta^*$ sobre sí misma,
+así que el ínfimo es el mismo. La última frase es C37 aplicada al mínimo
+límite. ∎
+
+La agudeza de un mínimo (C02) no es invariante; la agudeza de fibra sí lo es, y
+es exactamente lo que la estabilidad restringe. La objeción de Dinh et al. se
+dirige a la primera y no toca a la segunda.
+
+*Proposición 3.2 (redes lineales escalares).* Con $x\sim$ distribución de
+$\mathbb E x^2=1$ y pérdida poblacional $L=\tfrac12(\text{pendiente}-c)^2$:
+(a) para $f=\langle a,b\rangle x$, $a,b\in\mathbb R^h$: en todo mínimo
+$\nabla^2L=vv^\top$ con $v=(b,a)$, el único autovalor no nulo es
+$\|a\|^2+\|b\|^2\ge2|c|$, con igualdad sólo en $a=\pm b$, $\|a\|^2=|c|$; luego
+$s(cx)=2|c|$, hay mínimos linealmente estables si y sólo si $\eta\le1/|c|$, y
+son $\{\langle a,b\rangle=c,\ \|a\|^2+\|b\|^2\le2/\eta\}$;
+(b) para $f=a_1\cdots a_kx$ (profundidad $k$): $s(cx)=k|c|^{2-2/k}$;
+(c) para (a), el descenso con paso $\eta$ cumple exactamente
+$D_{k+1}=\big(1-\eta^2e_k^2\big)D_k$ con $D=\|a\|^2-\|b\|^2$ y
+$e=\langle a,b\rangle-c$ [DEMOSTRADO-AQUÍ · L4-C41].
+
+*Demostración.* (a) $\nabla_aL=e\,b$, $\nabla_bL=e\,a$, y en $e=0$ el término de
+segundo orden con $e$ se anula, así que $\nabla^2L=vv^\top$. Por Cauchy–Schwarz y
+AM-GM, $\|a\|^2+\|b\|^2\ge2\|a\|\|b\|\ge2|\langle a,b\rangle|=2|c|$, con igualdad
+sii $\|a\|=\|b\|$ y $a,b$ paralelos con el signo de $c$. (b) $\nabla_iL=e\prod_{j\ne i}a_j$,
+así que en un mínimo $\nabla^2L=vv^\top$ con $v_i=c/a_i$ y
+$\lambda_{\max}=c^2\sum_i a_i^{-2}$; con $\prod_i|a_i|=|c|$, AM-GM da
+$\sum_ia_i^{-2}\ge k|c|^{-2/k}$, con igualdad en $|a_i|=|c|^{1/k}$. (c)
+$a'=a-\eta e\,b$, $b'=b-\eta e\,a$, y
+$\|a'\|^2-\|b'\|^2=(\|a\|^2-\|b\|^2)(1-\eta^2e^2)$ porque los términos cruzados
+$-2\eta e\langle a,b\rangle$ se cancelan. ∎
+
+(b) es el caso escalar del Teorema 1 de [mulayoff2020unique] (C39), y (a) es
+coherente con la cota $\|x\|^2+\|y\|^2\le2/h$ de [wang2021large] (C14). (c) da
+el mecanismo exacto del equilibrio por paso grande en este modelo: cada paso
+multiplica el desequilibrio por $1-\eta^2e_k^2$, que contrae si
+$0<\eta|e_k|<\sqrt2$; en el flujo continuo ($\eta\to0$ con tiempo $k\eta$) el
+factor es $1-O(\eta^2)$ por paso y el desequilibrio se conserva, como en
+[du2018algorithmic].
+
+*Proposición 3.3 (inercia funcional).* En el modelo (a) todos los mínimos
+realizan la misma función $cx$. El paso $\eta$ cambia en qué mínimo se puede
+terminar ($\|a\|^2+\|b\|^2\le2/\eta$), pero no la función aprendida: sólo decide
+si hay convergencia a un mínimo estable ($\eta\le1/|c|$) [DEMOSTRADO-AQUÍ · L4-C42].
+
+*Demostración.* Inmediata de 3.2(a). ∎
+
+La moraleja es que la selección por estabilidad tiene contenido explicativo
+sólo donde la fibra de la pérdida contiene funciones distintas, es decir, cuando
+hay muchos interpoladores, y que ese contenido está en $s(f)$ y no en la
+agudeza del punto. Con $n$ datos y ReLU, $s$ varía entre interpoladores y C38 lo
+calcula.
+
+*Proposición 3.4 (el límite no minimiza la pérdida sobre la región estable).*
+Sea $\mathcal S_\eta=\{\theta:\lambda_{\max}(\nabla^2L(\theta))\le2/\eta\}$. En el
+modelo (a) con $c>1/\eta$: (i) ningún mínimo global está en $\mathcal S_\eta$;
+(ii) los únicos puntos fijos de $\Phi_\eta$ son los mínimos globales y el origen;
+(iii) el origen no minimiza $L$ sobre $\mathcal S_\eta$; (iv) si además
+$c<2/\eta$, el descenso desde cualquier $(a_0,-a_0)$ con $|a_0|$ chico converge
+al origen. Luego el enunciado «si el descenso con paso $\eta$ converge, su
+límite minimiza $L$ sobre la región linealmente estable $\mathcal S_\eta$» es
+falso [REFUTADO · L4-C44].
+
+*Demostración.* (i) es 3.2(a): en un mínimo $\lambda_{\max}\ge2c>2/\eta$. (ii) Un
+punto fijo cumple $\nabla L=e\,(b,a)=0$: $e=0$ o $a=b=0$. (iii) En general
+$\nabla^2L=vv^\top+eJ$ con $v=(b,a)$ y $J=\begin{pmatrix}0&I\\I&0\end{pmatrix}$. En
+$a=b=\varepsilon e_1$, $v$ está en el autoespacio $+1$ de $J$, y los autovalores
+son $3\varepsilon^2-c$ (en la dirección de $v$), $e=\varepsilon^2-c$ (en el resto del
+autoespacio $+1$) y $-e=c-\varepsilon^2$ (en el autoespacio $-1$); para $\varepsilon$
+chico, $\lambda_{\max}=c-\varepsilon^2$. Si $c\le2/\eta$, esos puntos están en
+$\mathcal S_\eta$ y tienen $L=\tfrac12(c-\varepsilon^2)^2<\tfrac12c^2=L(0)$; si
+$c>2/\eta$, el origen no está en $\mathcal S_\eta$, porque ahí $\nabla^2L=-cJ$ y
+$\lambda_{\max}=c$. (iv) El subespacio $a=-b$ es invariante y en él
+$a_{k+1}=(1+\eta e_k)a_k$ con $e_k=-|a_k|^2-c$; si $\eta(c+|a_0|^2)<2$, el factor
+está en $(-1,1)$, $|a_k|$ decrece y el factor sigue en $(-1,1)$, así que
+$a_k\to0$ geométricamente. ∎
+
+El modelo muestra además que, si $c>1/\eta$, todos los mínimos son linealmente
+inestables. En la trayectoria equilibrada $a=b$ (invariante), $s_k=\|a_k\|^2$
+sigue $s_{k+1}=s_k(1-\eta(s_k-c))^2$; los puntos fijos de esta aplicación en $s$
+son $0$, $c$ y $c+2/\eta$ (el último corresponde a la órbita de período 2
+$a\mapsto-a$), y $c$ es repulsor cuando $\eta c>1$ ($|1-2\eta c|>1$). La imagen
+correcta del régimen inestable es dinámica (Pregunta 3.A), no un problema de
+optimización con restricciones. No atribuyo el enunciado refutado a
+[damian2022selfstabilization], que describe la dinámica a lo largo de la
+trayectoria y no afirma eso sobre los límites.
+
+**10. Dificultades.** La estabilidad lineal es una condición necesaria local;
+SGD real no converge a un punto, y el borde de estabilidad (C06) es justamente
+el régimen en que la condición se satura. Calcular $s(f)$ exige optimizar sobre
+la fibra, que es lo que P4 estudia.
+
+**11. Estrategias.** Para la Pregunta 3.A: estudiar la medida invariante de
+$\Phi_\eta$ en el modelo escalar con $\eta c>1$ (una aplicación unimodal del
+intervalo, en la variable $s$) y empujarla por $R$; es un sistema dinámico
+unidimensional con teoría completa. Para la Conjetura 3.B: construir, para un
+interpolador dado, una parametrización explícita que minimice $\lambda_{\max}$
+sobre la fibra, partiendo nudos y equilibrando pesos de entrada y salida.
+
+**12. Si la respuesta es positiva.** $s(f)$ sería un invariante con un teorema
+(C40) y una predicción falsable (E3): al subir $\eta$, la norma de estabilidad
+del predictor aprendido baja como $1/\eta$.
+
+**13. Si es negativa.** Si la condición de estabilidad no es casi suficiente, el
+paso restringe sin seleccionar, y la explicación del efecto de $\eta$ sobre la
+generalización tiene que venir de la dinámica fuera del equilibrio.
+
+**14. Relevancia matemática independiente.** Problemas variacionales sobre
+fibras de aplicaciones polinomiales («ínfimo del radio espectral del hessiano
+sobre una variedad algebraica»), y dinámica de aplicaciones polinomiales
+del tipo de 3.4.
+
+**15. Relevancia explicativa.** Media: la Proposición 3.1 da E4, C37–C38 dan E2,
+pero el régimen real (borde de estabilidad) queda fuera.
+
+**16. Referencias.** Verificadas: nacson2023implicit, mulayoff2020unique,
+wang2021large, du2018algorithmic, dinh2017sharp, damian2022selfstabilization,
+cohen2021gradient.
+
+**17. Madurez.** M3 para las Proposiciones 3.1–3.4; M1 para la Pregunta 3.A y
+la Conjetura 3.B.
+
+### P4. Topología del paisaje módulo simetrías: conexión topológica frente a conexión lineal
+
+**1. Título.** Componentes de los conjuntos de subnivel, órbitas del grupo de
+simetrías de la realización y conectividad lineal módulo permutaciones.
+
+**2. Fenómeno de origen.** F4. Hay tres enunciados que en la literatura aparecen
+mezclados: (i) no hay valles espurios; (ii) los conjuntos de subnivel son
+conexos; (iii) dos soluciones de SGD se conectan por un segmento sin barrera,
+quizás después de permutar neuronas. Se busca separarlos con ejemplos en los que
+todo se calcula.
+
+**3. Motivación matemática.** Si un grupo $\Gamma$ actúa sobre $\Theta$
+preservando $L$, permuta las componentes de cada subnivel; la topología
+relevante para «modos distintos» es la del cociente.
+
+**4. Definiciones.** $S_t=\{L\le t\}$. $\Gamma_R$: grupo de simetrías de la
+realización ($R\circ\gamma=R$). Para $f=\langle a,b\rangle x$:
+$G=GL(h)$ actuando por $(a,b)\mapsto(Ma,M^{-\top}b)$, y su subgrupo discreto
+$\Gamma_d$ de permutaciones con signo de las neuronas,
+$(a_i,b_i)\mapsto(\pm a_{\pi(i)},\pm b_{\pi(i)})$ (el análogo de las simetrías de
+permutación de una red ReLU). Barrera lineal entre $\theta,\theta'$:
+$B(\theta,\theta')=\max_{t\in[0,1]}L((1-t)\theta+t\theta')-\max\{L(\theta),L(\theta')\}$.
+
+**5. Hipótesis.** Pérdida cuadrática poblacional, $c\neq0$ (por simetría,
+$c>0$).
+
+**6. Preguntas y conjeturas.**
+
+- *Conjetura 4.A.* Para redes de dos capas $f=\sum_{i=1}^ma_i\sigma(w_i\cdot x)$ con
+  $\sigma$ analítica no polinomial y verdad de ancho mínimo $r<m$, la barrera
+  lineal mínima módulo permutaciones entre los límites del flujo desde dos
+  inicializaciones independientes de escala chica tiende a cero en probabilidad
+  cuando $m\to\infty$ con $r$ fijo, y es positiva con probabilidad positiva para
+  $m=r+1$, aunque para $m=r+1$ la fibra ya sea conexa [CONJETURA · L4-C53]. Es
+  la versión no lineal de la Proposición 4.5, y separaría la conexión
+  topológica (Şimşek et al.) de la lineal (Entezari et al.).
+- *Pregunta 4.B.* ¿Qué invariante de $(\Theta,R,\Gamma_R)$ predice el ancho a
+  partir del cual el cociente $S_t/\Gamma_R$ es conexo para todo $t$?
+
+**7. Resultados existentes.** C12 (redes lineales anchas: subniveles conexos);
+las redes lineales de cualquier ancho no tienen valles espurios
+[ESTABLECIDO · L4-C45] [venturi2018spurious]; con activación estrictamente
+monótona y sobreyectiva (p. ej. Leaky-ReLU), datos con $\operatorname{rango}(X)=N$
+y anchos $n_1>\dots>n_L$, todo subnivel es conexo, y con una capa de ancho
+$\ge N$ seguida de capas de anchos decrecientes no hay valles locales malos
+[ESTABLECIDO · L4-C46] [nguyen2019connected]; en una red de anchos mínimos $r_k^*$ que alcanza pérdida
+cero, los $\prod_kr_k^*!$ mínimos aislados que difieren por permutaciones quedan
+conectados en una sola variedad al agregar una neurona por capa
+[ESTABLECIDO · L4-C47] [simsek2021geometry]; la conjetura de Entezari et al.
+(C13).
+
+**8. Ejemplos y contraejemplos.** Los de 9; la Proposición 4.1 con $h=1$ es un
+contraejemplo a «sin valles espurios ⇒ subniveles conexos».
+
+**9. Resultados parciales.**
+
+*Proposición 4.1 (red lineal escalar de dos capas).* Sea
+$L(a,b)=(\langle a,b\rangle-c)^2$, $a,b\in\mathbb R^h$, $c>0$. Para $0\le t<c^2$,
+$S_t$ es homeomorfo a $S^{h-1}\times\mathbb R^h\times[c-\sqrt t,c+\sqrt t]$;
+luego es conexo si y sólo si $h\ge2$, y para $h=1$ tiene dos componentes,
+intercambiadas por $(a,b)\mapsto(-a,-b)$. Para $t\ge c^2$, $S_t$ es estrellado
+respecto del origen [DEMOSTRADO-AQUÍ · L4-C48].
+
+*Demostración.* Con $u=(a+b)/\sqrt2$, $v=(a-b)/\sqrt2$,
+$\sigma:=\langle a,b\rangle=\tfrac12(|u|^2-|v|^2)$ y $S_t=\{\sigma\in[\alpha,\beta]\}$
+con $\alpha=c-\sqrt t$, $\beta=c+\sqrt t$. Si $t<c^2$, $\alpha>0$ y
+$(\omega,v,\sigma)\mapsto(u=\sqrt{2\sigma+|v|^2}\,\omega,\ v)$ es un homeomorfismo de
+$S^{h-1}\times\mathbb R^h\times[\alpha,\beta]$ sobre $S_t$, con inversa
+$\sigma=\tfrac12(|u|^2-|v|^2)$, $\omega=u/|u|$ (y $|u|^2=2\sigma+|v|^2>0$).
+$S^{h-1}$ es conexa sii $h\ge2$; $S^0$ tiene dos puntos, $\pm$, y
+$(a,b)\mapsto(-a,-b)$ cambia $u$ por $-u$. Si $t\ge c^2$, $\alpha\le0<\beta$, y
+$\lambda\in[0,1]\mapsto(\lambda a,\lambda b)$ tiene
+$\langle\lambda a,\lambda b\rangle=\lambda^2\sigma$ entre $0$ y $\sigma$, dentro de
+$[\alpha,\beta]$. ∎
+
+Esto muestra que la hipótesis de [freeman2016topology] (capas ocultas de ancho
+$>\min(n_1,n_K)$, aquí $h>1$) es justa en este caso, y que para $h=1$ hay
+subniveles disconexos sin valles espurios, coherente con C45: cada componente
+contiene mínimos globales.
+
+*Proposición 4.2 (cadena escalar profunda).* $\{a_1\cdots a_k=c\}\subset\mathbb R^k$,
+$c\neq0$, tiene $2^{k-1}$ componentes, cada una difeomorfa a $\mathbb R^{k-1}$, y
+el grupo $\{\varepsilon\in\{\pm1\}^k:\prod_i\varepsilon_i=1\}\cong(\mathbb Z/2)^{k-1}$,
+que actúa multiplicando coordenadas y preserva la función, las permuta de forma
+simple y transitiva; el cociente es conexo [DEMOSTRADO-AQUÍ · L4-C49].
+
+*Demostración.* En el conjunto ninguna coordenada se anula, así que el vector de
+signos es localmente constante; los vectores de signos posibles son los
+$2^{k-1}$ con producto $\operatorname{sgn}c$, y forman una sola clase del
+subgrupo de producto $1$, que actúa sobre ellos de forma simple y transitiva.
+Fijado el signo, $(\log|a_1|,\dots,\log|a_k|)$ recorre el hiperplano
+$\sum_i\log|a_i|=\log|c|$. ∎
+
+*Proposición 4.3 (componentes y órbitas).* Si $\Gamma$ actúa por homeomorfismos
+preservando $L$ y $S_t$ es localmente conexo, $S_t/\Gamma$ es conexo si y sólo
+si $\Gamma$ actúa transitivamente sobre $\pi_0(S_t)$. Para $f=\langle a,b\rangle x$
+y $c\neq0$, la fibra $\{\langle a,b\rangle=c\}$ es una sola órbita de $GL(h)$, y
+una sola órbita de la componente de la identidad $GL^+(h)$ si y sólo si $h\ge2$
+[DEMOSTRADO-AQUÍ · L4-C50].
+
+*Demostración.* Si la acción es transitiva sobre las componentes, el cociente es
+la imagen continua de una componente. Si no lo es, la unión de una órbita de
+componentes y la de las restantes son abiertos (por conexión local) cerrados,
+disjuntos e invariantes, y como la proyección al cociente es abierta, sus
+imágenes desconectan el cociente. Para la órbita: dados $(a,b),(a',b')$ en la
+fibra, $\mathbb R^h=\langle a\rangle\oplus\ker b^\top=\langle a'\rangle\oplus\ker b'^\top$
+porque $b^\top a=c\neq0$. Sea $M$ con $Ma=a'$ y $M|_{\ker b^\top}=N$ un
+isomorfismo cualquiera sobre $\ker b'^\top$. Entonces $Ma=a'$ y
+$b'^\top M(\alpha a+k)=\alpha c=b^\top(\alpha a+k)$, es decir $M^\top b'=b$, o
+sea $M^{-\top}b=b'$. Si $h\ge2$, cambiando el signo de $N$ en una dirección se
+logra $\det M>0$; si $h=1$, $M=a'/a$ está determinado y su signo puede ser
+negativo. ∎
+
+El mecanismo de conexión del ejemplo lineal es la transitividad de un grupo
+continuo de simetrías sobre la fibra. En redes ReLU el grupo continuo
+(reescalados positivos) no es transitivo sobre las fibras, y el mecanismo que
+describe [simsek2021geometry] es otro: con una neurona de más aparecen
+direcciones nuevas en la fibra (partir o anular neuronas) que no son
+simetrías y que conectan mínimos relacionados por permutaciones
+[INTUICIÓN · L4-C51].
+
+*Proposición 4.4 (barrera lineal en la fibra).* Si $\theta=(a,b)$ y
+$\theta'=(a',b')$ cumplen $\langle a,b\rangle=\langle a',b'\rangle=c$, entonces a lo
+largo del segmento $L(t)=t^2(1-t)^2(S-2c)^2$ con
+$S=\langle a,b'\rangle+\langle a',b\rangle$, y $B(\theta,\theta')=(S-2c)^2/16$. Si
+además $a=b$ y $a'=b'$ (soluciones equilibradas),
+$B=\tfrac14(\langle a,a'\rangle-c)^2$ [DEMOSTRADO-AQUÍ · L4-C52].
+
+*Demostración.* $\langle(1-t)a+ta',(1-t)b+tb'\rangle-c=c((1-t)^2+t^2-1)+t(1-t)S=t(1-t)(S-2c)$,
+y el máximo de $t(1-t)$ es $\tfrac14$. Equilibradas: $S=2\langle a,a'\rangle$. ∎
+
+*Proposición 4.5 (conexión lineal módulo permutaciones emerge con el ancho).*
+(a) El flujo de gradiente de $L$ desde $(a_0,b_0)$ con $u_0=a_0+b_0\neq0$
+converge a $a_\infty=\tfrac12(u_\infty+v_\infty)$,
+$b_\infty=\tfrac12(u_\infty-v_\infty)$ con $u_\infty=e^{\phi^*}u_0$,
+$v_\infty=e^{-\phi^*}v_0$, $v_0=a_0-b_0$, y $\phi^*$ la única raíz de
+$|u_0|^2e^{2\phi}-|v_0|^2e^{-2\phi}=4c$. Si $(a_0,b_0)=\sigma(g,g')$ y
+$\sigma\to0$, entonces $a_\infty,b_\infty\to\sqrt c\,\hat u_0$ con
+$\hat u_0=u_0/|u_0|$.
+(b) Sean dos inicializaciones independientes con coordenadas i.i.d. $N(0,\sigma^2)$,
+en el límite $\sigma\to0$ de (a). Cuando $h\to\infty$: sin simetrías,
+$B\to c^2/4$ casi seguramente (un cuarto de la pérdida en el origen); módulo
+$\Gamma_d$, $\min_{\gamma\in\Gamma_d}B(\theta,\gamma\theta')\to0$ casi
+seguramente. Para todo $h\ge2$ la fibra es conexa (4.1) y, módulo el grupo
+continuo $O(h)$, la barrera es $0$ [DEMOSTRADO-AQUÍ · L4-C54].
+
+*Demostración.* (a) $a'=-e\,b$, $b'=-e\,a$ dan $u'=-e\,u$ y $v'=e\,v$, luego
+$u=e^{\phi}u_0$, $v=e^{-\phi}v_0$ con $\phi'=-e=c-\tfrac14(|u_0|^2e^{2\phi}-|v_0|^2e^{-2\phi})$,
+una EDO autónoma escalar con lado derecho estrictamente decreciente en $\phi$;
+$\phi$ converge monótonamente a su única raíz $\phi^*$. Al achicar $\sigma$,
+$e^{\phi^*}\approx2\sqrt c/|u_0|\to\infty$ y $|v_\infty|=|v_0|e^{-\phi^*}=O(\sigma^2)\to0$,
+así que $a_\infty,b_\infty\to u_\infty/2\to\sqrt c\,\hat u_0$.
+(b) Por 4.4, con soluciones equilibradas de norma $\sqrt c$ y direcciones
+$\hat u,\hat u'$, $B=\tfrac{c^2}4(1-\langle\hat u,\hat u'\rangle)^2$. Sin simetrías,
+$\langle\hat u,\hat u'\rangle\to0$ casi seguramente (ley de los grandes números
+para $\langle g,g'\rangle/h$ y $|g|^2/h$), así que $B\to c^2/4$. Módulo $\Gamma_d$, por la
+desigualdad de reordenamiento,
+$\max_{\gamma}\langle\hat u,\gamma\hat u'\rangle=\sum_i|\hat u|_{(i)}|\hat u'|_{(i)}$
+(coordenadas en valor absoluto ordenadas). Escribiendo $\hat u=g/|g|$,
+$$\sum_i|g|_{(i)}|g'|_{(i)}=\tfrac12\Big(|g|^2+|g'|^2-\sum_i(|g|_{(i)}-|g'|_{(i)})^2\Big),$$
+y $\tfrac1h\sum_i(|g|_{(i)}-|g'|_{(i)})^2=W_2^2(\mu_h,\mu'_h)$, la distancia de
+Wasserstein entre las medidas empíricas de $|g_i|$ y $|g'_i|$ (el acoplamiento
+monótono es óptimo en dimensión uno). Como ambas medidas empíricas convergen a
+la semi-normal en $W_2$ casi seguramente (C55), $W_2(\mu_h,\mu'_h)\to0$, y como
+$|g|^2/h,|g'|^2/h\to1$, el cociente por $|g||g'|$ tiende a $1$ y $B\to0$. Lo de
+$O(h)$: $Q\hat u'=\hat u$ para algún $Q$ ortogonal, y $(Qa',Qb')$ sigue en la
+fibra y equilibrada. ∎
+
+El hecho de convergencia que se usa: si $\mu_h$ es la medida empírica de $h$
+muestras i.i.d. de una ley con segundo momento finito, $W_2(\mu_h,\mu)\to0$
+casi seguramente, porque $W_2$ metriza la convergencia débil más la de segundos
+momentos [ESTABLECIDO · L4-C55] [villani2009optimal].
+
+La Proposición 4.5 reproduce en un modelo donde todo es explícito el patrón que
+Entezari et al. observan empíricamente (C13): conexión lineal pobre sin
+simetrías, buena módulo permutaciones, y mejor cuanto más ancha la red; y
+muestra que ese patrón es independiente de la conexión topológica, que ya vale
+en $h=2$. La explicación que da el modelo es estadística, no topológica: el
+flujo desde escala chica elige una dirección aleatoria, y las permutaciones con
+signo alinean dos direcciones aleatorias tanto mejor cuanto más coordenadas
+hay, por concentración de medidas empíricas.
+
+**10. Dificultades.** El modelo lineal tiene un grupo continuo de simetrías
+enorme ($GL(h)$) que las redes ReLU no tienen, y en él la fibra es una órbita;
+en ReLU la fibra no es una órbita y hace falta la estructura de [simsek2021geometry].
+La Conjetura 4.A exige controlar la distribución de los límites del flujo, que
+en el caso no lineal no se conoce en forma cerrada.
+
+**11. Estrategias.** Para 4.A: en el régimen de inicialización chica, la
+dinámica temprana de redes de dos capas alinea neuronas con un número finito de
+direcciones; si los límites se describen por una medida empírica de neuronas,
+el argumento de 4.5(b) (reordenamiento más concentración en $W_2$) se generaliza
+a un problema de asignación entre dos medidas empíricas en $\mathbb R^{d+1}$,
+donde la tasa de $W_2$ en dimensión $d+1$ es más lenta.
+
+**12. Si la respuesta es positiva.** Una predicción cuantitativa: la barrera
+módulo permutaciones decae con el ancho al ritmo de la convergencia de medidas
+empíricas en $W_2$, que depende de la dimensión de entrada.
+
+**13. Si es negativa.** Si la barrera módulo permutaciones no decae en el caso
+no lineal, la conectividad lineal observada no se explica por concentración y
+habría que buscar otro mecanismo (p. ej. sesgos de la dinámica hacia
+configuraciones canónicas).
+
+**14. Relevancia matemática independiente.** Topología de fibras de aplicaciones
+polinomiales con simetrías; problemas de asignación aleatorios.
+
+**15. Relevancia explicativa.** Separa tres fenómenos que la literatura
+confunde y da, para uno de ellos, un mecanismo con predicción (E3: dependencia
+del ancho).
+
+**16. Referencias.** Verificadas: freeman2016topology, venturi2018spurious,
+nguyen2019connected, simsek2021geometry, entezari2021role. Pendiente:
+villani2009optimal.
+
+**17. Madurez.** M3 para las Proposiciones 4.1–4.5; M1 para la Conjetura 4.A y
+la Pregunta 4.B.
+
+### P5. Campo medio: qué usa realmente el teorema de convergencia global
+
+**1. Título.** Levantamientos lineales de la realización y condiciones de
+optimalidad cónicas.
+
+**2. Fenómeno de origen.** F3: el descenso por gradiente encuentra mínimos
+globales de un problema no convexo.
+
+**3. Motivación matemática.** Para redes de dos capas
+$f_\mu(x)=\int\varphi(x,\theta)\,d\mu(\theta)$ la realización es lineal en la
+medida $\mu$ de neuronas, y el riesgo es convexo en $\mu$; el flujo de gradiente
+con muchas neuronas aproxima un flujo de Wasserstein [ESTABLECIDO · L4-C56]
+[mei2018mean]. La pregunta es qué parte de esta estructura es la que explica la
+convergencia global, para saber qué buscar en arquitecturas profundas.
+
+**4. Definiciones.** $\mathcal R(\mu)=\mathbb E\,\ell(y,f_\mu(x))$ con $\ell$
+convexa en el segundo argumento. Primera variación
+$V_\mu(\theta)=\mathbb E[\partial_2\ell(y,f_\mu(x))\,\varphi(x,\theta)]$.
+Homogeneidad: $\varphi(x,r\theta)=r^2\varphi(x,\theta)$ para $r>0$ (p. ej.
+$\theta=(a,w)$, $\varphi=a\,\mathrm{ReLU}(w\cdot x)$).
+
+**5. Hipótesis.** Diferenciabilidad suficiente para que $V_\mu$ exista y
+$\mathcal R(\mu+\varepsilon(\nu-\mu))$ sea derivable en $\varepsilon=0$.
+
+**6. Preguntas.**
+
+- *Pregunta 5.A.* Para redes de tres o más capas en el límite de campo medio
+  [nguyen2020rigorous], ¿existe un espacio $\tilde\Theta$ y una medida sobre él en
+  la que la realización sea lineal *y* en la que el descenso por gradiente de la
+  red finita corresponda a un flujo de gradiente cuyas condiciones de
+  estacionariedad impliquen las del Lema 5.3? Las mezclas de copias de la red
+  entera (Proposición 5.1(b)) dan linealidad, pero no la segunda condición,
+  porque las neuronas de la última capa comparten las capas inferiores.
+
+**7. Resultados existentes.** C05 (Chizat–Bach); C56; resultados de
+convergencia global en dos capas con soporte completo [nguyen2020rigorous]; y,
+por otra vía, el problema de dos capas ReLU con decaimiento de pesos tiene el
+mismo valor óptimo que un programa cónico convexo de dimensión finita
+[ESTABLECIDO · L4-C57] [pilanci2020neural].
+
+**8. Ejemplos y contraejemplos.** Proposición 5.2.
+
+**9. Resultados parciales.**
+
+*Proposición 5.1 (la convexidad es barata).* (a) $\mathcal R$ es convexo en
+$\mu$ con la estructura lineal de las medidas. (b) Para cualquier familia
+paramétrica $\{f_\theta\}$, por profunda que sea, el riesgo de las mezclas
+$\mu\mapsto\mathbb E\,\ell(y,\int f_\theta\,d\mu(\theta))$ es convexo
+[DEMOSTRADO-AQUÍ · L4-C58].
+
+*Demostración.* $\mu\mapsto f_\mu(x)$ es lineal y $\ell$ es convexa; la esperanza
+conserva la convexidad. (b) es (a) con $\varphi(x,\theta)=f_\theta(x)$. ∎
+
+La convexidad del riesgo en un levantamiento lineal está disponible para toda
+arquitectura (basta promediar copias). Lo que no está disponible en general es
+que el descenso sobre la red finita sea una discretización por partículas de un
+flujo en ese levantamiento: en dos capas cada neurona es una partícula
+independiente; en una red profunda, las neuronas de la última capa comparten
+parámetros, y las mezclas de redes enteras no son lo que el descenso optimiza.
+
+*Proposición 5.2 (no hay convexidad geodésica).* En general $\mathcal R$ no es
+convexo a lo largo de geodésicas de Wasserstein. Ejemplo: un dato $(x,y)=(1,0)$,
+$\varphi(x,\theta)=\theta_2\tanh(\theta_1x)$ y pérdida cuadrática
+[DEMOSTRADO-AQUÍ · L4-C59].
+
+*Demostración.* Entre medidas de Dirac la geodésica de $W_2$ es
+$\delta_{(1-t)\theta_0+t\theta_1}$ (el único acoplamiento es el trivial), así que
+la convexidad geodésica obligaría a que $\theta\mapsto\mathcal R(\delta_\theta)$
+fuera convexa. Con $\theta_2=1$, $\mathcal R(\delta_\theta)=\tanh^2\theta_1$, que
+es acotada y no constante en $\mathbb R$, luego no es convexa. ∎
+
+*Lema 5.3 (optimalidad cónica).* Si $V_{\mu_\infty}\ge0$ en todo $\Theta$ y
+$V_{\mu_\infty}=0$ en $\operatorname{sop}\mu_\infty$, entonces $\mu_\infty$
+minimiza $\mathcal R$ sobre las medidas positivas. Si $\varphi$ es
+2-homogénea, la estacionariedad de Wasserstein ($\nabla V_{\mu_\infty}=0$ en el
+soporte) ya implica $V_{\mu_\infty}=0$ en el soporte [DEMOSTRADO-AQUÍ · L4-C60].
+
+*Demostración.* Por convexidad y derivabilidad en la dirección $\nu-\mu_\infty$,
+$\mathcal R(\nu)\ge\mathcal R(\mu_\infty)+\int V_{\mu_\infty}\,d(\nu-\mu_\infty)=\mathcal R(\mu_\infty)+\int V_{\mu_\infty}\,d\nu\ge\mathcal R(\mu_\infty)$.
+Homogeneidad: $V_\mu(r\theta)=r^2V_\mu(\theta)$, y derivando en $r=1$ (Euler),
+$\theta\cdot\nabla V_\mu(\theta)=2V_\mu(\theta)$, que se anula donde $\nabla V_\mu=0$. ∎
+
+El lema separa los dos ingredientes del teorema de Chizat–Bach: la
+estacionariedad más la homogeneidad dan la igualdad en el soporte; la
+desigualdad $V\ge0$ fuera del soporte es lo que exige la hipótesis topológica
+sobre la inicialización (si $V<0$ en algún lugar alcanzable, masa fluiría
+hacia allí) [ARGUMENTO-PARCIAL · L4-C61]. Falta, para que esto sea una
+reconstrucción del teorema, el argumento de escape de [chizat2018global]
+(Apéndice C), que no reproduzco.
+
+**10. Dificultades.** La Pregunta 5.A puede no tener respuesta positiva: el
+límite de campo medio de redes profundas es genuinamente no lineal
+[nguyen2020rigorous]. La dualidad convexa finita (C57) es exacta pero es
+estática: no dice qué hace el descenso.
+
+**11. Estrategias.** Buscar el levantamiento por caminos: en redes lineales
+profundas $f$ es lineal en el producto tensorial de las capas, y el descenso
+sobre las capas es un flujo sobre ese producto con una métrica no euclídea (P2);
+estudiar si la condición del Lema 5.3 tiene un análogo en ese espacio.
+
+**12. Si la respuesta es positiva.** Un principio de convergencia global para
+redes profundas con hipótesis verificables (linealidad del levantamiento más
+optimalidad cónica).
+
+**13. Si es negativa.** La convergencia global de redes profundas no se
+explicaría por convexificación y habría que buscar otro principio
+(p. ej. ausencia de valles espurios por sobreparametrización, C46).
+
+**14. Relevancia matemática independiente.** Flujos de gradiente en espacios de
+medidas con funcionales convexos pero no geodésicamente convexos.
+
+**15. Relevancia explicativa.** Alta para dos capas (es una explicación completa
+en el sentido de M0 de por qué no hay mínimos espurios en el límite); baja,
+por ahora, para redes profundas.
+
+**16. Referencias.** Verificadas: chizat2018global, mei2018mean,
+nguyen2020rigorous, pilanci2020neural.
+
+**17. Madurez.** M3 para la Proposición 5.1, la 5.2 y el Lema 5.3; M2 para C61;
+M1 para la Pregunta 5.A.
 
 ## Evaluación de las propuestas
 
