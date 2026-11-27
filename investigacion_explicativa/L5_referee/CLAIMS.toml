@@ -1,14 +1,191 @@
 # Claims de L5 — Fase IV.
-# Una entrada [[claim]] por afirmación sustantiva de DICTAMEN.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L5-C07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L5-C01"                 # L5-C01, L5-C02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS.toml; `establecido` exige al menos una
+# Una entrada [[claim]] por afirmación sustantiva de DICTAMEN.md.
+
+[[claim]]
+id = "L5-C01"
+resumen = "Criterio genealógico del dictamen: coincidencias dentro de una misma familia cuentan como una sola línea de evidencia y toda prueba o error relevante se re-verifica independientemente"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = []
+seccion = "Inventario y genealogía de evidencia"
+referencias = []
+
+[[claim]]
+id = "L5-C02"
+resumen = "Auditoría por muestreo declarado de las ocho entregas (285 claims, 143 fichas de L1-L4: 18 pendientes y 4 sin campo automatizable): 0 fallos en identificadores automatizables, 20 fuentes primarias leídas, pruebas nucleares re-verificadas y controles reproducibles en scratch/verificacion_l5.py"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["VardiShamir21", "RazinCohen20", "Li22", "Spivak22", "Xu21", "DasKempe11", "Gunasekar21", "Lau23", "Ananichev17", "Neyshabur15"]
+
+[[claim]]
+id = "L5-C03"
+resumen = "Resolución independiente de los 5 errores y 9 precisiones de F3-consolidada.md y de V2b-L1/V2b-L3: se confirman íntegramente y se delimita el alcance M3 vigente (L1-R02 umbral (1-L^2 eps^2)^2, L2-R05 semidiámetro S/2 y tasa Theta(ell^2) en L2-R04 con ab!=0, L2-R22 con factibilidad y L2-P5.A refutada)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["VardiShamir21", "RazinCohen20", "Spivak22", "Xu21", "DasKempe11"]
+
+[[claim]]
+id = "L5-C04"
+resumen = "Expansión de Lyapunov para Gram correlacionado K0 > 0, identidad Pi_obl DG(x0) = DG(x0) P en todo (D,d,n), caracterización puntual del coeficiente cuadrático ante pesos separadores C0 por DG(x0) P[Vk,Vj](x0)=0, y equivalencia con involutividad en un abierto U sobre toda x0 in U bajo inmersión (cierra L1-P3/L1-R25, separada de L2-P5.A refutada)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["Li22", "ShamirYomdin88"]
+
+[[claim]]
+id = "L5-C05"
+resumen = "Refutación de la versión EDP local integrada de Conjetura P1.A (L2-C36) para todo n >= 2: testigo escalar analítico h_x(y)=sqrt(y1^2+y2^2+y3^2) en n >= 3 y testigo integrado h1=cos(2 theta), h2=sin(2 theta) en un disco de R^2 fuera del origen (distinto del problema escalar de una sola función en R^2)"
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C06"
+resumen = "Demostración de la recíproca estadística global de Proposición P1.4 (L2-C35) para todo n >= 1 sin hipótesis armónica/cuadrática ni conexión de U (con medibilidad conjunta y objetivos con valores asignados en X): la afinidad de R_f*(t) fuerza que h_x sea afín en todo R^n para P-casi todo x"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C07"
+resumen = "Dependencia del paso efectivo alpha=h*c in (0,2) en GD discreto sobre modelo conmutativo n=1 (contraejemplo M3 a la transferencia directa de la invariancia continua): extremo continuo exacto sqrt((1+sqrt(1+4 eps^2))/2)-1 independiente de c frente a x_{2,inf}(alpha,eps)=((1-alpha)/(2-alpha))eps^2+O_alpha(|eps|^3), distinto del contraste normalizado L3-R17 (nulo en n=1)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C08"
+resumen = "Precisión de dominio para L2-R14(b) (Lip(eta)=2 para Hopf S^3->S^2, régimen no vacío L>=2 sólo para (b), con (a),(c) topológicos) y confirmación línea a línea de que L3-R11 cierra Conjetura 2.A de L4 (L4-C35) a madurez M3 (con longitud finita l<inf cuando delta>0)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-R11"]
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = []
+
+[[claim]]
+id = "L5-C09"
+resumen = "Antecedentes primarios adicionales hallados por L5 con su alcance delimitado y búsquedas documentadas del 27 nov. 2026: Bushnaq (2024) demuestra la cota superior de RLCT y cita la inferior como conocida; Ferbach et al. (2024) anteceden el mecanismo OT en 2 capas SGD tiempo fijo y MLPs en inicialización sin cubrir L4-C53; Rystsov (1997, vía Ananichev 2017) da la cota genérica n(n-1)/2 sin zanjar L1-C14"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Verificación declarada y resolución de errores de auditoría"
+referencias = ["Bushnaq24", "Ferbach24", "Ananichev17", "Neyshabur15", "Rystsov97", "Watanabe09", "Shima07", "Gunasekar21", "ShamirYomdin88", "Gromov78"]
+
+[[claim]]
+id = "L5-C10"
+resumen = "Evaluación de L1 (F2 y F3): fuerte rigor diagnóstico y autocrítica; L1-P1 deja abierto el problema extremal finito L1-C14 (no zanjado por Rystsov97), L3-R12 muestra un obstáculo para garantizar detección muestral en el realizador radial h_L de L1-P2, y L1-R01 TOML arrastra error de necesidad uniforme"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C04", "L5-C09"]
+seccion = "Evaluación por informe"
+referencias = ["Gaia24", "AGI26", "Spivak22", "Ananichev17", "Rystsov97"]
+
+[[claim]]
+id = "L5-C11"
+resumen = "Evaluación de L2 (F2 y F3): mejor mapa del estado del arte y dos ideas fértiles (L2-P1 y sensibilidad a la ponderación), pero mayor tasa de imprecisiones técnicas en F3 (4 errores en F3-consolidada, L2-P5.A refutada en su enunciado original y versión EDP integrada de L2-C36 falsa para todo n >= 2)"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C05", "L5-C06", "L5-C08"]
+seccion = "Evaluación por informe"
+referencias = ["VardiShamir21", "RazinCohen20", "Xu21", "Bordelon20"]
+
+[[claim]]
+id = "L5-C12"
+resumen = "Evaluación de L3 (F2 y F3): mayor densidad de rigor técnico y 0 errores en F3-consolidada; cierra L4-C35 vía L3-R11 y formula el contraste discreto normalizado L3-R17 (abierto en n>=2, distinto del efecto de paso efectivo L5-C07 en n=1), mientras L3-P1 y L3-P2 permanecen en modelos lineales exactos"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C07", "L5-C08"]
+seccion = "Evaluación por informe"
+referencias = ["DasKempe11", "Li22", "ShamirYomdin88"]
+
+[[claim]]
+id = "L5-C13"
+resumen = "Evaluación de L4 (F2 y F3): marco amplio en F2 con ejemplos finos (L4-C67, L4-C74) pero F3 híbrida sin búsqueda bibliográfica (omitió la cota superior de Bushnaq24 en P1 y el mecanismo OT de Ferbach24 en P4, sin que éste cubra L4-C53); L2-R21 acota L4-C40 a invariancia a parametrización fija"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C08", "L5-C09"]
+seccion = "Evaluación por informe"
+referencias = ["Bushnaq24", "Ferbach24", "Watanabe09", "Lau23", "Shima07", "Mulayoff20", "ChizatBach18"]
+
+[[claim]]
+id = "L5-C14"
+resumen = "Dictamen consolidado M0-M3, E0-E4 y antecedentes verificados sobre las 16 propuestas y L4-R13 (separando M3 topológico y M3 ReLU L1-C27 en L1-P2, paso efectivo L5-C07 de L3-R17, y alcances de Bushnaq24, Ferbach24, Rystsov97 y Neyshabur15): ninguna propuesta alcanza todavía E4 en su régimen declarado"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C03", "L5-C04", "L5-C05", "L5-C06", "L5-C07", "L5-C08", "L5-C09"]
+seccion = "Evaluación por propuesta"
+referencias = ["Bushnaq24", "Ferbach24", "Ananichev17", "Neyshabur15", "Rystsov97", "Spivak22", "Li22", "ShamirYomdin88", "Gunasekar21", "Shima07", "Watanabe09", "Lau23", "VardiShamir21", "RazinCohen20", "ByrdLipton19", "Xu21", "DasKempe11", "Bordelon20", "Mulayoff20", "ChizatBach18", "Fong19", "Cruttwell22", "Gromov78"]
+
+[[claim]]
+id = "L5-C15"
+resumen = "Matriz cualitativa de nueve criterios sin puntaje global sobre las 17 propuestas/preguntas, coherente con el grado de cotejo bibliográfico (sí/parcial) y la separación entre valor matemático puro y poder explicativo"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14"]
+seccion = "Evaluación por propuesta"
+referencias = []
+
+[[claim]]
+id = "L5-C16"
+resumen = "Diagnóstico transversal de contradicciones, hipótesis ocultas (tiempo continuo, cuantificadores de inmersión/pesos separadores, factibilidad por rango fila completo, regularidad global H2, obstáculos de garantía muestral, equilibrio Gibbs vs SGD) y escala E4 del acuerdo"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C01", "L5-C03", "L5-C04", "L5-C05", "L5-C06", "L5-C07", "L5-C08", "L5-C09"]
+seccion = "Contradicciones, hipótesis ocultas y conclusiones injustificadas"
+referencias = ["RazinCohen20", "Xu21", "Watanabe09", "Lau23", "Bushnaq24", "Ferbach24", "Ananichev17", "Rystsov97"]
+
+[[claim]]
+id = "L5-C17"
+resumen = "Seis discrepancias abiertas que se mantienen sin resolución por consenso: lenguaje categórico, relevancia muestral de obstrucciones topológicas y rigidez ReLU L1-C27, continuo vs discreto (paso efectivo y pesos relativos), RLCT vs SGD, agudeza de fibra a parametrización fija (L2-R21) y criterio estratégico"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14", "L5-C16"]
+seccion = "Discrepancias que se mantienen"
+referencias = ["Gaia24", "AGI26", "Fong19", "Cruttwell22", "Spivak22", "Watanabe09", "Lau23"]
+
+[[claim]]
+id = "L5-C18"
+resumen = "Tres ejes de unificación estructural: jerarquía del sesgo (Codazzi global -> Lyapunov/involutividad en abierto -> paso efectivo discreto L5-C07 y contraste normalizado abierto L3-R17), mapa de realización con alcance delimitado de la sonda de afinidad en etiquetas L5-C06/L2-C31, y refutación de composicionalidad estricta (L2-P3, L4-C64)"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C04", "L5-C06", "L5-C07", "L5-C08", "L5-C14"]
+seccion = "Conexiones y oportunidades de unificación"
+referencias = ["Li22", "Gunasekar21"]
+
+[[claim]]
+id = "L5-C19"
+resumen = "Separación entre aportes legítimos de matemática pura (Teorema L5.1, dicotomía biarmónica con EDP integrada refutada en todo n>=2 vs rigidez global, Codazzi cuantitativo, disco tangente RLCT, topología cuantitativa y rigidez ReLU L1-C27) y aportes explicativos en ML (sonda de afinidad L2-P1 con separación NTK/rasgos pendiente, paso discreto L3-P3/L5-C07 y obstrucciones negativas)"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14", "L5-C18"]
+seccion = "Matemática pura y explicación del aprendizaje"
+referencias = []
+
+[[claim]]
+id = "L5-C20"
+resumen = "Propuesta de programa en cuatro líneas estratégicas: A (separar paso efectivo L5-C07 y ponderación relativa normalizada L3-R17 en n>=2), B (sonda R(t) con separación empírica NTK/rasgos pendiente), C (núcleo M3 formalizable con estado bibliográfico documentado y problemas puros abiertos, retirada la EDP integrada 2D de L2-C36), D (RLCT-SGD y escalado), sin descartar L1-C14 ni L4-C53 por redundancia"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14", "L5-C17", "L5-C18", "L5-C19"]
+seccion = "Propuesta de programa de investigación"
+referencias = ["Bushnaq24", "Ferbach24", "Bordelon20", "Lau23", "Spivak22", "Ananichev17", "Neyshabur15", "Rystsov97", "ChizatBach18"]
+
+[[claim]]
+id = "L5-C21"
+resumen = "Clasificación de candidatos para formalización: Categoría 1 exige M3 autocontenido con grado de antecedentes documentado (sí/parcial) por bloque (a)-(g), separando M3 topológico y M3 ReLU L1-C27/C29 en (e) y corrigiendo (a),(d); Categoría 2 conserva M0-M2 incluidos L1-C14 finito, L1-C21 (d>=3) y L4-C53; Categoría 3 distingue refutados y M3 no prioritarios sin rebajar su madurez"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C03", "L5-C04", "L5-C05", "L5-C06", "L5-C07", "L5-C08", "L5-C09", "L5-C14"]
+seccion = "Propuesta de programa de investigación"
+referencias = ["Bushnaq24", "Ferbach24", "Ananichev17", "Neyshabur15", "Rystsov97", "Spivak22", "ChizatBach18", "RazinCohen20"]
