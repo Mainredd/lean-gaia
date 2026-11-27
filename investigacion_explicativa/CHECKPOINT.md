@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T15:41:59-03:00
+Programa `prog-01` · actualizado: 2026-11-27T15:45:51-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -14,8 +14,7 @@ Programa `prog-01` · actualizado: 2026-11-27T15:41:59-03:00
 
 ## Próximo paso
 
-- F3-L1: entrega terminada: correr verificar_investigacion.py
-- F3-L3: entrega terminada: correr verificar_investigacion.py
+- Nada pendiente de la coordinadora; esperar a los agentes en curso.
 
 ## Tareas
 
@@ -31,9 +30,9 @@ Programa `prog-01` · actualizado: 2026-11-27T15:41:59-03:00
 | V2-L4 | 2 | verificacion | L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 3 | — | cerrado (veredicto: aprobado) |
 | V2b-L1 | 2 | verificacion_secundaria | L1 | 1 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | V2b-L3 | 2 | verificacion_secundaria | L3 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
-| F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | entregado | 1 | 8d78f89 | verificar_investigacion.py: pasa -> verificando; no pasa -> corregir |
+| F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | verificando | 1 | 8d78f89 | esperar la verificación cruzada V3-consolidada |
 | F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T15:22:43-03:00 |
-| F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | entregado | 1 | 81c14ca | verificar_investigacion.py: pasa -> verificando; no pasa -> corregir |
+| F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | verificando | 1 | 81c14ca | esperar la verificación cruzada V3-consolidada |
 | F3-L4 | 3 | revision | L4 | 2 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T15:41:59-03:00 |
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar las entregas de F3-L1, F3-L2, F3-L3, F3-L4 |
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | pendiente | 0 | — | esperar la fase 4 |

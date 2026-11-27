@@ -29,7 +29,7 @@ compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 1
-actualizado = "2026-11-27T15:41:59-03:00"
+actualizado = "2026-11-27T15:45:51-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -267,7 +267,7 @@ lote = 1
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
-estado = "entregado"
+estado = "verificando"
 depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
 verifica = ""
 clon = "/home/mainred/orca/investigacion/prog-01/F3-L1"
@@ -315,7 +315,7 @@ lote = 2
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
-estado = "entregado"
+estado = "verificando"
 depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
 verifica = ""
 clon = "/home/mainred/orca/investigacion/prog-01/F3-L3"
