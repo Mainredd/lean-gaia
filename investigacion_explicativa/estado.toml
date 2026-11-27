@@ -24,11 +24,11 @@ tag_base = "inv/prog-01-fase1-base"
 commit_base = "52e9c8a"
 repositorio = "https://github.com/Mainredd/lean-gaia.git"
 fase_actual = 2
-compuerta = ""
+compuerta = "Fase III en espera: integrar saneamiento (rama maquinaria-prog-01, worker ctx_d0a6da99e5ac)"
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27T15:02:39-03:00"
+actualizado = "2026-11-27T15:15:50-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"

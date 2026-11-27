@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T15:02:39-03:00
+Programa `prog-01` · actualizado: 2026-11-27T15:15:50-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -12,8 +12,11 @@ Programa `prog-01` · actualizado: 2026-11-27T15:02:39-03:00
 
 ## Fase actual: II — Informes independientes
 
+**Compuerta humana:** Fase III en espera: integrar saneamiento (rama maquinaria-prog-01, worker ctx_d0a6da99e5ac)
+
 ## Próximo paso
 
+- Esperar la decisión humana de la compuerta; después, `estado.py compuerta --limpiar`.
 - la fase 2 está completa: avanzar a la siguiente
 
 ## Tareas
