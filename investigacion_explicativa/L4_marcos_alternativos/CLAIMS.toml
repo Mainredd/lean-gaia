@@ -549,3 +549,48 @@ madurez = "M2"
 depende_de = ["L4-C60", "L4-C05"]
 seccion = "P5, punto 9, tras el Lema 5.3"
 referencias = ["chizat2018global"]
+
+[[claim]]
+id = "L4-C62"
+resumen = "Las redes ReLU (bajo las hipótesis de Zhang–Naitzat–Lim) son mapas racionales tropicales"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Abandonado y negativo, marcos abandonados"
+referencias = ["zhang2018tropical"]
+
+[[claim]]
+id = "L4-C63"
+resumen = "La geometría tropical describe expresividad, no aprendizaje: no se encontró teorema que ligue sus invariantes con entrenamiento o generalización"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C62"]
+seccion = "Abandonado y negativo, marcos abandonados"
+referencias = []
+
+[[claim]]
+id = "L4-C64"
+resumen = "El RLCT no es aditivo bajo composición en serie: y = b(ax) tiene λ = 1/2, no 1/2 + 1/2"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C18", "L4-C26"]
+seccion = "Abandonado y negativo, resultados negativos"
+referencias = []
+
+[[claim]]
+id = "L4-C65"
+resumen = "El defecto de aditividad del RLCT en una interfaz es la mitad de la dimensión de la fibra, generada por las simetrías de interfaz"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C21", "L4-C64"]
+seccion = "Abandonado y negativo, resultados negativos"
+referencias = []
+
+[[claim]]
+id = "L4-C66"
+resumen = "Ningún resultado explicativo del informe usa estructura categórica de dimensión mayor que aplicaciones entre espacios finitos con métrica y simetrías"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C10"]
+seccion = "Lo que las propuestas dicen sobre las preguntas de partida"
+referencias = []

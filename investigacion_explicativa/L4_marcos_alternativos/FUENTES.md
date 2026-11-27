@@ -36,6 +36,7 @@ Vista legible de `REFERENCIAS.toml` (se regenera desde ese archivo). «Verificad
 | `mei2018mean` | Mei, Montanari, Nguyen, *A Mean Field View of the Landscape of Two-Layers Neural Networks*, 2018 | Teorema 3 (SGD con N neuronas aproxima la dinámica distribucional (7)); Teoremas 5–6 | arXiv:1804.06561 |
 | `nguyen2020rigorous` | Nguyen, Pham, *A Rigorous Framework for the Mean Field Limit of Multilayer Neural Networks*, 2020 | §1, Teorema 2 (dos capas, soporte completo: convergencia global, enunciado informal) y discusión de la no linealidad del límite multicapa | arXiv:2001.11443 |
 | `pilanci2020neural` | Pilanci, Ergen, *Neural Networks are Convex Regularizers: Exact Polynomial-time Convex Optimization Formulations for Two-layer Networks*, 2020 | Teorema 1 (el programa convexo (8) y el problema no convexo (2) con m ≥ m* tienen el mismo valor óptimo) | arXiv:2002.10553 |
+| `zhang2018tropical` | Zhang, Naitzat, Lim, *Tropical Geometry of Deep Neural Networks*, 2018 | §5, Teorema 5.2 (caracterización tropical: las redes son mapas racionales tropicales) y Teorema 5.4 | arXiv:1805.07091 |
 
 ## Pendientes de verificación
 

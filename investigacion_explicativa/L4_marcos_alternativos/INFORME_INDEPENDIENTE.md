@@ -1095,10 +1095,96 @@ nguyen2020rigorous, pilanci2020neural.
 **17. Madurez.** M3 para la Proposición 5.1, la 5.2 y el Lema 5.3; M2 para C61;
 M1 para la Pregunta 5.A.
 
+## Lo que las propuestas dicen sobre las preguntas de partida
+
+Esta sección no agrega resultados; ordena los de arriba según las preguntas de
+`../PROTOCOLO.md`.
+
+- *Pregunta 1 (modelización frente a explicación).* El criterio M0 (C01)
+  funcionó como filtro: separó la agudeza de un punto, que no cumple E4 (C02),
+  de la agudeza de fibra, que sí (C40), y separó la convexidad por levantamiento,
+  que se obtiene gratis (C58), de lo que realmente explica la convergencia
+  global (C60, C61).
+- *Pregunta 5 (arquitectura, parametrización, dinámica, datos, generalización).*
+  En las cinco propuestas la parametrización entra a través de la geometría de
+  $R$ (C10): singularidades (P1), métrica (P2), hessiano normal (P3), fibras y
+  simetrías (P4), linealidad en un levantamiento (P5). Los datos entran por la
+  posición de la verdad respecto de las singularidades (C19, C21) y por la
+  forma de la fibra de la pérdida (C42).
+- *Preguntas 6–8 (qué aporta la teoría de categorías; estructura mínima;
+  fenómenos superiores).* El invariante explicativo de P1 no es aditivo bajo
+  composición en serie (C64), así que una descripción composicional de la
+  complejidad tendría que ser laxa, con un defecto en cada interfaz. Ninguno de
+  los resultados explicativos de este informe usa estructura de dimensión
+  categórica mayor que la de aplicaciones entre espacios de dimensión finita
+  con métrica y simetrías [INTUICIÓN · L4-C66]; esto no es evidencia de que las
+  estructuras superiores sean innecesarias, sólo de que estos fenómenos no las
+  piden.
+- *Pregunta 10 (preguntas que se dejan de formular).* Tres que no aparecen en los
+  marcos composicionales leídos: dónde está la verdad respecto de las
+  singularidades de $R$; qué ve el paso de aprendizaje a través de las fibras de
+  $R$; y qué parte de la conectividad del paisaje es topología y qué parte es
+  estadística de la inicialización (C54).
+
 ## Evaluación de las propuestas
 
-<!-- B4. -->
+Escala: baja / media / alta / no evaluable. Cada celda, con su justificación.
+La novedad se evalúa con lo leído; ninguna celda afirma originalidad.
+
+| Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad |
+|---|---|---|---|---|---|---|---|---|---|
+| P1. Geometría singular (RLCT) | media: la teoría es de Watanabe; la cota por el rango del hessiano (C20) y el corolario del ancho (C26) no los encontré en lo leído | alta: geometría analítica real, resolución de singularidades | alta: lemas y proposiciones demostrados; C26 depende de condiciones no revisadas | media: cálculos sólo para redes lineales; la teoría es general | alta: Pregunta 1.A y Conjetura 1.B son problemas abiertos con estrategia | alta para aprendices bayesianos (E1–E4); baja para SGD hasta resolver 1.B | media: predice $\lambda/n$, pero sólo asintóticamente en $n$ | alta: no usa estructura categórica | media: el RLCT de redes no lineales es difícil |
+| P2. Geometría de la parametrización | baja: el núcleo es de Li et al. y Amid–Warmuth; el criterio de Codazzi y el corolario de precondicionadores son pequeños | media | alta: todo demostrado | baja: caso cuadrado | media: Conjetura 2.A, Pregunta 2.B | media: explica el sesgo implícito de la clase conmutante | alta en esa clase: predice el interpolador elegido | alta | alta para 2.B; media para 2.A |
+| P3. Estabilidad en el espacio de funciones | media: la noción de solución estable es de Nacson et al.; la invariancia (C40), la inercia funcional (C42) y la refutación (C44) son observaciones propias | media | alta en los modelos tratados | media: los modelos explícitos son lineales; C38 cubre ReLU de una capa | alta: la Pregunta 3.A abre un problema dinámico concreto | media: responde a la objeción de Dinh et al., pero no cubre el borde de estabilidad | media: escala $1/\eta$ de la norma de estabilidad | alta | alta para 3.A en el modelo escalar; media para 3.B |
+| P4. Topología módulo simetrías | media: el mecanismo estadístico de C54 en un modelo resoluble no lo encontré en lo leído | media | alta, salvo que C55 se apoya en una referencia pendiente | baja: modelo lineal con un grupo continuo grande | alta: Conjetura 4.A es contrastable | media: separa tres fenómenos y explica uno | media: predice la dependencia de la barrera con el ancho | alta | media |
+| P5. Campo medio | baja: reorganiza resultados conocidos | media | alta para C58–C60; parcial en C61 | baja para redes profundas | media: Pregunta 5.A | alta para dos capas; baja para profundas | baja | alta | baja para 5.A |
 
 ## Abandonado y negativo
 
-<!-- B4. -->
+### Marcos considerados y abandonados
+
+- **Geometría tropical.** Las redes ReLU con pesos enteros son funciones
+  racionales tropicales [ESTABLECIDO · L4-C62] [zhang2018tropical], lo que da
+  cotas de cantidad de regiones lineales. Lo abandono como marco explicativo del
+  *aprendizaje*: en lo leído no hay ningún teorema que ligue invariantes
+  tropicales con la dinámica de entrenamiento o con la generalización, y la
+  expresividad no es el fenómeno que falta explicar [INTUICIÓN · L4-C63].
+- **Teoría de la información (cota por información mutua).** C09 es un
+  invariante con su teorema, pero calcular $I(S;W)$ para un algoritmo es el
+  problema entero; no encontré una forma de formular un problema concreto que
+  no fuera ese cálculo. Queda en el mapa.
+- **Matrices aleatorias.** El doble descenso lineal ya tiene explicación completa
+  (C03). No formulé un problema propio que agregara algo.
+- **Topología de los datos (homología persistente).** Descartada antes de
+  desarrollarla: no conozco un teorema que ligue invariantes persistentes de los
+  datos con el error de generalización, y la propuesta corría el riesgo de ser
+  una analogía terminológica, que el mandato pide evitar. No se agregó ninguna
+  referencia porque no se leyó ninguna.
+
+### Resultados negativos
+
+- **El RLCT no es aditivo bajo composición en serie.** El modelo
+  $y=a\,x$ es regular con $\lambda=\tfrac12$; la composición en serie de dos de
+  ellos, $y=b(ax)$, tiene $\lambda=\tfrac12$ en toda verdad (Proposición 1.4(a)
+  con $k=2$ y Corolario 1.6 con $h=1$), no $\tfrac12+\tfrac12$
+  [DEMOSTRADO-AQUÍ · L4-C64]. El defecto, $\tfrac12$, es la mitad de la
+  dimensión de la fibra, que aquí es la órbita de la simetría de interfaz
+  $(a,b)\mapsto(ta,b/t)$; en general, en puntos donde vale la Proposición 1.5,
+  el defecto respecto de la suma de las partes es la mitad de la dimensión de
+  la fibra [INTUICIÓN · L4-C65].
+- **Planitud y generalización (C42).** En $\langle a,b\rangle x$ la selección por
+  estabilidad no tiene efecto en la función aprendida: el argumento «paso grande
+  ⇒ mínimos planos ⇒ mejor generalización» no tiene contenido allí donde la
+  fibra de la pérdida contiene una sola función.
+- **Optimización restringida al conjunto estable (C44).** Refutado como
+  enunciado sobre límites.
+- **Sin valles espurios no implica subniveles conexos (C48, $h=1$).**
+- **Convexidad geodésica (C59).** La vía de convexidad de desplazamiento para el
+  campo medio está cerrada en general; la convergencia global se apoya en otra
+  cosa (C60, C61).
+- **Asintótica de la teoría singular (C28).** El Corolario 1.6 es un resultado de
+  $n$ grande con el modelo fijo; no dice nada del régimen de interpolación
+  $d\gg n$, que es el de F1.
+- **Proposición 1.5.** Probablemente conocida (caso «mínimamente singular» en
+  Watanabe); no se cuenta como aporte hasta cotejarla con
+  [watanabe2009algebraic].

@@ -317,3 +317,12 @@ anio = 2020
 arxiv = "2002.10553"
 ubicacion = "Teorema 1 (el programa convexo (8) y el problema no convexo (2) con m ≥ m* tienen el mismo valor óptimo)"
 verificacion = "verificada"
+
+[[referencia]]
+clave = "zhang2018tropical"
+autores = ["Zhang, Liwen", "Naitzat, Gregory", "Lim, Lek-Heng"]
+titulo = "Tropical Geometry of Deep Neural Networks"
+anio = 2018
+arxiv = "1805.07091"
+ubicacion = "§5, Teorema 5.2 (caracterización tropical: las redes son mapas racionales tropicales) y Teorema 5.4"
+verificacion = "verificada"
