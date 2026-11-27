@@ -4,7 +4,7 @@ autores = ["Gunasekar, Suriya", "Lee, Jason", "Soudry, Daniel", "Srebro, Nathan"
 titulo = "Characterizing Implicit Bias in Terms of Optimization Geometry"
 anio = 2018
 arxiv = "1802.08246"
-ubicacion = "Versión ICML, teorema 1 y ecuación (6), descenso espejo en regresión lineal"
+ubicacion = "Versión ICML, §2, teorema 1 y ecuaciones (5)–(6) para el descenso espejo discreto, ecuación (10) para el flujo espejo"
 verificacion = "verificada"
 
 [[referencia]]
@@ -22,5 +22,5 @@ autores = ["Das, Abhimanyu", "Kempe, David"]
 titulo = "Submodular meets Spectral: Greedy Algorithms for Subset Selection, Sparse Approximation and Dictionary Selection"
 anio = 2011
 arxiv = "1102.3975"
-ubicacion = "Versión ICML, definición 3.1 y teorema 3.2 (Forward Regression)"
+ubicacion = "Versión ICML, §2, nota 2 (invertibilidad de C_S), definición 3.1 y teorema 3.2 (Forward Regression)"
 verificacion = "verificada"

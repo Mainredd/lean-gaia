@@ -1,6 +1,6 @@
 [[claim]]
 id = "L3-C01"
-resumen = "Si el descenso espejo converge a interpolación, el teorema 1 identifica el límite por su divergencia a la inicialización."
+resumen = "Si las iteraciones del descenso espejo discreto convergen a un interpolante, el teorema 1 identifica el límite por su divergencia a la inicialización."
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -27,12 +27,12 @@ referencias = []
 
 [[claim]]
 id = "L3-C04"
-resumen = "El bloque K determina las salidas de entrenamiento para toda etiqueta y el bloque cruzado determina la salida de prueba mediante una integral explícita."
+resumen = "El flujo en parámetros con G constante induce un flujo espejo cuadrático en w, con trayectorias explícitas de entrenamiento y prueba."
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
-seccion = "P1, resultado de trayectoria"
-referencias = []
+seccion = "P1, antecedente (7) y resultado de trayectoria (9a)"
+referencias = ["gunasekar2018"]
 
 [[claim]]
 id = "L3-C05"
@@ -54,11 +54,11 @@ referencias = []
 
 [[claim]]
 id = "L3-C07"
-resumen = "Dos cotas para la salida con métrica de velocidad acotada coinciden en un autoespacio y dejan abierto el óptimo general."
-estatus = "argumento_parcial"
+resumen = "El mejor valor constante y la integral de los máximos puntuales acotan el óptimo con velocidad limitada y coinciden para etiquetas en un solo autoespacio."
+estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L3-C04","L3-C06"]
-seccion = "P1, dificultad y estrategia"
+seccion = "P1, dificultad (10)"
 referencias = []
 
 [[claim]]
@@ -99,16 +99,16 @@ referencias = []
 
 [[claim]]
 id = "L3-C12"
-resumen = "Se plantea el exceso aditivo extremo del diseño secuencial de rango uno con una cota de coherencia."
-estatus = "hipotesis_de_trabajo"
+resumen = "¿Cuál es el supremo del exceso aditivo del diseño secuencial de rango uno para un presupuesto y una cota de coherencia fijos?"
+estatus = "conjetura"
 madurez = "M1"
 depende_de = ["L3-C10","L3-C11"]
-seccion = "P2, dificultad y estrategia"
+seccion = "P2, dificultad (10)"
 referencias = []
 
 [[claim]]
 id = "L3-C13"
-resumen = "La regresión progresiva tiene una garantía espectral multiplicativa para varianza explicada, aplicable al objetivo de proyección de rango uno."
+resumen = "Bajo la hipótesis de invertibilidad de las submatrices de covarianza consideradas, Das y Kempe acotan el R² de Forward Regression en función del R² óptimo."
 estatus = "establecido"
 madurez = "M3"
 depende_de = []
@@ -138,7 +138,7 @@ id = "L3-C16"
 resumen = "La evaluación cualitativa distingue los modelos resueltos y las extensiones que quedan abiertas."
 estatus = "hipotesis_de_trabajo"
 madurez = "M1"
-depende_de = ["L3-C06","L3-C07","L3-C09","L3-C10","L3-C11","L3-C12","L3-C13","L3-C14","L3-C15"]
+depende_de = ["L3-C06","L3-C07","L3-C09","L3-C10","L3-C11","L3-C12","L3-C13","L3-C14","L3-C15","L3-C17","L3-C19"]
 seccion = "Evaluación de las propuestas"
 referencias = []
 
@@ -148,5 +148,32 @@ resumen = "La velocidad máxima del único completamiento que optimiza punto a p
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = ["L3-C06","L3-C07"]
-seccion = "P1, dificultad y estrategia"
+seccion = "P1, estrategia (11)"
+referencias = []
+
+[[claim]]
+id = "L3-C18"
+resumen = "Para el diseño de rango uno de P2, el riesgo residual es el complemento del R² de la regresión asociada y la regla de un paso selecciona los mismos candidatos que Forward Regression."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C10"]
+seccion = "Abandonado y negativo"
+referencias = ["das2011"]
+
+[[claim]]
+id = "L3-C19"
+resumen = "¿Cuál es la máxima salida a velocidad intermedia cuando hay al menos dos tasas interiores activas?"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L3-C07","L3-C17"]
+seccion = "P1, estrategia (11)"
+referencias = []
+
+[[claim]]
+id = "L3-C20"
+resumen = "En el diseño de rango uno con diccionario ortonormal, el riesgo es uno menos la suma de los coeficientes cuadrados elegidos y la regla de un paso alcanza el óptimo."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C10"]
+seccion = "P2, estrategia (11)"
 referencias = []
