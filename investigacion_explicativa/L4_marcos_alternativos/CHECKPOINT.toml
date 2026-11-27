@@ -3,9 +3,9 @@
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 2
 estado = "en_progreso"
-bloques_completos = ["B1", "B2", "B3", "B4"]
-bloque_actual = "B5"
-pendientes = ["B5: revisión interna de pruebas, claims y referencias; resumen; verificar_investigacion.py", "Resumen del informe: se completa en B5"]
+bloques_completos = ["B1", "B2", "B3", "B4", "B5"]
+bloque_actual = "—"
+pendientes = []
 plan = [
   "B1: mapa del terreno y fuentes primarias",
   "B2: primeras propuestas",

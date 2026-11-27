@@ -15,7 +15,46 @@ propio se demuestra a mano en el texto.
 
 ## Resumen
 
-<!-- Se completa en B5. -->
+**Qué se investigó.** Cinco marcos no categóricos para fenómenos del aprendizaje
+con enunciado matemático preciso: geometría singular (umbral log-canónico real,
+P1), geometría de la parametrización y descenso espejo (P2), estabilidad del
+descenso discreto (P3), topología del paisaje módulo simetrías (P4) y campo
+medio (P5). Para compararlos fijé un criterio operativo de explicación
+(invariante, teorema, predicción contrafáctica e invariancia ante cambios de
+descripción; C01). Resultó que los cinco estudian la misma aplicación de
+realización $R:\Theta\to\mathcal F$ desde ángulos distintos (C10).
+
+**Qué se encontró.** Todos los resultados propios se demuestran en modelos chicos,
+sobre todo redes lineales escalares, y ninguno se presenta como original.
+(P1) El RLCT local queda entre $r/2$ y $r/2+(d-r)/4$, con $r$ el rango del
+hessiano, y las dos cotas se alcanzan (C20). En $\langle a,b\rangle x$ el
+RLCT es $\tfrac12$ para todo ancho; con verdad nula, el ancho cambia sólo la
+multiplicidad (C19, C26). El RLCT no es aditivo bajo composición en serie (C64).
+(P2) En el caso cuadrado, que el flujo de gradiente reparametrizado sea un
+descenso espejo equivale a una simetría de Codazzi de la métrica empujada
+(C27). Eso da un criterio para precondicionadores (C33) y muestra que las
+únicas parametrizaciones cuadráticas conmutantes son redes diagonales salvo
+rotación (C67). (P3) La agudeza mínima sobre la fibra de una función es
+invariante por simetrías, a diferencia de la agudeza de un punto (C40). En
+$\langle a,b\rangle x$ la selección por estabilidad no cambia la función
+aprendida (C42). Además es falso que el límite del descenso minimice la pérdida
+sobre la región linealmente estable (C44, refutado). (P4) En
+$\langle a,b\rangle x$, los subniveles son conexos si y sólo si $h\ge2$ (C48).
+La conexión lineal módulo permutaciones con signo aparece sólo cuando
+$h\to\infty$, por concentración de medidas empíricas, y es independiente de la
+conexión topológica (C54). (P5) La convexidad por levantamiento lineal está
+disponible para cualquier arquitectura (C58). Lo que explica la convergencia
+global en dos capas es una condición de optimalidad cónica más homogeneidad
+(C60, C61).
+
+**Qué queda abierto.** El puente entre el RLCT y SGD (C25), el RLCT de redes no
+lineales (Pregunta 1.A), el control cuantitativo del sesgo implícito por el
+tensor de Codazzi (C35), la descripción en el espacio de funciones del borde de
+estabilidad (Pregunta 3.A), la suficiencia de la condición de estabilidad en
+ReLU (C43), la versión no lineal de la conexión lineal módulo permutaciones
+(C53) y un levantamiento convexo útil para redes profundas (Pregunta 5.A). La
+limitación principal de P1 es que es asintótica en $n$ con el modelo fijo
+(C28).
 
 ## Mapa del terreno
 
@@ -55,10 +94,10 @@ leída; la lista no es exhaustiva.
   lineal isótropo con estimador de mínima norma, con $p/n\to\gamma$, el riesgo
   límite es $\sigma^2\gamma/(1-\gamma)$ para $\gamma<1$ y
   $r^2(1-1/\gamma)+\sigma^2/(\gamma-1)$ para $\gamma>1$
-  [ESTABLECIDO · L4-C03] [hastie2019surprises]. El pico es aquí una
-  consecuencia de la ley de Marchenko–Pastur cerca de su borde duro: es una
-  explicación completa en el sentido de M0, pero sólo para modelos lineales en
-  los parámetros.
+  [ESTABLECIDO · L4-C03] [hastie2019surprises]. El análisis usa la ley
+  de Marchenko–Pastur para el espectro de la covarianza muestral, y la
+  divergencia en $\gamma=1$ se lee en la fórmula: es una explicación completa
+  en el sentido de M0, pero sólo para modelos lineales en los parámetros.
 - **F2. Sesgo implícito de la optimización.** Entre los infinitos interpoladores,
   el algoritmo elige uno determinado. Para la parametrización
   $\beta=u_+^{2}-u_-^{2}$ el flujo de gradiente desde escala $\alpha$ converge al
@@ -235,9 +274,12 @@ cartas, $\int K^{-s}\varphi$ es una suma finita de integrales
 $\int_{[-\delta,\delta]^d}\prod_j |u_j|^{h_j-2k_js}\,b(u)\chi(u)\,du$, con $b>0$ y
 $\chi\ge0$ la función de corte. Como $b\chi$ es acotada, cada integral es finita
 si $h_j-2k_js>-1$ para todo $j$, es decir si $s<\frac{h_j+1}{2k_j}$ para todo $j$
-con $k_j>0$; luego $\int K^{-s}\varphi<\infty$ para $s<\lambda$. En una carta que
-realiza el mínimo, $b\chi\ge c>0$ en un cubo chico alrededor del origen de la
-carta, y ahí la integral diverge para $s\ge\lambda$. ∎
+con $k_j>0$; luego $\int K^{-s}\varphi<\infty$ para $s<\lambda$. Para la
+divergencia no hace falta la partición: como $g$ es un difeomorfismo fuera de un
+conjunto de medida nula,
+$\int K^{-s}\varphi=\int_M(K\circ g)^{-s}(\varphi\circ g)|g'|\,du$ es mayor o igual
+que la integral sobre un cubo chico alrededor del origen de una carta que
+realiza el mínimo, donde $b\ge c>0$, y esa integral diverge para $s\ge\lambda$. ∎
 
 *Lema 1.2 (comparación).* Sean $K_1,K_2\ge0$ analíticas cerca de $w^*$, ceros
 en $w^*$. (a) Si $K_2\le CK_1$ cerca de $w^*$, entonces
@@ -334,8 +376,9 @@ es mucho mayor que la que permite el segundo orden.
 $K(w)=\|R(w)-f^*\|^2_{L^2(q_X)}$ con $R$ analítica, y sea $w^*\in W_0$ tal que,
 cerca de $w^*$, $R$ es una submersión sobre una subvariedad analítica encajada
 $\mathcal M\ni f^*$ de dimensión $d_F$. Entonces $\lambda(w^*)=d_F/2$ y
-$m(w^*)=1$. Si eso vale en todo punto de $W_0\cap\operatorname{sop}\varphi$ en
-el que el prior es positivo, el RLCT global es $d_F/2$ con multiplicidad $1$
+$m(w^*)=1$. Si el prior es positivo en todo $W$ y eso vale en todo punto de
+$W_0$ (en los puntos del borde de $W$ la integral es sobre medio entorno, con
+los mismos exponentes), el RLCT global es $d_F/2$ con multiplicidad $1$
 [DEMOSTRADO-AQUÍ · L4-C21].
 
 *Demostración.* Con una carta $\psi$ de $\mathcal M$ en $f^*$, la distancia en
@@ -438,9 +481,10 @@ interpolador interior.
   la longitud de la trayectoria [CONJETURA · L4-C35]. El tensor $T$ sería así una
   medida de cuánto se aparta el sesgo implícito de ser «un regularizador».
 - *Pregunta 2.B.* Qué elementos de arquitectura producen parametrizaciones
-  conmutantes: se sabe para redes lineales diagonales y para la parametrización
-  cuadrática conmutante; no para matrices generales (C30). ¿Hay una
-  clasificación de las parametrizaciones polinomiales conmutantes de grado 2?
+  conmutantes. En grado 2 homogéneo la respuesta es la Proposición 2.4: sólo las
+  redes diagonales, salvo rotación. ¿Vale lo mismo en grado $\ge3$ con $d\ge2$
+  salidas, es decir, toda parametrización polinomial homogénea conmutante es,
+  salvo un cambio lineal de coordenadas, una red diagonal?
 
 **7. Resultados existentes.** Si $G$ es conmutante y regular, el flujo empujado es
 un flujo espejo con un potencial de Legendre que depende sólo de $G$ y de la
@@ -453,7 +497,7 @@ interpolador $Zw_\infty=Y$, $w_\infty$ minimiza $D_\psi(w,w_0)$ sobre $\{Zw=Y\}$
 condición suficiente $\nabla^2F(w)^{-1}=J_qJ_q^\top$ de Amid–Warmuth
 reparametriza el descenso espejo como descenso por gradiente; su ejemplo
 $q(u)=\tfrac14u^2$ es el EG no normalizado [ESTABLECIDO · L4-C32]
-[amid2020reparameterizing]. Las redes lineales diagonales de profundidad $D\ge3$
+[amid2020reparameterizing]. Las redes lineales diagonales de profundidad $\ge3$
 tienen sesgo implícito explícito [woodworth2020kernel] (Teorema 3).
 
 **8. Ejemplos y contraejemplos.** En 9: $u\mapsto u\odot u$ (Hessiano, entropía),
@@ -480,7 +524,7 @@ si $\nabla^2\psi=P^{-1}$; recíprocamente, si para toda $L$ vale
 $(\nabla^2\psi)^{-1}\nabla L=P\nabla L$, tomando $L$ lineales con gradiente
 arbitrario se obtiene $P=(\nabla^2\psi)^{-1}$. (i)⇔(ii): el empuje de
 $\nabla G_i$ es $X_i:=G_*\nabla G_i=\sum_kP_{ki}\partial_k$, y $G_*$ conserva
-corchetes, así que (i) equivale a $[X_i,X_j]=0$. La cofrontera dual de
+corchetes, así que (i) equivale a $[X_i,X_j]=0$. El co-marco dual de
 $\{X_i\}$ es $\theta^i=\sum_jg_{ij}dw_j$ ($\theta^i(X_l)=\sum_jg_{ij}P_{jl}=\delta_{il}$).
 Por la fórmula de Cartan, con $\theta^i(X_l)$ constantes,
 $d\theta^i(X_j,X_l)=-\theta^i([X_j,X_l])$; como $\{X_j\}$ es un marco,
@@ -528,12 +572,29 @@ Corolario 2.2 es un flujo espejo con
 $\psi_p(w)=-\frac{p}{2(p-2)}\sum_iw_i^{2/p}$ para $p\ge3$ (se integra dos veces
 $g_{ii}=p^{-1}w_i^{2/p-2}$). Como
 $\psi_p'(w_0)=w_0^{2/p-1}/(2-p)\to-\infty$ cuando $w_0\to0$ (y lo mismo para
-$p=2$, con $\psi_2'=\tfrac14\log w$ salvo constante), la divergencia
+$p=2$, con $\psi_2'=\tfrac12\log w$), la divergencia
 $D_{\psi_p}(w,w_0)=\psi_p(w)-\psi_p(w_0)-\psi_p'(w_0)(w-w_0)$ está dominada por
 $|\psi_p'(w_0)|\sum_iw_i$: sesgo hacia $\ell_1$ en el ortante positivo cuando la
 inicialización tiende a cero, para toda profundidad $p\ge2$.
 Es un caso particular del Teorema 3 de [woodworth2020kernel] y sirve como
 control de la Proposición 2.1 [DEMOSTRADO-AQUÍ · L4-C36].
+
+*Proposición 2.4 (conmutantes cuadráticas).* Sea $G_i(x)=\tfrac12x^\top A_ix$,
+$i=1,\dots,d$, con $A_i$ simétricas. $G$ es conmutante si y sólo si existe $Q$
+ortogonal tal que, en las coordenadas $y=Qx$, cada $G_i$ es combinación lineal
+de los cuadrados $y_k^2$; es decir, $G=C\circ(y\mapsto y\odot y)\circ Q$ con $C$
+lineal: una red diagonal de dos capas compuesta con una rotación y una
+aplicación lineal [DEMOSTRADO-AQUÍ · L4-C67].
+
+*Demostración.* $\nabla G_i(x)=A_ix$, y
+$[\nabla G_i,\nabla G_j](x)=A_jA_ix-A_iA_jx$, como observan
+[li2022implicit] (§4.1); se anula para todo $x$ si y sólo si $A_iA_j=A_jA_i$. Una
+familia de matrices simétricas que conmutan dos a dos se diagonaliza
+simultáneamente con una $Q$ ortogonal (teorema espectral), y entonces
+$G_i=\tfrac12\sum_k\lambda_{ik}y_k^2$. La recíproca es la misma cuenta. ∎
+
+La proposición explica por qué los ejemplos conocidos de sesgo implícito
+«con potencial» son redes diagonales: en grado 2 no hay otros.
 
 **10. Dificultades.** El caso cuadrado es restrictivo: las redes reales son
 sobreparametrizadas ($D\gg d$), y entonces el potencial depende de la
@@ -543,10 +604,10 @@ reemplace.
 
 **11. Estrategias.** Para la Conjetura 2.A: escribir el flujo como flujo espejo
 de $\tilde\psi$ más un término de corrección proporcional a $T$ y acotar su
-integral a lo largo de la trayectoria (Grönwall). Para la Pregunta 2.B:
-$[\nabla G_i,\nabla G_j](x)=(A_jA_i-A_iA_j)x$ para $G_i(x)=\tfrac12x^\top A_ix$
-[li2022implicit], así que la clasificación de grado 2 es la de familias de
-matrices simétricas que conmutan, que se diagonalizan simultáneamente.
+integral a lo largo de la trayectoria (Grönwall). Para la Pregunta 2.B: en
+grado 3 el corchete de $\nabla G_i$ y $\nabla G_j$ es cuadrático en $x$, y la
+condición es un sistema de identidades entre tensores simétricos de orden 3;
+la pregunta es si fuerza una diagonalización simultánea, como en grado 2.
 
 **12. Si la respuesta es positiva.** El tensor $T$ sería un invariante
 calculable (E1) con un teorema (E2) que dice cuánto se aparta el sesgo implícito
@@ -571,8 +632,8 @@ coordenadas $w$ en el espacio de funciones, no sólo de la función.
 amid2020reparameterizing, woodworth2020kernel, du2018algorithmic. Pendiente:
 shima2007geometry.
 
-**17. Madurez.** M3 para la Proposición 2.1, el Corolario 2.2 y el Ejemplo 2.3;
-M1 para la Conjetura 2.A y la Pregunta 2.B.
+**17. Madurez.** M3 para las Proposiciones 2.1 y 2.4, el Corolario 2.2 y el
+Ejemplo 2.3; M1 para la Conjetura 2.A y la Pregunta 2.B.
 
 ### P3. Estabilidad dinámica del descenso discreto, leída en el espacio de funciones
 
@@ -595,7 +656,9 @@ restricción impone sobre las funciones.
 **4. Definiciones.** Con $R:\Theta\to\mathcal F$ y $\Theta^*=\operatorname{argmin}L$,
 la *agudeza de fibra* de una función $f$ realizable como mínimo es
 $$s(f)=\inf\{\lambda_{\max}(\nabla^2L(\theta)):\ \theta\in\Theta^*,\ R(\theta)=f\}.$$
-Es el ínfimo implícito en la noción de «solución estable» de Nacson et al.:
+Llamo *linealmente estable* a un mínimo con $\lambda_{\max}(\nabla^2L)\le2/\eta$
+(la condición de C37). $s(f)$ es el ínfimo implícito en la noción de «solución
+estable» de Nacson et al.:
 $f$ es estable para el paso $\eta$ si algún mínimo que la realiza es linealmente
 estable [nacson2023implicit] (Definición 3).
 
@@ -650,9 +713,9 @@ $\nabla^2L=vv^\top$ con $v=(b,a)$, el único autovalor no nulo es
 $\|a\|^2+\|b\|^2\ge2|c|$, con igualdad sólo en $a=\pm b$, $\|a\|^2=|c|$; luego
 $s(cx)=2|c|$, hay mínimos linealmente estables si y sólo si $\eta\le1/|c|$, y
 son $\{\langle a,b\rangle=c,\ \|a\|^2+\|b\|^2\le2/\eta\}$;
-(b) para $f=a_1\cdots a_kx$ (profundidad $k$): $s(cx)=k|c|^{2-2/k}$;
+(b) para $f=a_1\cdots a_px$ (profundidad $p$): $s(cx)=p|c|^{2-2/p}$;
 (c) para (a), el descenso con paso $\eta$ cumple exactamente
-$D_{k+1}=\big(1-\eta^2e_k^2\big)D_k$ con $D=\|a\|^2-\|b\|^2$ y
+$D_{t+1}=\big(1-\eta^2e_t^2\big)D_t$ (paso $t$) con $D=\|a\|^2-\|b\|^2$ y
 $e=\langle a,b\rangle-c$ [DEMOSTRADO-AQUÍ · L4-C41].
 
 *Demostración.* (a) $\nabla_aL=e\,b$, $\nabla_bL=e\,a$, y en $e=0$ el término de
@@ -661,7 +724,7 @@ AM-GM, $\|a\|^2+\|b\|^2\ge2\|a\|\|b\|\ge2|\langle a,b\rangle|=2|c|$, con igualda
 sii $\|a\|=\|b\|$ y $a,b$ paralelos con el signo de $c$. (b) $\nabla_iL=e\prod_{j\ne i}a_j$,
 así que en un mínimo $\nabla^2L=vv^\top$ con $v_i=c/a_i$ y
 $\lambda_{\max}=c^2\sum_i a_i^{-2}$; con $\prod_i|a_i|=|c|$, AM-GM da
-$\sum_ia_i^{-2}\ge k|c|^{-2/k}$, con igualdad en $|a_i|=|c|^{1/k}$. (c)
+$\sum_ia_i^{-2}\ge p|c|^{-2/p}$, con igualdad en $|a_i|=|c|^{1/p}$. (c)
 $a'=a-\eta e\,b$, $b'=b-\eta e\,a$, y
 $\|a'\|^2-\|b'\|^2=(\|a\|^2-\|b\|^2)(1-\eta^2e^2)$ porque los términos cruzados
 $-2\eta e\langle a,b\rangle$ se cancelan. ∎
@@ -669,8 +732,8 @@ $-2\eta e\langle a,b\rangle$ se cancelan. ∎
 (b) es el caso escalar del Teorema 1 de [mulayoff2020unique] (C39), y (a) es
 coherente con la cota $\|x\|^2+\|y\|^2\le2/h$ de [wang2021large] (C14). (c) da
 el mecanismo exacto del equilibrio por paso grande en este modelo: cada paso
-multiplica el desequilibrio por $1-\eta^2e_k^2$, que contrae si
-$0<\eta|e_k|<\sqrt2$; en el flujo continuo ($\eta\to0$ con tiempo $k\eta$) el
+multiplica el desequilibrio por $1-\eta^2e_t^2$, que contrae si
+$0<\eta|e_t|<\sqrt2$; en el flujo continuo ($\eta\to0$ con tiempo $t\eta$) el
 factor es $1-O(\eta^2)$ por paso y el desequilibrio se conserva, como en
 [du2018algorithmic].
 
@@ -775,7 +838,7 @@ relevante para «modos distintos» es la del cociente.
 realización ($R\circ\gamma=R$). Para $f=\langle a,b\rangle x$:
 $G=GL(h)$ actuando por $(a,b)\mapsto(Ma,M^{-\top}b)$, y su subgrupo discreto
 $\Gamma_d$ de permutaciones con signo de las neuronas,
-$(a_i,b_i)\mapsto(\pm a_{\pi(i)},\pm b_{\pi(i)})$ (el análogo de las simetrías de
+$(a_i,b_i)\mapsto(\varepsilon_ia_{\pi(i)},\varepsilon_ib_{\pi(i)})$ con $\varepsilon_i=\pm1$ (el análogo de las simetrías de
 permutación de una red ReLU). Barrera lineal entre $\theta,\theta'$:
 $B(\theta,\theta')=\max_{t\in[0,1]}L((1-t)\theta+t\theta')-\max\{L(\theta),L(\theta')\}$.
 
@@ -888,11 +951,12 @@ $B=\tfrac14(\langle a,a'\rangle-c)^2$ [DEMOSTRADO-AQUÍ · L4-C52].
 y el máximo de $t(1-t)$ es $\tfrac14$. Equilibradas: $S=2\langle a,a'\rangle$. ∎
 
 *Proposición 4.5 (conexión lineal módulo permutaciones emerge con el ancho).*
-(a) El flujo de gradiente de $L$ desde $(a_0,b_0)$ con $u_0=a_0+b_0\neq0$
+(a) El flujo de gradiente de $L$ desde $(a_0,b_0)$ con $u_0=a_0+b_0\neq0$ (aquí
+sin el factor $1/\sqrt2$ de 4.1, de modo que $\langle a,b\rangle=\tfrac14(|u|^2-|v|^2)$)
 converge a $a_\infty=\tfrac12(u_\infty+v_\infty)$,
 $b_\infty=\tfrac12(u_\infty-v_\infty)$ con $u_\infty=e^{\phi^*}u_0$,
 $v_\infty=e^{-\phi^*}v_0$, $v_0=a_0-b_0$, y $\phi^*$ la única raíz de
-$|u_0|^2e^{2\phi}-|v_0|^2e^{-2\phi}=4c$. Si $(a_0,b_0)=\sigma(g,g')$ y
+$|u_0|^2e^{2\phi}-|v_0|^2e^{-2\phi}=4c$. Si $(a_0,b_0)=\sigma(g_a,g_b)$ con $g_a,g_b$ fijos y
 $\sigma\to0$, entonces $a_\infty,b_\infty\to\sqrt c\,\hat u_0$ con
 $\hat u_0=u_0/|u_0|$.
 (b) Sean dos inicializaciones independientes con coordenadas i.i.d. $N(0,\sigma^2)$,
@@ -910,24 +974,42 @@ $e^{\phi^*}\approx2\sqrt c/|u_0|\to\infty$ y $|v_\infty|=|v_0|e^{-\phi^*}=O(\sig
 así que $a_\infty,b_\infty\to u_\infty/2\to\sqrt c\,\hat u_0$.
 (b) Por 4.4, con soluciones equilibradas de norma $\sqrt c$ y direcciones
 $\hat u,\hat u'$, $B=\tfrac{c^2}4(1-\langle\hat u,\hat u'\rangle)^2$. Sin simetrías,
-$\langle\hat u,\hat u'\rangle\to0$ casi seguramente (ley de los grandes números
-para $\langle g,g'\rangle/h$ y $|g|^2/h$), así que $B\to c^2/4$. Módulo $\Gamma_d$, por la
+las direcciones $\hat u,\hat u'$ son $\xi/|\xi|,\xi'/|\xi'|$ con $\xi,\xi'$
+independientes de coordenadas i.i.d. $N(0,1)$ (porque $u_0/\sigma$ las tiene
+i.i.d. $N(0,2)$), y $\langle\hat u,\hat u'\rangle\to0$ casi seguramente (ley de los
+grandes números para $\langle\xi,\xi'\rangle/h$ y $|\xi|^2/h$), así que $B\to c^2/4$. Módulo $\Gamma_d$, por la
 desigualdad de reordenamiento,
 $\max_{\gamma}\langle\hat u,\gamma\hat u'\rangle=\sum_i|\hat u|_{(i)}|\hat u'|_{(i)}$
-(coordenadas en valor absoluto ordenadas). Escribiendo $\hat u=g/|g|$,
-$$\sum_i|g|_{(i)}|g'|_{(i)}=\tfrac12\Big(|g|^2+|g'|^2-\sum_i(|g|_{(i)}-|g'|_{(i)})^2\Big),$$
-y $\tfrac1h\sum_i(|g|_{(i)}-|g'|_{(i)})^2=W_2^2(\mu_h,\mu'_h)$, la distancia de
-Wasserstein entre las medidas empíricas de $|g_i|$ y $|g'_i|$ (el acoplamiento
-monótono es óptimo en dimensión uno). Como ambas medidas empíricas convergen a
-la semi-normal en $W_2$ casi seguramente (C55), $W_2(\mu_h,\mu'_h)\to0$, y como
-$|g|^2/h,|g'|^2/h\to1$, el cociente por $|g||g'|$ tiende a $1$ y $B\to0$. Lo de
+(coordenadas en valor absoluto ordenadas). Como
+$$\sum_i|\xi|_{(i)}|\xi'|_{(i)}=\tfrac12\Big(|\xi|^2+|\xi'|^2-\sum_i(|\xi|_{(i)}-|\xi'|_{(i)})^2\Big),$$
+$|\xi|^2/h,|\xi'|^2/h\to1$ y $\tfrac1h\sum_i(|\xi|_{(i)}-|\xi'|_{(i)})^2\to0$ casi
+seguramente (C55), el cociente por $|\xi||\xi'|$ tiende a $1$ y $B\to0$. Lo de
 $O(h)$: $Q\hat u'=\hat u$ para algún $Q$ ortogonal, y $(Qa',Qb')$ sigue en la
 fibra y equilibrada. ∎
 
-El hecho de convergencia que se usa: si $\mu_h$ es la medida empírica de $h$
-muestras i.i.d. de una ley con segundo momento finito, $W_2(\mu_h,\mu)\to0$
-casi seguramente, porque $W_2$ metriza la convergencia débil más la de segundos
-momentos [ESTABLECIDO · L4-C55] [villani2009optimal].
+*Lema 4.6.* Si $\xi,\xi'\in\mathbb R^h$ tienen coordenadas i.i.d. $N(0,1)$,
+independientes entre sí, entonces
+$\tfrac1h\sum_i(|\xi|_{(i)}-|\xi'|_{(i)})^2\to0$ casi seguramente cuando
+$h\to\infty$ [DEMOSTRADO-AQUÍ · L4-C55].
+
+*Demostración.* Sean $F$ la función de distribución de $|N(0,1)|$ (continua y
+estrictamente creciente en $[0,\infty)$), $F_h$ y $F'_h$ las empíricas de
+$|\xi_i|$ y $|\xi'_i|$, y $q_h=F_h^{-1}$, $q'_h$, $q=F^{-1}$ las funciones
+cuantil en $(0,1)$. Las coordenadas ordenadas son los valores de la cuantil
+empírica: $\tfrac1h\sum_i(|\xi|_{(i)}-|\xi'|_{(i)})^2=\int_0^1(q_h-q'_h)^2$, que es
+$\le2\|q_h-q\|_2^2+2\|q'_h-q\|_2^2$. Basta ver $\|q_h-q\|_2\to0$ casi
+seguramente. Por Glivenko–Cantelli, $\sup|F_h-F|\to0$; como $F$ es continua y
+estrictamente creciente, eso da $q_h(t)\to q(t)$ para todo $t\in(0,1)$ (si
+$x=q(t)$ y $\delta>0$, $F(x-\delta)<t<F(x+\delta)$, y para $h$ grande lo mismo
+vale con $F_h$). Por la ley fuerte de los grandes números,
+$\|q_h\|_2^2=\tfrac1h\sum_i\xi_i^2\to1=\|q\|_2^2$. Convergencia puntual más
+convergencia de las normas en $L^2$ dan convergencia en $L^2$ (Fatou aplicado a
+$2q_h^2+2q^2-(q_h-q)^2\ge0$). ∎
+
+En el lenguaje del transporte óptimo, el lema dice que las medidas empíricas de
+$|\xi_i|$ y $|\xi'_i|$ se acercan en $W_2$ (en dimensión uno el acoplamiento
+monótono es óptimo); el marco general está en [villani2009optimal], que no se
+usa en la prueba.
 
 La Proposición 4.5 reproduce en un modelo donde todo es explícito el patrón que
 Entezari et al. observan empíricamente (C13): conexión lineal pobre sin
@@ -947,7 +1029,7 @@ en el caso no lineal no se conoce en forma cerrada.
 **11. Estrategias.** Para 4.A: en el régimen de inicialización chica, la
 dinámica temprana de redes de dos capas alinea neuronas con un número finito de
 direcciones; si los límites se describen por una medida empírica de neuronas,
-el argumento de 4.5(b) (reordenamiento más concentración en $W_2$) se generaliza
+el argumento de 4.5(b) (reordenamiento más el Lema 4.6) se generaliza
 a un problema de asignación entre dos medidas empíricas en $\mathbb R^{d+1}$,
 donde la tasa de $W_2$ en dimensión $d+1$ es más lenta.
 
@@ -971,8 +1053,8 @@ del ancho).
 nguyen2019connected, simsek2021geometry, entezari2021role. Pendiente:
 villani2009optimal.
 
-**17. Madurez.** M3 para las Proposiciones 4.1–4.5; M1 para la Conjetura 4.A y
-la Pregunta 4.B.
+**17. Madurez.** M3 para las Proposiciones 4.1–4.5 y el Lema 4.6; M1 para la
+Conjetura 4.A y la Pregunta 4.B.
 
 ### P5. Campo medio: qué usa realmente el teorema de convergencia global
 
@@ -1085,9 +1167,9 @@ explicaría por convexificación y habría que buscar otro principio
 **14. Relevancia matemática independiente.** Flujos de gradiente en espacios de
 medidas con funcionales convexos pero no geodésicamente convexos.
 
-**15. Relevancia explicativa.** Alta para dos capas (es una explicación completa
-en el sentido de M0 de por qué no hay mínimos espurios en el límite); baja,
-por ahora, para redes profundas.
+**15. Relevancia explicativa.** Alta para dos capas (explica, en el sentido de
+M0, por qué el flujo de campo medio, si converge, converge a un mínimo global);
+baja, por ahora, para redes profundas.
 
 **16. Referencias.** Verificadas: chizat2018global, mei2018mean,
 nguyen2020rigorous, pilanci2020neural.
@@ -1136,7 +1218,7 @@ La novedad se evalúa con lo leído; ninguna celda afirma originalidad.
 | P1. Geometría singular (RLCT) | media: la teoría es de Watanabe; la cota por el rango del hessiano (C20) y el corolario del ancho (C26) no los encontré en lo leído | alta: geometría analítica real, resolución de singularidades | alta: lemas y proposiciones demostrados; C26 depende de condiciones no revisadas | media: cálculos sólo para redes lineales; la teoría es general | alta: Pregunta 1.A y Conjetura 1.B son problemas abiertos con estrategia | alta para aprendices bayesianos (E1–E4); baja para SGD hasta resolver 1.B | media: predice $\lambda/n$, pero sólo asintóticamente en $n$ | alta: no usa estructura categórica | media: el RLCT de redes no lineales es difícil |
 | P2. Geometría de la parametrización | baja: el núcleo es de Li et al. y Amid–Warmuth; el criterio de Codazzi y el corolario de precondicionadores son pequeños | media | alta: todo demostrado | baja: caso cuadrado | media: Conjetura 2.A, Pregunta 2.B | media: explica el sesgo implícito de la clase conmutante | alta en esa clase: predice el interpolador elegido | alta | alta para 2.B; media para 2.A |
 | P3. Estabilidad en el espacio de funciones | media: la noción de solución estable es de Nacson et al.; la invariancia (C40), la inercia funcional (C42) y la refutación (C44) son observaciones propias | media | alta en los modelos tratados | media: los modelos explícitos son lineales; C38 cubre ReLU de una capa | alta: la Pregunta 3.A abre un problema dinámico concreto | media: responde a la objeción de Dinh et al., pero no cubre el borde de estabilidad | media: escala $1/\eta$ de la norma de estabilidad | alta | alta para 3.A en el modelo escalar; media para 3.B |
-| P4. Topología módulo simetrías | media: el mecanismo estadístico de C54 en un modelo resoluble no lo encontré en lo leído | media | alta, salvo que C55 se apoya en una referencia pendiente | baja: modelo lineal con un grupo continuo grande | alta: Conjetura 4.A es contrastable | media: separa tres fenómenos y explica uno | media: predice la dependencia de la barrera con el ancho | alta | media |
+| P4. Topología módulo simetrías | media: el mecanismo estadístico de C54 en un modelo resoluble no lo encontré en lo leído | media | alta: todo demostrado en el modelo lineal, incluido el lema de concentración (C55) | baja: modelo lineal con un grupo continuo grande | alta: Conjetura 4.A es contrastable | media: separa tres fenómenos y explica uno | media: predice la dependencia de la barrera con el ancho | alta | media |
 | P5. Campo medio | baja: reorganiza resultados conocidos | media | alta para C58–C60; parcial en C61 | baja para redes profundas | media: Pregunta 5.A | alta para dos capas; baja para profundas | baja | alta | baja para 5.A |
 
 ## Abandonado y negativo

@@ -363,7 +363,7 @@ referencias = ["nacson2023implicit"]
 
 [[claim]]
 id = "L4-C41"
-resumen = "Proposición 3.2: en ⟨a,b⟩x, s(cx) = 2|c| y hay mínimos estables sii η ≤ 1/|c|; en la cadena de profundidad k, s = k|c|^{2−2/k}; el desequilibrio cumple D_{k+1} = (1 − η²e_k²) D_k"
+resumen = "Proposición 3.2: en ⟨a,b⟩x, s(cx) = 2|c| y hay mínimos estables sii η ≤ 1/|c|; en la cadena de profundidad p, s = p|c|^{2−2/p}; el desequilibrio cumple D_{t+1} = (1 − η²e_t²) D_t"
 estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
@@ -489,12 +489,12 @@ referencias = []
 
 [[claim]]
 id = "L4-C55"
-resumen = "La medida empírica de h muestras i.i.d. de una ley con segundo momento finito converge a ella en W_2 casi seguramente"
-estatus = "establecido"
+resumen = "Lema 4.6: para ξ, ξ' gaussianos i.i.d. en R^h, (1/h) Σ (|ξ|_(i) − |ξ'|_(i))² → 0 casi seguramente (las empíricas de |ξ_i| se acercan en W_2)"
+estatus = "demostrado_aqui"
 madurez = "M3"
 depende_de = []
-seccion = "P4, punto 9, tras la Proposición 4.5"
-referencias = ["villani2009optimal"]
+seccion = "P4, punto 9, Lema 4.6"
+referencias = []
 
 [[claim]]
 id = "L4-C56"
@@ -594,3 +594,12 @@ madurez = "M0"
 depende_de = ["L4-C10"]
 seccion = "Lo que las propuestas dicen sobre las preguntas de partida"
 referencias = []
+
+[[claim]]
+id = "L4-C67"
+resumen = "Proposición 2.4: una parametrización cuadrática homogénea es conmutante sii, salvo rotación, es combinación lineal de la parametrización diagonal y ⊙ y"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 9, Proposición 2.4"
+referencias = ["li2022implicit"]
