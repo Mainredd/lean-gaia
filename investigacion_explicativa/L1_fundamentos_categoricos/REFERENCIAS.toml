@@ -69,7 +69,7 @@ titulo = "Algebraic Topology"
 anio = 2002
 isbn = "9780521795401"
 url = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
-ubicacion = "Corolarios 4.9 y 4.25, y §4.3, Postnikov Towers, p. 410"
+ubicacion = "§2.2 (grado), corolarios 4.9 y 4.25, y §4.3, Postnikov Towers, p. 410"
 verificacion = "verificada"
 
 [[referencia]]

@@ -11,7 +11,7 @@ La ubicación señala el pasaje consultado. Las dos entradas del proyecto docume
 - **FST19** · Brendan Fong, David Spivak, Rémy Tuyéras. *Backprop as Functor: A compositional perspective on supervised learning* (2019). §II, equivalencia de aprendices, proposición II.4 y fórmulas de composición e identidad. [Fuente](https://arxiv.org/pdf/1711.10455v3)
 - **CDL24** · Bruno Gavranović, Paul Lessard, Andrew Dudzik, Tamara von Glehn, João G. M. Araújo, Petar Veličković. *Position: Categorical Deep Learning is an Algebraic Theory of All Architectures* (2024). Apéndice G, definición G.1 y figura 3. [Fuente](https://arxiv.org/pdf/2402.15332v2)
 - **Leinster03** · Tom Leinster. *Higher Operads, Higher Categories* (2003). §§1.1 y 1.5, teorema 1.5.15 (versión preprint). [Fuente](https://arxiv.org/pdf/math/0305049)
-- **Hatcher02** · Allen Hatcher. *Algebraic Topology* (2002). Corolarios 4.9 y 4.25, y §4.3, Postnikov Towers, p. 410. [Fuente](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)
+- **Hatcher02** · Allen Hatcher. *Algebraic Topology* (2002). §2.2 (grado), corolarios 4.9 y 4.25, y §4.3, Postnikov Towers, p. 410. [Fuente](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)
 - **Batson21** · Joshua Batson, C. Grace Haaf, Yonatan Kahn, Daniel A. Roberts. *Topological Obstructions to Autoencoding* (2021). §6, Higher-dimensional spheres, figura 10. [Fuente](https://arxiv.org/pdf/2102.08380)
 
 ## Pendientes de verificación

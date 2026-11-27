@@ -189,7 +189,7 @@ referencias = []
 
 [[claim]]
 id = "L1-C22"
-resumen = "En el complejo singular del intervalo un horn interior presenta varios rellenos aun siendo un complejo de Kan."
+resumen = "Afirmación refutada: la propiedad de Kan garantiza unicidad de todos los rellenos."
 estatus = "refutado"
 madurez = "M3"
 depende_de = ["L1-C02"]
@@ -198,7 +198,7 @@ referencias = ["Gaia24","AGI26"]
 
 [[claim]]
 id = "L1-C23"
-resumen = "La existencia de una sección compatible no garantiza aprendizaje desde cada estado inicial."
+resumen = "Afirmación refutada: una sección compatible garantiza que se aprende la inversa desde cada estado inicial."
 estatus = "refutado"
 madurez = "M3"
 depende_de = ["L1-C10","L1-C11"]
@@ -221,4 +221,22 @@ estatus = "hipotesis_de_trabajo"
 madurez = "M1"
 depende_de = ["L1-C12","L1-C13","L1-C14","L1-C18","L1-C19","L1-C20","L1-C21"]
 seccion = "Evaluación de las propuestas"
+referencias = []
+
+[[claim]]
+id = "L1-C26"
+resumen = "Los mapas de estados compatibles son cerrados bajo las composiciones vertical y horizontal y forman una bicategoría de aprendices."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C03","L1-C08"]
+seccion = "P1, 8–9"
+referencias = ["FST19"]
+
+[[claim]]
+id = "L1-C27"
+resumen = "Una red ReLU de una capa oculta calibrada exactamente por la identidad en la esfera coincide con la identidad en la bola."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C19"]
+seccion = "P2, 10–11"
 referencias = []

@@ -1,6 +1,6 @@
 fase = 2
 estado = "en_progreso"
-bloques_completos = ["B1","B2","B3","B4"]
+bloques_completos = ["B1","B2","B3","B4","B5"]
 bloque_actual = "B5"
-pendientes = ["Revisar trazabilidad, ejemplos, fuentes y verificar la entrega."]
+pendientes = ["Validar el commit de revisión y cerrar el checkpoint."]
 plan = ["B1: contraste de fuentes y criterio de comparación","B2: inversas de aprendices y alcanzabilidad","B3: extensión continua y truncación de subniveles","B4: controles negativos y evaluación","B5: cotejo de afirmaciones y verificación"]
