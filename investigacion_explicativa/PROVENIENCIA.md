@@ -65,3 +65,8 @@ La base es el commit recibido en cada intento. Para la Fase II se reconstruyó d
 | 2026-11-27T18:03:01-03:00 | V5-S | codex | gpt-6.2-astra | medium | ctx_9f94e61db84d | 00fdbbaeb07957f059f369b06a4cb68b8809d1cb |
 | 2026-11-27T18:06:09-03:00 | F5-S | antigravity | gemini-4-neon-high | — | ctx_484f3c24e9f5 | 00fdbbaeb07957f059f369b06a4cb68b8809d1cb |
 | 2026-11-27T18:11:49-03:00 | V5-S | codex | gpt-6.2-astra | medium | ctx_98cc1bcdd76c | c4f37192af7eb0a63c6ce09f2df4d84ee6f252f6 |
+| 2026-11-27T19:58:00-03:00 | F5-S-astra | codex | gpt-6.2-astra | medium | ctx_7a377b5d6c5c | 5b5257ab3fb4a9cc712a90975d16007ee7395415 |
+
+## Síntesis independiente (Astra)
+
+A pedido de Leo, después del cierre, GPT-6.2 Astra (esfuerzo medio) redactó una segunda síntesis en `sintesis_astra/`, sin acceso a la de Neon (`sintesis/`). Trabajó en un clon desde el tag `inv/prog-01-fase4-congelada`, anterior a la síntesis de Neon, sin fetch ni push, y no recibió las conversaciones de la coordinadora con Leo. No tuvo verificación cruzada. Las dos síntesis son lecturas independientes del mismo material de las fases II a IV.
