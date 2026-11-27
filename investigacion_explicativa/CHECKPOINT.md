@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T17:21:20-03:00
+Programa `prog-01` · actualizado: 2026-11-27T17:44:11-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -35,8 +35,8 @@ Programa `prog-01` · actualizado: 2026-11-27T17:21:20-03:00
 | F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | congelado | 1 | 81c14ca6a12bdecd576998326595152c8c02fe99 | congelado en inv/prog-01/L3-revision |
 | F3-L4 | 3 | revision | L4 | 2 | codex / gpt-6.2-astra / medium | congelado | 2 | c05c2420defec853f9bb1bc35dc3529cf8bb2b7b | congelado en inv/prog-01/L4-revision |
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
-| F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | en_curso | 2 | ea070b98428350b38196ef34dc04f88e49cc2a5f | en curso desde 2026-11-27T17:21:20-03:00 |
-| V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | pendiente | 1 | 226c8f42d2aed33b9fd629aa75cce54020a6d730 | esperar las entregas de F4-L5 |
+| F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | verificando | 2 | 4a03c0bedc7b4264806344d548d4bc14afffe3ca | esperar la verificación cruzada V4-L5 |
+| V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | en_curso | 2 | 226c8f42d2aed33b9fd629aa75cce54020a6d730 | en curso desde 2026-11-27T17:44:11-03:00 |
 | F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | pendiente | 0 | — | esperar la fase 5 |
 | V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | pendiente | 0 | — | esperar las entregas de F5-S |
 
@@ -58,5 +58,5 @@ Programa `prog-01` · actualizado: 2026-11-27T17:21:20-03:00
 - F3-L4: retomado con Astra medio desde b3b6430 (B1 por Opus high, detenido por cuota; autorizado por Leo); dispatch ctx_a31efb386418 (retry de ctx_9d7f174def40)
 - V3-consolidada: dispatch ctx_2a6886977c3e
 - F4-L5: Ronda única tras V4-L5; 14 errores sujetos a ajuste o degradación. Dispatch ctx_d809e800cea6
-- V4-L5: 14 errores y 5 precisiones; informe en verificacion/F4-L5.md
+- V4-L5: Comprobación puntual de E1–E14 sobre la corrección 4a03c0b. Dispatch ctx_4bdfde75ec4a
 - V5-S: Sólo trazabilidad entre dictamen, matriz y claims.
