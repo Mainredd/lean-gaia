@@ -14,7 +14,7 @@ Programa `prog-01` · actualizado: 2026-11-27T18:13:17-03:00
 
 ## Próximo paso
 
-- V5-S: verificación terminada: leer el veredicto en investigacion_explicativa/verificacion/F5-S.md
+- Nada pendiente de la coordinadora; esperar a los agentes en curso.
 
 ## Tareas
 
@@ -37,8 +37,8 @@ Programa `prog-01` · actualizado: 2026-11-27T18:13:17-03:00
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | congelado | 2 | 4a03c0bedc7b4264806344d548d4bc14afffe3ca | congelado en inv/prog-01/L5-dictamen |
 | V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | cerrado | 2 | ff49b992237f798fe9c548033c9aeb6a7b195af7 | cerrado (veredicto: observaciones) |
-| F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | verificando | 2 | c2588ca2290260b4d813957536143dce964d0c86 | esperar la verificación cruzada V5-S |
-| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | entregado | 2 | cca3c4366036895a1e0574b394f10f25b48d9abc | leer veredicto (investigacion_explicativa/verificacion/F5-S.md): aprobado -> congelar; si no -> corregir |
+| F5-S | 5 | sintesis | sintesis | 1 | antigravity / gemini-4-neon-high | congelado | 2 | c2588ca2290260b4d813957536143dce964d0c86 | congelado en inv/prog-01/sintesis-final |
+| V5-S | 5 | verificacion | sintesis | 1 | codex / gpt-6.2-astra / medium | cerrado | 2 | cca3c4366036895a1e0574b394f10f25b48d9abc | cerrado (veredicto: observaciones) |
 
 ## Notas
 
