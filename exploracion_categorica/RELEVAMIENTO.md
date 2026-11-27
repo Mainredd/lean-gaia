@@ -19,7 +19,7 @@ El ejemplo más limpio de una caracterización con contenido es anterior a 2019:
 | # | Propuesta | Qué afirma | Qué demuestra (lugar) | ¿Predice algo contrastable? | ¿Necesita categorías? | Estado |
 |---|---|---|---|---|---|---|
 | F1 | *Backprop as Functor* (Fong–Spivak–Tuyéras 2019) | La retropropagación es un funtor monoidal `Para → Learn` | Teo. III.2 | No | No: es la regla de la cadena | Base de F2; el cociente de `Para` tiene un error (C1) |
-| F2 | Lentes paramétricas y categorías de derivada reversa (Cruttwell et al. 2022/2024) | Una semántica común para modelos, pérdidas y optimizadores | Prop. 2.7 (de Cockett et al. 2019) | No; implementación igual a Keras en MNIST (§5) | No | Activo (Gavranović, Wilson, Zanasi) |
+| F2 | Lentes paramétricas y categorías de derivada reversa (Cruttwell et al. 2021/2024) | Una semántica común para modelos, pérdidas y optimizadores | Prop. 2.7 (de Cockett et al. 2019) | No; implementación igual a Keras en MNIST (§5) | No | Activo (Gavranović, Wilson, Zanasi) |
 | F3 | *Reverse Derivative Ascent* (Wilson–Zanasi 2021) | Aprender circuitos booleanos directamente | Prop. 21 (buena definición en circuitos seguros) | Sí, pero débil: Iris y MNIST 0/1 (Tabla 1) | La axiomática guía; el método no la necesita (C5) | Seguido por los mismos autores |
 | F4 | *Categorical Deep Learning* (Gavranović et al. 2024) | Las mónadas en la 2-categoría `Para` son una teoría de todas las arquitecturas | Teo. G.10 (la atadura de pesos es un comonoide); Conj. G.12 | No; sin experimentos | Sólo como lenguaje | Muy citado; seguimiento teórico en 2026 |
 | F5 | Categorías de Markov (Fritz 2020 y siguientes) | Probabilidad y estadística sintéticas, sin teoría de la medida | Fisher–Neyman 14.5, Basu 15.8, Bahadur 16.3; de Finetti (FGP 2021, Teo. 4.4) | No sobre aprendizaje automático | Sí para la generalidad; no para los casos clásicos | Muy activo (2025–2026) |
@@ -41,7 +41,7 @@ El ejemplo más limpio de una caracterización con contenido es anterior a 2019:
 
 Cada ficha tiene cinco campos: **qué afirma**, **qué demuestra**, **qué predice**, **si necesita las categorías** y **estado**.
 
-### F1. *Backprop as Functor* (Fong, Spivak, Tuyéras; LICS 2019, arXiv:1711.10455)
+### F1. *Backprop as Functor* (Fong, Spivak, Tuyéras; arXiv:1711.10455v3, 2019)
 
 - **Qué afirma.** Que el descenso por gradiente y la retropropagación definen un funtor monoidal de funciones parametrizadas a «aprendices». El aporte clave es la función de pedido (*request*). **[conocido: abstract y §III]**
 - **Qué demuestra.** Teo. III.2: fijado un paso ε y un error e con ∂e/∂x(x₀,−) invertible, hay un funtor fiel, inyectivo en objetos y fuertemente monoidal L_{ε,e} : Para → Learn. La prueba es un bosquejo que remite a la versión extendida: «the chain rule is functorial». Prop. V.1: los objetos de la imagen son bimonoides. **[conocido: §III, p. 6; §V]**
@@ -49,10 +49,10 @@ Cada ficha tiene cinco campos: **qué afirma**, **qué demuestra**, **qué predi
 - **¿Necesita categorías?** No. Es la regla de la cadena organizada como composición. **[intuición]** La hipótesis de invertibilidad de ∂e/∂x no tiene justificación en la práctica, según Cruttwell et al. (2021, §6). **[conocido]** Además, el cociente de `Para` por biyecciones diferenciables (Def. III.1) no es compatible con el paso de gradiente: con f(p) = 2p el paso no conmuta; con una isometría sí. **[comprobado: C1]** Así, el funtor no está bien definido sobre clases salvo que se restrinja a isometrías. Esto coincide con el hallazgo `A5` del repositorio.
 - **Estado.** Superado por F2, que lo reconstruye sin esa hipótesis. **[conocido: Cruttwell et al. 2021, §6]**
 
-### F2. Lentes paramétricas y categorías de derivada reversa (Cruttwell, Gavranović, Ghani, Wilson, Zanasi; ESOP 2022, arXiv:2103.01931; versión larga LMCS, arXiv:2404.00408)
+### F2. Lentes paramétricas y categorías de derivada reversa (Cruttwell, Gavranović, Ghani, Wilson, Zanasi; arXiv:2103.01931, 2021; versión larga en *Logical Methods in Computer Science*, arXiv:2404.00408)
 
 - **Qué afirma.** Que lentes, mapas parametrizados (`Para`) y categorías cartesianas de derivada reversa dan una semántica común para el aprendizaje por gradiente. Abarca ADAM, AdaGrad, Nesterov, MSE, entropía cruzada y circuitos booleanos. **[conocido: abstract]**
-- **Qué demuestra.** El hecho central es la Prop. 2.7, tomada de Cockett et al. (2019, Prop. 31): toda CRDC tiene un funtor R : C → Lens(C), f ↦ (f, R[f]). Los optimizadores son reparametrizaciones (2-celdas de `Para`) y las pérdidas son lentes parametrizadas. **[conocido: §2, p. 13; §6]**
+- **Qué demuestra.** El hecho central es la Prop. 2.7, tomada de Cockett et al. (2019, Prop. 31): toda CRDC tiene un funtor R : C → Lens(C), f ↦ (f, R[f]). Los optimizadores son reparametrizaciones (2-celdas de `Para`) y las pérdidas son lentes parametrizadas. **[conocido: §2 y §6 de arXiv:2103.01931]**
 - **Qué predice.** Nada nuevo. La implementación en Python iguala a Keras en MNIST; la presentan como prueba de corrección, no de mejora. **[conocido: §5]**
 - **¿Necesita categorías?** No para los resultados. Sí ordena el diseño de una biblioteca. **[intuición]**
 - **Estado.** Línea activa: tesis de Gavranović (arXiv:2403.13001, 2024), LMCS 2024, y F4 como continuación. **[conocido]**
@@ -73,7 +73,7 @@ Cada ficha tiene cinco campos: **qué afirma**, **qué demuestra**, **qué predi
 - **¿Necesita categorías?** El Teo. G.10 es categórico, pero lo que explica (copiar y borrar pesos) ya se usa en la práctica. **[intuición]**
 - **Estado.** 46 citas en Semantic Scholar al 2026-11-27. Entre las de 2026 hay trabajos teóricos: Mašulović (arXiv:2603.03227, coálgebras y aproximación universal), Shahverdi et al. (arXiv:2601.21645, equivariancia por capas) y Abbott–Zardini (arXiv:2604.07242). No encontré un seguimiento experimental de los autores. **[conocido: abstracts; no leí esos trabajos completos salvo la búsqueda en Shahverdi et al.]**
 
-### F5. Probabilidad categórica: categorías de Markov (Fritz 2020, *Adv. Math.*, arXiv:1908.07021; Fritz–Gonda–Perrone 2021, arXiv:2105.02639; Fritz–Rischel 2020, arXiv:1912.02769)
+### F5. Probabilidad categórica: categorías de Markov (Fritz 2020, arXiv:1908.07021v8; Fritz–Gonda–Perrone 2021, arXiv:2105.02639; Fritz–Rischel 2020, arXiv:1912.02769)
 
 - **Qué afirma.** Que hay axiomas algebraicos simples para «sistemas de núcleos de Markov». Con ellos se definen y prueban de forma abstracta resultados de probabilidad y estadística, evitando la teoría de la medida («machine code»). **[conocido: Fritz 2020, §1, pp. 2–3]**
 - **Qué demuestra.** Versiones sintéticas del teorema de factorización de Fisher–Neyman (Teo. 14.5), de Basu (Teo. 15.8) y de Bahadur (Teo. 16.3), más las propiedades de semigrafoide de la independencia condicional. **[conocido: Fritz 2020]** De Finetti sintético (FGP 2021, Teo. 4.4). Leyes cero–uno de Kolmogorov y de Hewitt–Savage (Fritz–Rischel 2020). **[conocido]**
@@ -113,7 +113,7 @@ Cada ficha tiene cinco campos: **qué afirma**, **qué demuestra**, **qué predi
 - **Qué demuestra.** NGN, Teo. 1: un núcleo local natural da una capa global natural. Sobre retículos regulares se recupera la G-CNN (Ap. F). **[conocido: §4]** Maruyama, Teo. 1: las CENN de profundidad finita son densas en las transformaciones equivariantes continuas, con corolarios para grupos, grupoides, posets, grafos y haces (Cors. 2–5). **[conocido: §3–5]**
 - **Qué predice.** NGN: IcoMNIST 98,82 contra 96,17 de GCN, igual con simetrías aleatorias (Tabla 1), y puestos 1.º a 11.º en ocho benchmarks de grafos (Tabla 2). **[conocido: §7]** Maruyama: nada medido en ese trabajo; remite a experimentos propios en [29, 30], que no leí. **[pendiente]**
 - **¿Necesita categorías?** NGN usa la naturalidad respecto de isomorfismos locales; es un grupoide, y la construcción es equivariancia por grupos de automorfismos locales. **[intuición]** El teorema de Maruyama generaliza los de aproximación universal equivariante conocidos para grupos. No revisé si agrega algo fuera de esos casos. **[pendiente]**
-- **Estado.** Activo, sobre todo en lo teórico. Shahverdi et al. (2026) prueban que, bajo identificabilidad, la equivariancia de punta a punta implica una parametrización equivariante por capas. Usan un formalismo que conectan con F4 en una observación (Obs. 3.3), pero la prueba es de grupos. **[conocido: abstract y búsqueda en el PDF; la prueba no la revisé]**
+- **Estado.** Activo, sobre todo en lo teórico. Shahverdi et al. (2026) prueban que, bajo identificabilidad, la equivariancia de punta a punta implica una parametrización equivariante por capas. Usan un formalismo que conectan con F4 en una observación (Remark 3.3), pero la prueba es de grupos. **[conocido: abstract y búsqueda en el PDF; la prueba no la revisé]**
 
 ### F9. Clustering y manifold learning funtoriales (Carlsson–Mémoli, JMLR 2010 y FoCM 2013, arXiv:1011.5270; Shiebler, ACT 2021, arXiv:2011.07435)
 
@@ -149,12 +149,12 @@ Es anterior a 2019, pero la incluyo como el mejor ejemplo de caracterización.
 ### F12. Ópticas, cibernética categórica y aprendizaje por refuerzo (Capucci, Gavranović, Hedges, Rischel 2021, arXiv:2105.06332; Hedges, Rodríguez Sakamoto 2022, arXiv:2206.04547)
 
 - **Qué afirma.** Que aprendices, juegos abiertos y control comparten una estructura de ópticas parametrizadas («cibernética»), y que la mejora de valor de la programación dinámica es precomposición de ópticas. **[conocido: abstracts]**
-- **Qué demuestra.** Capucci et al.: Para(−) es una mónada sobre actegorías (Prop. 5) y otras construcciones. Hedges–Rodríguez Sakamoto: la reformulación, con la convergencia tomada del teorema de contracción. **[conocido: §1–2; p. 15]**
+- **Qué demuestra.** Capucci et al.: Para(−) es una mónada sobre actegorías (Prop. 5) y otras construcciones. Hedges–Rodríguez Sakamoto: la reformulación, con la convergencia tomada del teorema de contracción. **[conocido: §1–2 y la discusión final]**
 - **Qué predice.** Nada; se ilustra con gridworld, péndulo invertido y ahorro. Los autores lo llaman «a first step». **[conocido: abstract]**
 - **¿Necesita categorías?** No. **[intuición]**
 - **Estado.** Programa en curso del grupo MSP de Strathclyde. **[conocido: afiliaciones en los PDF]**
 
-### F13. Categoría enriquecida del lenguaje (Bradley, Terilla, Vlassopoulos; *Math. Struct. CS* 2022, arXiv:2106.07890)
+### F13. Categoría enriquecida del lenguaje (Bradley, Terilla, Vlassopoulos; arXiv:2106.07890v2)
 
 - **Qué afirma.** Que de las distribuciones de continuaciones de un LLM se obtiene una categoría enriquecida en [0, 1] (sintaxis). Sus copresheaves enriquecidos dan, por Yoneda, una categoría semántica donde viven la implicación y las operaciones lógicas. **[conocido: abstract]**
 - **Qué demuestra.** Yoneda enriquecido (Teo. 1), (co)límites ponderados y productos en la categoría semántica (Teos. 3–6). Son hechos de categorías enriquecidas aplicados a este caso. **[conocido: §3–4]**
