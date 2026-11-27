@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T14:00:51-03:00
+Programa `prog-01` · actualizado: 2026-11-27T14:12:46-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -22,8 +22,8 @@ Programa `prog-01` · actualizado: 2026-11-27T14:00:51-03:00
 |---|---|---|---|---|---|---|---|---|---|
 | F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | congelado | 2 | e34f0c10e1d375fb39155c3265263db47af3bb1b | congelado en inv/prog-01/L1-independiente |
 | V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
-| F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 2 | 723bd6a | en curso desde 2026-11-27T13:53:17-03:00 |
-| V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
+| F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | verificando | 2 | 131a6ba | esperar la verificación cruzada V2-L2 |
+| V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | en_curso | 2 | — | en curso desde 2026-11-27T14:12:46-03:00 |
 | F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | congelado | 2 | 69b32363e85a274336d0cc76e8f2c21bda66da62 | congelado en inv/prog-01/L3-independiente |
 | V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | cerrado | 2 | — | cerrado (veredicto: aprobado) |
 | F2-L4 | 2 | investigacion | L4 | 2 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T13:51:52-03:00 |
@@ -46,7 +46,7 @@ Programa `prog-01` · actualizado: 2026-11-27T14:00:51-03:00
 - F2-L1: corrección 1, dispatch ctx_c2f93f249916
 - V2-L1: re-verificación ronda 1, dispatch ctx_e172a69ac625
 - F2-L2: corrección 1, dispatch ctx_8e92e8dc4818
-- V2-L2: dispatch ctx_12e8999a160b
+- V2-L2: re-verificación ronda 1, dispatch ctx_fb66e074702e
 - F2-L3: corrección 1, dispatch ctx_6ea3e058ca7e
 - V2-L3: re-verificación ronda 1, dispatch ctx_1027585ddedb
 - F2-L4: dispatch ctx_524670e054ca
