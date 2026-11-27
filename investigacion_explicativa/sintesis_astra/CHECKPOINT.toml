@@ -1,5 +1,5 @@
 fase = 5
-estado = "en_progreso"
-hecho = ["Cotejo del dictamen y de las dos reservas de F4-L5-r1"]
-pendientes = ["Matriz, programa y documentos de síntesis"]
-proximo_paso = "Registrar las propuestas con el alcance de cada resultado"
+estado = "completado"
+hecho = ["Resumen ejecutivo y programa de investigación", "Matriz de dieciséis propuestas y una pregunta derivada con nueve criterios separados", "Registros de problemas abiertos, conjeturas, negativos y discrepancias", "Incorporadas las reservas E2 y E14 de F4-L5-r1", "Verificados los ocho archivos, la estructura CSV y la existencia de los identificadores de claims explícitos"]
+pendientes = []
+proximo_paso = "Leo y la directora eligen las líneas que desean desarrollar."
