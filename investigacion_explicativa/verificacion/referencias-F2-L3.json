@@ -1,0 +1,41 @@
+{
+  "archivo": "/home/mainred/orca/investigacion/prog-01/L3/investigacion_explicativa/L3_ejemplos_obstrucciones/REFERENCIAS.toml",
+  "resumen": {
+    "no_encontrada": 0,
+    "discrepancia": 0,
+    "sin_verificar": 0,
+    "encontrada": 3
+  },
+  "referencias": [
+    {
+      "clave": "gunasekar2018",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "foucart2024",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "das2011",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    }
+  ]
+}

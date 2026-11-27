@@ -28,7 +28,7 @@ compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27T15:01:24-03:00"
+actualizado = "2026-11-27T15:02:39-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -196,7 +196,7 @@ lote = 2
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
-estado = "en_curso"
+estado = "cerrado"
 depende_de = []
 verifica = "F2-L4"
 clon = "/home/mainred/orca/investigacion/prog-01/V2-L4"
@@ -205,7 +205,7 @@ intentos = 3
 inicio = "2026-11-27T15:01:24-03:00"
 ultimo_commit = ""
 tag = ""
-veredicto = "observaciones"
+veredicto = "aprobado"
 salida = "investigacion_explicativa/verificacion/F2-L4.md"
 nota = "verificación puntual del cierre, dispatch ctx_64b1d286e983"
 

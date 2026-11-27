@@ -1,0 +1,30 @@
+Veredicto: observaciones
+
+1. **Error** en `INFORME_INDEPENDIENTE.md`, «Abandonado y negativo», línea 138, y en el resumen de L3-C13 en `CLAIMS.toml`. La cadena usa el menor autovalor de la covarianza de los predictores y sólo explicita la invertibilidad. Das y Kempe estandarizan las variables en §2. Esa condición afecta el segundo signo $\ge$. Tómense dos predictores centrados e incorrelados de varianza 4, $Z=(X_1+X_2)/\sqrt8$ y $k=1$. Entonces $\mathrm{OPT}=1/2$ y $\gamma=1$, pues para cada conjunto de un solo predictor la ganancia individual coincide con la conjunta. Con la covarianza bruta $C=4I$, la cadena exigiría $1-e^{-1}\ge 1-e^{-4}$. En Fase III, identificar $C$ como la **matriz de correlación** de los predictores o especificar su normalización a varianza uno antes de formar $C$. Las direcciones unitarias de L3-C18 ya cumplen esta condición en su construcción con covarianza identidad. [Das y Kempe, §2 y teorema 3.2](https://icml.cc/2011/papers/542_icmlpaper.pdf)
+
+2. **Precisión** en `INFORME_INDEPENDIENTE.md`, «Abandonado y negativo», línea 138, L3-C13. La fuente define $\lambda_{\min}(C,s)$ tomando el mínimo sobre subconjuntos de tamaño **exactamente** $s$. P2 admite diccionarios de tamaño $n\ge k$, incluido el ejemplo de $n=3,\ k=2$, que carece de submatrices de orden cuatro. Al trasladar la cota espectral al diccionario, indicar $2k\le n$ o justificar el uso de $\min(2k,n)$ para el orden. El cálculo directo de L3-C11 vale con sus tres direcciones. [Das y Kempe, §2 y lema 2.4](https://icml.cc/2011/papers/542_icmlpaper.pdf)
+
+3. **Precisión** en `CLAIMS.toml`, resumen de L3-C17, frente a `INFORME_INDEPENDIENTE.md`, P1 (11), líneas 59–61. La frase «único completamiento» necesita $Dy\ne0$. Con $K=aI$, $z=0$ y cualquier $c\in[a,b]$, por ejemplo, todas las completaciones dan la misma salida cero. Incorporar al resumen las condiciones que distingue la prueba. El umbral definido mediante $G_*$ supone $T>0$ y $Dy\ne0$. El régimen intermedio estricto requiere dos autovalores interiores distintos activos.
+
+4. **Precisión** en `CLAIMS.toml`, resumen de L3-C18, y en `INFORME_INDEPENDIENTE.md`, «Abandonado y negativo», línea 139. «Caso de rango uno de P2» remite al subcaso de P2 (10) con $X$ vacío y $R=\|q\|=1$. Para apreciar el papel de los datos previos, tómense $q=e_1$, $R=1$, $X=e_1^\top$, $y=0$ y $B=\varnothing$. La etiqueta de prueba ya está determinada y el riesgo es cero, mientras que la regresión sin predictores da $1-R^2(\varnothing)=1$. Citar P2 (10) y explicitar sus hipótesis en el registro. Bajo ellas, la prueba por proyección cierra incluso para diccionarios linealmente dependientes.
+
+**Cotejo con las fuentes primarias**
+
+| Clave | Estado | Pasaje comprobado |
+|---|---|---|
+| gunasekar2018 | verificada | El teorema 1 de §2.2 caracteriza el límite bajo convergencia a pérdida cero mediante la actualización (5) y la divergencia de (6). La ecuación (10) de §2.3 da la dinámica continua que cita L3-C04. [Versión ICML](https://proceedings.mlr.press/v80/gunasekar18a/gunasekar18a.pdf) |
+| foucart2024 | verificada | El lema 2 de §2.2 da la cota inferior (12). Su prueba compara $+h$ y $-h$ a partir del mismo dato cero, tal como lo usa L3-C02. [Texto primario, v1](https://arxiv.org/html/2401.11112v1) |
+| das2011 | mal citada en el alcance de L3-C13 | §2 y la nota 2 fijan la normalización y la invertibilidad. La definición 3.1 describe la elección por $R^2$ y el teorema 3.2 contiene la cadena citada. Los localizadores de `REFERENCIAS.toml` y `FUENTES.md` son correctos. La observación 1 identifica la condición omitida. [Versión ICML](https://icml.cc/2011/papers/542_icmlpaper.pdf) |
+
+**Comprobación de las pruebas y refutaciones**
+
+| Claims | Paso decisivo y casos de borde comprobados |
+|---|---|
+| L3-C04, C05 | El dato inicial cero fija ambas constantes de integración y $a>0$ permite invertir $K$. Las matrices del par con signos opuestos son positivas definidas y dan las mismas salidas de entrenamiento para cada etiqueta. |
+| L3-C06, C07 | Los menores anulan $z_i$ en ambos extremos espectrales antes de las divisiones. La sección también da el valor cero si $J$ es vacío o $Dh_t=0$, incluido $t=0$. La completación constante alcanza la cota inferior. La integración puntual da la superior incluso cuando el integrando se anula. |
+| L3-C17 | Para $Dy\ne0$, la identidad $g(t)=e^{-Kt}Dy$ permite normalizar en todo el intervalo. La saturación fija $c$. La compacidad de las curvas admisibles da un máximo y el déficit continuo fuerza igualdad puntual. La mezcla con pesos $1-L/L_*$ y $L/L_*$ se usa sólo cuando $0<L<L_*$. El informe resuelve por separado el caso $Dy=0$. |
+| L3-C08, C09, C10 | El promedio de pérdidas del par opuesto da la cota inferior aun para un predictor no lineal. La fibra puntual cubre $\rho=0$ y $N=\{0\}$. Para consultas adaptativas, la rama de $w_0$ conserva el par indistinguible en cada paso. El argumento de dimensión y la medición de una base cubren desde $k=0$ hasta $k\ge\dim N$. |
+| L3-C11, C20 | Los dos generadores escritos para los núcleos tienen norma 3 y primera coordenada de módulo 2, lo que confirma $4/9$ en la rama cero para ambas segundas elecciones. En el caso ortogonal, la ganancia de cada dirección disponible es constante, incluso si vale cero, y los empates conservan la optimalidad. |
+| L3-C14, C15, C18 | Para C14, el evento indistinguible y la regla que predice cero en el átomo sin observar cuando éste es $e_2$ dan cotas coincidentes. Para C15, los dos extremos se eligen independientemente, también si uno de los radios es cero. Para C18, la proyección define el mejor predictor aun con Gram singular bajo las condiciones de la observación 4. |
+
+**Registro y formato.** Los 20 identificadores aparecen con etiquetas acordes a `CLAIMS.toml`. Las dependencias y claves de referencia se resuelven y las tres fuentes figuran en `FUENTES.md`. P1 y P2 contienen los 17 puntos, con el título como punto 1. La tabla final evalúa por separado las dos propuestas en las nueve dimensiones y justifica cada calificación. La carpeta de L3 carece de archivos Lean.
