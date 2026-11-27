@@ -1,44 +1,100 @@
 # L2 — Informe de revisión (Fase III)
 
-<!-- Plantilla. Se escribe en la Fase III, sobre los informes congelados
-(tag inv/prog-01-fase2-congelada, verificacion/MANIFEST_FASE2.sha256).
-INFORME_INDEPENDIENTE.md, CLAIMS.toml, REFERENCIAS.toml y FUENTES.md no se
-modifican: los cambios de posición van acá. -->
-
 - Rol: L2 — Fundamentos matemáticos del aprendizaje
-- Agente / modelo / esfuerzo: <!-- completar -->
-- Registro: claims en `CLAIMS_REVISION.toml` (L2-R01, …), referencias nuevas en `REFERENCIAS_REVISION.toml` (vista: sección «Fuentes» de este archivo), avance en `CHECKPOINT.toml` (fase = 3).
+- Agente / familia / modelo / esfuerzo: claude-code / Claude / claude-opus-5-5 (Claude Opus 5.5) / esfuerzo por defecto (no fijado en el encargo)
+- Genealogía declarada en el encargo: L1 y L3 fueron escritos con GPT-6.2 Astra (L3 se presenta como «Codex (GPT-6)»); L2 (yo) y L4 con Claude Opus 5.5. Una coincidencia mía con L4 cuenta como **una sola** línea de evidencia; donde la uso, la sostengo con una prueba que se puede revisar sin confiar en ninguno de los dos.
+- Revisores previos de mi informe: verificación cruzada `verificacion/F2-L2.md`, `F2-L2-r1.md`, `F2-L2-r2.md` y cierre `F2-L2-cierre.md`.
+- Material recibido: clon desde el tag congelado de la Fase II (rama `inv/prog-01/fase3-L2`, commit de partida `7b184f1`), los cuatro informes independientes con sus registros, todas las verificaciones de `verificacion/` y `PROTOCOLO_FASES_III_V.md`. No consulté otras ramas ni clones.
+- Registro: claims en `CLAIMS_REVISION.toml` (L2-R01, …), referencias nuevas en `REFERENCIAS_REVISION.toml` (vista: sección «Fuentes»), avance en `CHECKPOINT.toml` (fase = 3). Cálculo de control en `scratch/` (declarado en §1.6).
+
+Convenciones. Mis afirmaciones nuevas llevan «[ETIQUETA · L2-Rnn]». Los claims ajenos y los de mi Fase II se citan por su id sin corchetes (L4-C27, L2-C43). Las referencias van por clave; las de `REFERENCIAS.toml` ya están en `FUENTES.md` y las nuevas en «Fuentes». Para los niveles explicativos uso la escala E0–E4 de `PROTOCOLO_FASES_III_V.md`, no la de mi Fase II (ver §1.1).
 
 ## Resumen
 
-<!-- Lo principal de la revisión. -->
-
-## Revisión de L1
-
-<!-- Por claim: «Sobre L1-C04: …» con el claim propio que registra la crítica (L2-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
-
-## Revisión de L3
-
-<!-- Por claim: «Sobre L3-C04: …» con el claim propio que registra la crítica (L2-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
-
-## Revisión de L4
-
-<!-- Por claim: «Sobre L4-C04: …» con el claim propio que registra la crítica (L2-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
+1. **Mi P2 cambia de forma.** (a) Con la definición de «sesgo variacional» que usé en la Fase II, el Lema P2.1 es en realidad una equivalencia, así que esa noción no dice más que «el límite no depende de los pesos» [DEMOSTRADO-AQUÍ · L2-R02]. (b) El ejemplo no conmutativo de L2-C43 queda demostrado con todas las piezas que faltaban: existencia del límite, interpolación y cota integrable del resto [DEMOSTRADO-AQUÍ · L2-R04]. (c) La dirección «si» de la Conjetura P2.A vale bajo hipótesis explícitas, como corolario del Lema 4.7 de Li et al. [DEMOSTRADO-AQUÍ · L2-R06]. (d) La dirección «sólo si» de P2.A y la fórmula P2.B son **falsas tal como las enuncié**. Hay un contraejemplo con campos que no conmutan en ningún punto y cuya distribución es involutiva, sin sensibilidad a la ponderación [REFUTADO · L2-R08]. La condición correcta parece ser la involutividad de la distribución de los datos, no la conmutatividad (P5, conjeturas L2-R26 y L2-R27).
+2. **Frente a L4-P2** (eje B): el criterio de Codazzi de L4-C27 caracteriza que la dinámica sea un flujo espejo *para toda pérdida*. Eso es estrictamente más fuerte que lo que pide el sesgo implícito para unos datos dados. Exhibo una $G$ no conmutante en la que, para una familia de datos, el límite es la proyección de Bregman de un potencial estrictamente convexo y no depende de los pesos [DEMOSTRADO-AQUÍ · L2-R22]. Así, el tensor de Codazzi completo no mide lo que la Conjetura L4-C35 le pide medir [CONJETURA · L2-R23]. Los dos P2 no se contradicen; responden preguntas distintas.
+3. **L3** muestra que, aun en la clase exactamente variacional, la parte del potencial que importa en prueba no se identifica con observables de entrenamiento. Los criterios de L2 y L4 deciden si hay potencial, no cuál [ARGUMENTO-PARCIAL · L2-R18].
+4. **Eje A** (categorías): las posiciones de L1, L2 y L4 coinciden en que el contenido explicativo encontrado vive en invariantes no categóricos (grado, grafo de transiciones, geometría de órbitas y fibras). Discrepan en el valor que asignan al lenguaje (bicategoría de L1-C26 frente a mi deflación L2-C80). Un ejemplo con la fibración de Hopf muestra que, en problemas de extensión, ni la homología ni la 2-truncación bastan y sí $\pi_3$ [DEMOSTRADO-AQUÍ · L2-R14]. La «dimensión» que importa ahí es homotópica, del espacio de salidas, no la dimensión categórica del marco de aprendices [ARGUMENTO-PARCIAL · L2-R15].
+5. Retiro como no novedosa mi intuición L2-C71: tiene antecedente directo en la «agudeza mínima» de Ibayashi et al. [ESTABLECIDO · L2-R12]. Precisé el alcance de la invariancia de la agudeza de fibra de L4-C40 [DEMOSTRADO-AQUÍ · L2-R21].
 
 ## Revisión del propio informe
 
-<!-- Qué sostiene, qué corrige y qué retira del propio INFORME_INDEPENDIENTE.md, por claim (L2-C…). -->
+### 1.1 Escalas explicativas
 
-## Convergencias y discrepancias
+Mi escalera de la Fase II (L2-C01: E0 descripción, E1 validez, E2 no vacuidad, E3 seguimiento de intervenciones, E4 mecanismo) no coincide con la escala E0–E4 de `PROTOCOLO_FASES_III_V.md`. Adopto la del acuerdo, con esta correspondencia: mi «E4 mecanismo», un mecanismo deducido bajo hipótesis verificables con una predicción contrafáctica, equivale a lo sumo a E2–E3 del acuerdo. El E4 del acuerdo exige contraste con evidencia independiente, y ninguna de mis propuestas lo tiene. Donde mi informe de Fase II dice «explicación E4» hay que leer «E3 como máximo» [HIPÓTESIS-DE-TRABAJO · L2-R01].
 
-<!-- Coincidir no es evidencia: indicar el argumento, no el recuento. -->
+### 1.2 Precisiones pendientes de la verificación
 
-## Abandonado y negativo
+Las quince observaciones de `F2-L2.md` quedaron resueltas en `F2-L2-r1.md`, `F2-L2-r2.md` y el cierre (la 10, de redacción, en `47d1547`). No queda ninguna pendiente. Revisé además las dependencias de mi registro. Ningún claim `demostrado_aqui`, `establecido` o `refutado` de la Fase II depende de un claim débil o de madurez menor que M3. Las degradaciones de la Fase II (L2-C32 restringido a H3, L2-C39 pasado a analogía, P3.B a M0, L2-C43 parcial) sólo alimentaban conjeturas y evaluaciones. La única que afecta un claim posterior es L2-C43, que sostenía L2-C45. La resuelvo abajo (L2-R04) y, en cambio, L2-C45 resulta refutado (L2-R08).
 
-<!-- Con el motivo. -->
+### 1.3 P2: lo que dice realmente la definición de sesgo variacional
 
-## Fuentes
+Notación de P2: $w=G(x)$, datos $z_1,\dots,z_n$ (filas de $Z$), pérdidas ponderadas $L_c(w)=\sum_ic_i\ell(\langle z_i,w\rangle-y_i)$ con $c\in(0,\infty)^n$, interpolantes $I_y=\{Zw=y\}$, campos de los datos $V_i=DG^\top z_i$ y aplicación de sesgo $B(x_0,c,y)=\lim_tG(x(t))$, cuando existe y está en $I_y$. Sensibilidad: $S(x_0,y)=\sup_{c,c'}\lVert B(x_0,c,y)-B(x_0,c',y)\rVert$.
 
-<!-- Vista legible de REFERENCIAS_REVISION.toml: una línea por clave
-(«`clave` — autores, título, año; ubicación; verificada | pendiente»). Las
-referencias de REFERENCIAS.toml ya están en FUENTES.md. -->
+*Proposición R.1.* Sean $\mathcal C$ una familia de pesos e $Y$ un conjunto de objetivos tales que $B(x_0,c,y)$ está definido para todo $c\in\mathcal C$ e $y\in Y$. Con la definición de L2-C41, en la que $Q_{x_0}$ es cualquier función con valores en $\mathbb R\cup\{\infty\}$ y puede depender de los datos $Z$, el sesgo es variacional en $\mathcal C$ para todo $y\in Y$ si y sólo si $c\mapsto B(x_0,c,y)$ es constante en $\mathcal C$ para cada $y\in Y$ [DEMOSTRADO-AQUÍ · L2-R02].
+*Demostración.* «Sólo si» es el Lema P2.1 (L2-C41). «Si»: sea $b(y)$ el valor común. Defínase $Q(w)=\lVert w-b(Zw)\rVert^2$ si $Zw\in Y$ y $Q(w)=\infty$ en otro caso. Si $y\in Y$, en $I_y$ vale $Q(w)=\lVert w-b(y)\rVert^2$, cuyo único minimizador es $b(y)$, que está en $I_y$ porque $B$ interpola. ∎
+
+Consecuencia: la palabra «potencial» de mi P2 no agregaba nada a «insensibilidad a la ponderación». Una noción de potencial con contenido exige restricciones: que $Q$ no dependa de los datos, que sea convexa, o que sea una divergencia de Bregman de una función de Legendre que no depende de la pérdida, que es la noción de Li et al. y de L4-C27. Desde ahora llamo **insensibilidad a la ponderación** a lo que en la Fase II llamé «variacional en $(0,\infty)^n$». Reservo «variacional» para la noción fuerte.
+
+*Proposición R.2 (cuándo la prueba puede detectar algo).* Supóngase que $B(x_0,c,y)$ existe para los $c$ considerados. (a) Si $\operatorname{rango}Z=d$, $I_y$ tiene un solo punto y $S=0$. (b) Si $\operatorname{rango}Z=1$ y $V_1(x_0)\ne0$, entonces $S=0$. Por lo tanto la sensibilidad a la ponderación sólo puede ser positiva si $2\le\operatorname{rango}Z\le d-1$, lo que exige $d\ge3$. El ejemplo de P2(b), con $d=3$ y $n=2$, tiene la dimensión mínima. Para $d=2$, como en el ejemplo $G(u)=(u_1,u_1u_2)$ de L4-C34, la prueba es vacía [DEMOSTRADO-AQUÍ · L2-R03].
+*Demostración.* (a) es inmediato. (b) Todas las filas son múltiplos $z_i=\lambda_iz_1$, con $\lambda_i\ne0$ (las filas nulas no intervienen), y la interpolación exige $y_i=\lambda_it^*$. Entonces $L_c(G(x))=\varphi_c(\langle z_1,G(x)\rangle)$ con $\varphi_c(t)=\sum_ic_i\ell(\lambda_it-y_i)$. Esta función es convexa con mínimo único en $t^*$ y su derivada tiene el signo de $t-t^*$. El flujo es $\dot x=-\varphi_c'(\tau(t))V_1(x)$, con $\tau=\langle z_1,G(x)\rangle$, de modo que $x(t)=\phi_{\sigma(t)}(x_0)$ recorre la curva integral de $V_1$ por $x_0$, que no se anula, con $\dot\sigma=-\varphi_c'(\tau)$. A lo largo de esa curva, $\frac{d}{d\sigma}\langle z_1,G(\phi_\sigma x_0)\rangle=\lVert V_1\rVert^2>0$, así que $\tau$ es estrictamente monótona en $\sigma$. Además, $\dot\sigma$ tiene el signo que lleva $\tau$ hacia $t^*$ sin cruzarlo. El límite es entonces el único punto de la curva, o su único punto límite en el extremo correspondiente, en que $\tau=t^*$, y no depende de $c$. Si $n\ge2$ y $\operatorname{rango}Z\le d-1$, la interpolación deja libre al menos una dirección, y $\operatorname{rango}Z\ge2$ con $\operatorname{rango}Z\le d-1$ da $d\ge3$. ∎
+
+### 1.4 L2-C43 queda demostrado
+
+*Teorema R.3.* Sean $G(x)=(x_1,x_2,x_3+x_1x_2)$, $x_0=0$, datos $z_1=e_1$, $z_3=e_3$, pérdida $\tfrac12\big(c(w_1-\varepsilon a)^2+(w_3-\varepsilon b)^2\big)$ con $c>0$, y $a,b\in\mathbb R$. Existen $\varepsilon_0>0$ y $C<\infty$, que dependen de $(a,b,c)$ de manera continua (uniformes para $c$ en compactos de $(0,\infty)$), tales que para $0<\varepsilon<\varepsilon_0$ el flujo existe para todo tiempo y converge a un interpolante ($w_{1,\infty}=\varepsilon a$, $w_{3,\infty}=\varepsilon b$), y además
+$$\Big|\,w_{2,\infty}(c)-\varepsilon^2ab\,\tfrac{c}{1+c}\Big|\le C\varepsilon^3 .$$
+Si $ab=0$, entonces $w_{2,\infty}(c)=0$ exactamente para todo $c$. Por lo tanto, si $ab\ne0$ y $c\ne c'$, para $\varepsilon$ chico vale $w_{2,\infty}(c)\ne w_{2,\infty}(c')$. Por el Lema P2.1, ningún $Q_{x_0}$, ni siquiera uno que dependa de los datos, explica la selección en una familia de pesos que contenga a $c$ y $c'$ [DEMOSTRADO-AQUÍ · L2-R04].
+
+*Demostración.* Con $r_1=x_1-\varepsilon a$, $r_3=x_3+x_1x_2-\varepsilon b$, el flujo $\dot x=-DG^\top\nabla_wL$ es $\dot x_1=-cr_1-r_3x_2$, $\dot x_2=-r_3x_1$, $\dot x_3=-r_3$.
+
+*Paso 1 (confinamiento y convergencia).* $DG=I+N$, donde $N$ tiene sólo la fila $(x_2,x_1,0)$, y $\lVert N\rVert\le\lvert x\rvert$. Mientras $\lvert x\rvert\le\tfrac12$ valen $\sigma_{\min}(DG)\ge\tfrac12$, $\lambda_{\min}(DG\,DG^\top)\ge\tfrac14$ y $\lVert DG\rVert\le\tfrac32$. Entonces $\dot L=-\nabla_wL^\top DG\,DG^\top\nabla_wL\le-\tfrac14\lvert\nabla_wL\rvert^2$. Como $\lvert\nabla_wL\rvert^2=c^2r_1^2+r_3^2\ge2\min(c,1)L$, se tiene $L(t)\le L_0e^{-2\mu t}$ con $\mu=\min(c,1)/4$ y $L_0=\tfrac{\varepsilon^2}{2}(ca^2+b^2)$. También $\lvert\nabla_wL\rvert^2\le2\max(c,1)L$, de donde $\lvert\dot x\rvert\le\tfrac32\sqrt{2\max(c,1)L_0}\,e^{-\mu t}$. Integrando, $\lvert x(t)\rvert\le K\varepsilon$ con $K=\tfrac32\sqrt{\max(c,1)(ca^2+b^2)}/\mu$. Si $K\varepsilon<\tfrac12$, el argumento de continuidad (el primer tiempo con $\lvert x\rvert=\tfrac12$ no existe) da todo lo anterior para todo $t\ge0$. Como $\dot x$ es integrable, $x(t)\to x_\infty$, y $L(x_\infty)=0$: el límite interpola. De paso, $\lvert r_1\rvert\le\sqrt{2L/c}$ y $\lvert r_3\rvert\le\sqrt{2L}$ dan $\lvert r_i(t)\rvert\le C_1\varepsilon e^{-\mu t}$.
+
+*Paso 2 (primer orden con resto integrable).* $\dot x_1=-c(x_1-\varepsilon a)-r_3x_2$ con $\lvert r_3x_2\rvert\le C_1K\varepsilon^2e^{-\mu t}$. La fórmula de variación de constantes da $\lvert x_1(t)-\varepsilon a(1-e^{-ct})\rvert\le C_1K\varepsilon^2e^{-\mu t}/(c-\mu)$, ya que $\mu<c$. Derivando, $\dot r_3=-r_3-cr_1x_2-r_3(x_1^2+x_2^2)$. Así $\dot r_3=-r_3+g$ con $\lvert g\rvert\le C_2\varepsilon^2e^{-\mu t}$ (si $\varepsilon\le1$) y $r_3(0)=-\varepsilon b$, de donde $\lvert r_3(t)+\varepsilon be^{-t}\rvert\le C_2\varepsilon^2e^{-\mu t}/(1-\mu)$, porque $\mu\le\tfrac14$.
+
+*Paso 3 (integración hasta infinito).* $w_{2,\infty}=x_{2,\infty}=\int_0^\infty-r_3x_1\,dt$. Escribiendo $-r_3x_1=\varepsilon be^{-t}\,\varepsilon a(1-e^{-ct})+E(t)$, con $E=(-r_3-\varepsilon be^{-t})x_1+\varepsilon be^{-t}\big(x_1-\varepsilon a(1-e^{-ct})\big)$, las cotas anteriores dan $\lvert E(t)\rvert\le C_3\varepsilon^3e^{-\mu t}$, integrable. Luego $w_{2,\infty}=\varepsilon^2ab\int_0^\infty e^{-t}(1-e^{-ct})dt+O(\varepsilon^3)=\varepsilon^2ab\,\tfrac{c}{1+c}+O(\varepsilon^3)$.
+
+*Caso $ab=0$.* Si $a=0$, $(x_1,x_2)\equiv0$ con $x_3$ resolviendo $\dot x_3=-(x_3-\varepsilon b)$ es solución, y por unicidad es la única. Si $b=0$, la solución es $x_2\equiv x_3\equiv0$ con $x_1=\varepsilon a(1-e^{-ct})$. En los dos casos $w_{2,\infty}=0$.
+
+*Distinción de pesos.* $\big|\tfrac{c}{1+c}-\tfrac{c'}{1+c'}\big|>0$ si $c\ne c'$, y los restos suman a lo sumo $(C(c)+C(c'))\varepsilon^3$. ∎
+
+Este teorema reemplaza al argumento parcial L2-C43 (que queda superado) y reconfirma, ahora con prueba, la coincidencia con el término de segundo orden que predecía P2.B en este ejemplo.
+
+*Corolario R.4 (cota inferior de la distancia a cualquier regla variacional).* Para toda regla de selección $b(y)$ que no dependa de $c$, $\max_{\tilde c\in\{c,c'\}}\lVert B(0,\tilde c,y)-b(y)\rVert\ge\tfrac12\lVert B(0,c,y)-B(0,c',y)\rVert$, por la desigualdad triangular. En el ejemplo de R.3, con $ab\ne0$, la cota vale al menos $\tfrac12\varepsilon^2\lvert ab\rvert\big|\tfrac{c}{1+c}-\tfrac{c'}{1+c'}\big|-O(\varepsilon^3)$. La longitud $\ell$ de la trayectoria en $w$ cumple $\varepsilon\sqrt{a^2+b^2}\le\ell\le\tfrac32K\varepsilon$. Así, el apartamiento respecto de toda explicación por un potencial independiente de los pesos es de orden $\ell^2$ [DEMOSTRADO-AQUÍ · L2-R05].
+
+### 1.5 P2: la dirección «si», y por qué la «sólo si» es falsa
+
+*Teorema R.5 (campos de los datos conmutantes).* Sean $H=ZG$, con $Z$ de rango $n$, y $V_i=\nabla H_i$. Supóngase que (i) los $V_i$ conmutan dos a dos y son completos, de modo que $\phi_s=\phi^{V_1}_{s_1}\circ\dots\circ\phi^{V_n}_{s_n}$ está definido para todo $s\in\mathbb R^n$ y $\partial_{s_j}\phi_s(x_0)=V_j(\phi_s(x_0))$; (ii) la matriz de Gram $K(x)=(\langle V_i,V_j\rangle)$ cumple $K\succeq\kappa I$ con $\kappa>0$ en toda la órbita $\{\phi_s(x_0):s\in\mathbb R^n\}$; (iii) la pérdida es cuadrática. Entonces, para todo $y\in\mathbb R^n$ y todo $c\in(0,\infty)^n$, el flujo converge a un interpolante y $B(x_0,c,y)=G(\phi_{s^*(y)}(x_0))$, con $s^*(y)$ el único cero de $s\mapsto H(\phi_s(x_0))-y$. En particular, $B$ no depende de $c$ [DEMOSTRADO-AQUÍ · L2-R06].
+*Demostración.* Sea $u(s)=H(\phi_s(x_0))$. Por (i), $\partial_{s_j}u_i=\langle V_i,V_j\rangle$, así que $Du=K$ es simétrica. En $\mathbb R^n$ simplemente conexo, $u=\nabla F$ con $\nabla^2F=K\succeq\kappa I$. Entonces $F$ es $\kappa$-fuertemente convexa y $\nabla F-y$ tiene un único cero $s^*(y)$, el minimizador de $F-\langle y,\cdot\rangle$. Sea $s(t)$ la solución de $\dot s=-C(u(s)-y)$ con $C=\operatorname{diag}(c)$. La curva $\phi_{s(t)}(x_0)$ cumple $\tfrac{d}{dt}\phi_{s(t)}(x_0)=\sum_j\dot s_jV_j=-\sum_jc_jr_jV_j=-\nabla_x(L_c\circ G)$, con $r=u-y$. Por unicidad, es el flujo gradiente. Con $L_c=\tfrac12r^\top Cr$, $\dot L_c=(Cr)^\top K\dot s=-(Cr)^\top K(Cr)\le-2\kappa\min_ic_i\,L_c$. Luego $\lvert\dot s\rvert=\lvert Cr\rvert$ decae exponencialmente, $s(t)$ existe para todo tiempo y converge, y su límite anula $r$, así que es $s^*(y)$. ∎
+
+El núcleo del argumento, que la trayectoria queda determinada por la integral de los gradientes, es el Lema 4.7 de `li2022mirror` aplicado a $H$. La simetría de $Du$ es la observación de su Lema 4.8. Lo que agrega R.5 es pasar de las predicciones $u$ al punto $w$, que en la Fase II quedaba abierto, bajo (i)–(iii). Las redes diagonales de P2(a) cumplen las tres hipótesis, con $K\succeq8\alpha^2ZZ^\top$, y R.5 reproduce que el límite no depende de los pesos.
+
+*Lema R.6 (integrales primeras).* Supóngase que existe una submersión $\Phi:U\to\mathbb R^{D-n}$ con $D\Phi\cdot V_i=0$ para todo $i$, y que el flujo permanece en $U$ y converge a un interpolante $x_\infty\in U$. Sea $\Lambda=\Phi^{-1}(\Phi(x_0))$. Si $H|_\Lambda$ es inyectiva, entonces $B(x_0,c,y)$ no depende de $c$ [DEMOSTRADO-AQUÍ · L2-R07].
+*Demostración.* $\tfrac{d}{dt}\Phi(x(t))=D\Phi\,\dot x=-\sum_ic_ir_iD\Phi\,V_i=0$, así que $x(t)\in\Lambda$ para todo $t$, y por continuidad de $\Phi$ también $x_\infty\in\Lambda$. El límite es el único punto de $\Lambda$ con $H=y$. ∎
+
+Por el teorema de Frobenius (`lee2013smooth`, pendiente de cotejo), una distribución de rango constante $\Delta=\operatorname{span}\{V_i\}$ que es involutiva admite localmente esas integrales primeras. R.6 no pide conmutatividad, sólo involutividad e inyectividad sobre la hoja.
+
+*Refutación R.7.* Sea $G(x)=(x_1,\;x_2+\tfrac12x_1^2,\;x_3)$, un difeomorfismo polinomial de $\mathbb R^3$, con datos $z_1=e_1$, $z_2=e_2$. Entonces $V_1=e_1$ y $V_2=(x_1,1,0)$, y $[V_1,V_2]=DV_2\cdot V_1-DV_1\cdot V_2=e_1\ne0$ en todo punto: los campos de los datos no conmutan en ningún punto del conjunto alcanzable. Sin embargo, para todo $x_0$, todo $y\in\mathbb R^2$ y todo $c\in(0,\infty)^2$, el flujo de la pérdida cuadrática ponderada converge y $B(x_0,c,y)=(y_1,y_2,x_{0,3})$, que no depende de $c$. Esto refuta la dirección «sólo si» de la Conjetura P2.A (L2-C44). También refuta la fórmula P2.B (L2-C45) tal como la enuncié: en $x_0=0$, los campos son ortonormales ($V_1=e_1$, $V_2=e_2$), $DG(0)=I$, y la fórmula predice una dependencia de los pesos igual a $\tfrac{\varepsilon^2}{2}\eta_1\eta_2\tfrac{c_1-c_2}{c_1+c_2}\,e_1+O(\varepsilon^3)$, no nula si $\eta_1\eta_2\ne0$ y $c_1\ne c_2$. La dependencia real es cero. Además, la predicción tiene componente en $e_1$, una dirección fijada por la interpolación [REFUTADO · L2-R08].
+*Demostración.* $\dot x_3=0$ porque $V_1$ y $V_2$ no tienen tercera componente; es el Lema R.6 con $\Phi=x_3$. En la hoja $\{x_3=x_{0,3}\}$, $(x_1,x_2)\mapsto(w_1,w_2)=(x_1,x_2+x_1^2/2)$ es un difeomorfismo de $\mathbb R^2$, propio porque $\lvert x\rvert\to\infty$ implica $\lvert w_1\rvert\to\infty$ o $\lvert w_2\rvert\to\infty$. La función $L_c\circ G$ restringida a la hoja tiene entonces un único punto crítico, el mínimo global $w=(y_1,y_2)$, y subniveles compactos. La trayectoria queda acotada, su conjunto $\omega$-límite está formado por puntos críticos y por lo tanto es ese punto. ∎
+
+Lo que muestra R.7 es que el objeto pertinente es la **distribución** que generan los campos de los datos, no los campos. Aquí $\operatorname{span}\{V_1,V_2\}=\operatorname{span}\{e_1,e_2\}$ es involutiva aunque los campos no conmuten. En el ejemplo de R.3, en cambio, $[V_1,V_3](0)=e_2\notin\operatorname{span}\{V_1(0),V_3(0)\}=\operatorname{span}\{e_1,e_3\}$: la distribución no es involutiva y aparece sensibilidad. Las versiones corregidas de P2.A y P2.B están en P5 (L2-R26, L2-R27). L2-C46 (P2.C) se mantiene como conjetura M1, pero debe leerse con «no involutivos» en lugar de «no conmutativos».
+
+### 1.6 Cálculo numérico de control (no es demostración)
+
+- Pregunta: comprobar numéricamente R.3, el caso $ab=0$ y el caso conmutativo de R.22 (§«Revisión de L4»).
+- Comando: `python3 scratch/p2_ponderacion.py > scratch/p2_ponderacion.salida.txt`, ejecutado desde `L2_fundamentos_aprendizaje/`. Python 3.14.8, sólo la biblioteca estándar, sin aleatoriedad. Método: Runge–Kutta 4 de paso fijo $h=0{,}01$ hasta $T=200$ (300 en el caso conmutativo).
+- Datos: los del enunciado de R.3 con $a=b=1$, $\varepsilon\in\{0{,}1;0{,}03;0{,}01\}$ y $c\in\{0{,}25;1;4\}$; $a=0$; y, en el caso conmutativo, $x_0=(0{,}3;-0{,}2;0{,}5)$, $y=(0{,}7;0{,}4)$ con tres vectores de pesos.
+- Resultado (`scratch/p2_ponderacion.salida.txt`): $w_2/(\varepsilon^2ab)$ vale $0{,}1988$, $0{,}4959$ y $0{,}7924$ con $\varepsilon=0{,}1$, frente a $0{,}2$, $0{,}5$ y $0{,}8$. Con $\varepsilon=0{,}01$ el desvío es $\le8\cdot10^{-5}$. El residuo de interpolación es $<3\cdot10^{-15}$. Con $a=0$ se obtiene $w_2=0$. En el caso conmutativo, $w_\infty=(0{,}7;0{,}4;0{,}78)$ para los tres pesos, igual al valor predicho $x_{0,3}+y_1y_2$.
+- Alcance: un sistema de dimensión 3 y una discretización. El desvío relativo decrece como $\varepsilon^2$, compatible con un resto $O(\varepsilon^3)$ en R.3 (de hecho, sugiere $O(\varepsilon^4)$). No se usa como prueba.
+
+### 1.7 Antecedentes de P2 y su novedad, revisados
+
+- La pregunta de si los pesos de importancia cambian el sesgo implícito tiene literatura propia. Xu, Ye y Ruan prueban que, con datos linealmente separables y pérdida exponencial, la ponderación no cambia la dirección límite (margen máximo), sólo la velocidad (`xu2021importance`, §3, Proposición 1). Es el caso variacional que predice el Lema P2.1. Vardi y Shamir prueban que, para una neurona ReLU con pérdida cuadrática, toda función $R$ que describa el sesgo implícito *para todos los conjuntos de datos* es constante fuera del origen (`vardi2021relu`, §4, Teoremas 4.1 y 4.2) [ESTABLECIDO · L2-R11]. Su cuantificador recorre conjuntos de datos, con $R$ independiente de ellos. El mío fija los datos y recorre pesos, con $Q$ que puede depender de los datos. Mi resultado negativo (R.3) es más fuerte en ese sentido, pero vale en un modelo de juguete y no en una red.
+- La forma «corchete × asimetría de orden» tiene un antecedente en tiempo discreto. Smith, Dherin, Barrett y De muestran que la corrección de segundo orden de una época de SGD, $\xi=\sum_{j}\sum_{k<j}\nabla\nabla\hat C_j\nabla\hat C_k$, depende del orden de los minilotes (`smith2021origin`, §2, ecs. (14)–(15)) [ESTABLECIDO · L2-R09]. De su fórmula se sigue que la diferencia entre un orden y el inverso es exactamente una suma de corchetes de Lie de los campos gradiente: $\xi(\sigma)-\xi(\bar\sigma)=\sum_{a<b}[\nabla\hat C_a,\nabla\hat C_b]$, con la convención $[X,Y]=DY\cdot X-DX\cdot Y$ [DEMOSTRADO-AQUÍ · L2-R10]. *Demostración:* en el orden inverso los pares «$k$ antes que $j$» son los $a<b$ con $k=b$, $j=a$. Restando, $\sum_{a<b}(\nabla^2\hat C_b\nabla\hat C_a-\nabla^2\hat C_a\nabla\hat C_b)=\sum_{a<b}[\nabla\hat C_a,\nabla\hat C_b]$. ∎ La novedad potencial de P2.B baja: la estructura de tipo Baker–Campbell–Hausdorff es conocida. Lo que queda propio es la versión en tiempo continuo con pesos, que conserva el conjunto de interpolantes, y la observación de que sólo cuenta la parte transversal a la distribución (R.7).
+- La búsqueda está documentada en el eje D.
+
+### 1.8 Otros claims de la Fase II
+
+- **L2-C71 (agudeza en el espacio de órbitas), retirado como pista propia.** Ibayashi, Hamaguchi e Imaizumi definen la *agudeza mínima* como el mínimo de la traza del hessiano sobre la clase de equivalencia generada por las transformaciones de escala, invariante por construcción (`ibayashi2021minimum`, Definición 1, ec. (1); Teorema 1 para su cálculo) [ESTABLECIDO · L2-R12]. Es exactamente mi intuición, con la traza en lugar de $\lambda_{\max}$. L4-C40 usa además el ínfimo sobre toda la fibra (ver «Revisión de L4»).
+- **L2-C80, L2-C81 y L2-C56 (categorías)**: se mantienen, con la precisión del eje A. L1-C11 y L1-C12 cubren en parte lo que L2-C56 dejaba pendiente sobre las 2-celdas no invertibles (L2-R16).
+- **L2-C30 a L2-C38 (P1)**: se mantienen. L3 aclara qué observable usa P1 (L2-R18).
+- **L2-C50 a L2-C58 (P3) y L2-C60 a L2-C65 (P4)**: se mantienen sin cambios. P3 converge con L4-C64 (L2-R24).
