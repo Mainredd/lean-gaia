@@ -54,3 +54,4 @@ La base es el commit recibido en cada intento. Para la Fase II se reconstruyó d
 | 2026-11-27T15:22:40-03:00 | F3-L1 | codex | gpt-6.2-astra | high | ctx_54dec83341dc | 7b184f1e4cc4a6db22b12466324992f5f79a34a9 |
 | 2026-11-27T15:22:43-03:00 | F3-L2 | claude | claude-opus-5-5 | high | ctx_556048bba061 | 7b184f1e4cc4a6db22b12466324992f5f79a34a9 |
 | 2026-11-27T15:32:02-03:00 | F3-L3 | codex | gpt-6.2-astra | high | ctx_b35ea3d2c054 | 7b184f1e4cc4a6db22b12466324992f5f79a34a9 |
+| 2026-11-27T15:41:59-03:00 | F3-L4 | claude | claude-opus-5-5 | high | ctx_9d7f174def40 | 7b184f1e4cc4a6db22b12466324992f5f79a34a9 |

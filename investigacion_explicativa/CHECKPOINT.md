@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27T15:32:02-03:00
+Programa `prog-01` · actualizado: 2026-11-27T15:41:59-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -15,6 +15,7 @@ Programa `prog-01` · actualizado: 2026-11-27T15:32:02-03:00
 ## Próximo paso
 
 - F3-L1: entrega terminada: correr verificar_investigacion.py
+- F3-L3: entrega terminada: correr verificar_investigacion.py
 
 ## Tareas
 
@@ -32,8 +33,8 @@ Programa `prog-01` · actualizado: 2026-11-27T15:32:02-03:00
 | V2b-L3 | 2 | verificacion_secundaria | L3 | 2 | codex / gpt-6.2-astra / high | cerrado | 1 | — | cerrado (veredicto: observaciones) |
 | F3-L1 | 3 | revision | L1 | 1 | codex / gpt-6.2-astra / high | entregado | 1 | 8d78f89 | verificar_investigacion.py: pasa -> verificando; no pasa -> corregir |
 | F3-L2 | 3 | revision | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T15:22:43-03:00 |
-| F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | en_curso | 1 | — | en curso desde 2026-11-27T15:32:02-03:00 |
-| F3-L4 | 3 | revision | L4 | 2 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar que el lote anterior pase la verificación mecánica |
+| F3-L3 | 3 | revision | L3 | 2 | codex / gpt-6.2-astra / high | entregado | 1 | 81c14ca | verificar_investigacion.py: pasa -> verificando; no pasa -> corregir |
+| F3-L4 | 3 | revision | L4 | 2 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T15:41:59-03:00 |
 | V3-consolidada | 3 | verificacion | L1–L4 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar las entregas de F3-L1, F3-L2, F3-L3, F3-L4 |
 | F4-L5 | 4 | referee | L5 | 1 | antigravity / gemini-4-neon-xhigh | pendiente | 0 | — | esperar la fase 4 |
 | V4-L5 | 4 | verificacion | L5 | 1 | codex / gpt-6.2-astra / xhigh | pendiente | 0 | — | esperar las entregas de F4-L5 |
@@ -55,6 +56,7 @@ Programa `prog-01` · actualizado: 2026-11-27T15:32:02-03:00
 - F3-L1: dispatch ctx_54dec83341dc
 - F3-L2: dispatch ctx_556048bba061
 - F3-L3: dispatch ctx_b35ea3d2c054
+- F3-L4: dispatch ctx_9d7f174def40
 - V3-consolidada: Auditar pruebas, refutaciones y citas nuevas. Los hallazgos pasan a L5.
 - V4-L5: Auditar demostraciones de L5, propuestas M3 y candidatas a promoción. Una ronda sólo por errores.
 - V5-S: Sólo trazabilidad entre dictamen, matriz y claims.
