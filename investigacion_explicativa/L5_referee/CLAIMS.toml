@@ -81,3 +81,57 @@ madurez = "M3"
 depende_de = []
 seccion = "Verificación declarada y resolución de errores de auditoría"
 referencias = ["Bushnaq24", "Ferbach24", "Rystsov97", "Watanabe09", "Shima07", "Gunasekar21", "ShamirYomdin88", "Gromov78"]
+
+[[claim]]
+id = "L5-C10"
+resumen = "Evaluación de L1 (F2 y F3): fuerte rigor diagnóstico y autocrítica, pero L1-P1 colapsa a autómatas finitos clásicos, L1-P2 sufre invisibilidad muestral a L grande y L1-R01 TOML arrastra error de necesidad uniforme"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C04", "L5-C09"]
+seccion = "Evaluación por informe"
+referencias = ["Gaia24", "AGI26", "Spivak22", "Rystsov97"]
+
+[[claim]]
+id = "L5-C11"
+resumen = "Evaluación de L2 (F2 y F3): mejor mapa del estado del arte y dos ideas muy fértiles (L2-P1 y sensibilidad a la ponderación), pero mayor tasa de imprecisiones técnicas en F3 (4 errores en F3-consolidada y P5.A refutada sin inmersión)"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C05", "L5-C06", "L5-C08"]
+seccion = "Evaluación por informe"
+referencias = ["VardiShamir21", "RazinCohen20", "Xu21", "Bordelon20"]
+
+[[claim]]
+id = "L5-C12"
+resumen = "Evaluación de L3 (F2 y F3): mayor densidad de rigor técnico y 0 errores en F3-consolidada; cierra L4-C35 vía L3-R11 y abre la pregunta discreta L3-P3, aunque L3-P1 y L3-P2 permanecen lejos de redes reales"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C07", "L5-C08"]
+seccion = "Evaluación por informe"
+referencias = ["DasKempe11", "Li22", "ShamirYomdin88"]
+
+[[claim]]
+id = "L5-C13"
+resumen = "Evaluación de L4 (F2 y F3): marco amplio en F2 con ejemplos finos (L4-C67, L4-C74), pero F3 híbrida más superficial, sin búsqueda de antecedentes que omitió Bushnaq (2024) en P1 y Ferbach et al. (2024) en P4"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C02", "L5-C03", "L5-C08", "L5-C09"]
+seccion = "Evaluación por informe"
+referencias = ["Bushnaq24", "Ferbach24", "Watanabe09", "Lau23", "Shima07", "Mulayoff20", "ChizatBach18"]
+
+[[claim]]
+id = "L5-C14"
+resumen = "Dictamen consolidado M0-M3, E0-E4 y antecedentes verificados sobre las 16 propuestas y L4-R13: varias alcanzan M3 matemático (incluidas L1-P3, L2-P1 global y L4-C35 cerradas en F3/F4), pero ninguna alcanza E4 en aprendizaje automático real"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L5-C03", "L5-C04", "L5-C05", "L5-C06", "L5-C07", "L5-C08", "L5-C09"]
+seccion = "Evaluación por propuesta"
+referencias = ["Bushnaq24", "Ferbach24", "Rystsov97", "Spivak22", "Li22", "ShamirYomdin88", "Gunasekar21", "Shima07", "Watanabe09", "Lau23", "VardiShamir21", "RazinCohen20", "ByrdLipton19", "Xu21", "DasKempe11", "Bordelon20", "Mulayoff20", "ChizatBach18", "Fong19", "Cruttwell22", "Gromov78"]
+
+[[claim]]
+id = "L5-C15"
+resumen = "Matriz cualitativa de nueve criterios sin puntaje global sobre las 17 propuestas/preguntas, separando valor matemático puro de contribución explicativa y madurez empírica"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L5-C14"]
+seccion = "Evaluación por propuesta"
+referencias = []
