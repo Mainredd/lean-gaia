@@ -2,7 +2,7 @@
 
 <!-- GENERADO por maquinaria/checkpoint.py desde estado.toml. No editar a mano. -->
 
-Programa `prog-01` · actualizado: 2026-11-27
+Programa `prog-01` · actualizado: 2026-11-27T13:14:35-03:00
 
 ## Referencia
 - Repositorio: https://github.com/Mainredd/lean-gaia.git
@@ -12,21 +12,17 @@ Programa `prog-01` · actualizado: 2026-11-27
 
 ## Fase actual: II — Informes independientes
 
-**Compuerta humana:** H-I0: autorización de Leo para lanzar las Fases II a V (cerrar con `estado.py compuerta --limpiar`)
-
 ## Próximo paso
 
-- Esperar la decisión humana de la compuerta; después, `estado.py compuerta --limpiar`.
-- F2-L1: lista para lanzar (codex / gpt-6.2-astra / high)
-- F2-L2: lista para lanzar (claude / claude-opus-5-5 / high)
+- Nada pendiente de la coordinadora; esperar a los agentes en curso.
 
 ## Tareas
 
 | Tarea | Fase | Tipo | Rol | Lote | Agente / modelo / esfuerzo | Estado | Intentos | Último commit | Próximo paso |
 |---|---|---|---|---|---|---|---|---|---|
-| F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | lanzar (crear_espacio.sh) |
+| F2-L1 | 2 | investigacion | L1 | 1 | codex / gpt-6.2-astra / high | en_curso | 1 | — | en curso desde 2026-11-27T13:14:35-03:00 |
 | V2-L1 | 2 | verificacion | L1 | 1 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar a que F2-L1 pase la verificación mecánica |
-| F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | pendiente | 0 | — | lanzar (crear_espacio.sh) |
+| F2-L2 | 2 | investigacion | L2 | 1 | claude / claude-opus-5-5 / high | en_curso | 1 | — | en curso desde 2026-11-27T13:14:35-03:00 |
 | V2-L2 | 2 | verificacion | L2 | 1 | codex / gpt-6.2-astra / high | pendiente | 0 | — | esperar a que F2-L2 pase la verificación mecánica |
 | F2-L3 | 2 | investigacion | L3 | 2 | codex / gpt-6.2-astra / high | pendiente | 0 | — | lanzar (crear_espacio.sh) |
 | V2-L3 | 2 | verificacion | L3 | 2 | claude / claude-opus-5-5 / high | pendiente | 0 | — | esperar a que F2-L3 pase la verificación mecánica |
@@ -47,5 +43,7 @@ Programa `prog-01` · actualizado: 2026-11-27
 
 ## Notas
 
+- F2-L1: dispatch ctx_0462a9926db1
+- F2-L2: dispatch ctx_3f0e4f0ff64b
 - V4-L5: Astra además revisa las demostraciones propias del dictamen de L5.
 - F5-S: MOTOR.md asignaba la síntesis a la coordinadora y la propuesta Neon a L5; se deja con el modelo de L5. A confirmar.

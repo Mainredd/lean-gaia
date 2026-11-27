@@ -24,11 +24,11 @@ tag_base = "inv/prog-01-fase1-base"
 commit_base = "52e9c8a"
 repositorio = "https://github.com/Mainredd/lean-gaia.git"
 fase_actual = 2
-compuerta = "H-I0: autorización de Leo para lanzar las Fases II a V (cerrar con `estado.py compuerta --limpiar`)"
+compuerta = ""
 concurrencia_max = 2
 minutos_sin_commit = 45
 max_rondas_correccion = 2
-actualizado = "2026-11-27"
+actualizado = "2026-11-27T13:14:35-03:00"
 
 [rutas]
 clones = "~/orca/investigacion/prog-01"
@@ -42,18 +42,18 @@ lote = 1
 agente = "codex"
 modelo = "gpt-6.2-astra"
 esfuerzo = "high"
-estado = "pendiente"
+estado = "en_curso"
 depende_de = []
 verifica = ""
-clon = ""
+clon = "/home/mainred/orca/investigacion/prog-01/L1"
 rama = "inv/prog-01/fase2-L1"
-intentos = 0
-inicio = ""
+intentos = 1
+inicio = "2026-11-27T13:14:35-03:00"
 ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = ""
+nota = "dispatch ctx_0462a9926db1"
 
 [[tarea]]
 id = "V2-L1"
@@ -86,18 +86,18 @@ lote = 1
 agente = "claude"
 modelo = "claude-opus-5-5"
 esfuerzo = "high"
-estado = "pendiente"
+estado = "en_curso"
 depende_de = []
 verifica = ""
-clon = ""
+clon = "/home/mainred/orca/investigacion/prog-01/L2"
 rama = "inv/prog-01/fase2-L2"
-intentos = 0
-inicio = ""
+intentos = 1
+inicio = "2026-11-27T13:14:35-03:00"
 ultimo_commit = ""
 tag = ""
 veredicto = ""
 salida = ""
-nota = ""
+nota = "dispatch ctx_3f0e4f0ff64b"
 
 [[tarea]]
 id = "V2-L2"
