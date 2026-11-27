@@ -1,44 +1,12 @@
-# L3 — Informe de revisión (Fase III)
+# L3 · Qué cambia en un interpolante cuando cambia el entrenamiento
 
-<!-- Plantilla. Se escribe en la Fase III, sobre los informes congelados
-(tag inv/prog-01-fase2-congelada, verificacion/MANIFEST_FASE2.sha256).
-INFORME_INDEPENDIENTE.md, CLAIMS.toml, REFERENCIAS.toml y FUENTES.md no se
-modifican: los cambios de posición van acá. -->
+Codex, familia GPT, GPT-6.2 Astra, esfuerzo high según la asignación F3-L3. Recibí los cuatro informes independientes, sus registros y las verificaciones congeladas de Fase II. L1 y L3 eran Astra high. L2 y L4 eran Claude Opus 5.5 high. Opus verificó L1 y L3 en la primera ronda y en la relectura. Astra hizo la segunda lectura V2b de ambos y verificó L2 y L4, cuyos cierres constan en `verificacion/`. La coincidencia entre L1 y esta lectura, o entre L2 y L4, cuenta como una línea de evidencia por familia. Los cálculos de esta revisión son del propio autor.
 
-- Rol: L3 — Ejemplos, contraejemplos y obstrucciones
-- Agente / modelo / esfuerzo: <!-- completar -->
-- Registro: claims en `CLAIMS_REVISION.toml` (L3-R01, …), referencias nuevas en `REFERENCIAS_REVISION.toml` (vista: sección «Fuentes» de este archivo), avance en `CHECKPOINT.toml` (fase = 3).
+## Revisión del propio informe y fe de erratas
 
-## Resumen
+1. [ESTABLECIDO · L3-R01] **L3-C13, error. Retiro la cota con covarianza bruta.** En el teorema 3.2 de Das y Kempe, tras centrar y dividir cada variable por su desviación estándar, la matriz $C$ es la de correlación. Para $2k\le n$ y bajo la invertibilidad de las submatrices utilizadas, Forward Regression obtiene un $R^2$ al menos igual a $(1-e^{-\gamma})\mathrm{OPT}$, a su vez al menos $(1-e^{-\lambda_{\min}(C,2k)})\mathrm{OPT}$. La garantía es sobre varianza explicada. Con dos predictores incorrelados de varianza 4 y respuesta igual a su suma dividida por $\sqrt8$, para $k=1$ se tiene $\gamma=1$, $\mathrm{OPT}=1/2$. Usar $4I$ exigiría $1-e^{-1}\ge 1-e^{-4}$. La corrección preserva el contraejemplo de riesgo residual L3-C11. [Das y Kempe, §2 y teorema 3.2](https://icml.cc/2011/papers/542_icmlpaper.pdf)
+2. [ESTABLECIDO · L3-R01] **L3-C13, precisión de orden. Restrinjo el traslado a $2k\le n$.** El autovalor disperso de §2 toma el mínimo sobre bloques de tamaño exactamente $2k$. En el ejemplo $n=3,k=2$, uso la proyección calculada en L3-C11. El lema 2.4 y el teorema 3.2, en la notación de la versión ICML, no proveen un bloque de orden cuatro en ese ejemplo. [Das y Kempe, §2 y lema 2.4](https://icml.cc/2011/papers/542_icmlpaper.pdf)
+3. [DEMOSTRADO-AQUÍ · L3-R02] **L3-C17, precisión de unicidad. Sostengo el umbral con las condiciones de la prueba.** Sean $0<a<b$, $aI\preceq K\preceq bI$, $D=((K-aI)(bI-K))^{1/2}$. Para el extremo superior, $T>0$ y $Dy\ne0$, el vector $g(t)=e^{-Kt}Dy$ nunca se anula. La igualdad en Cauchy–Schwarz en la bola exige $s=g/\|g\|$, de modo que $z=Ds$ satura la sección elipsoidal de L3-C06 y ambos límites de Schur para el escalar $c$ coinciden. Por tanto hay una única completación **maximizadora puntual** $G_*$. La curva alcanza la integral máxima si y sólo si su déficit continuo no negativo vale cero en todo punto, lo que exige $G=G_*$. La velocidad requerida es $L_*=\max_t\|\dot G_*\|_{op}$. Con $Dy=0$ todas las salidas valen cero, y $K=aI,z=0$ admite cualquier $c\in[a,b]$. Con $T=0$ la integral también vale cero. El intervalo estrictamente intermedio de L3-C17 exige dos autovalores interiores distintos activos y $0<L<L_*$.
+4. [DEMOSTRADO-AQUÍ · L3-R03] **L3-C18, precisión sobre información previa. Sostengo la identificación en P2 (10).** Con $X$ vacío, $S=qq^\top$, $R=\|q\|=1$ y diccionario unitario, para $\xi$ centrado de covarianza identidad el error lineal al predecir $q^\top\xi$ por $v^\top\xi$ vale $\|q-v\|^2$. Minimizar en el espacio generado por $B$ da $1-R^2(B)=\|P_{\mathrm{span}(B)^\perp}q\|^2$, el riesgo de diseño antes de recibir las respuestas según L3-C10. La proyección existe incluso con columnas dependientes. Si $X=e_1^\top$, $y=0$, $q=e_1$, $R=1$, el riesgo ya es cero sin consultas y la regresión desde vacío arroja uno. En presencia de datos previos se debe usar el núcleo y el radio condicional de L3-C09.
 
-<!-- Lo principal de la revisión. -->
-
-## Revisión de L1
-
-<!-- Por claim: «Sobre L1-C04: …» con el claim propio que registra la crítica (L3-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
-
-## Revisión de L2
-
-<!-- Por claim: «Sobre L2-C04: …» con el claim propio que registra la crítica (L3-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
-
-## Revisión de L4
-
-<!-- Por claim: «Sobre L4-C04: …» con el claim propio que registra la crítica (L3-R01, …). Huecos, hipótesis ocultas, contraejemplos, solapamientos con la literatura. -->
-
-## Revisión del propio informe
-
-<!-- Qué sostiene, qué corrige y qué retira del propio INFORME_INDEPENDIENTE.md, por claim (L3-C…). -->
-
-## Convergencias y discrepancias
-
-<!-- Coincidir no es evidencia: indicar el argumento, no el recuento. -->
-
-## Abandonado y negativo
-
-<!-- Con el motivo. -->
-
-## Fuentes
-
-<!-- Vista legible de REFERENCIAS_REVISION.toml: una línea por clave
-(«`clave` — autores, título, año; ubicación; verificada | pendiente»). Las
-referencias de REFERENCIAS.toml ya están en FUENTES.md. -->
+[HIPÓTESIS-DE-TRABAJO · L3-R04] **Balance.** Mantengo la selección por métrica de L3-C01/C04, la ambigüedad exacta de L3-C05–C07 y la fibra minimax de L3-C08–C10. Una responde por la salida del algoritmo y la otra por la verdad compatible con etiquetas. L3-C15 permite comparar esos extremos si se especifican ambas clases. L3-C14 da el caso especial i.i.d. de dos átomos con riesgo $(1-p)p^m$. Las rondas de verificación dejan en pie el diseño espectral libre y el fallo codicioso restringido (L3-C10/C11), la rama ortogonal L3-C20 y el carácter abierto de L3-C12/C19. Conservo L3-C03/C16 como criterios de lectura. Retiro cualquier atribución de novedad al propio uso de una proyección en selección de variables y cualquier lectura del diámetro como una predicción del riesgo típico de una red entrenada. La comparación entre dinámicas requiere fijar qué intervención se observa.

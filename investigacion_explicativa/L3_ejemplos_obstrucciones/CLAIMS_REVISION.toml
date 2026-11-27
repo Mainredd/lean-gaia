@@ -1,14 +1,35 @@
-# Claims de L3 — Fase III.
-# Una entrada [[claim]] por afirmación sustantiva de INFORME_REVISION.md. El id aparece en
-# el informe junto a la etiqueta, p. ej. «[CONJETURA · L3-R07]».
-# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
-#
-# [[claim]]
-# id = "L3-R01"                 # L3-R01, L3-R02, … (dos o tres dígitos)
-# resumen = "<una línea>"
-# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
-#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
-# madurez = "M1"                # M0 | M1 | M2 | M3
-# depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
-# seccion = "<§ del informe>"
-# referencias = []              # claves de REFERENCIAS_REVISION.toml o REFERENCIAS.toml; `establecido` exige al menos una
+[[claim]]
+id = "L3-R01"
+resumen = "Garantía de Das y Kempe con correlaciones, bloques inversibles y orden exactamente 2k ≤ n."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Fe de erratas 1–2"
+referencias = ["das2011"]
+
+[[claim]]
+id = "L3-R02"
+resumen = "La completación del extremo superior es única para T>0 y Dy≠0; el intervalo estricto requiere dos tasas interiores activas."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C06","L3-C17"]
+seccion = "Fe de erratas 3"
+referencias = []
+
+[[claim]]
+id = "L3-R03"
+resumen = "Con X vacío, rango uno y R=‖q‖=1, la proyección identifica el riesgo del diseño con 1−R² aun con dependencia."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C10","L3-C18"]
+seccion = "Fe de erratas 4"
+referencias = []
+
+[[claim]]
+id = "L3-R04"
+resumen = "Balance de las dos clases de incertidumbre y de las afirmaciones que se mantienen tras V2 y V2b."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L3-C03","L3-C05","L3-C09","L3-C14","L3-C15","L3-C16","L3-R01","L3-R02","L3-R03"]
+seccion = "Balance"
+referencias = ["gunasekar2018","foucart2024","das2011"]
