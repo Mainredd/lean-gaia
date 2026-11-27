@@ -958,10 +958,83 @@ explicativa de §2.3: el exponente no es propiedad de la arquitectura sola.
 
 **17. Madurez.** M3 para L2-C61 (dentro del modelo); M1 para P4.A y P4.B (dependen de P4.H).
 
+## Respuestas provisionales a las preguntas de partida
+
+Breves, y sólo en lo que este informe sostiene.
+
+1. *Modelización contra explicación.* La escalera E0–E4 (L2-C01) y la observación de que predecir el
+   riesgo está resuelto por una muestra reservada (L2-C02): explicar es factorizar el fenómeno por un
+   estadístico estructural que siga intervenciones y venga de un mecanismo.
+2. *Fenómenos que piden explicación más profunda.* Las filas «abierto» y «parcial» de §1.8 (L2-C23):
+   aprendizaje de rasgos en redes profundas con datos reales, selección de soluciones donde fallan las
+   normas, transferencia, emergencia de representaciones y el origen de los exponentes de escala.
+3. *Estructuras que permiten abordarlos.* Las que aparecen en los resultados de este informe son
+   clásicas: teoría espectral de operadores (U1), geometría de flujos y álgebras de Lie de campos (U2,
+   P2), análisis armónico en el hipercubo y consultas estadísticas (U3), el semigrupo del calor (P1) y
+   funtores laxos hacia monoides ordenados (P3).
+4. *Por qué ciertas arquitecturas aprenden.* Sin fijar algoritmo, inicialización, precisión y ruido la
+   pregunta está mal planteada (§1.6, L2-C19); con eso fijado, U3 da respuestas en datos sintéticos.
+5. *Relaciones entre arquitectura, parametrización, dinámica, datos y generalización.* P1 relaciona
+   algoritmo y etiquetas (afinidad), P2 parametrización y dinámica (corchetes y orden de ajuste), P4
+   datos y exponentes (acoplamiento frecuencia–dificultad); §2.3 explica por qué los datos terminan
+   cargando con la explicación (L2-C27).
+6. *Qué aporta la teoría de categorías.* En este mapa, un lenguaje preciso para distinguir composición
+   estricta (sintáctica) y laxa (semántica) y para registrar el origen de las simetrías (componente o
+   interfaz). Los obstáculos explicativos encontrados —cancelaciones, dependencia de la distribución,
+   sesgo no variacional— son justamente lo que no es estrictamente composicional o lo que depende de
+   los datos; no encontré una consecuencia nueva, sobre estos fenómenos, que se obtenga sólo con el
+   lenguaje categórico [ARGUMENTO-PARCIAL · L2-C80]. Falta: examinar 2-celdas no invertibles (L2-C56) y
+   marcos categóricos que incorporen la distribución de datos, que no revisé.
+7. *Estructura categórica mínima.* Para lo que P3 trata: una categoría con una norma laxa (enriquecida
+   en el monoide ordenado de los reales no negativos con el producto) y la acción de un grupoide de
+   simetrías sobre los parámetros (L2-C52, L2-C55, L2-C56).
+8. *Fenómenos genuinamente superiores.* Ninguno de los fenómenos del mapa exigió estructura más allá de
+   2-celdas invertibles (grupoides de simetría); la estructura superior importaría si importaran
+   «simetrías entre simetrías» (redundancias de la propia acción), y no encontré un fenómeno de
+   aprendizaje donde eso ocurra [INTUICIÓN · L2-C81].
+9. *Propiedades deducibles o predecibles.* Las predicciones contrafácticas P1.C (pendiente sin
+   etiquetas), P2.B (signo y tamaño de la sensibilidad a la ponderación) y P4.A–B (qué intervenciones
+   cambian un exponente).
+10. *Preguntas que se dejan de formular.* Qué hipótesis sobre los datos pueden certificarse sin
+    etiquetas (§2.3); cuál es la parte no variacional del sesgo implícito (P2); qué fija un exponente de
+    escala y qué sólo lo desplaza (P4); dónde termina, de hecho, el régimen lineal en las etiquetas (P1)
+    [HIPÓTESIS-DE-TRABAJO · L2-C82].
+
 ## Evaluación de las propuestas
 
-*(B4.)*
+Escala: baja / media / alta / no evaluable. Cada celda: nivel y una línea de justificación. Sin puntaje
+global.
+
+| Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad |
+|---|---|---|---|---|---|---|---|---|---|
+| P1. Curva de respuesta al ruido | media — no encontré el uso de la afinidad en la varianza como prueba de régimen, pero no hice búsqueda sistemática y las herramientas (Stein, calor) son clásicas | media — la recíproca toca la rigidez de funciones biarmónicas | alta — el núcleo (P1.1–P1.4) está demostrado y las conjeturas están separadas | media — regresión con pérdida cuadrática; clasificación y entropía cruzada quedan fuera | alta — abre pruebas empíricas baratas y una pregunta analítica precisa | media — delimita el dominio de U1 pero no explica el régimen rico | alta — predice la pendiente sin etiquetas (P1.C) y la forma de la curva en ambos regímenes | alta — no usa nada de GAIA | alta — experimentos de pocas corridas; P1.A parece abordable |
+| P2. Sesgo implícito variacional | media — Li et al. cubren lo esencial para pérdidas dependientes del tiempo; lo propio es la ponderación y la fórmula de segundo orden | alta — holonomía y expansiones de flujos no autónomos | media — el ejemplo central tiene el resto sin controlar | media — modelos lineales en w = G(x); redes no lineales piden dimensión infinita | alta — conecta corchetes, currículo, orden de datos y fallas de las normas | alta — separa selección variacional de selección dependiente del camino | media — signo y tamaño de la sensibilidad a la ponderación a segundo orden, si P2.B vale | alta — no usa nada de GAIA | media — el resto riguroso es estándar pero no inmediato; P2.A es difícil |
+| P3. Certificados composicionales | baja — cancelaciones y norma de caminos son conocidas; lo propio es la formulación funtorial y las simetrías de interfaz | media — conecta funtores laxos, órbitas y cotas por márgenes | alta — resultados elementales y completos | media — constante de Lipschitz global; falta la versión restringida a los datos | media — P3.B es una pregunta precisa con varias rutas | media — ubica dónde se pierde la explicación en profundidad | baja — P3.A es empírica y cualitativa | alta — dialoga con marcos composicionales (Para) sin depender de GAIA | alta — P3.A es una medición directa; P3.B media |
+| P4. Exponentes de escala | baja — combinación directa de dos teorías existentes | baja — la proposición es elemental | media — demostrado dentro del modelo; todo depende de P4.H | baja — tarea sintética específica | media — conecta U3 con leyes de escala | media — traslada el exponente a una propiedad medible de los datos | alta — predicciones nítidas y falsables (colapso, invariancia, cambio de exponente) | alta — no usa nada de GAIA | alta — un experimento sintético estándar |
 
 ## Abandonado y negativo
 
-*(B4.)*
+1. **Explicar la selección de soluciones por una norma.** Resultado negativo establecido (L2-C12). No se
+   insiste: P2 reemplaza la pregunta «¿qué norma?» por «¿existe algún potencial?».
+2. **Recíproca de P1 por un teorema de Liouville.** La primera idea fue usar un teorema de tipo Liouville
+   para funciones poliarmónicas no negativas aplicado a $g$. Se abandonó por dos motivos: no verifiqué el
+   enunciado que recordaba, y el contraejemplo del oráculo (L2-C34) muestra que el objeto equivocado es
+   $g$ (ahí $g$ es cuadrática y la curva afín, pero la regla no es afín). La Proposición P1.4 trabaja con
+   las predicciones, no con la pérdida.
+3. **Dependencia del camino por entrenamiento secuencial.** Para P2 probé primero comparar «ajustar la
+   muestra 1 y después la 2» contra el orden inverso. En el ejemplo de P2(b) la segunda fase rompe el
+   ajuste de la primera ($x_1$ se mueve), así que no se comparan interpolantes del mismo conjunto. Se
+   reemplazó por la ponderación, que conserva $I_y$ (Lema P2.1).
+4. **Invariancia del exponente sin independencia.** P4.1 no se extiende a cuantos que comparten
+   estructura en escalera: el umbral del cuanto siguiente cae al aprender el anterior y el exponente
+   puede aumentar [ARGUMENTO-PARCIAL · L2-C70]. Falta calcular el exponente en un modelo de escalera
+   con frecuencias zipfianas.
+5. **Planitud en el espacio de órbitas.** La objeción de Dinh et al. (L2-C13) usa reescalamientos que
+   son simetrías de interfaz (P3.3); una agudeza definida sobre el espacio de órbitas (o con una métrica
+   invariante por esas simetrías) la esquivaría [INTUICIÓN · L2-C71]. No la desarrollé ni revisé la
+   literatura de medidas de agudeza invariantes por escala, así que queda como pista sin propuesta.
+6. **Enriquecimiento 2-categórico como explicación.** Para simetrías invertibles se reduce a geometría
+   de órbitas (L2-C56). Se conserva como resultado negativo parcial.
+7. **Una propuesta sobre transferencia.** La intenté y la abandoné: no logré formular una pregunta precisa
+   con algún resultado parcial demostrable; el estado del tema queda en L2-C22.
+8. **Teoría del cuello de botella de información.** No la examiné; no se cita ni se evalúa.

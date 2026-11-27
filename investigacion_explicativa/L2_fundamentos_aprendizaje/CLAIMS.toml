@@ -552,3 +552,48 @@ madurez = "M2"
 depende_de = ["L2-C61", "L2-C63"]
 seccion = "§P4.6"
 referencias = []
+
+[[claim]]
+id = "L2-C70"
+resumen = "La invariancia del exponente (P4.1) no se extiende a cuantos con estructura en escalera: el umbral siguiente cae y el exponente puede aumentar"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C61"]
+seccion = "Abandonado y negativo, 4"
+referencias = ["abbe2022staircase"]
+
+[[claim]]
+id = "L2-C71"
+resumen = "Una agudeza definida en el espacio de órbitas de las simetrías de interfaz esquivaría la objeción de reparametrización"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L2-C13", "L2-C52"]
+seccion = "Abandonado y negativo, 5"
+referencias = ["dinh2017sharp"]
+
+[[claim]]
+id = "L2-C80"
+resumen = "Pregunta 6: la teoría de categorías aporta lenguaje para composición estricta/laxa y origen de simetrías; no se encontró una consecuencia nueva sobre estos fenómenos que dependa sólo de ella"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-C50", "L2-C51", "L2-C55", "L2-C56", "L2-C27"]
+seccion = "Respuestas, 6"
+referencias = []
+
+[[claim]]
+id = "L2-C81"
+resumen = "Pregunta 8: ningún fenómeno del mapa exige estructura más allá de 2-celdas invertibles (grupoides de simetría)"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L2-C56"]
+seccion = "Respuestas, 8"
+referencias = []
+
+[[claim]]
+id = "L2-C82"
+resumen = "Pregunta 10: preguntas que se dejan de formular (hipótesis certificables sin etiquetas, sesgo no variacional, qué fija un exponente, dónde termina el régimen lineal)"
+estatus = "hipotesis_de_trabajo"
+madurez = "M0"
+depende_de = ["L2-C27", "L2-C44", "L2-C65", "L2-C37"]
+seccion = "Respuestas, 10"
+referencias = []
