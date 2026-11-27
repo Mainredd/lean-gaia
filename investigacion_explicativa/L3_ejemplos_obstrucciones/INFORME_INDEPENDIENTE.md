@@ -1,7 +1,13 @@
 # L3 — Qué se puede predecir a partir de un ajuste lineal
 
-Fase II · Ejemplos, contraejemplos y obstrucciones · Codex (GPT-6)  
+Fase II · Ejemplos, contraejemplos y obstrucciones · Codex (GPT-6)
 Base del clon `43d89e211bf16d66c8bcf62c95a628a05dbea226`. El registro de afirmaciones está en `CLAIMS.toml` y el de lecturas en `FUENTES.md` y `REFERENCIAS.toml`.
+
+## Resumen
+
+[DEMOSTRADO-AQUÍ · L3-C06] Para regresores lineales con el mismo comportamiento en entrenamiento, se calcula el intervalo completo de predicciones en una entrada ortogonal al variar la parametrización dentro de cotas espectrales. [DEMOSTRADO-AQUÍ · L3-C17] Cuando puede cambiar el optimizador durante el flujo, se identifica la velocidad mínima para alcanzar el extremo puntual integrado. [ARGUMENTO-PARCIAL · L3-C07] Queda por calcular el óptimo a velocidades intermedias.
+
+[DEMOSTRADO-AQUÍ · L3-C10] Para una verdad lineal de norma acotada, el riesgo de peor caso tras nuevas consultas se determina por las direcciones que aún quedan sin medir. [REFUTADO · L3-C11] En un diccionario de tres direcciones, la mejor primera consulta impide alcanzar riesgo cero con la segunda. [HIPÓTESIS-DE-TRABAJO · L3-C12] Se propone cuantificar el exceso de esa regla en función del presupuesto y la coherencia del diccionario.
 
 ## Mapa del terreno
 
@@ -9,7 +15,7 @@ Base del clon `43d89e211bf16d66c8bcf62c95a628a05dbea226`. El registro de afirmac
 
 [ESTABLECIDO · L3-C01] En regresión lineal realizable, para las pérdidas y potenciales del teorema 1 de Gunasekar et al., si el descenso espejo converge a pérdida cero, el límite minimiza la divergencia de Bregman a la inicialización entre los interpolantes. Con potencial cuadrático e inicialización cero, esto selecciona el interpolante de mínima norma en la métrica del potencial. La hipótesis de convergencia forma parte del resultado. [Gunasekar et al., §2, teorema 1 y ec. (6)](https://proceedings.mlr.press/v80/gunasekar18a/gunasekar18a.pdf)
 
-[ESTABLECIDO · L3-C02] En el modelo hilbertiano de Foucart y Liao, con conjunto admisible dado por dos hiperelipsoides centrados, cualquier estimador de una cantidad lineal tiene error cuadrático de peor caso al menos igual al supremo de esa cantidad al cuadrado en la sección del conjunto por el núcleo de las medidas. En dicho núcleo, dos objetos opuestos producen los mismos datos. Retomo ese argumento al condicionar sobre etiquetas concretas en una bola euclídea. [Foucart y Liao, lema 2, ec. (12)](https://arxiv.org/html/2401.11112v1)
+[ESTABLECIDO · L3-C02] En el modelo hilbertiano de Foucart y Liao, con conjunto admisible dado por dos hiperelipsoides centrados, cualquier estimador de una cantidad lineal tiene error cuadrático de peor caso al menos igual al supremo de la norma al cuadrado de esa cantidad en la sección del conjunto por el núcleo de las medidas. En dicho núcleo, dos objetos opuestos producen los mismos datos. Retomo ese argumento al condicionar sobre etiquetas concretas en una bola euclídea. [Foucart y Liao, lema 2, ec. (12)](https://arxiv.org/html/2401.11112v1)
 
 [HIPÓTESIS-DE-TRABAJO · L3-C03] Criterio operativo para estos experimentos. Fijados un observable, una intervención y una cantidad de interés, pediré una caracterización de sus valores compatibles o una cota alcanzable de su error. Un cambio en la cantidad bajo idéntico observable permite descartar la suficiencia de ese observable. El criterio deja abierta la elección de variables en otros modelos.
 
@@ -33,8 +39,8 @@ Base del clon `43d89e211bf16d66c8bcf62c95a628a05dbea226`. El registro de afirmac
 $$[-\|Dh_t\|,\ \|Dh_t\|].$$
 En particular la predicción está identificada exactamente cuando $Dh_t=0$. La fórmula vale también para el límite del flujo constante.
 
-*Prueba.* En una base propia de $K$ pongamos $K_{ii}=\lambda_i$. Si $\lambda_i=a$ o $b$, la positividad de los menores de orden dos de $G-aI$ o $bI-G$ fuerza $z_i=0$. Sean $J$ los índices interiores. Completando cuadrados en las dos formas cuadráticas, las condiciones restantes sobre el escalar libre $c$ son
-$$a+\sum_{i\in J}\frac{z_i^2}{\lambda_i-a}\ \le c\le\
+*Prueba.* En una base propia de $K$ pongamos $K_{ii}=\lambda_i$. Si $\lambda_i=a$ o $b$, la no negatividad de los menores principales de orden dos de $G-aI$ o $bI-G$ fuerza $z_i=0$. Sean $J$ los índices interiores. Completando cuadrados en las dos formas cuadráticas, las condiciones restantes sobre el escalar libre $c$ son
+$$a+\sum_{i\in J}\frac{z_i^2}{\lambda_i-a}\ \le c\le
 b-\sum_{i\in J}\frac{z_i^2}{b-\lambda_i}.$$
 El intervalo para $c$ existe exactamente cuando $\sum_{i\in J} z_i^2/[(\lambda_i-a)(b-\lambda_i)]\le1$. Equivale a $z=Ds$ con $\|s\|\le1$, también si $J$ es vacío. Cada elección se realiza con $A=G^{1/2}$. Al proyectar sobre $h_t$ se obtiene el intervalo anunciado por Cauchy–Schwarz, y si $Dh_t\ne0$ se alcanzan los extremos con $s=\pm Dh_t/\|Dh_t\|$. Escalar $s$ da todos los valores intermedios. Para $t>0$ el factor $(1-e^{-\lambda_i t})/\lambda_i$ es positivo, de modo que la identificación exige que $y$ carezca de componente en los autoespacios interiores. Para $t=0$ toda salida es cero.
 
@@ -42,9 +48,13 @@ El intervalo para $c$ existe exactamente cuando $\sum_{i\in J} z_i^2/[(\lambda_i
 $$\|Dh_T\|\qquad\text{y}\qquad \int_0^T\|D e^{-Kt}y\|\,dt.$$
 La primera cota se realiza con una métrica constante. La segunda proviene de aplicar Cauchy–Schwarz en cada instante. Si $y$ está en un solo autoespacio, ambas coinciden porque el integrando vectorial conserva dirección. Para varias componentes con tasas distintas queda por optimizar el giro de $z(t)$ y la elección simultánea de $c(t)$ bajo la restricción en la matriz completa. Una primera prueba consistiría en resolver el control con dos autovalores interiores distintos. Esta intervención representa un cambio del optimizador en el tiempo.
 
+[DEMOSTRADO-AQUÍ · L3-C17] Se puede decidir cuándo se alcanza la cota integral anterior. Supónganse $T>0$ y $Dy\ne0$. Defínanse $g(t)=De^{-Kt}y$, $z_*(t)=Dg(t)/\|g(t)\|$ y, en la base propia usada en la prueba, $c_*(t)=a+\sum_{i\in J}z_{*,i}(t)^2/(\lambda_i-a)$. Sea $G_*(t)$ la completación con estos bloques y $L_*=\max_{[0,T]}\|\dot G_*(t)\|_{\rm op}$. La cota integral es el máximo exactamente para $L\ge L_*$. Si $y$ tiene componentes en dos autoespacios interiores de autovalores distintos y $0<L<L_*$, el óptimo cae estrictamente entre las dos cotas.
+
+*Prueba.* El vector $g(t)$ nunca se anula, pues la exponencial es invertible y conmuta con $D$. Maximizar el producto con $g(t)$ sobre la bola unitaria tiene el único maximizador $g(t)/\|g(t)\|$. Este vector se apoya en $J$, por lo cual $z_*$ satura la desigualdad elipsoidal y los dos extremos del intervalo para $c$ coinciden. Por tanto $G_*$ es el único maximizador puntual y es suave. La familia admisible de curvas matriciales es uniformemente acotada y $L$-Lipschitz. En una sucesión de curvas, se puede extraer por diagonalización una subsucesión convergente en un conjunto denso numerable de tiempos, por compacidad de los bloques admisibles. Dada una malla finita tomada de ese conjunto, la cota común de velocidad controla la diferencia entre cada valor y el del punto de malla más cercano. Refinar la malla muestra que la subsucesión es uniformemente de Cauchy. Su límite uniforme conserva las restricciones, incluida la constante de Lipschitz. La integral de salida es continua en esa topología, luego existe un óptimo. Alcanzar la cota integral exige anular en todo instante el déficit puntual continuo y no negativo. Esto fuerza $G=G_*$ y prueba el umbral. En el caso de dos tasas distintas, la razón de las dos componentes de $g(t)$ en direcciones propias activas varía exponencialmente. Ninguna dirección fija maximiza en todo el intervalo, así que la mejor constante da una integral estrictamente menor. Combínese esa constante con $G_*$ con pesos $1-L/L_*$ y $L/L_*$. La curva resultante respeta las cotas matriciales por convexidad y tiene velocidad a lo sumo $L$. Su salida es la misma combinación de las dos salidas, por linealidad con $K$ fijo. Esto prueba la desigualdad estricta inferior. Si $Dy=0$, el integrando se anula y el óptimo es cero para todo $L$.
+
 **Consecuencias y alcance (12–15).** [DEMOSTRADO-AQUÍ · L3-C06] Un radio cero permite extrapolar la salida a partir del observable para todas las parametrizaciones admisibles. Un radio positivo permite prescribir dos parametrizaciones indistinguibles en entrenamiento cuya diferencia de prueba alcanza el diámetro. La geometría del problema es la de completar un bloque de una matriz entre dos cotas espectrales. En aprendizaje, la magnitud predicha es el cambio posible de salida del algoritmo ante esa intervención. Para convertirlo en error hace falta una etiqueta o una clase de verdades admisibles, como en P2.
 
-**Referencias y madurez (16–17).** Antecedente verificado `gunasekar2018`. M3 para el modelo constante y sus ejemplos. M1 para determinar el óptimo bajo la restricción de velocidad en general.
+**Referencias y madurez (16–17).** Antecedente verificado `gunasekar2018`. M3 para el modelo constante, sus ejemplos y el umbral de velocidad. M1 para determinar el óptimo bajo la restricción de velocidad en general.
 
 ### P2. ¿Qué etiqueta conviene pedir después de interpolar?
 
@@ -56,7 +66,7 @@ La primera cota se realiza con una métrica constante. La segunda proviene de ap
 
 **Antecedente (7).** [ESTABLECIDO · L3-C02] El lema de Foucart y Liao citado en el mapa proporciona el argumento global de pares indistinguibles en el núcleo. Aquí se traslada el centro según el $y$ observado y se eligen nuevas medidas.
 
-**Ejemplo mínimo (8a).** [REFUTADO · L3-C08] «Un ajuste perfecto garantiza riesgo de prueba pequeño para toda verdad lineal compatible». Tómese $X=(1,0)$, $y=1$, $R=\sqrt{2}$, y toda la masa de prueba en $e_2$. Las verdades $(1,1)$ y $(1,-1)$ interpolan. Para cualquier respuesta $p$ en $e_2$, la media de sus dos pérdidas es $1+p^2$. Al menos una vale $1$ o más, y el interpolante $(1,0)$ consigue peor riesgo exactamente $1$ sobre la fibra. La garantía refutada es uniforme para ese diseño. El testigo depende de que el segundo coeficiente permanezca sin medir y no da una tasa bajo muestreo aleatorio.
+**Ejemplo mínimo (8a).** [REFUTADO · L3-C08] «Con esta clase y este diseño, interpolar garantiza un riesgo cuadrático de prueba estrictamente menor que uno para toda verdad compatible». Tómese $X=(1,0)$, $y=1$, $R=\sqrt{2}$, y toda la masa de prueba en $e_2$. Las verdades $(1,1)$ y $(1,-1)$ interpolan. Para cualquier respuesta $p$ en $e_2$, la media de sus dos pérdidas es $1+p^2$. Al menos una vale $1$ o más, y el interpolante $(1,0)$ consigue peor riesgo exactamente $1$ sobre la fibra. La garantía refutada es uniforme para ese diseño. El testigo depende de que el segundo coeficiente permanezca sin medir y no da una tasa bajo muestreo aleatorio.
 
 **Radio condicional (9a).** [DEMOSTRADO-AQUÍ · L3-C09] Sea $N=\ker X$, $P_N$ su proyección ortogonal, $w_0$ la solución de norma mínima de $Xw=y$ y $\rho=\sqrt{R^2-\|w_0\|^2}$. Sea $H=P_NS|_N$ y $\lambda_1$ su mayor autovalor (cero para $N=\{0\}$). Entonces
 $$\inf_f\ \sup_{\|w\|\le R,\,Xw=y}\mathbb E[(f(x)-x^\top w)^2]=\rho^2\lambda_1.$$
@@ -64,8 +74,8 @@ Lo alcanza $f_0(x)=x^\top w_0$. En particular, con $\rho>0$ se puede garantizar 
 
 *Prueba.* Proyectar cualquier solución sobre $N^\perp$ da $w_0$, pues las soluciones difieren en $N$. Por Pitágoras la fibra es $w_0+\{h\in N:\|h\|\le\rho\}$. En el centro, el error para $h$ vale $h^\top Sh$, cuyo máximo es $\rho^2\lambda_1$. Si $N$ tiene dimensión positiva, elíjase $v$ propio unitario para $\lambda_1$. Las verdades $w_0\pm\rho v$ dan igual información. La media de los dos riesgos de $f$ es $\mathbb E[(f(x)-f_0(x))^2]+\rho^2\lambda_1$, por expansión del cuadrado. Por tanto la cota persiste aun con salidas no lineales. Para $N=\{0\}$ o $\rho=0$ la fibra contiene sólo al centro. Finalmente $h^\top Sh=\|S^{1/2}h\|^2$ da la equivalencia con el núcleo.
 
-**Valor de las consultas (9b).** [DEMOSTRADO-AQUÍ · L3-C10] Ordénense los autovalores de $H$ en orden decreciente y póngase $\lambda_j=0$ para $j>\dim N$. El mínimo riesgo de peor caso, antes de recibir las $k$ respuestas, es $\rho^2\lambda_{k+1}$ con consultas libres. Para un diccionario finito $\mathcal A$ de direcciones disponibles, el valor exacto es
-$$\rho^2\min_{B\subseteq\mathcal A,\,|B|\le k}\ 
+**Valor de las consultas (9b).** [DEMOSTRADO-AQUÍ · L3-C10] Ordénense los autovalores de $H$ en orden decreciente y póngase $\lambda_j=0$ para $j>\dim N$. El mínimo riesgo de peor caso, con presupuesto de $k$ consultas y antes de recibir sus respuestas, es $\rho^2\lambda_{k+1}$ con consultas libres. Para un diccionario finito $\mathcal A$ de direcciones disponibles, el valor exacto es
+$$\rho^2\min_{B\subseteq\mathcal A,\,|B|\le k}
 \max_{h\in N_B,\,\|h\|\le1}h^\top Sh,\qquad
 N_B=N\cap\bigcap_{a\in B}a^\perp.$$
 En ambos diseños hay una regla óptima que fija sus consultas por adelantado.
@@ -78,7 +88,7 @@ En ambos diseños hay una regla óptima que fija sus consultas por adelantado.
 
 **Consecuencias y alcance (12–15).** [DEMOSTRADO-AQUÍ · L3-C09] Una fibra amplia puede permitir error cero si el test se concentra en las direcciones identificadas. Una fibra estrecha puede dejar error positivo si aún varía una dirección visible en prueba. [DEMOSTRADO-AQUÍ · L3-C10] La expresión espectral cuantifica el beneficio de pedir etiquetas y permite comparar dos diseños antes de entrenar. Como problema de recuperación, mide el radio de la imagen de una sección de bola por un operador lineal. El cálculo toma como dato el diseño de entrenamiento observado. La extensión a etiquetas ruidosas o a representaciones aprendidas queda fuera de estas demostraciones.
 
-**Referencias y madurez (16–17).** Antecedente verificado `foucart2024`. M3 para el radio, los dos regímenes de consulta y el contraejemplo. M1 para el supremo con coherencia prescrita.
+**Referencias y madurez (16–17).** Antecedentes verificados `foucart2024` y `das2011` (véase «Abandonado y negativo» para la selección progresiva). M3 para el radio, los dos regímenes de consulta y el contraejemplo. M1 para el supremo con coherencia prescrita.
 
 ## Qué cambia al medir la etiqueta de prueba
 

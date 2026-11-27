@@ -141,3 +141,12 @@ madurez = "M1"
 depende_de = ["L3-C06","L3-C07","L3-C09","L3-C10","L3-C11","L3-C12","L3-C13","L3-C14","L3-C15"]
 seccion = "Evaluación de las propuestas"
 referencias = []
+
+[[claim]]
+id = "L3-C17"
+resumen = "La velocidad máxima del único completamiento que optimiza punto a punto da el umbral exacto para saturar la cota integral y separa un régimen intermedio estricto."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C06","L3-C07"]
+seccion = "P1, dificultad y estrategia"
+referencias = []
