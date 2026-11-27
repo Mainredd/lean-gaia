@@ -1,0 +1,25 @@
+=== c1_cociente_fst.py
+U(p)            = 8/5
+f^{-1}(U'(f p)) = 23/20
+conmutan: False
+isometria f(p)=-p, conmutan: True
+=== c2_haz_bipartito.py
+Prop. 9  nucleo: [['1', '1', '1', '1']]
+         limite: [0.45, 0.45, 0.45, 0.45]
+Prop. 10 nucleo: [['-1', '-1', '1', '1']]
+         limite: [0.15, 0.15, -0.15, -0.15]
+=== c3_clustering_funtorial.py
+single : ninguna violacion de (II) en la busqueda
+complete : violacion de (II)
+   Y en la recta: [0, 2, 12, 15]  X -> Y via [0, 1, 2]
+   dX: {(0, 1): 4, (0, 2): 12, (1, 2): 10}
+   uX: {(0, 1): 4, (0, 2): 12, (1, 2): 12}
+   uY sobre la imagen: {(0, 1): 2, (0, 2): 15, (1, 2): 15}
+=== c4_simetrizacion_estocastica.py
+k original equivariante: False
+k_sym con gamma uniforme equivariante: True
+k_sym con gamma = delta_e (no equivariante): False
+=== c5_derivada_booleana.py
+x y x^2 son la misma funcion en Z_2: True
+derivadas formales: d(x) = [1]  d(x^2) = [0, 0]
+regla de la cadena para derivadas formales (todos los grados <= 3): True
