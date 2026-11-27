@@ -28,7 +28,7 @@ autores = ["Bushnaq, Lucius"]
 titulo = "The Hessian rank bounds the learning coefficient"
 anio = 2024
 url = "https://www.lesswrong.com/posts/Z2RWoyJp9j2yEfbHN/slt-the-hessian-rank-bounds-the-learning-coefficient"
-ubicacion = "Publicación LessWrong (8 ago. 2024), sección Theorem (mejora de D. Vaintrob al denominador 4)"
+ubicacion = "Publicación LessWrong (8 ago. 2024; edición 16 ago. 2024 con mejora de D. Vaintrob de 1/3 a 1/4), sección Theorem (demuestra únicamente la cota superior y cita la inferior como conocida)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -37,7 +37,7 @@ autores = ["Ferbach, Damien", "Goujaud, Baptiste", "Gidel, Gauthier", "Dieuleveu
 titulo = "Proving Linear Mode Connectivity of Neural Networks via Optimal Transport"
 anio = 2024
 arxiv = "2310.19103"
-ubicacion = "arXiv:2310.19103v2 (AISTATS 2024), Teorema 3.1 (p. 4) y Lema 5.1 (p. 6)"
+ubicacion = "arXiv:2310.19103v2 (AISTATS 2024), Teorema 3.1 y Corolario 3.2 (p. 4; dos capas, SGD a tiempo T fijo con alta probabilidad), Lema 5.1, Hipótesis 7 y Teorema 5.2 (pp. 6–7; MLPs en inicialización gaussiana)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -64,7 +64,7 @@ autores = ["Li, Zhiyuan", "Wang, Tianhao", "Lee, Jason D.", "Arora, Sanjeev"]
 titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
 anio = 2022
 arxiv = "2207.04036"
-ubicacion = "arXiv:2207.04036, Teoremas 4.2–4.3 (p. 9) y Teoremas 4.9–4.10 (p. 3)"
+ubicacion = "arXiv:2207.04036, Teoremas 4.2–4.3 (pp. 8–9) y Teoremas 4.9–4.10 (pp. 10–11; mencionados en el resumen de p. 3)"
 verificacion = "verificada"
 
 [[referencia]]
@@ -164,6 +164,24 @@ titulo = "Categorical Foundations of Gradient-Based Learning"
 anio = 2021
 arxiv = "2103.01931"
 ubicacion = "arXiv:2103.01931 (publicado en ESOP 2022), resumen (p. 1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Ananichev17"
+autores = ["Ananichev, Dmitry S."]
+titulo = "A new lower bound for reset threshold of synchronizing automata with sink state"
+anio = 2017
+arxiv = "1701.07954"
+ubicacion = "arXiv:1701.07954v1, pp. 2–3 (distinción entre alfabeto arbitrario y fijo; cita a Rystsov en ref. 12, p. 12) y Teorema 3.2 (p. 11)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Neyshabur15"
+autores = ["Neyshabur, Behnam", "Salakhutdinov, Ruslan", "Srebro, Nathan"]
+titulo = "Path-SGD: Path-Normalized Optimization in Deep Neural Networks"
+anio = 2015
+arxiv = "1506.02617"
+ubicacion = "arXiv:1506.02617 (NeurIPS 2015), §3, ec. (5) y Lema 3.1 (p. 4)"
 verificacion = "verificada"
 
 [[referencia]]

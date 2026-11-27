@@ -21,12 +21,15 @@ Python 3.14.8, NumPy 2.5.4
   3b (P5.A Astra): lam_min(Gram)=0.6438, ||P[V1,V2]||=0.4657, ||DG P[V1,V2]||=3.10e-17
      ||x_inf(c1)-x_inf(c2)||=0.0860, ||G(x1)-G(x2)||=1.83e-14 (res=2.4e-14)
   3c (L2-R22 infactible): w1(1,1,1)=0.500000 (0.5), w1(1,1,3)=0.750000 (0.75)
+  3d (orden 4, s^2 en 0): ||DG P[V1,V2]||=0.00e+00, G3(1,1)/eps^4=0.249833 (1/4=0.25), G3(2,1)/eps^4=0.444120 (4/9=0.444444)
 
-== 4. GD discreto (L3-P3): sensibilidad en n=1 conmutativo y cambio de signo ==
-  n=1 h=0.1: c=0.5 -> +0.487170 (pred +0.487179) | c=1.0 -> +0.473675 (pred +0.473684) | diff=-0.013495
-  n=1 h=0.5: c=0.5 -> +0.428563 (pred +0.428571) | c=1.0 -> +0.333328 (pred +0.333333) | diff=-0.095236
-  n=1 h=1.0: c=0.5 -> +0.333328 (pred +0.333333) | c=1.0 -> +0.000000 (pred +0.000000) | diff=-0.333328
-  n=1 h=1.5: c=0.5 -> +0.199997 (pred +0.200000) | c=1.0 -> -0.999984 (pred -1.000000) | diff=-1.199981
+== 4. GD discreto vs flujo continuo en n=1 (L5-C07, paso efectivo alpha=h*c) ==
+  continuo eps=0.500: exacto=0.0986841135, RK4(c=0.5)=0.0986841135, RK4(c=1.0)=0.0986841135, res=6.1e-15
+  continuo eps=0.004: exacto=0.0000079998, RK4(c=0.5)=0.0000079998, RK4(c=1.0)=0.0000079998, res=1.7e-16
+  discreto n=1 h=0.1: c=0.5 -> +0.487170 (pred +0.487179) | c=1.0 -> +0.473675 (pred +0.473684) | diff=-0.013495
+  discreto n=1 h=0.5: c=0.5 -> +0.428563 (pred +0.428571) | c=1.0 -> +0.333328 (pred +0.333333) | diff=-0.095236
+  discreto n=1 h=1.0: c=0.5 -> +0.333328 (pred +0.333333) | c=1.0 -> +0.000000 (pred +0.000000) | diff=-0.333328
+  discreto n=1 h=1.5: c=0.5 -> +0.199997 (pred +0.200000) | c=1.0 -> -0.999984 (pred -1.000000) | diff=-1.199981
 
 == 5. Chequeo de constante de Lipschitz de Hopf (L2-R14) y disco de L4-C74 ==
   Hopf Lip empírico (muestra 2000 pts S^3): 1.999021 (exacto en T S^3 = 2.0)
@@ -34,7 +37,7 @@ Python 3.14.8, NumPy 2.5.4
   L4-C74 s=0.70: exacta(Beta)=28.604318, cuadratura_adaptada=28.604318
   L4-C74 s=0.74: exacta(Beta)=141.666056, cuadratura_adaptada=141.666056
 
-== 6. Chequeo algebraico de L2-C36 (P1.A): Delta^3(h^2) para cúbicas en R^2 y R^3 ==
+== 6. Chequeo algebraico de L2-C36: Delta^3(h^2) para cúbicas homogéneas en R^2 y R^3 ==
   n=2 (4 monomios cúbicos): min_eig(Delta^3(h^2)) = 110.01, max_eig = 753.99
   n=3 (10 monomios cúbicos): min_eig(Delta^3(h^2)) = 48.00, max_eig = 789.42
 
@@ -44,3 +47,4 @@ Python 3.14.8, NumPy 2.5.4
   r=1.5, t=1.0: P_t||y||(r)=2.1362039858, r+t/r=2.1666666667, diff=-3.046e-02
   r=1.5, t=2.0: P_t||y||(r)=2.6578720312, r+t/r=2.8333333333, diff=-1.755e-01
   En y0=[ 1.2 -0.7  0.6]: |Delta(||y||)-2/||y|||=1.23e-09, |Delta(2/||y||)|=0.00e+00, |Delta(||y||^2)-6|=3.65e-08
+  R^2 integrado en y2=[2.1 0.4]: |Delta(h1)+4r^-2 h1|=3.34e-08, |Delta^2(h1)|=2.22e-08, |Delta(h2)+4r^-2 h2|=5.33e-10, |Delta^2(h2)|=1.11e-08, m2=0.500000

@@ -5,21 +5,21 @@ Comprueba numéricamente y algebraicamente:
   (1) Fórmula de Lyapunov para Gram correlacionado K0 != I (recíproca de L1-P3 / L1-R25),
       en dimensiones n=2 y n=3, más un caso involutivo no conmutativo correlacionado.
   (2) Unificación de proyecciones Pi_obl DG = DG P en caso sobreparametrizado (D=4, d=3, n=2).
-  (3) Contraste de errores/contraejemplos de F3-consolidada:
+  (3) Contraste de errores/contraejemplos de F3-consolidada y V4-L5:
       - bloques diádicos contra necesidad en L1-R01;
       - contraejemplo de Astra a L2-P5.A (G(p,q,s)=(p, q+log cosh(p+s), 0));
       - contraejemplo a L2-R22 sin factibilidad y in im Z;
-      - orden Theta(ell) en L2-R05 con regla b(y)=(y1, y1, y3).
-  (4) Contraste discreto (L3-P3 / L3-R17): muestra que para paso h > 0 la
-      sensibilidad a la ponderación es no nula incluso en un modelo conmutativo
-      de rango 1 (n=1), y cambia de signo al cruzar h*c = 1.
+      - orden cuarto s^2 (G(p,q,s)=(p, q+ps, s^2)) donde DG P[V1,V2]=0 en 0 pero B_c depende de c.
+  (4) GD discreto en n=1 (L5-C07): extremo continuo exacto s^2-u^2=1 (independiente de c)
+      frente a sensibilidad al paso efectivo alpha = h*c in (0,2) en GD discreto
+      (cambio de signo en alpha = 1; distinto del contraste normalizado de L3-R17).
   (5) Chequeo numérico de L2-R14 (constante de Lipschitz de la aplicación de Hopf = 2)
       y de L4-C74 (RLCT = 3/4 en el disco tangente con cuadratura adaptada).
-  (6) Chequeo algebraico sobre polinomios cúbicos en R^2 y R^3 para L2-C36 (Conjetura P1.A):
-      positividad definida de la forma cuadrática Delta^3(h^2).
-  (7) Verificación numérica del contraejemplo local h(y)=||y|| en R^3 a la EDP de L2-C36
-      (Delta^2 h = 0 y Delta^2(h^2) = 0 en U, con h no afín), y del contraste con el
-      semigrupo global P_t h(mu) (no afín por la singularidad en 0).
+  (6) Chequeo algebraico sobre polinomios cúbicos homogéneos en R^2 y R^3 para L2-C36:
+      positividad definida de la forma cuadrática Delta^3(h^2) (sólo cúbicas homogéneas).
+  (7) Verificación numérica de los contraejemplos locales a L2-C36:
+      - testigo escalar h(y)=||y|| en R^3 frente al semigrupo global P_t h(mu);
+      - testigo integrado en R^2 (h1=cos(2 theta), h2=sin(2 theta) en un disco fuera del origen).
 
 Uso (desde investigacion_explicativa/):
   python3 L5_referee/scratch/verificacion_l5.py > L5_referee/scratch/verificacion_l5.salida.txt
@@ -259,9 +259,32 @@ def test_3_f3_consolidada_checks():
     _, wb, _ = rk4_flow(G3, DG3, Z_inf, y_inf, np.array([1.0, 1.0, 3.0]), np.zeros(3), T=60.0, h=0.005)
     print(f"  3c (L2-R22 infactible): w1(1,1,1)={wa[0]:.6f} (0.5), w1(1,1,3)={wb[0]:.6f} (0.75)")
 
+    def Gs2(x): return np.array([x[0], x[1] + x[0] * x[2], x[2] ** 2])
+    def DGs2(x): return np.array([[1.0, 0.0, 0.0], [x[2], 1.0, x[0]], [0.0, 0.0, 2.0 * x[2]]])
+    Zs2 = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+    eps_s2 = 0.02
+    x0_s2 = np.zeros(3)
+    J_s2 = Zs2 @ DGs2(x0_s2)
+    P_s2 = np.eye(3) - J_s2.T @ np.linalg.solve(J_s2 @ J_s2.T, J_s2)
+    br_s2 = lie_bracket(DGs2, Zs2, 0, 1, x0_s2)
+    _, ws1, _ = rk4_flow(Gs2, DGs2, Zs2, np.array([eps_s2, eps_s2]), np.array([1.0, 1.0]), x0_s2, T=80.0, h=0.005)
+    _, ws2, _ = rk4_flow(Gs2, DGs2, Zs2, np.array([eps_s2, eps_s2]), np.array([2.0, 1.0]), x0_s2, T=80.0, h=0.005)
+    print(f"  3d (orden 4, s^2 en 0): ||DG P[V1,V2]||={np.linalg.norm(DGs2(x0_s2) @ P_s2 @ br_s2):.2e}, "
+          f"G3(1,1)/eps^4={ws1[2]/eps_s2**4:.6f} (1/4=0.25), G3(2,1)/eps^4={ws2[2]/eps_s2**4:.6f} (4/9=0.444444)")
+
 
 def test_4_discrete_gd_breaks_involutivity():
-    print("\n== 4. GD discreto (L3-P3): sensibilidad en n=1 conmutativo y cambio de signo ==")
+    print("\n== 4. GD discreto vs flujo continuo en n=1 (L5-C07, paso efectivo alpha=h*c) ==")
+    def G1(x): return np.array([x[0] * (1.0 + x[1]), x[1]])
+    def DG1(x): return np.array([[1.0 + x[1], x[0]], [0.0, 1.0]])
+    Z1 = np.array([[1.0, 0.0]])
+    for eps_c in (0.5, 0.004):
+        s_exact = math.sqrt(0.5 * (1.0 + math.sqrt(1.0 + 4.0 * eps_c ** 2)))
+        x2_exact = s_exact - 1.0
+        _, wc1, r1 = rk4_flow(G1, DG1, Z1, np.array([eps_c]), np.array([0.5]), np.zeros(2), T=80.0, h=0.005)
+        _, wc2, r2 = rk4_flow(G1, DG1, Z1, np.array([eps_c]), np.array([1.0]), np.zeros(2), T=80.0, h=0.005)
+        print(f"  continuo eps={eps_c:5.3f}: exacto={x2_exact:.10f}, "
+              f"RK4(c=0.5)={wc1[1]:.10f}, RK4(c=1.0)={wc2[1]:.10f}, res={max(r1, r2):.1e}")
     eps = 0.004
     for h in (0.1, 0.5, 1.0, 1.5):
         vals = []
@@ -272,7 +295,7 @@ def test_4_discrete_gd_breaks_involutivity():
                 x = x + h * c * r * np.array([1.0 + x[1], x[0]])
             pred = (1.0 - h * c) / (2.0 - h * c)
             vals.append((c, x[1] / eps ** 2, pred))
-        print(f"  n=1 h={h:3.1f}: c=0.5 -> {vals[0][1]:+.6f} (pred {vals[0][2]:+.6f}) | "
+        print(f"  discreto n=1 h={h:3.1f}: c=0.5 -> {vals[0][1]:+.6f} (pred {vals[0][2]:+.6f}) | "
               f"c=1.0 -> {vals[1][1]:+.6f} (pred {vals[1][2]:+.6f}) | diff={vals[1][1]-vals[0][1]:+.6f}")
 
 
@@ -309,7 +332,7 @@ def test_5_hopf_and_rlct_checks():
 
 
 def test_6_biharmonic_cubics():
-    print("\n== 6. Chequeo algebraico de L2-C36 (P1.A): Delta^3(h^2) para cúbicas en R^2 y R^3 ==")
+    print("\n== 6. Chequeo algebraico de L2-C36: Delta^3(h^2) para cúbicas homogéneas en R^2 y R^3 ==")
     for n in (2, 3):
         monoms = []
         if n == 2:
@@ -377,6 +400,28 @@ def test_7_p1a_counterexample_and_global():
     lap_sq = lap3(lambda z: float(np.dot(z, z)), y0)
     print(f"  En y0={y0}: |Delta(||y||)-2/||y|||={abs(lap_norm - 2.0/r0):.2e}, "
           f"|Delta(2/||y||)|={abs(lap_inv):.2e}, |Delta(||y||^2)-6|={abs(lap_sq - 6.0):.2e}")
+
+    # Testigo integrado en R^2 (disco fuera del origen): h1=cos(2 theta), h2=sin(2 theta)
+    def lap2(fn, y):
+        acc = -4.0 * fn(y)
+        for i in range(2):
+            e = np.zeros(2)
+            e[i] = d
+            acc += fn(y + e) + fn(y - e)
+        return acc / (d * d)
+
+    y2 = np.array([2.1, 0.4])
+    r2_sq = float(np.dot(y2, y2))
+    h1 = lambda z: math.cos(2.0 * math.atan2(z[1], z[0]))
+    h2 = lambda z: math.sin(2.0 * math.atan2(z[1], z[0]))
+    lap_h1 = lap2(h1, y2)
+    lap2_h1 = lap2(lambda z: -4.0 * h1(z) / float(np.dot(z, z)), y2)
+    lap_h2 = lap2(h2, y2)
+    lap2_h2 = lap2(lambda z: -4.0 * h2(z) / float(np.dot(z, z)), y2)
+    m2_val = 0.5 * (h1(y2) ** 2 + h2(y2) ** 2)
+    print(f"  R^2 integrado en y2={y2}: |Delta(h1)+4r^-2 h1|={abs(lap_h1 + 4.0*h1(y2)/r2_sq):.2e}, "
+          f"|Delta^2(h1)|={abs(lap2_h1):.2e}, |Delta(h2)+4r^-2 h2|={abs(lap_h2 + 4.0*h2(y2)/r2_sq):.2e}, "
+          f"|Delta^2(h2)|={abs(lap2_h2):.2e}, m2={m2_val:.6f}")
 
 
 if __name__ == "__main__":

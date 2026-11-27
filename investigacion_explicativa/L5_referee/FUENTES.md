@@ -10,11 +10,11 @@ primaria y se indica dónde. -->
 |---|---|---|---|
 | `Gaia24` | Mahadevan, S. *GAIA: Categorical Foundations of Generative AI* (2024) | §§2–3, pp. 7–10 | `arXiv:2402.18732`, `fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf` |
 | `AGI26` | Mahadevan, S. *Categories for AGI* (2026) | Cap. 3, pp. 87–89 | `fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf` |
-| `Bushnaq24` | Bushnaq, L. *The Hessian rank bounds the learning coefficient* (2024) | Publicación LessWrong (8 ago. 2024), sección Theorem (mejora de D. Vaintrob al denominador 4) | `https://www.lesswrong.com/posts/Z2RWoyJp9j2yEfbHN/slt-the-hessian-rank-bounds-the-learning-coefficient` |
-| `Ferbach24` | Ferbach, D., Goujaud, B., Gidel, G., Dieuleveut, A. *Proving Linear Mode Connectivity of Neural Networks via Optimal Transport* (2024) | arXiv:2310.19103v2 (AISTATS 2024), Teorema 3.1 (p. 4) y Lema 5.1 (p. 6) | `arXiv:2310.19103` |
+| `Bushnaq24` | Bushnaq, L. *The Hessian rank bounds the learning coefficient* (2024) | Publicación LessWrong (8 ago. 2024; edición 16 ago. 2024 con mejora de D. Vaintrob de $1/3$ a $1/4$), sección Theorem (demuestra únicamente la cota superior y cita la inferior como conocida) | `https://www.lesswrong.com/posts/Z2RWoyJp9j2yEfbHN/slt-the-hessian-rank-bounds-the-learning-coefficient` |
+| `Ferbach24` | Ferbach, D., Goujaud, B., Gidel, G., Dieuleveut, A. *Proving Linear Mode Connectivity of Neural Networks via Optimal Transport* (2024) | arXiv:2310.19103v2 (AISTATS 2024), Teorema 3.1 y Corolario 3.2 (p. 4; dos capas, SGD a tiempo $T$ fijo con alta probabilidad), Lema 5.1, Hipótesis 7 y Teorema 5.2 (pp. 6–7; MLPs en inicialización gaussiana) | `arXiv:2310.19103` |
 | `VardiShamir21` | Vardi, G., Shamir, O. *Implicit Regularization in ReLU Networks with the Square Loss* (2021) | Teorema 4.2 y Observación 4.2 (p. 8) | `arXiv:2012.05156` |
 | `RazinCohen20` | Razin, N., Cohen, N. *Implicit Regularization in Deep Learning May Not Be Explainable by Norms* (2020) | Corolario 1 (p. 7) | `arXiv:2005.06398` |
-| `Li22` | Li, Z., Wang, T., Lee, J. D., Arora, S. *Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent* (2022) | Teoremas 4.2–4.3 (p. 9) y Teoremas 4.9–4.10 (p. 3) | `arXiv:2207.04036` |
+| `Li22` | Li, Z., Wang, T., Lee, J. D., Arora, S. *Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent* (2022) | Teoremas 4.2–4.3 (pp. 8–9) y Teoremas 4.9–4.10 (pp. 10–11; mencionados en el resumen de p. 3) | `arXiv:2207.04036` |
 | `Spivak22` | Spivak, D. I. *Learners' Languages* (2022) | Proposición 2.18 (pp. 8 y 13) | `arXiv:2103.01189`, `doi:10.4204/EPTCS.372.2` |
 | `Xu21` | Xu, D., Ye, Y., Ruan, C. *Understanding the role of importance weighting for deep learning* (2021) | ICLR 2021, Proposición 1 (p. 5) | `arXiv:2103.15209` |
 | `Gunasekar21` | Gunasekar, S., Woodworth, B., Srebro, N. *Mirrorless Mirror Descent: A Natural Derivation of Mirror Descent* (2021) | AISTATS 2021, §§1–3 (pp. 1–5) | `arXiv:2004.01025` |
@@ -26,6 +26,8 @@ primaria y se indica dónde. -->
 | `Bordelon20` | Bordelon, B., Canatar, A., Pehlevan, C. *Spectrum Dependent Learning Curves in Kernel Regression and Wide Neural Networks* (2020) | Resumen (p. 1) | `arXiv:2002.02561` |
 | `Fong19` | Fong, B., Spivak, D., Tuyéras, R. *Backprop as Functor: A compositional perspective on supervised learning* (2019) | LICS 2019, p. 1 | `arXiv:1711.10455` |
 | `Cruttwell22` | Cruttwell, G. S. H., Gavranović, B., Ghani, N., Wilson, P., Zanasi, F. *Categorical Foundations of Gradient-Based Learning* (2021/ESOP 2022) | arXiv:2103.01931, resumen (p. 1) | `arXiv:2103.01931` |
+| `Ananichev17` | Ananichev, D. S. *A new lower bound for reset threshold of synchronizing automata with sink state* (2017) | arXiv:1701.07954v1, pp. 2–3 (alfabeto arbitrario vs. fijo; cita a Rystsov, ref. 12) y Teorema 3.2 (p. 11) | `arXiv:1701.07954` |
+| `Neyshabur15` | Neyshabur, B., Salakhutdinov, R., Srebro, N. *Path-SGD: Path-Normalized Optimization in Deep Neural Networks* (2015) | arXiv:1506.02617 (NeurIPS 2015), §3, ec. (5) y Lema 3.1 (p. 4) | `arXiv:1506.02617` |
 
 ## Pendientes de verificación
 
