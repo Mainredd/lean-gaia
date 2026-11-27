@@ -124,3 +124,84 @@ depende_de = ["L3-C07","L3-C09","L3-C11","L3-C13","L3-C17","L3-C18","L3-C19"]
 seccion = "Revisión de L3"
 referencias = []
 
+[[claim]]
+id = "L1-R15"
+resumen = "Los certificados laxos, la geometría de fibras y las comparaciones dirigidas responden a observables diferentes; la minimalidad universal no se sigue."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L1-C01","L1-C05","L2-C50","L2-C52","L2-C53","L2-C55","L2-C56","L4-C64","L4-C66","L4-C76"]
+seccion = "Qué olvida cada descripción"
+referencias = []
+
+[[claim]]
+id = "L1-R16"
+resumen = "Una intervención en actualizaciones y otra en el borde distinguen los olvidos concretos y exhiben descripciones ordinarias suficientes."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C11","L1-C17","L1-C18"]
+seccion = "Qué olvida cada descripción"
+referencias = ["Hatcher02"]
+
+[[claim]]
+id = "L1-R17"
+resumen = "Spivak ya define exactamente las celdas dirigidas de L1-C26 e identifica los hom con categorías de coálgebras."
+estatus = "establecido"
+madurez = "M3"
+depende_de = ["L1-C26"]
+seccion = "Qué olvida cada descripción"
+referencias = ["Spivak22"]
+
+[[claim]]
+id = "L1-R18"
+resumen = "El tiempo de enseñanza binaria contiene la familia de sincronización cuadrática y admite una cota superior triangular en el número de estados exteriores."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C08","L1-C12","L1-C28"]
+seccion = "Duración"
+referencias = ["Ananichev17"]
+
+[[claim]]
+id = "L1-R19"
+resumen = "Los antecedentes hallados sobre topología y aproximación Lipschitz dejan pendiente el problema con borde exacto, profundidad fija y norma euclídea conjunta."
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L1-C19","L1-C21","L1-C27"]
+seccion = "Antecedentes"
+referencias = ["Batson21","Eckstein20","Anil19"]
+
+[[claim]]
+id = "L1-R20"
+resumen = "La condición hessiana de integrabilidad y el criterio matricial de conmutación ya aparecen en trabajos sobre descenso espejo."
+estatus = "establecido"
+madurez = "M3"
+depende_de = ["L4-C27","L4-C33","L4-C67"]
+seccion = "Antecedentes"
+referencias = ["GWS21","Li22"]
+
+[[claim]]
+id = "L1-R21"
+resumen = "Existen antecedentes de reponderación experimental en clasificación y de repetibilidad cinemática con caminos prescritos."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Antecedentes"
+referencias = ["BL19","RM93"]
+
+[[claim]]
+id = "L1-R22"
+resumen = "La comparación de la expansión local y la pregunta de pesos constantes con la bibliografía de control y aprendizaje es parcial."
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L1-R10","L1-R21"]
+seccion = "Antecedentes"
+referencias = ["Li22","RM93","BL19"]
+
+[[claim]]
+id = "L1-R23"
+resumen = "El límite de Bregman y la selección progresiva por varianza explicada tienen antecedentes con hipótesis explícitas."
+estatus = "establecido"
+madurez = "M3"
+depende_de = ["L3-C01","L3-C13"]
+seccion = "Antecedentes"
+referencias = ["GLSS18","DK11"]
+

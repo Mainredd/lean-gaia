@@ -1,16 +1,100 @@
-# Referencias de L1 — Fase III.
-# Una entrada [[referencia]] por referencia citada. Vista legible: sección «Fuentes» de INFORME_REVISION.md.
-# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
-# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
-# existencia la comprueba maquinaria/verificar_referencias.py):
-#
-# [[referencia]]
-# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
-# autores = ["Apellido, Nombre"]
-# titulo = "<título exacto>"
-# anio = 2024
-# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
-# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
-# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
-# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
-# verificacion = "pendiente"          # verificada | pendiente
+[[referencia]]
+clave = "Spivak22"
+autores = ["David I. Spivak"]
+titulo = "Learners’ Languages"
+anio = 2022
+doi = "10.4204/EPTCS.372.2"
+url = "https://cgi.cse.unsw.edu.au/~eptcs/paper.cgi?ACT2021.2.pdf="
+ubicacion = "p. 21, ecuación (14), proposición 2.18 y definición 2.19"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Ananichev17"
+autores = ["Dmitry S. Ananichev"]
+titulo = "A new lower bound for reset threshold of synchronizing automata with sink state"
+anio = 2017
+arxiv = "1701.07954"
+url = "https://arxiv.org/pdf/1701.07954v1"
+ubicacion = "versión v1, teorema 3.2 (serie binaria)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Li22"
+autores = ["Zhiyuan Li","Tianhao Wang","Jason D. Lee","Sanjeev Arora"]
+titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
+anio = 2022
+arxiv = "2207.04036"
+url = "https://proceedings.neurips.cc/paper_files/paper/2022/file/dfa1106ea7065899b13f2be9da04efb4-Paper-Conference.pdf"
+ubicacion = "edición NeurIPS, §4.1 y teoremas 4.8, 4.9 y 4.16"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "GWS21"
+autores = ["Suriya Gunasekar","Blake Woodworth","Nathan Srebro"]
+titulo = "Mirrorless Mirror Descent: A Natural Derivation of Mirror Descent"
+anio = 2021
+arxiv = "2004.01025"
+url = "https://proceedings.mlr.press/v130/gunasekar21a/gunasekar21a.pdf"
+ubicacion = "edición AISTATS, ecuación (7) y argumento de simetría inmediatamente posterior"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "GLSS18"
+autores = ["Suriya Gunasekar","Jason Lee","Daniel Soudry","Nathan Srebro"]
+titulo = "Characterizing Implicit Bias in Terms of Optimization Geometry"
+anio = 2018
+arxiv = "1802.08246"
+url = "https://proceedings.mlr.press/v80/gunasekar18a/gunasekar18a.pdf"
+ubicacion = "edición ICML, §2, teorema 1 y ecuación (10)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "BL19"
+autores = ["Jonathon Byrd","Zachary C. Lipton"]
+titulo = "What is the Effect of Importance Weighting in Deep Learning?"
+anio = 2019
+arxiv = "1812.03372"
+url = "https://proceedings.mlr.press/v97/byrd19a/byrd19a.pdf"
+ubicacion = "edición ICML, figuras 4–6 y discusión de resultados"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "RM93"
+autores = ["Rodney G. Roberts","Anthony A. Maciejewski"]
+titulo = "Repeatable Generalized Inverse Control Strategies for Kinematically Redundant Manipulators"
+anio = 1993
+doi = "10.1109/9.277234"
+url = "https://www.engr.colostate.edu/~aam/pdf/journals/12.pdf"
+ubicacion = "§I, ecuaciones (1)–(5) y discusión de la condición de corchetes para repetir caminos"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "DK11"
+autores = ["Abhimanyu Das","David Kempe"]
+titulo = "Submodular meets Spectral: Greedy Algorithms for Subset Selection, Sparse Approximation and Dictionary Selection"
+anio = 2011
+arxiv = "1102.3975"
+url = "https://icml.cc/2011/papers/542_icmlpaper.pdf"
+ubicacion = "edición ICML, §2, nota 2 y teorema 3.2"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Eckstein20"
+autores = ["Stephan Eckstein"]
+titulo = "Lipschitz neural networks are dense in the set of all Lipschitz functions"
+anio = 2020
+arxiv = "2009.13881"
+url = "https://arxiv.org/pdf/2009.13881"
+ubicacion = "teorema 1, hipótesis sobre activación, dominio y codominio escalar"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "Anil19"
+autores = ["Cem Anil","James Lucas","Roger Grosse"]
+titulo = "Sorting Out Lipschitz Function Approximation"
+anio = 2019
+arxiv = "1811.05381"
+url = "https://proceedings.mlr.press/v97/anil19a/anil19a.pdf"
+ubicacion = "edición ICML, teorema 3 y observación vectorial posterior"
+verificacion = "verificada"
+
