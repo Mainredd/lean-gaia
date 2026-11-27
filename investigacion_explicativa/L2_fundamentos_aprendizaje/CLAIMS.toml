@@ -384,7 +384,7 @@ referencias = []
 
 [[claim]]
 id = "L2-C43"
-resumen = "En el ejemplo no conmutativo, cálculo a primer orden w2∞(c)=ε²ab·c/(1+c)+O(ε³); si vale, el límite depende del peso y ningún potencial lo explica (falta una cota del resto integrable en el tiempo y la existencia del límite)"
+resumen = "En el ejemplo no conmutativo, cálculo a segundo orden en ε, w2∞(c)=ε²ab·c/(1+c)+O(ε³); si vale, el límite depende del peso y ningún potencial lo explica (falta una cota del resto integrable en el tiempo y la existencia del límite)"
 estatus = "argumento_parcial"
 madurez = "M2"
 depende_de = ["L2-C41", "L2-C42"]

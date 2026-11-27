@@ -32,7 +32,7 @@ ninguna teoría justifica (§2.3). (4) Cuatro propuestas con resultados parciale
 sonda de caja negra del régimen lineal en las etiquetas (la curva riesgo–varianza del ruido es afín para
 reglas afines, con pendiente calculable sin etiquetas; recíproca parcial y contraejemplo de la ingenua);
 P2, un criterio para saber si el sesgo implícito admite *algún* potencial (sensibilidad a la ponderación
-de las muestras) y un ejemplo no conmutativo donde, a primer orden y si se prueban la existencia del
+de las muestras) y un ejemplo no conmutativo donde, si se prueban la existencia del
 límite interpolante y una cota del resto integrable en el tiempo, no lo admite (sin esas dos piezas,
 L2-C43 sigue parcial), con una fórmula conjetural «corchete de Lie × orden de ajuste»; P3, la incompatibilidad entre certificados estrictamente composicionales y
 solidez, y el papel de las simetrías de interfaz de las redes ReLU (2-celdas de Para), que eliminan
@@ -1435,3 +1435,7 @@ precisiones de alcance; no se agregaron demostraciones nuevas largas ni se recha
 - **12 (L2-C19, L2-C62).** Aplicada: «aprende monomios» se restringe a la alineación (T. 1) y a las familias de los Cor. 1 ($z_1\cdots z_D$, $\mathrm{He}_D(z_1)$, $D\ge2$) y Cor. 2 (sumas anidadas de (12)); la cota de Shalev-Shwartz et al. lleva objetivos normalizados y sus pérdidas; en Abbe–Sandon, predictibilidad cruzada que decrece más rápido que cualquier potencia inversa. Fichas y referencias actualizadas.
 - **13 (L2-C65).** Aplicada: la ventana de P4.B exige $K_+\ge1$ y $2K_-\le k_{\max}(d)$, con la cota inferior sumada entre $K_-$ y $2K_-$ y la explicación de por qué $K_-<k_{\max}$ no basta; el exponente en el límite conjunto sigue como conjetura.
 - **14 (Evaluación de P3).** Aplicada: la fila de P3 ya no llama a P3.B «pregunta precisa»; dice que falta definir las reglas admisibles (M0), en concordancia con P3, puntos 6 y 17.
+
+### Ronda 3
+
+- Ronda 3: observación 10 aplicada (se suprime «a primer orden y» en el resumen; la ficha de L2-C43 dice «cálculo a segundo orden en ε», porque la primera dependencia de $c$ aparece en $\varepsilon^2ab\,c/(1+c)$).
