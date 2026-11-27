@@ -3,8 +3,8 @@
 # estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
 fase = 3
 estado = "en_progreso"
-bloques_completos = ["B1", "B2"]
-bloque_actual = "B3"
+bloques_completos = ["B1", "B2", "B3"]
+bloque_actual = "B4"
 pendientes = []
 plan = [
   "B1: lectura de los cuatro informes y verificaciones, búsqueda de antecedentes y cálculo de control en scratch/",
