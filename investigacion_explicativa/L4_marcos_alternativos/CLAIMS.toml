@@ -126,3 +126,201 @@ madurez = "M3"
 depende_de = []
 seccion = "Mapa del terreno, M1 (F5)"
 referencias = ["wang2021large"]
+
+[[claim]]
+id = "L4-C15"
+resumen = "Lema 1.1: λ = sup{s ≥ 0 : ∫K^{-s}φ < ∞} y la integral diverge en s = λ"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C16"]
+seccion = "P1, punto 9, Lema 1.1"
+referencias = []
+
+[[claim]]
+id = "L4-C16"
+resumen = "Teorema de forma estándar (resolución): K∘g monomial y prior·jacobiano = b(u)|u^h| con b > 0; λ y m se leen de los exponentes"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 4"
+referencias = ["watanabe2012wbic"]
+
+[[claim]]
+id = "L4-C17"
+resumen = "Lema 1.2: comparación de RLCT (K2 ≤ C K1 ⇒ λ(K2) ≤ λ(K1)); funciones comparables y difeomorfismos analíticos conservan (λ, m)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C15"]
+seccion = "P1, punto 9, Lema 1.2"
+referencias = []
+
+[[claim]]
+id = "L4-C18"
+resumen = "Proposición 1.4(a): K = (w1⋯wk)² en [−1,1]^k con prior uniforme tiene λ = 1/2 y m = k"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 9, Proposición 1.4"
+referencias = []
+
+[[claim]]
+id = "L4-C19"
+resumen = "Proposición 1.4(b): para f = ⟨a,b⟩x con verdad 0 en la bola de R^{2h}, λ = 1/2 para todo h; m = 2 si h = 1 y m = 1 si h ≥ 2"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 9, Proposición 1.4"
+referencias = []
+
+[[claim]]
+id = "L4-C20"
+resumen = "Teorema 1.3: si r es el rango del hessiano de K en un cero, r/2 ≤ λ ≤ r/2 + (d−r)/4, con ambas cotas alcanzadas"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C15", "L4-C17", "L4-C18"]
+seccion = "P1, punto 9, Teorema 1.3"
+referencias = []
+
+[[claim]]
+id = "L4-C21"
+resumen = "Proposición 1.5: si R es submersión sobre una subvariedad lisa de dimensión d_F que contiene la verdad, (λ, m) = (d_F/2, 1)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C17", "L4-C22"]
+seccion = "P1, punto 9, Proposición 1.5"
+referencias = ["watanabe2009algebraic"]
+
+[[claim]]
+id = "L4-C22"
+resumen = "El RLCT global es el ínfimo de los RLCT locales sobre el conjunto de parámetros óptimos"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 4"
+referencias = ["lau2023local"]
+
+[[claim]]
+id = "L4-C23"
+resumen = "El coeficiente de aprendizaje local es invariante por difeomorfismos locales del espacio de parámetros (y en particular por el reescalado de Dinh et al.)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 7"
+referencias = ["lau2023local", "watanabe2010asymptotic"]
+
+[[claim]]
+id = "L4-C24"
+resumen = "Para redes lineales profundas hay una fórmula cerrada del RLCT (Aoyagi) y λ decrece con la profundidad en los experimentos reportados"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 7"
+referencias = ["lau2023local", "aoyagi2024consideration"]
+
+[[claim]]
+id = "L4-C25"
+resumen = "Conjetura 1.B: el exponente de volumen de la medida estacionaria de SGD cerca de W0 coincide con el RLCT con ruido isótropo y difiere en general"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C15"]
+seccion = "P1, punto 6, Conjetura 1.B"
+referencias = []
+
+[[claim]]
+id = "L4-C26"
+resumen = "Corolario 1.6: en f = ⟨a,b⟩x con verdad c ≠ 0 el error bayesiano esperado es 1/(2n) para todo ancho h; con verdad 0 sólo cambia la multiplicidad"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C19", "L4-C21", "L4-C08"]
+seccion = "P1, punto 9, Corolario 1.6"
+referencias = ["watanabe2010asymptotic"]
+
+[[claim]]
+id = "L4-C27"
+resumen = "Proposición 2.1: en el caso cuadrado, conmutante ⇔ simetría de Codazzi de g = (∂G∂Gᵀ)⁻¹ ⇔ g hessiana ⇔ flujo espejo para toda pérdida; el sesgo depende de la inicialización sólo por w0"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 9, Proposición 2.1"
+referencias = ["li2022implicit"]
+
+[[claim]]
+id = "L4-C28"
+resumen = "La teoría singular es asintótica en n con el modelo fijo; el régimen d ≫ n de interés no está cubierto"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = []
+seccion = "P1, punto 10"
+referencias = []
+
+[[claim]]
+id = "L4-C29"
+resumen = "Li–Wang–Lee–Arora: una parametrización conmutante y regular convierte el flujo de gradiente en flujo espejo con potencial que depende sólo de G y de la inicialización"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["li2022implicit"]
+
+[[claim]]
+id = "L4-C30"
+resumen = "Con conjunto alcanzable de dimensión d, ser flujo espejo para toda pérdida obliga a ser conmutante; U ↦ UUᵀ no es flujo espejo"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["li2022implicit"]
+
+[[claim]]
+id = "L4-C31"
+resumen = "Un flujo o descenso espejo que converge a un interpolador elige el minimizador de D_ψ(w, w0) sobre el conjunto de interpoladores"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["li2022implicit", "gunasekar2018characterizing"]
+
+[[claim]]
+id = "L4-C32"
+resumen = "Amid–Warmuth: condición suficiente H_F⁻¹ = J_q J_qᵀ para reparametrizar descenso espejo como descenso por gradiente; ejemplo EGU con q(u) = u²/4"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["amid2020reparameterizing"]
+
+[[claim]]
+id = "L4-C33"
+resumen = "Corolario 2.2: un flujo precondicionado es flujo espejo sii P⁻¹ cumple la simetría de Codazzi; en el caso diagonal sii cada p_i depende sólo de w_i; I/|w| no lo es"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C27"]
+seccion = "P2, punto 9, Corolario 2.2"
+referencias = []
+
+[[claim]]
+id = "L4-C34"
+resumen = "Ejemplo 2.3(b): la parametrización G(u) = (u1, u1u2) no induce métrica hessiana en ningún abierto con w1 ≠ 0 (no es conmutante)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C27"]
+seccion = "P2, punto 9, Ejemplo 2.3"
+referencias = []
+
+[[claim]]
+id = "L4-C35"
+resumen = "Conjetura 2.A: el tensor de Codazzi T controla cuantitativamente cuánto se aparta el límite del flujo del minimizador de una divergencia de Bregman"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C27"]
+seccion = "P2, punto 6, Conjetura 2.A"
+referencias = []
+
+[[claim]]
+id = "L4-C36"
+resumen = "Ejemplo 2.3(a),(c): u⊙u da la divergencia KL generalizada; la red diagonal profunda equilibrada es flujo espejo con ψ_L = −L/(2(L−2)) Σ w^{2/L} y sesgo ℓ1 al anular la inicialización"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C33"]
+seccion = "P2, punto 9, Ejemplo 2.3"
+referencias = ["woodworth2020kernel", "du2018algorithmic"]

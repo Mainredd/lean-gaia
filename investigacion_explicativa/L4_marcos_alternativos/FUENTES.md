@@ -23,8 +23,17 @@ Vista legible de `REFERENCIAS.toml` (se regenera desde ese archivo). «Verificad
 | `xu2017information` | Xu, Raginsky, *Information-theoretic analysis of generalization capability of learning algorithms*, 2017 | Teorema 1 (cota por información mutua, pérdida σ-subgaussiana) | arXiv:1705.07809 |
 | `fong2017backprop` | Fong, Spivak, Tuyéras, *Backprop as Functor: A compositional perspective on supervised learning*, 2017 | Definición III.1 (categoría Para) y Teorema III.2 (funtor L_{ε,e}: Para → Learn) | arXiv:1711.10455 |
 | `mahadevan2024gaia` | Mahadevan, *GAIA: Categorical Foundations of Generative AI*, 2024 | Resumen, p. 1 (organización simplicial de módulos, llenado de cuernos, coálgebras, extensiones de Kan) | arXiv:2402.18732; `fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf` |
+| `lau2023local` | Lau et al., *The Local Learning Coefficient: A Singularity-Aware Complexity Measure*, 2023 | Definición 1 (LLC); Apéndice A (λ = inf de los RLCT locales sobre W0); Apéndice C (invariancia por difeomorfismo local); Apéndice I, Teorema 1 (fórmula de Aoyagi para redes lineales profundas) y Figura I.1 | arXiv:2308.12108 |
+| `li2022implicit` | Li et al., *Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent*, 2022 | Definición 4.1 (parametrización conmutante); Teorema 3.9 (sesgo implícito del flujo espejo); Teorema 4.9 (conmutante ⇒ flujo espejo); Teorema 4.10, Conjetura 4.11, Corolarios 4.12 (UUᵀ) y 4.13; §4.1 (caso cuadrático) | arXiv:2207.04036 |
+| `gunasekar2018characterizing` | Gunasekar et al., *Characterizing Implicit Bias in Terms of Optimization Geometry*, 2018 | Teorema 1 (el límite del descenso espejo que interpola minimiza D_ψ(w, w(0))) | arXiv:1802.08246 |
+| `amid2020reparameterizing` | Amid, Warmuth, *Reparameterizing Mirror Descent as Gradient Descent*, 2020 | §3, Teorema 2 (condición H_F⁻¹ = J_q H_G⁻¹ J_qᵀ) y Ejemplos 2–5 (EGU como GD con q(u) = u²/4) | arXiv:2002.10487 |
+| `du2018algorithmic` | Du, Hu, Lee, *Algorithmic Regularization in Learning Deep Homogeneous Models: Layers are Automatically Balanced*, 2018 | Teorema 2.1 (conservación de ‖W^(h)[i,:]‖² − ‖W^(h+1)[:,i]‖² bajo flujo de gradiente) y Teorema 2.2 (caso lineal) | arXiv:1806.00900 |
 
 ## Pendientes de verificación
 
 | Clave | Referencia (autores, título, año) | Qué falta verificar | Identificador (arXiv, DOI o archivo) |
 |---|---|---|---|
+| `aoyagi2024consideration` | Aoyagi, *Consideration on the learning efficiency of multiple-layered neural networks with linear units*, 2024 | No se leyó la fuente: la fórmula se toma de su reproducción en lau2023local, Apéndice I; falta cotejar enunciado e hipótesis en el artículo | DOI 10.1016/j.neunet.2024.106132 |
+| `aoyagi2005stochastic` | Aoyagi, Watanabe, *Stochastic complexities of reduced rank regression in Bayesian estimation*, 2005 | No se leyó la fuente (sin versión abierta); falta localizar el teorema principal sobre el RLCT de la regresión de rango reducido | DOI 10.1016/j.neunet.2005.03.014 |
+| `watanabe2009algebraic` | Watanabe, *Algebraic Geometry and Statistical Learning Theory*, 2009 | Libro no leído; falta cotejar el caso «mínimamente singular» (Proposición 1.5) y los teoremas 2.4, 6.5, 6.6 y 7.1 citados en otras fuentes | DOI 10.1017/CBO9780511800474 |
+| `shima2007geometry` | Shima, *The Geometry of Hessian Structures*, 2007 | Libro no leído; falta localizar la caracterización de métricas hessianas por la simetría de ∂g (condición de Codazzi) | DOI 10.1142/6241 |

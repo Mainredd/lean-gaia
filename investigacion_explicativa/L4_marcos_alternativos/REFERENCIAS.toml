@@ -155,3 +155,84 @@ arxiv = "2402.18732"
 archivo = "fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
 ubicacion = "Resumen, p. 1 (organización simplicial de módulos, llenado de cuernos, coálgebras, extensiones de Kan)"
 verificacion = "verificada"
+
+[[referencia]]
+clave = "lau2023local"
+autores = ["Lau, Edmund", "Furman, Zach", "Wang, George", "Murfet, Daniel", "Wei, Susan"]
+titulo = "The Local Learning Coefficient: A Singularity-Aware Complexity Measure"
+anio = 2023
+arxiv = "2308.12108"
+ubicacion = "Definición 1 (LLC); Apéndice A (λ = inf de los RLCT locales sobre W0); Apéndice C (invariancia por difeomorfismo local); Apéndice I, Teorema 1 (fórmula de Aoyagi para redes lineales profundas) y Figura I.1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "aoyagi2024consideration"
+autores = ["Aoyagi, Miki"]
+titulo = "Consideration on the learning efficiency of multiple-layered neural networks with linear units"
+anio = 2024
+doi = "10.1016/j.neunet.2024.106132"
+ubicacion = "No se leyó la fuente: la fórmula se toma de su reproducción en lau2023local, Apéndice I; falta cotejar enunciado e hipótesis en el artículo"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "aoyagi2005stochastic"
+autores = ["Aoyagi, Miki", "Watanabe, Sumio"]
+titulo = "Stochastic complexities of reduced rank regression in Bayesian estimation"
+anio = 2005
+doi = "10.1016/j.neunet.2005.03.014"
+ubicacion = "No se leyó la fuente (sin versión abierta); falta localizar el teorema principal sobre el RLCT de la regresión de rango reducido"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "watanabe2009algebraic"
+autores = ["Watanabe, Sumio"]
+titulo = "Algebraic Geometry and Statistical Learning Theory"
+anio = 2009
+doi = "10.1017/CBO9780511800474"
+ubicacion = "Libro no leído; falta cotejar el caso «mínimamente singular» (Proposición 1.5) y los teoremas 2.4, 6.5, 6.6 y 7.1 citados en otras fuentes"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "li2022implicit"
+autores = ["Li, Zhiyuan", "Wang, Tianhao", "Lee, Jason D.", "Arora, Sanjeev"]
+titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
+anio = 2022
+arxiv = "2207.04036"
+ubicacion = "Definición 4.1 (parametrización conmutante); Teorema 3.9 (sesgo implícito del flujo espejo); Teorema 4.9 (conmutante ⇒ flujo espejo); Teorema 4.10, Conjetura 4.11, Corolarios 4.12 (UUᵀ) y 4.13; §4.1 (caso cuadrático)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "gunasekar2018characterizing"
+autores = ["Gunasekar, Suriya", "Lee, Jason", "Soudry, Daniel", "Srebro, Nathan"]
+titulo = "Characterizing Implicit Bias in Terms of Optimization Geometry"
+anio = 2018
+arxiv = "1802.08246"
+ubicacion = "Teorema 1 (el límite del descenso espejo que interpola minimiza D_ψ(w, w(0)))"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "amid2020reparameterizing"
+autores = ["Amid, Ehsan", "Warmuth, Manfred K."]
+titulo = "Reparameterizing Mirror Descent as Gradient Descent"
+anio = 2020
+arxiv = "2002.10487"
+ubicacion = "§3, Teorema 2 (condición H_F⁻¹ = J_q H_G⁻¹ J_qᵀ) y Ejemplos 2–5 (EGU como GD con q(u) = u²/4)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "du2018algorithmic"
+autores = ["Du, Simon S.", "Hu, Wei", "Lee, Jason D."]
+titulo = "Algorithmic Regularization in Learning Deep Homogeneous Models: Layers are Automatically Balanced"
+anio = 2018
+arxiv = "1806.00900"
+ubicacion = "Teorema 2.1 (conservación de ‖W^(h)[i,:]‖² − ‖W^(h+1)[:,i]‖² bajo flujo de gradiente) y Teorema 2.2 (caso lineal)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "shima2007geometry"
+autores = ["Shima, Hirohiko"]
+titulo = "The Geometry of Hessian Structures"
+anio = 2007
+doi = "10.1142/6241"
+ubicacion = "Libro no leído; falta localizar la caracterización de métricas hessianas por la simetría de ∂g (condición de Codazzi)"
+verificacion = "pendiente"
