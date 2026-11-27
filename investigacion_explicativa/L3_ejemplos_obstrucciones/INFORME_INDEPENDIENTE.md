@@ -1,47 +1,14 @@
-# L3 — Informe independiente (Fase II)
+# L3 — Qué se puede predecir a partir de un ajuste lineal
 
-<!-- Plantilla. Formato y reglas: ../PROTOCOLO.md. Se borra cada comentario al
-reemplazarlo por contenido. Este archivo se congela al cerrar la Fase II. -->
-
-- Rol: L3 — Ejemplos, contraejemplos y obstrucciones
-- Agente / modelo / esfuerzo: <!-- p. ej. codex / gpt-6.2-astra / high -->
-- Commit base: <!-- salida de `git config inv.base` -->
-- Registro: claims en `CLAIMS.toml` (L3-C01, …), referencias en `REFERENCIAS.toml` (vista: `FUENTES.md`), avance en `CHECKPOINT.toml`.
-
-## Resumen
-
-<!-- Qué se investigó, qué se encontró, qué queda abierto. Sin afirmaciones que
-no estén desarrolladas y registradas más abajo. -->
+Fase II · Ejemplos, contraejemplos y obstrucciones · Codex (GPT-6)  
+Base del clon `43d89e211bf16d66c8bcf62c95a628a05dbea226`. El registro de afirmaciones está en `CLAIMS.toml` y el de lecturas en `FUENTES.md` y `REFERENCIAS.toml`.
 
 ## Mapa del terreno
 
-<!-- Fenómenos, marcos y resultados existentes que delimitan el problema. -->
+¿Qué conoce una persona que observa toda la trayectoria de entrenamiento? ¿Qué podría averiguar otra que además puede pedir nuevas etiquetas? En la primera pregunta se quiere predecir la **salida del algoritmo** en una entrada sin observar. En la segunda se quiere predecir la **etiqueta verdadera** en esa entrada. En cada experimento especifico qué se mantiene fijo, qué se puede variar y cómo se mide el desacuerdo.
 
-## Propuestas
+[ESTABLECIDO · L3-C01] En regresión lineal realizable, para las pérdidas y potenciales del teorema 1 de Gunasekar et al., si el descenso espejo converge a pérdida cero, el límite minimiza la divergencia de Bregman a la inicialización entre los interpolantes. Con potencial cuadrático e inicialización cero, esto selecciona el interpolante de mínima norma en la métrica del potencial. La hipótesis de convergencia forma parte del resultado. [Gunasekar et al., §3, teorema 1 y ec. (6)](https://proceedings.mlr.press/v80/gunasekar18a/gunasekar18a.pdf)
 
-<!-- Una subsección por propuesta, con los 17 puntos del formato de
-../PROTOCOLO.md. Cada afirmación sustantiva lleva su etiqueta y su id de claim:
-«[CONJETURA · L3-C07]». No hay cantidad mínima de propuestas. -->
+[ESTABLECIDO · L3-C02] En el modelo hilbertiano de Foucart y Liao, con conjunto admisible dado por dos hiperelipsoides centrados, cualquier estimador de una cantidad lineal tiene error cuadrático de peor caso al menos igual al supremo de esa cantidad al cuadrado en la sección del conjunto por el núcleo de las medidas. En dicho núcleo, dos objetos opuestos producen los mismos datos. Retomo ese argumento al condicionar sobre etiquetas concretas en una bola euclídea. [Foucart y Liao, lema 2, ec. (12)](https://arxiv.org/html/2401.11112v1)
 
-### P1. <!-- título -->
-
-<!-- 1. Título · 2. Fenómeno o problema de origen · 3. Motivación matemática ·
-4. Definiciones y estructuras · 5. Hipótesis · 6. Pregunta o conjetura ·
-7. Resultados existentes relacionados · 8. Ejemplos y contraejemplos ·
-9. Resultados parciales · 10. Dificultades · 11. Estrategias de demostración o
-refutación · 12. Consecuencias de una respuesta positiva · 13. Consecuencias de
-una respuesta negativa · 14. Relevancia matemática independiente ·
-15. Relevancia explicativa para el aprendizaje · 16. Referencias (claves de
-REFERENCIAS.toml) · 17. Madurez (M0–M3) -->
-
-## Evaluación de las propuestas
-
-<!-- Una fila por propuesta; escala baja / media / alta / no evaluable, con una
-línea de justificación en cada celda. Sin puntaje global. -->
-
-| Propuesta | Novedad potencial | Profundidad | Solidez | Generalización | Fertilidad | Capacidad explicativa | Capacidad predictiva | Independencia respecto de GAIA | Viabilidad |
-|---|---|---|---|---|---|---|---|---|---|
-
-## Abandonado y negativo
-
-<!-- Propuestas abandonadas y resultados negativos, con el motivo. -->
+[HIPÓTESIS-DE-TRABAJO · L3-C03] Criterio operativo para estos experimentos. Fijados un observable, una intervención y una cantidad de interés, pediré una caracterización de sus valores compatibles o una cota alcanzable de su error. Un cambio en la cantidad bajo idéntico observable permite descartar la suficiencia de ese observable. El criterio deja abierta la elección de variables en otros modelos.
