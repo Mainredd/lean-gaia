@@ -1,0 +1,266 @@
+{
+  "generado_utc": "2026-12-01T12:49:30.072442+00:00",
+  "rama": "audit/codex",
+  "repositorio": "Mainredd/lean-gaia",
+  "corte_recuperado": "fc473c372cc55d0036e59cafb70fb5153219f151",
+  "head_github_verificado_por_conector": "fc473c372cc55d0036e59cafb70fb5153219f151",
+  "endpoint_github": "https://api.github.com/repos/Mainredd/lean-gaia/git/ref/heads/audit/codex",
+  "observacion_github": "Ambos HEAD coincidieron antes de iniciar nuevas ediciones; no se usa origin/audit/codex como unica prueba de publicacion.",
+  "fuentes_congeladas_disponibles": {
+    "programa": "c6237d4d9c65824610f57ca6c54c71ae4ea654c8",
+    "exploracion": "82d21e897ca16466c0068a2c84b87e0ed24f5c55"
+  },
+  "commits_historicos_area": [
+    {
+      "sha": "822e4185e3888db8853b6bf413e7602710ad4179",
+      "fecha_commit": "2026-11-30T09:13:15-03:00",
+      "asunto": "Prepare isolated audit of Leo's explanatory research program"
+    },
+    {
+      "sha": "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19",
+      "fecha_commit": "2026-11-30T21:53:07-03:00",
+      "asunto": "Auditoría PROG-01: primer corte recuperable"
+    },
+    {
+      "sha": "0e09b571983820ea43085e1795ca16b4b4570ee1",
+      "fecha_commit": "2026-11-30T21:56:19-03:00",
+      "asunto": "Auditoría PROG-01: derivaciones y comprobaciones del primer equipo"
+    },
+    {
+      "sha": "1cbf3992c25fcc0fbd24427ee8798d747318782f",
+      "fecha_commit": "2026-11-30T22:00:10-03:00",
+      "asunto": "Auditoría PROG-01: tres entregas y checkpoints de los seis auditores"
+    },
+    {
+      "sha": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "fecha_commit": "2026-11-30T22:23:23-03:00",
+      "asunto": "Auditoría PROG-01: segundo corte de la segunda tanda y controles"
+    }
+  ],
+  "historia_checkpoint": [
+    {
+      "commit": "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19",
+      "sha256_blob_checkpoint": "79916be60011eae76585976c170a372833e528be3602ccccd921ba5d990716a4",
+      "bytes": 2808,
+      "recuperable_con": "git show 52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19:auditoria/prog-01/CHECKPOINT.md"
+    },
+    {
+      "commit": "0e09b571983820ea43085e1795ca16b4b4570ee1",
+      "sha256_blob_checkpoint": "efb001b9d359f620f78b36378b4b4eaa17843900fd3edf37d695cb66c781e164",
+      "bytes": 3244,
+      "recuperable_con": "git show 0e09b571983820ea43085e1795ca16b4b4570ee1:auditoria/prog-01/CHECKPOINT.md"
+    },
+    {
+      "commit": "1cbf3992c25fcc0fbd24427ee8798d747318782f",
+      "sha256_blob_checkpoint": "d509148ab551260ff863cff37645a31e5b62bf989031960d9ea000031df7e0cb",
+      "bytes": 3321,
+      "recuperable_con": "git show 1cbf3992c25fcc0fbd24427ee8798d747318782f:auditoria/prog-01/CHECKPOINT.md"
+    },
+    {
+      "commit": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "sha256_blob_checkpoint": "c8c38e7de2475360064a2984ca43122a549b2b22086850903ca621d87c880fd3",
+      "bytes": 3666,
+      "recuperable_con": "git show fc473c372cc55d0036e59cafb70fb5153219f151:auditoria/prog-01/CHECKPOINT.md"
+    }
+  ],
+  "artefactos_historicos": [
+    {
+      "archivo": "auditoria/prog-01/A1.md",
+      "blob_sha_en_corte": "8e94789f07234edc6bf30da47b0c0b0584425532",
+      "sha256_blob": "251ba3d238f677fd383e96e486ae4e16c9534aab10569450fd630c989ffbd3b1",
+      "sha256_archivo_local_al_recuperar": "251ba3d238f677fd383e96e486ae4e16c9534aab10569450fd630c989ffbd3b1",
+      "ultimo_commit_que_modifico": "0e09b571983820ea43085e1795ca16b4b4570ee1",
+      "commits_de_version": [
+        "0e09b571983820ea43085e1795ca16b4b4570ee1",
+        "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A2.md",
+      "blob_sha_en_corte": "ad18ce5af12685bf1e760029d26ea1c4b0df9e70",
+      "sha256_blob": "3de34ea5709b8d18bf62a6607cbb9275878286cc254abcb80ca6d9f7fa49f67b",
+      "sha256_archivo_local_al_recuperar": "3de34ea5709b8d18bf62a6607cbb9275878286cc254abcb80ca6d9f7fa49f67b",
+      "ultimo_commit_que_modifico": "0e09b571983820ea43085e1795ca16b4b4570ee1",
+      "commits_de_version": [
+        "0e09b571983820ea43085e1795ca16b4b4570ee1",
+        "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A2_comprobaciones.py",
+      "blob_sha_en_corte": "49d2a6068ce976dc441645b51545f6250332a346",
+      "sha256_blob": "0e877334886556a24e760c3cee3d8d501e329a1ee7046a64682f05a663d94049",
+      "sha256_archivo_local_al_recuperar": "0e877334886556a24e760c3cee3d8d501e329a1ee7046a64682f05a663d94049",
+      "ultimo_commit_que_modifico": "0e09b571983820ea43085e1795ca16b4b4570ee1",
+      "commits_de_version": [
+        "0e09b571983820ea43085e1795ca16b4b4570ee1"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A3.md",
+      "blob_sha_en_corte": "1569054d6ffa36adafa7cd232ea955da046421ed",
+      "sha256_blob": "dd82a4dd541e1fc9f12ffbf4ad5c6b7904a5490049c029362c5a89a3fc237b26",
+      "sha256_archivo_local_al_recuperar": "dd82a4dd541e1fc9f12ffbf4ad5c6b7904a5490049c029362c5a89a3fc237b26",
+      "ultimo_commit_que_modifico": "1cbf3992c25fcc0fbd24427ee8798d747318782f",
+      "commits_de_version": [
+        "1cbf3992c25fcc0fbd24427ee8798d747318782f",
+        "0e09b571983820ea43085e1795ca16b4b4570ee1",
+        "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A3_calculos.py",
+      "blob_sha_en_corte": "442ed36fcfb08683c142f3646d13015c4e62fa9d",
+      "sha256_blob": "e30eb3b73c66d656c29548f980d3890a5d4b27b61867f857c5c3e0f7c6ec2e62",
+      "sha256_archivo_local_al_recuperar": "e30eb3b73c66d656c29548f980d3890a5d4b27b61867f857c5c3e0f7c6ec2e62",
+      "ultimo_commit_que_modifico": "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19",
+      "commits_de_version": [
+        "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A4.md",
+      "blob_sha_en_corte": "1b6b6310794ed906e0e2d894683fd8741a888ab3",
+      "sha256_blob": "b8154abf8ce0df45fe5b56c2a9a788c47eb0947aab3acb4b8528f9a242fc8af0",
+      "sha256_archivo_local_al_recuperar": "b8154abf8ce0df45fe5b56c2a9a788c47eb0947aab3acb4b8528f9a242fc8af0",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151",
+        "1cbf3992c25fcc0fbd24427ee8798d747318782f"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A5.md",
+      "blob_sha_en_corte": "ddf4f495f99f45096153f4b280bbcd296545df8c",
+      "sha256_blob": "70865bfb1632f3b8fefbb12da2a7e9ee842b229c21f14cec2faaaa150a80898e",
+      "sha256_archivo_local_al_recuperar": "70865bfb1632f3b8fefbb12da2a7e9ee842b229c21f14cec2faaaa150a80898e",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151",
+        "1cbf3992c25fcc0fbd24427ee8798d747318782f"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A6.md",
+      "blob_sha_en_corte": "98511d99ed681a3a1281bc83f8e4798d030a5a3e",
+      "sha256_blob": "616c6feb5fe41cf09d89e1655252b3e72789a05dfd79aaf2463ff7b4d2a63ae6",
+      "sha256_archivo_local_al_recuperar": "616c6feb5fe41cf09d89e1655252b3e72789a05dfd79aaf2463ff7b4d2a63ae6",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151",
+        "1cbf3992c25fcc0fbd24427ee8798d747318782f"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A6_controles.py",
+      "blob_sha_en_corte": "8210abf0fcac68599b33a3f1b03b43ab67c73c72",
+      "sha256_blob": "71568ee76f92904646507aab8eb4be8bc3ed69b183e5c1ea76e9e785c3ade626",
+      "sha256_archivo_local_al_recuperar": "71568ee76f92904646507aab8eb4be8bc3ed69b183e5c1ea76e9e785c3ade626",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/A6_controles.salida.txt",
+      "blob_sha_en_corte": "b9fd79adbae90556e7f87190159375320b9cd28f",
+      "sha256_blob": "d3a483b8e78b51216e6ab8f9975b1de588a07d6d9d5865bf0d3fd3ab929ffd14",
+      "sha256_archivo_local_al_recuperar": "9f6106e23229bb38a304517d7c855c8ade1dbfb85317ac767d3d7a1132ee60f5",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/CHECKPOINT.md",
+      "blob_sha_en_corte": "70587d3c0f90025c719e923480e0c213f70024e3",
+      "sha256_blob": "c8c38e7de2475360064a2984ca43122a549b2b22086850903ca621d87c880fd3",
+      "sha256_archivo_local_al_recuperar": "c8c38e7de2475360064a2984ca43122a549b2b22086850903ca621d87c880fd3",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151",
+        "1cbf3992c25fcc0fbd24427ee8798d747318782f",
+        "0e09b571983820ea43085e1795ca16b4b4570ee1",
+        "52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/COMPROBACIONES_COORDINACION.md",
+      "blob_sha_en_corte": "b8c4d119cf144a57154c6012e6e1498ce5825f55",
+      "sha256_blob": "c1a539dbb29153b9b44050a64a1ec7cf0059a86dcb17a442d8d4c3859e993993",
+      "sha256_archivo_local_al_recuperar": "c1a539dbb29153b9b44050a64a1ec7cf0059a86dcb17a442d8d4c3859e993993",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151",
+        "1cbf3992c25fcc0fbd24427ee8798d747318782f",
+        "0e09b571983820ea43085e1795ca16b4b4570ee1"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/COORDINADOR.md",
+      "blob_sha_en_corte": "ac65577fa38cd3d6afc2b02943c03083bb54f653",
+      "sha256_blob": "6a5b355519fbc641e0de4acb0ca4c9d380f3db279419b2e02a1c1a081a531091",
+      "sha256_archivo_local_al_recuperar": "02c0b3b8a011c7ceb1449a9d2211446afb1fe2f284a08b26458f869fc07a5242",
+      "ultimo_commit_que_modifico": "822e4185e3888db8853b6bf413e7602710ad4179",
+      "commits_de_version": [
+        "822e4185e3888db8853b6bf413e7602710ad4179"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/PREGUNTAS_Y_RECOMENDACIONES.md",
+      "blob_sha_en_corte": "bad166b55aafe71e897b9c26be734f44e38062c9",
+      "sha256_blob": "91a1758a7ea1924cced72c00f495754c103a18d74e636d47b8a3cc242fd525dc",
+      "sha256_archivo_local_al_recuperar": "91a1758a7ea1924cced72c00f495754c103a18d74e636d47b8a3cc242fd525dc",
+      "ultimo_commit_que_modifico": "fc473c372cc55d0036e59cafb70fb5153219f151",
+      "commits_de_version": [
+        "fc473c372cc55d0036e59cafb70fb5153219f151"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    },
+    {
+      "archivo": "auditoria/prog-01/comprobaciones_coordinacion.py",
+      "blob_sha_en_corte": "4a2247d7079ffa3918fe728ffead06f1dd900834",
+      "sha256_blob": "d9c2f2cfdfde745cf36ef8d7f446b2df667eceef3869ea5ab3742dc63161b3f7",
+      "sha256_archivo_local_al_recuperar": "d9c2f2cfdfde745cf36ef8d7f446b2df667eceef3869ea5ab3742dc63161b3f7",
+      "ultimo_commit_que_modifico": "1cbf3992c25fcc0fbd24427ee8798d747318782f",
+      "commits_de_version": [
+        "1cbf3992c25fcc0fbd24427ee8798d747318782f"
+      ],
+      "local_concuerda_con_blob_tras_filtros_git": true,
+      "publicado_en_corte_github_verificado": true
+    }
+  ],
+  "restricciones": [
+    "Solo escribir/publicar auditoria/prog-01 en audit/codex.",
+    "No consultar learning-foundations ni informes E1-E8.",
+    "A1-A6 originales se conservan; nuevas entregas se guardan en archivos de reanudacion separados.",
+    "No iniciar formalizaciones ni confundir ejemplos reproducidos con E4."
+  ]
+}
