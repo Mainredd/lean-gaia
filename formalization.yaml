@@ -4,6 +4,8 @@ version: "v0.4"
 
 project:
   name: "lean-gaia"
+  authors: ["The lean-gaia project"]
+  license: "NOASSERTION"
   description: "Lean 4 formalization of results on GAIA (Mahadevan 2024), Categories for AGI (Mahadevan 2026) and the Transformer."
   repository: "https://github.com/Mainredd/lean-gaia"
 
@@ -36,147 +38,211 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 28 of 35 targets proved."
+  scope: "Partial progress: 34 of 35 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
+      status: PROVED
       file: LeanGaia/Pruebas/Foundations/CategoriaCoalgebras.lean
       target: T1
 
+    - declaration: LeanGaia.Simplicial.compatibilidadSimplicialCoalgebraica
+      statement: LeanGaia.Simplicial.CompatibilidadSimplicialCoalgebraica
+      status: PROVED
+      file: LeanGaia/Pruebas/Simplicial/CompatibilidadSimplicial.lean
+      target: T2
+
     - declaration: LeanGaia.Control.semiconjIterado
       statement: LeanGaia.Control.SemiconjIterado
+      status: PROVED
       file: LeanGaia/Pruebas/Dynamics/Control.lean
       target: T3
 
     - declaration: LeanGaia.Control.semiconjPuntoFijo
       statement: LeanGaia.Control.SemiconjPuntoFijo
+      status: PROVED
       file: LeanGaia/Pruebas/Dynamics/Control.lean
       target: T4
 
     - declaration: LeanGaia.Cuadraticas.actualizacionesCuadraticas
       statement: LeanGaia.Cuadraticas.ActualizacionesCuadraticas
+      status: PROVED
       file: LeanGaia/Pruebas/Dynamics/ActualizacionesCuadraticas.lean
       target: T6
 
     - declaration: LeanGaia.Limites.dinamicasSobreLimites
       statement: LeanGaia.Limites.DinamicasSobreLimites
+      status: PROVED
       file: LeanGaia/Pruebas/Gluing/DinamicasSobreLimites.lean
       target: T5
 
     - declaration: LeanGaia.Convergencia.convergenciaCompatible
       statement: LeanGaia.Convergencia.ConvergenciaCompatible
+      status: PROVED
       file: LeanGaia/Pruebas/Dynamics/ConvergenciaCompatible.lean
       target: T7
 
     - declaration: LeanGaia.Estabilidad.estabilidadAproximada
       statement: LeanGaia.Estabilidad.EstabilidadAproximada
+      status: PROVED
       file: LeanGaia/Pruebas/Dynamics/EstabilidadAproximada.lean
       target: T8
 
     - declaration: LeanGaia.Levantamiento.obstruccionAlLevantamiento
       statement: LeanGaia.Levantamiento.ObstruccionAlLevantamiento
+      status: PROVED
       file: LeanGaia/Pruebas/Lifting/ObstruccionLevantamiento.lean
       target: T9
 
     - declaration: LeanGaia.Transformer.softmaxPermutacion
       statement: LeanGaia.Transformer.SoftmaxPermutacion
+      status: PROVED
       file: LeanGaia/Pruebas/Transformers/SoftmaxPermutacion.lean
       target: A1
 
     - declaration: LeanGaia.Transformer.atencionEquivariante
       statement: LeanGaia.Transformer.AtencionEquivariante
+      status: PROVED
       file: LeanGaia/Pruebas/Transformers/AtencionEquivariante.lean
       target: A2
 
     - declaration: LeanGaia.Transformer.bloqueEquivariante
       statement: LeanGaia.Transformer.BloqueEquivariante
+      status: PROVED
       file: LeanGaia/Pruebas/Transformers/BloqueEquivariante.lean
       target: A3
 
     - declaration: LeanGaia.Transformer.categoriaCT
       statement: LeanGaia.Transformer.CategoriaCT
+      status: PROVED
       file: LeanGaia/Pruebas/Transformers/CategoriaTransformer.lean
       target: A4
 
+    - declaration: LeanGaia.Retropropagacion.retropropagacionFuntorial
+      statement: LeanGaia.Retropropagacion.RetropropagacionFuntorial
+      status: PROVED
+      file: LeanGaia/Pruebas/Foundations/Retropropagacion.lean
+      target: A5
+
     - declaration: LeanGaia.AprendicesCoalgebras.aprendicesComoCoalgebras
       statement: LeanGaia.AprendicesCoalgebras.AprendicesComoCoalgebras
+      status: PROVED
       file: LeanGaia/Pruebas/Foundations/AprendicesCoalgebras.lean
       target: Q1.1
 
     - declaration: LeanGaia.CoalgebraActualizacion.coalgebraActualizacionPierde
       statement: LeanGaia.CoalgebraActualizacion.CoalgebraActualizacionPierde
+      status: PROVED
       file: LeanGaia/Pruebas/Foundations/CoalgebraActualizacion.lean
       target: Q1.2
 
     - declaration: LeanGaia.Bisimilitud.bisimilitudAprendices
       statement: LeanGaia.Bisimilitud.BisimilitudAprendices
+      status: PROVED
       file: LeanGaia/Pruebas/Foundations/BisimilitudAprendices.lean
       target: Q1.3
 
     - declaration: LeanGaia.Coalgebras.colimitesDeCoalgebras
       statement: LeanGaia.Coalgebras.ColimitesDeCoalgebras
+      status: PROVED
       file: LeanGaia/Pruebas/Foundations/ColimitesCoalgebras.lean
       target: Q6.1
 
     - declaration: LeanGaia.Coalgebras.coalgebraPorGrado
       statement: LeanGaia.Coalgebras.CoalgebraPorGrado
+      status: PROVED
       file: LeanGaia/Pruebas/Simplicial/CoalgebraPorGrado.lean
       target: Q6.2
 
+    - declaration: LeanGaia.Coalgebras.coalgebraPorGradoDesdeFibras
+      statement: LeanGaia.Coalgebras.CoalgebraPorGradoDesdeFibras
+      status: PROVED
+      file: LeanGaia/Pruebas/Simplicial/CoalgebraPorGradoDesdeFibras.lean
+      target: Q6.3
+
     - declaration: LeanGaia.ReglaDelta.reglaDeltaEsRetropropagacion
       statement: LeanGaia.ReglaDelta.ReglaDeltaEsRetropropagacion
+      status: PROVED
       file: LeanGaia/Pruebas/Dynamics/ReglaDelta.lean
       target: Q10.1
 
+    - declaration: LeanGaia.HornInternoLineal.hornInternoDosCapasLinealesEnCoordenadas
+      statement: LeanGaia.HornInternoLineal.HornInternoDosCapasLinealesEnCoordenadas
+      status: PROVED
+      file: LeanGaia/Pruebas/Simplicial/HornInternoLineal.lean
+      target: Q10.2
+
     - declaration: LeanGaia.HornsExternos.hornsExternosInversasIzquierda
       statement: LeanGaia.HornsExternos.HornsExternosInversasIzquierda
+      status: PROVED
       file: LeanGaia/Pruebas/Simplicial/HornsExternosInversas.lean
       target: Q10.3
 
     - declaration: LeanGaia.Isomorfismos.isomorfismosLearn
       statement: LeanGaia.Isomorfismos.IsomorfismosLearn
+      status: PROVED
       file: LeanGaia/Pruebas/Simplicial/IsomorfismosLearn.lean
       target: Q10.4
 
+    - declaration: LeanGaia.LevantamientosUnicos.unicidadHaceCompatibleElLevantamiento
+      statement: LeanGaia.LevantamientosUnicos.UnicidadHaceCompatibleElLevantamiento
+      status: PROVED
+      file: LeanGaia/Pruebas/Lifting/UnicidadLevantamiento.lean
+      target: Q13.1
+
     - declaration: LeanGaia.HornsInternosNervios.hornsInternosDeNerviosConDinamica
       statement: LeanGaia.HornsInternosNervios.HornsInternosDeNerviosConDinamica
+      status: PROVED
       file: LeanGaia/Pruebas/Simplicial/HornsInternosNervios.lean
       target: Q13.2
 
     - declaration: LeanGaia.Trayectorias.coalgebrasDeTrayectorias
       statement: LeanGaia.Trayectorias.CoalgebrasDeTrayectorias
+      status: PROVED
       file: LeanGaia/Pruebas/Lifting/CoalgebrasDeTrayectorias.lean
       target: Q13.3
 
     - declaration: LeanGaia.PreservacionFuntorAprendiz.funtorAprendizPreservaPullbacks
       statement: LeanGaia.PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks
+      status: PROVED
       file: LeanGaia/Pruebas/Gluing/PreservacionFuntorAprendiz.lean
       target: Q15.1
 
     - declaration: LeanGaia.EnsamblajeAprendices.ensamblajeDeAprendicesPorPullback
       statement: LeanGaia.EnsamblajeAprendices.EnsamblajeDeAprendicesPorPullback
+      status: PROVED
       file: LeanGaia/Pruebas/Gluing/EnsamblajeAprendices.lean
       target: Q15.2
 
     - declaration: LeanGaia.EnsamblajeSym2.ensamblajeNoUnicoSinPreservacion
       statement: LeanGaia.EnsamblajeSym2.EnsamblajeNoUnicoSinPreservacion
+      status: PROVED
       file: LeanGaia/Pruebas/Gluing/EnsamblajeSym2.lean
       target: Q15.3
 
     - declaration: LeanGaia.CompatibilidadPorPares.familiaCompatiblePorParesEsEstadoGlobal
       statement: LeanGaia.CompatibilidadPorPares.FamiliaCompatiblePorParesEsEstadoGlobal
+      status: PROVED
       file: LeanGaia/Pruebas/Gluing/CompatibilidadPorPares.lean
       target: Q16.1
 
     - declaration: LeanGaia.TrianguloTorcido.compatiblesPorParesSinEstadoGlobal
       statement: LeanGaia.TrianguloTorcido.CompatiblesPorParesSinEstadoGlobal
+      status: PROVED
       file: LeanGaia/Pruebas/Gluing/TrianguloTorcido.lean
       target: Q16.2
 
     - declaration: LeanGaia.ArbolCompatibilidadPares.paresAlcanzanSiYSoloSiArbol
       statement: LeanGaia.ArbolCompatibilidadPares.ParesAlcanzanSiYSoloSiArbol
+      status: PROVED
       file: LeanGaia/Pruebas/Gluing/ArbolCompatibilidadPares.lean
       target: Q16.3
+
+    - declaration: LeanGaia.LimitesConexos.pullbacksAlcanzanParaLimitesConexosFinitos
+      statement: LeanGaia.LimitesConexos.PullbacksAlcanzanParaLimitesConexosFinitos
+      status: PROVED
+      file: LeanGaia/Pruebas/Gluing/LimitesConexosFinitos.lean
+      target: Q16.4
 
 automation:
   methods:
