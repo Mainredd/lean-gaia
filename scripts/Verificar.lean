@@ -37,10 +37,14 @@ def problemas : CommandElabM (Array String) := do
     let malos := axs.filter (· ∉ axiomasPermitidos)
     unless malos.isEmpty do
       errores := errores.push s!"{n} usa axiomas no permitidos: {malos.toList}"
-    -- 2. el tipo es un enunciado
-    match info.type.getAppFn with
+    -- 2. el tipo es un enunciado (o su negación `¬ Enunciado` en caso DISPROVED)
+    let targetExpr :=
+      match info.type.getAppFn, info.type.getAppArgs with
+      | .const ``Not _, #[inner] => inner
+      | _, _ => info.type
+    match targetExpr.getAppFn with
     | .const e _ =>
-      if info.type.getAppNumArgs != 0 then
+      if targetExpr.getAppNumArgs != 0 then
         errores := errores.push s!"{n}: su tipo no es un enunciado sin argumentos"
       else match moduloDe env e with
         | some me =>

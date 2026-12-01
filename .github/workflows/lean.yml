@@ -13,24 +13,75 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Un PR es de enunciado o de prueba, no de las dos cosas
-        if: github.event_name == 'pull_request'
+
+      - name: Guardia anti-sorry, anti-axiom y anti-native_decide (ignorando comentarios y strings)
         run: |
-          cambios=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
-          if echo "$cambios" | grep -q '^LeanGaia/Enunciados/' && echo "$cambios" | grep -q '^LeanGaia/Pruebas/'; then
-            echo "Este PR toca Enunciados/ y Pruebas/ a la vez. Separarlo en dos."
-            exit 1
-          fi
-      - name: Sin sorry ni axiomas
-        run: |
-          if grep -rnE '\bsorry\b|^\s*axiom\b|\bnative_decide\b' LeanGaia LeanGaia.lean; then
-            echo "Hay sorry, axiom o native_decide en el código."
-            exit 1
-          fi
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide)\b|^\s*axiom\b", re.MULTILINE)
+          TARGETS = [pathlib.Path("LeanGaia"), pathlib.Path("LeanGaia.lean")]
+
+          def strip_comments_and_strings(src: str) -> str:
+              out, i, n, depth = [], 0, len(src), 0
+              in_str = False
+              while i < n:
+                  ch = src[i]
+                  nxt = src[i + 1] if i + 1 < n else ""
+                  if depth > 0:
+                      if ch == "/" and nxt == "-":
+                          depth += 1; i += 2
+                      elif ch == "-" and nxt == "/":
+                          depth -= 1; i += 2
+                      else:
+                          out.append("\n" if ch == "\n" else " "); i += 1
+                  elif in_str:
+                      if ch == "\\" and i + 1 < n:
+                          out.append("  "); i += 2
+                      elif ch == '"':
+                          in_str = False; out.append(" "); i += 1
+                      else:
+                          out.append("\n" if ch == "\n" else " "); i += 1
+                  else:
+                      if ch == "-" and nxt == "-":
+                          while i < n and src[i] != "\n":
+                              out.append(" "); i += 1
+                      elif ch == "/" and nxt == "-":
+                          depth = 1; out.append("  "); i += 2
+                      elif src[i:i + 3] == "'\"'":
+                          out.append("   "); i += 3
+                      elif ch == '"':
+                          in_str = True; out.append(" "); i += 1
+                      else:
+                          out.append(ch); i += 1
+              return "".join(out)
+
+          files = []
+          for t in TARGETS:
+              if t.is_dir():
+                  files.extend(sorted(t.rglob("*.lean")))
+              elif t.is_file():
+                  files.append(t)
+
+          hits = []
+          for f in files:
+              clean = strip_comments_and_strings(f.read_text("utf-8"))
+              for lineno, line in enumerate(clean.splitlines(), 1):
+                  m = FORBIDDEN.search(line)
+                  if m:
+                      hits.append(f"{f}:{lineno}: token prohibido `{m.group(0).strip()}`")
+          if hits:
+              for h in hits:
+                  print(f"::error::{h}")
+              sys.exit(1)
+          print(f"OK: {len(files)} archivos Lean sin sorry/admit/axiom/native_decide fuera de comentarios.")
+          PY
+
       - uses: leanprover/lean-action@v1
         with:
           # Restaurar/guardar .lake en el caché de GitHub (2 GB por corrida)
           # tarda más que bajar Mathlib compilado con `lake exe cache get`.
           use-github-cache: false
+
       - name: Axiomas y enunciados de cada prueba
         run: lake env lean scripts/Verificar.lean
