@@ -1,0 +1,33 @@
+﻿Python 3.11.0rc2; cálculos deterministas; Decimal usa 60 cifras
+L5-C07, control escalar. alfa, observado/epsilon^2, previsto, residuo
+  0.5 +0.3333318815 +0.3333333333 7.2E-46
+  1 +0.0000000000 +0.0000000000 0.0E-5
+  1.5 -0.9999960000 -1.0000000000 7.2E-46
+  igualdad exacta entre (h,c)=(1,0.75) y (1.5,0.5)
+L3-R17/R18, dos datos. h, c1, epsilon, (z_C-z_I)/epsilon^2, previsto, error absoluto, max residuo, max pasos
+  0.5 0.25 0.02 -0.0555497202 -0.0555555556 5.84E-6 9.3E-46 742
+  0.5 0.25 0.01 -0.0555540966 -0.0555555556 1.46E-6 9.1E-46 737
+  0.5 0.25 0.005 -0.0555551908 -0.0555555556 3.65E-7 9.0E-46 732
+  1 0.25 0.02 +0.0000000000 +0.0000000000 0.00E-42360 7.9E-46 345
+  1 0.25 0.01 +0.0000000000 +0.0000000000 0.00E-42015 9.3E-46 342
+  1 0.25 0.005 +0.0000000000 +0.0000000000 0.00E-41792 8.3E-46 340
+  1.5 0.25 0.02 +0.2142699296 +0.2142857143 1.58E-5 9.0E-46 211
+  1.5 0.25 0.01 +0.2142817679 +0.2142857143 3.95E-6 9.0E-46 210
+  1.5 0.25 0.005 +0.2142847277 +0.2142857143 9.87E-7 9.0E-46 208
+  pérdida de velocidad cuando c1 es pequeño, al mismo paso h=0.5
+  c1=0.25, pasos=732, residuo=8.9E-46
+  c1=0.025, pasos=7762, residuo=9.9E-46
+  c1=0.005, pasos=39002, residuo=1.0E-45
+L2-C30/C33/C37/C72, valores analíticos, t=(0.25,0.50,0.75)
+  afín (V=1): 0.25000000, 0.50000000, 0.75000000; κ=+0.00000000; N_malla=0.00000000
+  umbral tau=1 sobre un rasgo fijo: 0.06536603, 0.28620335, 0.54092503; κ=+0.03388436; N_malla=0.00847109
+  predicción rotada, verdad cero: 0.25000000, 0.50000000, 0.75000000; κ=+0.00000000; N_malla=0.00000000
+  predicción rotada, verdad no nula en la segunda salida: 0.43799023, 0.44930469, 0.52101964; κ=+0.06040049; N_malla=0.01510012
+  GD lineal a paso 1/2, parada adaptativa: 0.08292689, 0.21443855, 0.35653907; κ=+0.01058886; N_malla=0.00264722
+L3-R12, probabilidad de al menos una pérdida >=9/16 y tamaño para al menos 95%
+  L=1 p_un_punto=0.0625000000 p_lote=0.9999999332 m_95=47
+  L=2 p_un_punto=0.0039062500 p_lote=0.6328402451 m_95=766
+  L=4 p_un_punto=0.0002441406 p_lote=0.0605941055 m_95=12270
+  identidad: p_lote=0.9999999332
+X-C6, g=(1, 2), A^Tg=('11/5', '2/5')
+  sign(g)=(1,1), A sign(A^Tg)=(-1/5,7/5)
