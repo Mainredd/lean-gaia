@@ -1,5 +1,7 @@
 # Estado recuperable de la auditoría PROG-01
 
+> Actualización de reanudación, 2026-12-01: consultar [CHECKPOINT_2026-12-01.md](CHECKPOINT_2026-12-01.md) y [INFORME_CONSOLIDADO.md](INFORME_CONSOLIDADO.md). El contenido que sigue conserva el corte histórico anterior; sus estados «en ejecución» no describen los procesos actuales.
+
 La rama de trabajo y publicación es `audit/codex` de `Mainredd/lean-gaia`. La base de coordinación es `822e4185e3888db8853b6bf413e7602710ad4179`. El directorio exclusivo de escritura y publicación es `auditoria/prog-01/`.
 
 ## Fuentes

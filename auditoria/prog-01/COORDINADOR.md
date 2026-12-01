@@ -1,4 +1,7 @@
 # Auditoría independiente del programa explicativo de Leo
+
+> Estado actualizado del 2026-12-01 en [CHECKPOINT_2026-12-01.md](CHECKPOINT_2026-12-01.md). Se conserva debajo el protocolo de preparación original; la siguiente línea de estado es histórica y no indica que deban relanzarse seis auditorías ya realizadas.
+
 Estado: protocolo preparado; ningún auditor nuevo lanzado todavía.
 
 Fuentes congeladas:
