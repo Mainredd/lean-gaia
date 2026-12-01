@@ -51,11 +51,10 @@ productos. Los tres puntos de este enunciado son reconstrucción propia: la veri
 * Respecto del informe: es más específico (el informe no afirma nada de esto para `F_{A,B}`).
 * Respecto del enunciado informal del objetivo: el punto 3 es más fuerte en dos sentidos (falla
   ya en `pair PUnit PUnit`, y se agrega la recíproca).
-* No se formaliza la frase «así que T5 no da estructura de coálgebra sobre el producto de dos
-  aprendices»: es la lectura del punto 3 (la hipótesis de preservación de T5 falla para el
-  diagrama discreto de dos objetos), no una afirmación aparte. En particular este enunciado
-  **no** dice que no exista ninguna estructura compatible sobre el producto de dos aprendices
-  dados; eso depende de los aprendices (ver Q15.2, punto 2, para el caso del pullback).
+* Cuando `A` y `B` son no vacíos y al menos uno tiene dos elementos distintos, el fallo en
+  `PUnit × PUnit` impide aplicar T5 de manera general a los productos binarios de aprendices.
+  Un par concreto puede tener producto. Por ejemplo, una coálgebra subterminal es el producto
+  de dos copias de sí misma, con la identidad como ambas proyecciones.
 -/
 
 namespace LeanGaia.PreservacionFuntorAprendiz
@@ -79,9 +78,10 @@ Enunciado informal (objetivo Q15.1 de `hoja-de-ruta.toml`): sea
    Recíprocamente (agregado propio), si `A` es vacío, o `B` es vacío, o los dos tienen
    exactamente un elemento, `F_{A,B}` preserva todos los productos binarios.
 
-Interpretación: la hipótesis de T5 vale para todo pullback de aprendices (los módulos que
-comparten una interfaz se ensamblan siempre), pero no para el producto: la yuxtaposición
-independiente de dos aprendices no sale de T5.
+La hipótesis de T5 vale para todo pullback de aprendices. En el régimen del punto 3
+(`A` y `B` no vacíos y alguno no trivial), el fallo en `PUnit × PUnit` impide deducir
+de T5 un producto para todo par de aprendices. La existencia del producto de un par
+concreto, por ejemplo dos copias de una coálgebra subterminal, es compatible con ese fallo.
 
 Fuente: «Reporte sobre GAIA», §5.6 (la hipótesis «si el endofuntor `F` preserva el pullback
 correspondiente» y el pedido de «identificar cuándo las hipótesis son razonables») y §5.1 (el

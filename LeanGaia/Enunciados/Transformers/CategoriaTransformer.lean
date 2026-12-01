@@ -7,7 +7,7 @@ import Mathlib.CategoryTheory.Types.Basic
 # A4. `𝒞_T` es una categoría (enunciado)
 
 Fuente: Mahadevan, *Categories for AGI* (borrador 2026-08-27), cap. 6, «Transformers as a
-Category», p. 61, y Def. 27, p. 61 (en `notas/` figura como p. 62):
+Category», p. 61, y Def. 27, p. 62:
 
 * «Fix a sequence length `n`. For feature dimensions `d, e`, a morphism `f : ℝ^{n×d} → ℝ^{n×e}`
   is permutation equivariant when `f(PX) = P f(X)` for every `n × n` permutation matrix `P`.
@@ -33,12 +33,14 @@ Formalización con Mathlib (reconstrucción propia):
   las identidades y es cerrada por composición): con esa instancia,
   `WideSubcategory (morfismosCT n)` es una categoría cuyos morfismos `d ⟶ e` son exactamente
   los de la Def. 27. Los axiomas de asociatividad y unidad salen de los de `Type`, como en la
-  fuente («composition is ordinary function composition»). `WideSubcategory` no se puede
-  nombrar en este archivo porque pide la instancia, que es lo que hay que probar.
+  fuente («composition is ordinary function composition»). Tras importar
+  `LeanGaia.Pruebas.Transformers.CategoriaTransformer` y `Mathlib.CategoryTheory.Widesubcategory`,
+  con `letI : (morfismosCT n).IsMultiplicative := (categoriaCT n).1` Lean sintetiza
+  `Category (WideSubcategory (morfismosCT n))` por `inferInstance`.
 * **Los bloques son morfismos.** Para todos los parámetros `p` de la Def. 26 con dimensión del
   modelo `Fin d` (cabezas, dimensiones por cabeza y ancho interno finitos arbitrarios),
-  `bloque p : ℝ^{n×d} → ℝ^{n×d}` (de A3, `LeanGaia/Enunciados/BloqueEquivariante.lean`) está en
-  `morfismosCT n`, es decir, es un endomorfismo de `d` en `𝒞_T`.
+  `bloque p : ℝ^{n×d} → ℝ^{n×d}` (de A3, `LeanGaia/Enunciados/Transformers/BloqueEquivariante.lean`)
+  está en `morfismosCT n`, es decir, es un endomorfismo de `d` en `𝒞_T`.
 * **Dimensiones admisibles.** El libro no dice cuáles son; se toman todas las `d : ℕ`. Con un
   conjunto de dimensiones admisibles se obtendría una subcategoría plena de ésta, y lo mismo
   valdría restringido.
@@ -85,7 +87,7 @@ def morfismosCT (n : Type) [Fintype n] [DecidableEq n] : MorphismProperty (Ambie
 
 /-- **A4. `𝒞_T` es una categoría y los bloques son morfismos.**
 
-Enunciado informal (Mahadevan, *Categories for AGI*, p. 61 y Def. 27): fijada la longitud `n`,
+Enunciado informal (Mahadevan, *Categories for AGI*, p. 61 y Def. 27, p. 62): fijada la longitud `n`,
 los espacios `ℝ^{n×d}` y las funciones equivariantes por permutaciones `f(PX) = P f(X)` forman
 una categoría con la composición de funciones y las identidades; los bloques Transformer sin
 posición de la Def. 26 son morfismos de esa categoría.

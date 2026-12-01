@@ -20,7 +20,7 @@ con un esbozo, sin cálculo matricial; acá se enuncia para probarlo.
 
 Mathlib no tiene atención ni bloques Transformer (ver
 `notas/consultas/02-auditoria-catagi-y-mathlib.md`). Se reutiliza la cabeza `atencion` de A2
-(`LeanGaia/Enunciados/AtencionEquivariante.lean`); de Mathlib se usan matrices,
+(`LeanGaia/Enunciados/Transformers/AtencionEquivariante.lean`). De Mathlib se usan matrices,
 `Equiv.Perm.permMatrix`, `Matrix.map` (aplicar `σ` coeficiente a coeficiente) y
 `Matrix.replicateRow` (sumar el sesgo a cada fila).
 
@@ -39,16 +39,16 @@ Decisiones de formalización (reconstrucción propia):
 * **Activación.** `σ : ℝ → ℝ` es una función cualquiera aplicada coeficiente a coeficiente. El
   libro no fija `σ`; el enunciado vale para toda `σ`, así que no se le pide continuidad ni
   nada: así es más general que fijar ReLU o GELU.
-* **Sin normalización, *dropout*, máscara ni codificación posicional**, como en la Def. 26.
-  (Con una LayerNorm por fila el bloque seguiría siendo equivariante, pero la fuente la omite.)
+* **Alcance.** Se formaliza el bloque determinista de la Def. 26, sin codificación
+  posicional, máscara dependiente de la posición, LayerNorm ni *dropout*.
 * **Parámetros fijos, permutación sobre los tokens.** Los parámetros se agrupan en
   `ParametrosBloque` y son arbitrarios; `P = τ.permMatrix ℝ` para una permutación arbitraria
   `τ` de `n` (se llama `τ` para no confundirla con la activación `σ`), así que el enunciado no
   depende de la convención de Mathlib para `permMatrix`.
 * **Índices.** `n ι d k e f` son tipos finitos cualesquiera en un mismo universo (lo pide
-  `atencion`); `n` lleva igualdad decidible porque la pide `permMatrix`. No se pide `n` no vacío.
-* El enunciado es exactamente `Bloque(P X) = P Bloque(X)` para el bloque de la Def. 26: ni más
-  débil ni más fuerte que la fuente. No dice que `bloque p` sea un morfismo de `𝒞_T`: eso es A4.
+  `atencion`). `n` lleva igualdad decidible porque la pide `permMatrix` y puede ser vacío.
+  Para `k` no vacío se obtiene la escala usual de la Def. 26. El caso `k` vacío hereda
+  la extensión de `atencion` en A2. Entonces `Q Kᵀ = 0` y el factor de escala es `0⁻¹ = 0`.
 -/
 
 namespace LeanGaia.Transformer
@@ -103,14 +103,14 @@ noncomputable def bloque {n ι d k e f : Type u} [Fintype n] [Fintype ι] [Finty
 /-- **A3. Bloque Transformer equivariante.**
 
 Enunciado informal (README, objetivo A3; propuesta propia, con el bloque de la Def. 26 y la
-equivariancia de la p. 61 de *Categories for AGI*): el bloque Transformer sin codificación
-posicional es equivariante por permutaciones, `Bloque(P X) = P Bloque(X)` para toda matriz de
-permutación `P`.
+equivariancia de la p. 61 de *Categories for AGI*): el bloque determinista sin codificación
+posicional, máscara dependiente de la posición, LayerNorm ni *dropout* es equivariante por
+permutaciones, `Bloque(P X) = P Bloque(X)` para toda matriz de permutación `P`.
 
 Formalización: para todos los tipos finitos `n ι d k e f`, todos los parámetros
 `p : ParametrosBloque ι d k e f` (incluida la activación), toda permutación `τ` de `n` y toda
-`X : Matrix n d ℝ`, con `P = τ.permMatrix ℝ`, `bloque p (P * X) = P * bloque p X`. Es el
-enunciado de la fuente. -/
+`X : Matrix n d ℝ`, con `P = τ.permMatrix ℝ`, `bloque p (P * X) = P * bloque p X`. Esto
+incluye la extensión de `atencion` a `k` vacío mediante la convención `0⁻¹ = 0`. -/
 def BloqueEquivariante : Prop :=
   ∀ (n ι d k e f : Type u) [Fintype n] [DecidableEq n] [Fintype ι] [Fintype d] [Fintype k]
     [Fintype e] [Fintype f] (p : ParametrosBloque ι d k e f) (τ : Equiv.Perm n)

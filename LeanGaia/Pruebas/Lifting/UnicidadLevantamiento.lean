@@ -31,10 +31,6 @@ private lemma compatible {C : Type u} [Category.{v} C] {F : C ⥤ C} {A B X Y : 
       ← Category.assoc, h₁]
   · rw [Category.assoc, ← F.map_comp, h₂, Category.assoc, p.h, ← Category.assoc, h₂, g.h]
 
-/-- Un levantamiento subyacente, visto como morfismo de coálgebras. -/
-private def aHom {C : Type u} [Category.{v} C] {F : C ⥤ C} {B X : Coalgebra F}
-    (ℓ : B.V ⟶ X.V) (h : B.str ≫ F.map ℓ = ℓ ≫ X.str) : B ⟶ X := ⟨ℓ, h⟩
-
 /-- Parte (2). -/
 private lemma transferencia {C : Type u} [Category.{v} C] (F : C ⥤ C) {A B X Y : Coalgebra F}
     (i : A ⟶ B) (p : X ⟶ Y) (hu : ALoSumoUnLevantamiento i.f (F.map p.f))
@@ -43,7 +39,7 @@ private lemma transferencia {C : Type u} [Category.{v} C] (F : C ⥤ C) {A B X Y
   have hst' : s.f ≫ p.f = i.f ≫ t.f := by
     rw [← Coalgebra.comp_f, hst, Coalgebra.comp_f]
   obtain ⟨ℓ, ⟨h₁, h₂⟩, huniq⟩ := hl s.f t.f hst'
-  refine ⟨aHom ℓ (compatible i p s t hu ℓ h₁ h₂), ⟨?_, ?_⟩, ?_⟩
+  refine ⟨⟨ℓ, compatible i p s t hu ℓ h₁ h₂⟩, ⟨?_, ?_⟩, ?_⟩
   · exact Coalgebra.Hom.ext (by rw [Coalgebra.comp_f]; exact h₁)
   · exact Coalgebra.Hom.ext (by rw [Coalgebra.comp_f]; exact h₂)
   · rintro L ⟨hL₁, hL₂⟩
@@ -64,7 +60,7 @@ theorem unicidadHaceCompatibleElLevantamiento :
     · rintro ⟨⟨L⟩⟩
       have h₁ : i.f ≫ L.l = f.f := L.fac_left
       have h₂ : L.l ≫ p.f = g.f := L.fac_right
-      exact ⟨⟨⟨aHom L.l (compatible i p f g hu L.l h₁ h₂),
+      exact ⟨⟨⟨⟨L.l, compatible i p f g hu L.l h₁ h₂⟩,
         Coalgebra.Hom.ext (by rw [Coalgebra.comp_f]; exact h₁),
         Coalgebra.Hom.ext (by rw [Coalgebra.comp_f]; exact h₂)⟩⟩⟩
   · intro A B X Y i p hl

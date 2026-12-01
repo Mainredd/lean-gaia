@@ -20,16 +20,6 @@ open CategoryTheory CategoryTheory.Endofunctor Simplicial
 
 universe u
 
-/-- El conjunto simplicial constante en un tipo. -/
-private abbrev cte (T : Type u) : SSet.{u} := (Functor.const SimplexCategoryᵒᵖ).obj T
-
-/-- El único morfismo a la constante en un punto. -/
-private def aPunto (Z : SSet.{u}) : Z ⟶ cte PUnit.{u + 1} where
-  app _ _ := PUnit.unit
-
-private lemma aPunto_ext {Z : SSet.{u}} (φ ψ : Z ⟶ cte PUnit.{u + 1}) : φ = ψ := by
-  ext; rfl
-
 /-- `Λ[0, 0]` no tiene símplices. -/
 private lemma horn_vacio (m : SimplexCategoryᵒᵖ) (x : (Λ[0, 0] : SSet.{u}).obj m) : False := by
   obtain ⟨s, hs⟩ := x
@@ -37,18 +27,23 @@ private lemma horn_vacio (m : SimplexCategoryᵒᵖ) (x : (Λ[0, 0] : SSet.{u}).
   ext j
   simp [Fin.fin_one_eq_zero j]
 
-private def desdeHorn (Z : SSet.{u}) : (Λ[0, 0] : SSet.{u}) ⟶ Z where
-  app m x := (horn_vacio m x).elim
-  naturality m _ _ := by ext x; exact (horn_vacio m x).elim
-
 private lemma desdeHorn_ext {Z : SSet.{u}} (φ ψ : (Λ[0, 0] : SSet.{u}) ⟶ Z) : φ = ψ := by
   ext m x; exact (horn_vacio m x).elim
 
-/-- La dinámica `b ↦ !b` sobre la constante en `Bool`. -/
-private def negar : cte (ULift.{u} Bool) ⟶ cte (ULift.{u} Bool) :=
-  (Functor.const SimplexCategoryᵒᵖ).map (fun b => ⟨!b.down⟩)
-
 theorem obstruccionAlLevantamiento : ObstruccionAlLevantamiento.{u} := by
+  let cte (T : Type u) : SSet.{u} := (Functor.const SimplexCategoryᵒᵖ).obj T
+  let aPunto (Z : SSet.{u}) : Z ⟶ cte PUnit.{u + 1} := { app := fun _ _ => PUnit.unit }
+  have aPunto_ext {Z : SSet.{u}} (φ ψ : Z ⟶ cte PUnit.{u + 1}) : φ = ψ := by
+    ext
+    rfl
+  let desdeHorn (Z : SSet.{u}) : (Λ[0, 0] : SSet.{u}) ⟶ Z :=
+    { app := fun m x => (horn_vacio m x).elim
+      naturality := by
+        intro m _ _
+        ext x
+        exact (horn_vacio m x).elim }
+  let negar : cte (ULift.{u} Bool) ⟶ cte (ULift.{u} Bool) :=
+    (Functor.const SimplexCategoryᵒᵖ).map (fun b => ⟨!b.down⟩)
   let X : Coalgebra (𝟭 SSet.{u}) := ⟨cte (ULift.{u} Bool), negar⟩
   let Y : Coalgebra (𝟭 SSet.{u}) := ⟨cte PUnit.{u + 1}, 𝟙 _⟩
   let p : X ⟶ Y := ⟨aPunto _, aPunto_ext _ _⟩

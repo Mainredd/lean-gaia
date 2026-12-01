@@ -15,10 +15,11 @@ Fuentes:
   estructura coalgebraica sobre `P` compatible con las proyecciones», y la pregunta «¿La
   compatibilidad por pares es suficiente para la compatibilidad global?». §7, T5
   («Levantamiento de dinámicas sobre límites»).
-* El punto (1) es un hecho conocido (folklore): en una categoría con objeto terminal, un funtor
-  preserva pullbacks si y sólo si preserva límites conexos finitos. Contexto: Paré, *Simply
-  connected limits* (Canad. J. Math. 42, 1990); Carboni y Johnstone, *Connected limits, familial
-  representability and Artin glueing* (Math. Structures Comput. Sci. 5, 1995).
+* El punto (1) es un hecho conocido (folklore): en una categoría con objeto terminal y
+  pullbacks, un funtor preserva todos los pullbacks si y sólo si preserva los límites conexos
+  finitos. Véanse Paré, *Simply connected limits* (Canad. J. Math. 42, 1990), y Carboni y
+  Johnstone, *Connected limits, familial representability and Artin glueing* (Math. Structures
+  Comput. Sci. 5, 1995).
 
 Objetivo Q16.4 de `hoja-de-ruta.toml`, cuarto paso de la pregunta abierta P16. Depende de T5
 (`LeanGaia.Limites.DinamicasSobreLimites`).
@@ -28,8 +29,9 @@ Objetivo Q16.4 de `hoja-de-ruta.toml`, cuarto paso de la pregunta abierta P16. D
 El informe da la hipótesis para un par de módulos `P₁ ⟶ P₁₂ ⟵ P₂` («si `F` preserva el pullback
 correspondiente») y pregunta si lo que vale por pares alcanza para el ensamblaje global. No
 afirma nada sobre diagramas con más de dos módulos ni sobre límites conexos. Los dos puntos de
-este enunciado son reconstrucción propia: el (1) es el hecho folklórico aplicado a la hipótesis
-del informe, y el (2) es su consecuencia para coálgebras por T5.
+este enunciado son reconstrucción propia. El punto (1) exige que `C` tenga terminal y
+pullbacks y que `F` preserve los pullbacks de **todos** los cospans de `C`. El punto (2)
+aplica T5 con la preservación obtenida en (1).
 
 ## Qué hay en Mathlib
 
@@ -38,8 +40,8 @@ pullbacks da todos los límites finitos), `Over.post`, `Over.equivalenceOfIsTerm
 `Over.preservesLimitsOfShape_forget_of_isConnected` y
 `Over.createsLimitsOfShapeForgetOfIsConnected` (el olvido de una rebanada preserva y crea
 límites conexos). No está el enunciado «preservar pullbacks implica preservar límites conexos
-finitos» (sin pedir el terminal), ni límites de coálgebras de un endofuntor (ver T5). No se
-define nada nuevo: todo el enunciado usa `IsConnected`, `FinCategory`, `HasTerminal`,
+finitos» (sin exigir que `F` preserve el terminal), ni límites de coálgebras de un endofuntor
+(ver T5). El enunciado usa `IsConnected`, `FinCategory`, `HasTerminal`,
 `HasPullbacks`, `PreservesLimitsOfShape`, `HasLimitsOfShape`, `Endofunctor.Coalgebra` y
 `Coalgebra.forget`.
 
@@ -47,9 +49,9 @@ define nada nuevo: todo el enunciado usa `IsConnected`, `FinCategory`, `HasTermi
 
 * **«`C` con objeto terminal y pullbacks»** es `[HasTerminal C] [HasPullbacks C]`. El terminal
   se le pide a `C`, no a `F`: no hay hipótesis de que `F` lo preserve.
-* **«`F` preserva pullbacks»** es `PreservesLimitsOfShape WalkingCospan F`, igual que en Q15.1
-  (`LeanGaia.PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks`, punto 1): así el
-  enunciado se aplica sin traducción al funtor de aprendices.
+* **«`F` preserva todos los pullbacks de `C`»** es `PreservesLimitsOfShape WalkingCospan F`.
+  El punto 1 de Q15.1 (`LeanGaia.PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks`)
+  da esta hipótesis para el funtor de aprendices.
 * **«`J` finita y conexa»** es `[SmallCategory J] [FinCategory J] [IsConnected J]` con
   `J : Type w` en un universo cualquiera (`FinCategory` de Mathlib pide una categoría pequeña:
   objetos y morfismos en el mismo universo). `IsConnected` incluye que `J` no es vacía; por eso
@@ -75,16 +77,16 @@ define nada nuevo: todo el enunciado usa `IsConnected`, `FinCategory`, `HasTermi
 
 ## En qué difiere de la fuente y del objetivo
 
-* Respecto del informe: es más fuerte y más general. El informe sólo trata el pullback de un
-  par y deja la pregunta global abierta.
+* El informe sólo trata el pullback de un par. Aquí la hipótesis cuantifica sobre todo cospan
+  de `C` y la conclusión sobre toda arquitectura conexa finita.
 * Respecto del enunciado informal del objetivo: es el mismo, con `F` endofuntor. No se
   formalizan como puntos aparte las frases de la interpretación: «vale para el funtor de
   aprendices `F_{A,B}`» es instanciar este enunciado con el punto 1 de Q15.1 (en `Type u`, que
-  tiene terminal y pullbacks); «conexa no se puede quitar» es el punto 3 de Q15.1 (`F_{A,B}` no
-  preserva `PUnit × PUnit`, un límite finito no conexo); y «un ciclo puede obstruir que haya
-  estados globales» es Q16.2 y Q16.3. Tampoco se enuncia la recíproca de (1) (preservar límites
-  conexos finitos implica preservar pullbacks), que es inmediata porque `WalkingCospan` es
-  finita y conexa.
+  tiene terminal y pullbacks). Para «conexa no se puede quitar», el punto 3 de Q15.1 da
+  `PUnit × PUnit`, un límite finito disconexo que `F_{A,B}` deja de preservar cuando `A` y `B`
+  son no vacíos y al menos uno tiene dos elementos distintos. Para `A = B = 1`, se tiene
+  `F_{1,1} ≅ Id`. La obstrucción a la existencia de estados globales en un ciclo es la de
+  Q16.2 y Q16.3. La recíproca de (1) se sigue de que `WalkingCospan` es finita y conexa.
 * El punto (1) vale igual para un funtor `F : C ⥤ D` entre categorías distintas, con la misma
   prueba; se enuncia para endofuntores porque es lo que pide el objetivo y lo que usa (2).
 -/
@@ -98,9 +100,9 @@ universe v u w
 /-- **Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos.**
 
 Enunciado informal (objetivo Q16.4 de `hoja-de-ruta.toml`): sea `C` una categoría con objeto
-terminal y pullbacks, y `F : C ⥤ C` un endofuntor que preserva pullbacks (la hipótesis de T5
-para ensamblar un par de módulos `P₁ ⟶ P₁₂ ⟵ P₂`). No se pide que `F` preserve el objeto
-terminal. Entonces, para toda categoría `J` finita y conexa:
+terminal y pullbacks, y `F : C ⥤ C` un endofuntor que preserva **todos** los pullbacks de
+`C`. El terminal puede dejar de ser terminal al aplicar `F`. Entonces, para toda categoría
+`J` finita y conexa:
 
 1. `F` preserva los límites de forma `J`. En particular preserva igualadores
    (`J = WalkingParallelPair`) y el límite de cualquier ciclo finito de módulos e interfaces.
@@ -115,8 +117,13 @@ terminal. Entonces, para toda categoría `J` finita y conexa:
      el diagrama, hay un único morfismo de coálgebras `ψ : W ⟶ (c.pt, str)` con
      `ψ ≫ π_j = φ_j` en `C`.
 
-Interpretación: en cuanto a la dinámica, la hipótesis por pares alcanza para el ensamblaje
-global de toda arquitectura conexa finita, con o sin ciclos.
+La preservación de todos los pullbacks de `C` permite ensamblar la dinámica en cualquier
+arquitectura conexa finita. Preservar sólo los pullbacks de las aristas de un diagrama
+no garantiza que se preserve su límite global. En el triángulo torcido de Q16.2 sobre
+`Bool` con la negación, todas las flechas son isomorfismos, así que `Sym²` preserva cada
+pullback por pares. El límite global es vacío porque la negación carece de puntos fijos.
+Después de aplicar `Sym²`, el par no ordenado
+`{false, true}` es fijo y da un estado global, mientras que `Sym²(∅) = ∅`.
 
 Fuente: «Reporte sobre GAIA», §5.6 (la hipótesis «si el endofuntor `F` preserva el pullback
 correspondiente» y la pregunta «¿La compatibilidad por pares es suficiente para la
@@ -124,9 +131,9 @@ compatibilidad global?») y §7 T5. El informe no afirma ninguno de los dos punt
 hecho conocido (folklore; contexto en Paré 1990 y Carboni–Johnstone 1995); la aplicación a
 coálgebras (2) es reconstrucción propia.
 
-Diferencias con la fuente: más fuerte (el informe sólo trata el pullback de un par). Respecto
-del objetivo: el mismo enunciado; el punto (2) va dos veces, con las clases de Mathlib y con la
-propiedad universal explícita de T5. -/
+El informe trata el pullback de un par. El objetivo Q16.4 pide la hipótesis global y el
+punto (2) expresa su consecuencia mediante las clases de Mathlib y la propiedad universal
+explícita de T5. -/
 def PullbacksAlcanzanParaLimitesConexosFinitos : Prop :=
   ∀ (C : Type u) [Category.{v} C] [HasTerminal C] [HasPullbacks C] (F : C ⥤ C)
     [PreservesLimitsOfShape WalkingCospan F]
