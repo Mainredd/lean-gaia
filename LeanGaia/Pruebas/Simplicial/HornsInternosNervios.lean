@@ -93,80 +93,11 @@ private lemma parte1 : ∀ (X Y : Coalgebra (𝟭 SSet.{u})) [SSet.IsStrictSegal
 
 /-! ### El testigo de la cláusula (2) -/
 
-/-- Flechas del monoide testigo: `e` es la identidad, `f ≫ g₁ = f ≫ g₂ = h` y todo otro
-producto de flechas no idénticas es `z`. -/
-private inductive Fl : Type u
-  | e | f | g₁ | g₂ | h | z
-
-private def Fl.comp : Fl.{u} → Fl.{u} → Fl.{u}
-  | .e, b => b
-  | .f, .e => .f
-  | .g₁, .e => .g₁
-  | .g₂, .e => .g₂
-  | .h, .e => .h
-  | .z, .e => .z
-  | .f, .g₁ => .h
-  | .f, .g₂ => .h
-  | _, _ => .z
-
-/-- El intercambio de `g₁` y `g₂`. -/
-private def Fl.swap : Fl.{u} → Fl.{u}
-  | .g₁ => .g₂
-  | .g₂ => .g₁
-  | a => a
-
-/-- La categoría testigo: un único objeto, con el monoide `Fl` como flechas. -/
-private def Obj : Type u := PUnit.{u + 1}
-
-private instance : SmallCategory Obj.{u} where
-  Hom _ _ := Fl.{u}
-  id _ := Fl.e
-  comp a b := Fl.comp a b
-  id_comp b := by cases b <;> rfl
-  comp_id a := by cases a <;> rfl
-  assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
-
-/-- El endofuntor que intercambia `g₁` y `g₂`. -/
-private def T : Obj.{u} ⥤ Obj.{u} where
-  obj x := x
-  map a := Fl.swap a
-  map_id _ := rfl
-  map_comp a b := by cases a <;> cases b <;> rfl
-
-private def pt : Obj.{u} := PUnit.unit
-
-/-- El 2-símplice `(f, g₁)` del nervio. -/
-private def x₁ : ComposableArrows Obj.{u} 2 :=
-  ComposableArrows.mk₂ (X₀ := pt) (X₁ := pt) (X₂ := pt) Fl.f Fl.g₁
-
 /-- La cara `j` de un morfismo `Δ[2] ⟶ Z`, restringido al horn `Λ[2, 0]`. -/
 private lemma cara {Z : SSet.{u}} (σ : (Δ[2] : SSet.{u}) ⟶ Z) (j : Fin 3) (hj : j ≠ 0) :
     (Λ[2, 0].ι ≫ σ).app _ (SSet.horn.face 0 j hj) = Z.δ j (SSet.yonedaEquiv σ) := by
   rw [← SSet.horn.yonedaEquiv_ι, ← SSet.yonedaEquiv_comp, SSet.horn.ι_ι_assoc]
   exact yoneda_map (SimplexCategory.δ j) σ
-
-private lemma mk₁_inj {a b : Fl.{u}} (H : ComposableArrows.mk₁ (C := Obj.{u}) (X₀ := pt)
-    (X₁ := pt) a = ComposableArrows.mk₁ (X₀ := pt) (X₁ := pt) b) : a = b :=
-  congrArg (fun y : ComposableArrows Obj.{u} 1 => (y.hom : Fl.{u})) H
-
-private def ℓ₁ : (Δ[2] : SSet.{u}) ⟶ nerve Obj.{u} := SSet.yonedaEquiv.symm x₁
-
-private lemma nat (j : Fin 3) (y : ComposableArrows Obj.{u} 2) :
-    (nerve Obj).δ j ((nerveMap T).app _ y) = (nerveMap T).app _ ((nerve Obj).δ j y) := by
-  simp only [SimplicialObject.δ_def]
-  exact FunctorToTypes.naturality _ _ (nerveMap T) _ y
-
-/-- `T` fija las dos caras de `x₁` que están en el horn `Λ[2, 0]`, aunque no fija `x₁`. -/
-private lemma hφ : Λ[2, 0].ι ≫ ℓ₁.{u} ≫ nerveMap T = Λ[2, 0].ι ≫ ℓ₁ := by
-  apply SSet.horn.hom_ext
-  intro j hj
-  rw [cara (ℓ₁ ≫ nerveMap T), cara ℓ₁, SSet.yonedaEquiv_comp, ℓ₁, Equiv.apply_symm_apply, nat]
-  fin_cases j
-  · exact absurd rfl hj
-  · exact congrArg ((nerveMap T).app _) (nerve.δ₁_mk₂_eq _ _) |>.trans
-      ((nerveMap_app_mk₁ T _).trans (nerve.δ₁_mk₂_eq _ _).symm)
-  · exact congrArg ((nerveMap T).app _) (nerve.δ₂_mk₂_eq _ _) |>.trans
-      ((nerveMap_app_mk₁ T _).trans (nerve.δ₂_mk₂_eq _ _).symm)
 
 private lemma parte2 : ∃ (D : Type u) (_ : SmallCategory D) (T : D ⥤ D)
       (a : (Λ[2, 0] : SSet.{u}) ⟶ (Λ[2, 0] : SSet.{u})) (b : (Δ[2] : SSet.{u}) ⟶ Δ[2])
@@ -175,28 +106,66 @@ private lemma parte2 : ∃ (D : Type u) (_ : SmallCategory D) (T : D ⥤ D)
       let i : (⟨Λ[2, 0], a⟩ : Coalgebra (𝟭 SSet.{u})) ⟶ ⟨Δ[2], b⟩ := ⟨Λ[2, 0].ι, hab⟩
       (∃ ℓ : (Δ[2] : SSet.{u}) ⟶ nerve D, Λ[2, 0].ι ≫ ℓ = φ.f) ∧
       ¬ ∃ L : (⟨Δ[2], b⟩ : Coalgebra (𝟭 SSet.{u})) ⟶ ⟨nerve D, nerveMap T⟩, i ≫ L = φ := by
-  refine ⟨Obj.{u}, inferInstance, T, 𝟙 _, 𝟙 _, by simp, ⟨Λ[2, 0].ι ≫ ℓ₁, ?_⟩, ⟨ℓ₁, rfl⟩, ?_⟩
+  -- Las etiquetas 0, 1, 2, 3, 4 y 5 representan e, f, g₁, g₂, h y z.
+  let comp (i j : Fin 6) : Fin 6 :=
+    if i = 0 then j else if j = 0 then i else if i = 1 ∧ (j = 2 ∨ j = 3) then 4 else 5
+  let swap := Equiv.swap (2 : Fin 6) 3
+  have unidad : ∀ i, comp i 0 = i := by decide
+  have asociativa : ∀ i j k, comp (comp i j) k = comp i (comp j k) := by decide
+  have preserva : ∀ i j, swap (comp i j) = comp (swap i) (swap j) := by decide
+  have sin_fijo : ∀ j, 4 = comp 1 j → j = swap j → False := by decide
+  let D := PUnit.{u + 1}
+  letI : SmallCategory D :=
+    { Hom _ _ := ULift.{u} (Fin 6)
+      id _ := ⟨0⟩
+      comp i j := ⟨comp i.down j.down⟩
+      id_comp _ := rfl
+      comp_id i := congrArg ULift.up (unidad i.down)
+      assoc i j k := congrArg ULift.up (asociativa i.down j.down k.down) }
+  let T : D ⥤ D :=
+    { obj x := x
+      map i := ⟨swap i.down⟩
+      map_id _ := rfl
+      map_comp i j := congrArg ULift.up (preserva i.down j.down) }
+  let pt : D := PUnit.unit
+  let x₁ := ComposableArrows.mk₂ (C := D) (X₀ := pt) (X₁ := pt) (X₂ := pt) (ULift.up 1) (ULift.up 2)
+  let ℓ₁ : (Δ[2] : SSet.{u}) ⟶ nerve D := SSet.yonedaEquiv.symm x₁
+  have hφ : Λ[2, 0].ι ≫ ℓ₁ ≫ nerveMap T = Λ[2, 0].ι ≫ ℓ₁ := by
+    apply SSet.horn.hom_ext
+    intro j hj
+    rw [cara (ℓ₁ ≫ nerveMap T), cara ℓ₁, SSet.yonedaEquiv_comp, ← SSet.δ_naturality_apply]
+    simp only [ℓ₁, Equiv.apply_symm_apply]
+    fin_cases j
+    · exact absurd rfl hj
+    · change (nerveMap T).app _ ((nerve D).δ 1 x₁) = (nerve D).δ 1 x₁
+      simp only [x₁, nerve.δ₁_mk₂_eq, nerveMap_app_mk₁]
+      rfl
+    · change (nerveMap T).app _ ((nerve D).δ 2 x₁) = (nerve D).δ 2 x₁
+      simp only [x₁, nerve.δ₂_mk₂_eq, nerveMap_app_mk₁]
+      rfl
+  refine ⟨D, inferInstance, T, 𝟙 _, 𝟙 _, by simp, ⟨Λ[2, 0].ι ≫ ℓ₁, ?_⟩, ⟨ℓ₁, rfl⟩, ?_⟩
   · simpa using hφ.symm
   · rintro ⟨L, hL⟩
     have hf : Λ[2, 0].ι ≫ L.f = Λ[2, 0].ι ≫ ℓ₁ := congrArg Coalgebra.Hom.f hL
     have hT : L.f = L.f ≫ nerveMap T := by simpa using L.h
     obtain ⟨X₀, X₁, X₂, a, c, hx⟩ := ComposableArrows.mk₂_surjective (SSet.yonedaEquiv L.f)
-    have hδ (j : Fin 3) (hj : j ≠ 0) : (nerve Obj).δ j (SSet.yonedaEquiv ℓ₁) =
-        (nerve Obj).δ j (SSet.yonedaEquiv L.f) := by
+    have hδ (j : Fin 3) (hj : j ≠ 0) : (nerve D).δ j (SSet.yonedaEquiv ℓ₁) =
+        (nerve D).δ j (SSet.yonedaEquiv L.f) := by
       rw [← cara _ j hj, ← cara _ j hj, hf]
     have h₂ := hδ 2 (by decide)
-    rw [hx, ℓ₁, Equiv.apply_symm_apply, x₁, nerve.δ₂_mk₂_eq, nerve.δ₂_mk₂_eq] at h₂
+    simp only [hx, ℓ₁, Equiv.apply_symm_apply, x₁, nerve.δ₂_mk₂_eq] at h₂
     have h₁ := hδ 1 (by decide)
-    rw [hx, ℓ₁, Equiv.apply_symm_apply, x₁, nerve.δ₁_mk₂_eq, nerve.δ₁_mk₂_eq] at h₁
-    have h₀ : (nerve Obj).δ 0 (SSet.yonedaEquiv L.f) =
-        (nerve Obj).δ 0 ((nerveMap T).app _ (SSet.yonedaEquiv L.f)) := by
+    simp only [hx, ℓ₁, Equiv.apply_symm_apply, x₁, nerve.δ₁_mk₂_eq] at h₁
+    have h₀ : (nerve D).δ 0 (SSet.yonedaEquiv L.f) =
+        (nerve D).δ 0 ((nerveMap T).app _ (SSet.yonedaEquiv L.f)) := by
       rw [← SSet.yonedaEquiv_comp, ← hT]
-    rw [nat, hx, nerve.δ₀_mk₂_eq, nerveMap_app_mk₁] at h₀
-    have ea : Fl.f = a := mk₁_inj h₂
-    have ec : Fl.h = Fl.comp a c := mk₁_inj h₁
-    have es : c = Fl.swap c := mk₁_inj h₀
-    subst ea
-    cases c <;> simp [Fl.comp, Fl.swap] at ec es
+    rw [← SSet.δ_naturality_apply, hx, nerve.δ₀_mk₂_eq, nerveMap_app_mk₁] at h₀
+    let flecha (y : ComposableArrows D 1) : Fin 6 := (y.hom : ULift.{u} (Fin 6)).down
+    have ea : 1 = a.down := congrArg flecha h₂
+    have ec : 4 = comp a.down c.down := congrArg flecha h₁
+    have es : c.down = swap c.down := congrArg flecha h₀
+    rw [← ea] at ec
+    exact sin_fijo c.down ec es
 
 theorem hornsInternosDeNerviosConDinamica : HornsInternosDeNerviosConDinamica.{u} :=
   ⟨parte1, parte2⟩

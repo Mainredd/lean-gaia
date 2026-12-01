@@ -23,30 +23,27 @@ universe v u
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Inverso en objetos: la dinámica `str` se reparte en una coálgebra por grado. -/
-@[simps]
-private def levantar {F : C ⥤ C} (V : SimplicialConDinamica F) :
-    SimplicialObject (Coalgebra F) where
-  obj X := ⟨V.V.obj X, V.str.app X⟩
-  map f := ⟨V.V.map f, (V.str.naturality f).symm⟩
-  map_id X := Coalgebra.Hom.ext (V.V.map_id X)
-  map_comp f g := Coalgebra.Hom.ext (V.V.map_comp f g)
-
-private instance comparacion_full (F : C ⥤ C) : (comparacion F).Full where
+private lemma comparacion_full (F : C ⥤ C) : (comparacion F).Full where
   map_surjective φ :=
     ⟨{ app := fun X => ⟨φ.f.app X, congrArg (fun t => NatTrans.app t X) φ.h⟩
        naturality := fun _ _ f => Coalgebra.Hom.ext (φ.f.naturality f) },
      rfl⟩
 
-private instance comparacion_faithful (F : C ⥤ C) : (comparacion F).Faithful where
+private lemma comparacion_faithful (F : C ⥤ C) : (comparacion F).Faithful where
   map_injective {_ _} α β h := by
     ext X : 2
     exact congrArg (fun t => NatTrans.app (Coalgebra.Hom.f t) X) h
 
-private instance comparacion_essSurj (F : C ⥤ C) : (comparacion F).EssSurj where
-  mem_essImage V := ⟨levantar V, ⟨Coalgebra.isoMk (V₀ := (comparacion F).obj (levantar V)) (V₁ := V)
-    (Iso.refl V.V) (by
-      erw [Iso.refl_hom, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]; rfl)⟩⟩
+private lemma comparacion_essSurj (F : C ⥤ C) : (comparacion F).EssSurj where
+  mem_essImage V := by
+    let S : SimplicialObject (Coalgebra F) :=
+      { obj X := ⟨V.V.obj X, V.str.app X⟩
+        map f := ⟨V.V.map f, (V.str.naturality f).symm⟩
+        map_id X := Coalgebra.Hom.ext (V.V.map_id X)
+        map_comp f g := Coalgebra.Hom.ext (V.V.map_comp f g) }
+    refine ⟨S, ⟨Coalgebra.isoMk (V₀ := (comparacion F).obj S) (V₁ := V) (Iso.refl V.V) ?_⟩⟩
+    erw [Iso.refl_hom, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]
+    rfl
 
 private lemma compatibles_de_caras_y_degeneraciones {F : C ⥤ C} (S : SimplicialObject C)
     (c : ∀ X : SimplexCategoryᵒᵖ, S.obj X ⟶ F.obj (S.obj X))
@@ -73,7 +70,8 @@ private lemma compatibles_de_caras_y_degeneraciones {F : C ⥤ C} (S : Simplicia
 theorem compatibilidadSimplicialCoalgebraica :
     CompatibilidadSimplicialCoalgebraica.{v, u} := by
   intro C _ F
-  refine ⟨{ }, fun S c => ⟨fun h => ⟨fun n i => h _ _ _, fun n i => h _ _ _⟩, ?_⟩⟩
+  refine ⟨⟨comparacion_faithful F, comparacion_full F, comparacion_essSurj F⟩,
+    fun S c => ⟨fun h => ⟨fun n i => h _ _ _, fun n i => h _ _ _⟩, ?_⟩⟩
   rintro ⟨hδ, hσ⟩
   exact compatibles_de_caras_y_degeneraciones S c hδ hσ
 

@@ -59,9 +59,14 @@ objeto simplicial en `Coalg(F)`, con conjunto simplicial subyacente `US` y estru
 * (b) hay un morfismo de conjuntos simpliciales `q : US → X` cuyas fibras son
   subcoálgebras (`FibrasSubcoalgebras S q`).
 
-Además, si `q` cumple (b), se puede tomar como `M` el diagrama de fibras:
-`M([n], σ) = q_n⁻¹(σ)`, con la estructura de coálgebra y los operadores simpliciales de `S`
-restringidos.
+Para cada `q` fijo, sus fibras son subcoálgebras si y sólo si existe una presentación de Kan
+cuyas inclusiones `M([n], σ) → S_n` son inyectivas y tienen imagen exactamente `q_n⁻¹(σ)`.
+En tal caso se puede tomar como `M` el diagrama de las propias fibras.
+
+Si `X` tiene un vértice `v`, la existencia de algún `q` con fibras estables vale para todo `S`.
+En grado `n`, se envía todo `S_n` al símplice obtenido de `v` por el único mapa `[n] → [0]`.
+Su fibra es todo `S_n` y las demás son vacías. El bicondicional para `q` fijo caracteriza
+cuándo la descomposición prescrita por ese morfismo admite la estructura de coálgebra.
 
 Fuente: informe §5.3 (pregunta P6). Reconstrucción propia (ver el docstring del módulo).
 
@@ -73,18 +78,15 @@ Decisiones de formalización:
   isomorfismo con `Lan_π M` (dos extensiones de Kan izquierdas son isomorfas, y una
   isomorfa a una de Kan lo es), pero no obliga a elegir `Lan_π` con instancias: los
   coproductos de `Coalg(F)` salen de Q6.1, que es otro enunciado.
-* «Se puede tomar como `M` el diagrama de fibras» se escribe sin construir ese diagrama:
-  para *cada* `q` que cumpla (b) hay `M` y `α : M ⟶ π ⋙ S` de Kan tales que cada
-  `α_([n], σ)` es, sobre los conjuntos subyacentes, inyectiva con imagen la fibra
-  `q_n⁻¹(σ)`. Eso fija `M([n], σ)` como la fibra salvo isomorfismo; como `α` es natural y
-  cada `α_([n], σ)` es un morfismo de coálgebras inyectivo, los operadores simpliciales y la
-  estructura de `M` son las restricciones de los de `S`. -/
+* La imagen y la inyectividad de `α_([n], σ)` identifican a `M([n], σ)` con la fibra.
+  La naturalidad de `α` da los operadores simpliciales restringidos. En sentido recíproco,
+  la ecuación de morfismo de coálgebras de cada `α_([n], σ)` da (b) para ese mismo `q`. -/
 def CoalgebraPorGradoDesdeFibras : Prop :=
   ∀ (F : Type w ⥤ Type w) (X : SSet.{w}) (S : SimplexCategoryᵒᵖ ⥤ Coalgebra F),
     ((∃ (M : X.Elements ⥤ Coalgebra F) (α : M ⟶ CategoryOfElements.π X ⋙ S),
         S.IsLeftKanExtension α) ↔
       ∃ q : S ⋙ Coalgebra.forget F ⟶ X, FibrasSubcoalgebras S q) ∧
-    ∀ q : S ⋙ Coalgebra.forget F ⟶ X, FibrasSubcoalgebras S q →
+    ∀ q : S ⋙ Coalgebra.forget F ⟶ X, FibrasSubcoalgebras S q ↔
       ∃ (M : X.Elements ⥤ Coalgebra F) (α : M ⟶ CategoryOfElements.π X ⋙ S),
         S.IsLeftKanExtension α ∧
         ∀ (n : SimplexCategoryᵒᵖ) (σ : X.obj n),

@@ -93,8 +93,8 @@ Más fuerte que el antecedente del informe («el nervio de una categoría ordina
 únicos para horns internos»): con `a`, `b`, `X.str`, `Y.str` identidades, la cláusula (1) da ese
 hecho en su forma relativa (contra un `p` entre conjuntos simpliciales de Segal estrictos, no
 sólo contra `X ⟶ Δ[0]`), y agrega la compatibilidad con dinámicas arbitrarias. La cláusula (2)
-responde, para horns de dimensión 2 y nervios, al contraejemplo que pide el final de §5.4; T9 ya
-daba uno con un horn de dimensión 1, donde no hay horns internos.
+responde, para horns de dimensión 2 y nervios, al contraejemplo que pide el final de §5.4.
+El testigo de T9 usa el horn vacío `Λ[0, 0]`, de dimensión 0.
 -/
 
 namespace LeanGaia.HornsInternosNervios
@@ -119,7 +119,8 @@ dinámico es un conjunto simplicial con un endomorfismo, como en T9).
    a `Δ[2]` como morfismo simplicial pero no como morfismo de coálgebras (con `Y = Δ[0]`).
 
 Interpretación (GAIA, p. 7): los horns internos son la composición de aprendices y su filler
-respeta siempre la dinámica; la obstrucción de T9 vive en los horns externos.
+respeta la dinámica. T9 exhibe la obstrucción con el horn vacío `Λ[0, 0]` de dimensión 0.
+La cláusula (2) la exhibe con el horn externo `Λ[2, 0]` de dimensión 2 en un nervio.
 
 Fuente: «Reporte sobre GAIA», §5.4 («El nervio de una categoría ordinaria tiene fillers únicos
 para horns internos»; «un contraejemplo en el que exista un filler simplicial, pero no un filler
