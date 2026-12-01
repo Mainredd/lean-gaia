@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
-# Q10.1. La regla delta es la retropropagación de una capa lineal (prueba)
+# Q10.1. La regla delta de una capa lineal y el contraejemplo de escala de A5 (pruebas)
 
 La biyección es la reorganización `p ↦ W(p) = matrizDeParametros p`, con inversa
 `W ↦ (idx ↦ W_{finProdFinEquiv⁻¹ idx})`. La implementación coincide por definición.
@@ -18,6 +18,10 @@ comparando sumas reindexadas con `finProdFinEquiv`: `(∇_p E)_{(j,k)} = (W a - 
 
 **Pedido.** `∇_a E = Wᵀ (W a - b)`, del mismo modo, y la inversa de
 `y ↦ ∂e/∂x (x₀, y) = x₀ - y` es `z ↦ x₀ - z`, así que el pedido es `a - Wᵀ (W a - b)`.
+
+**Cambio de escala.** Para la lectura `s • p`, el gradiente en `p` es `s • (s • p - b)`.
+Con `s = 1` y `s = 1/2`, la implementación fuerza la biyección `p ↦ 2p`. La ecuación de
+actualización para `p = 1` y objetivo cero exigiría `3/2 = 0`.
 -/
 
 namespace LeanGaia.ReglaDelta
@@ -142,5 +146,37 @@ theorem reglaDeltaEsRetropropagacion : ReglaDeltaEsRetropropagacion := by
     rw [hg]
     simp only [inv_err]
     congr 1
+
+/-- Paso de gradiente con tasa uno para la lectura `p ↦ s • p`. -/
+private lemma actualizacion_lectura (s : ℝ) (p a b : Rn 1) :
+    (retropropagacion 1 errorCuadratico (lecturaEscalada s)).U p a b =
+      p - s • (s • p - b) := by
+  change p - (1 : ℝ) • ∇ (fun x : Rn 1 => ∑ j, errorCuadratico (s * x j) (b j)) p = _
+  rw [one_smul]
+  apply congrArg (p - ·)
+  apply grad_of (hasFDerivAt_err (fun j (x : Rn 1) => s * x j)
+    (fun j => s • (EuclideanSpace.proj j : Rn 1 →L[ℝ] ℝ)) b p
+    (fun j => (EuclideanSpace.proj j : Rn 1 →L[ℝ] ℝ).hasFDerivAt.const_mul s))
+  intro v
+  simp [mul_assoc, mul_left_comm]
+
+theorem reparametrizacionPorEscalaFalla : ReparametrizacionPorEscalaFalla := by
+  have hdif (s : ℝ) : (lecturaEscalada s).Diferenciable := differentiable_fst.const_smul s
+  refine ⟨⟨hdif 1, hdif _⟩,
+    ⟨(LinearEquiv.smulOfNeZero ℝ (Rn 1) 2 (by norm_num)).toContinuousLinearEquiv,
+      fun _ => rfl, ?_⟩, ?_⟩
+  · intro p a
+    change (1 / 2 : ℝ) • ((2 : ℝ) • p) = (1 : ℝ) • p
+    norm_num [smul_smul]
+  · rintro ⟨e, he⟩
+    change Rn 1 ≃ Rn 1 at e
+    have hescala (p : Rn 1) : e p = (2 : ℝ) • p := by
+      have hI : (1 / 2 : ℝ) • e p = (1 : ℝ) • p := (he p 0 0).1
+      simpa [smul_smul] using congrArg (fun q : Rn 1 => (2 : ℝ) • q) hI
+    let p : Rn 1 := WithLp.toLp 2 (fun _ => 1)
+    have hU := (he p 0 0).2.1
+    erw [actualizacion_lectura, actualizacion_lectura, hescala p, hescala] at hU
+    have h₀ := congrArg (fun q : Rn 1 => q 0) hU
+    norm_num [p] at h₀
 
 end LeanGaia.ReglaDelta

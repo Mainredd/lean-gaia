@@ -15,7 +15,8 @@ Fuentes:
   las funciones de implementación y solicitud.» La pregunta 5 de la misma lista es «qué
   información se pierde al representar un learner como una coalgebra».
 * Fong, Spivak y Tuyéras, *Backprop as Functor* (LICS 2019, arXiv 1711.10455): Def. II.1
-  (aprendices `(P, I, U, r)`) y Obs. II.3 (equivalencia de aprendices).
+  (aprendices `(P, I, U, r)`) y §II, p. 4, párrafo inmediatamente anterior a la Prop. II.4
+  (equivalencia de aprendices).
 
 Objetivo Q1.2 de `hoja-de-ruta.toml`, segundo paso de la pregunta abierta P1. Complementa a
 Q1.1 (`LeanGaia.AprendicesCoalgebras`), que usa el funtor más rico de la segunda construcción.
@@ -38,31 +39,27 @@ coálgebra «representa la dinámica de actualización, pero no recupera automá
   A5 (`LeanGaia.Retropropagacion`).
 * **Punto 1 (morfismos).** Como en Q1.1: `f` es el subyacente de algún morfismo de coálgebras
   (`∃ φ, φ.f = f`) si y sólo si conmuta con las actualizaciones.
-* **Punto 2.** Equivalencia de aprendices (Fong et al., Obs. II.3) implica isomorfismo de las
-  coálgebras de actualización.
-* **Punto 3 («lo que pierde»).** La fuente no da hipótesis; sin ellas es falso: si `B` tiene a
-  lo sumo un elemento, `I` está determinada; si `A` tiene a lo sumo uno, `r` también; y si `A`
-  o `B` es vacío, `Equivalentes` no impone nada más que la biyección. Se ponen exactamente las
-  hipótesis que hacen falta para que haya diferencias visibles:
-  - (3a) «la recíproca es falsa»: si `A` es no vacío y `B` tiene dos elementos distintos, o
-    `A` tiene dos elementos distintos y `B` es no vacío, hay aprendices `L`, `L'` con
-    `c_U ≅ c_{U'}` que no son equivalentes;
+* **Punto 2.** La equivalencia de aprendices implica un isomorfismo de sus coálgebras de
+  actualización.
+* **Punto 3 («lo que pierde»).** El punto 3a caracteriza exactamente cuándo falla la
+  recíproca del punto 2. Las dos formas de perder información se realizan por separado.
+  - (3a) Hay aprendices inequivalentes con coálgebras de actualización isomorfas si y sólo si
+    ambos tipos son no vacíos y al menos uno tiene dos elementos distintos.
   - (3b) «`c_U` no determina `I`»: con `A` no vacío y `B` no trivial, hay un aprendiz `L` y una
     implementación `I'` tales que `L` y `{L with I := I'}` (mismo `P`, misma `U`, misma `r`)
     no son equivalentes;
   - (3c) «`c_U` no determina `r`»: con `A` no trivial y `B` no vacío, lo mismo cambiando sólo
     `r`.
   En (3b) y (3c) los dos aprendices tienen literalmente la misma coálgebra de actualización.
-  Cuantificar sobre todos los `A`, `B` que cumplen las hipótesis (en vez de exhibir un único
-  par de tipos) es más fuerte que la frase del informe. Que fuera de esas hipótesis la
-  recíproca sí valga no se enuncia.
+  Para la necesidad en (3a), todo isomorfismo proporciona una biyección que respeta `U`.
+  Si algún tipo es vacío, las condiciones sobre `p, a, b` son vacuas. Si ambos son
+  habitados y subsingleton, los valores de `I` y `r` coinciden por unicidad en `B` y `A`.
 
 ## En qué difiere de la fuente
 
 Los puntos 1 y 2 hacen precisa la frase «representa la dinámica de actualización»; el punto 3
 hace precisa «no recupera automáticamente las funciones de implementación y solicitud». Las
-hipótesis de no vacuidad y no trivialidad del punto 3 no están en el informe: sin ellas el
-punto es falso (ver arriba).
+condiciones necesarias y suficientes del punto 3a son una reconstrucción propia.
 -/
 
 namespace LeanGaia.CoalgebraActualizacion
@@ -95,11 +92,9 @@ aprendiz `L = (P, I, U, r) : A → B`, `c_U : P → P^{A×B}` con `c_U(p)(a, b) 
 
 1. Una función `f : P → P'` es (el subyacente de) un morfismo de coálgebras `c_U → c_{U'}` si y
    sólo si `U'(f p, a, b) = f (U(p, a, b))` para todos `p`, `a`, `b`.
-2. Si `L` y `L'` son equivalentes (Fong et al., Obs. II.3), `c_U` y `c_{U'}` son isomorfas en
-   `Coalg(F_D)`.
-3. La recíproca es falsa y `c_U` no determina ni `I` ni `r`:
-   (a) si `A ≠ ∅` y `B` tiene dos elementos distintos, o `A` tiene dos elementos distintos y
-   `B ≠ ∅`, hay aprendices con coálgebras de actualización isomorfas que no son equivalentes;
+2. Si `L` y `L'` son equivalentes, `c_U` y `c_{U'}` son isomorfas en `Coalg(F_D)`.
+3. (a) Hay aprendices inequivalentes con coálgebras de actualización isomorfas si y sólo si
+   ambos tipos son no vacíos y al menos uno tiene dos elementos distintos.
    (b) si `A ≠ ∅` y `B` no es trivial, hay aprendices con el mismo `P`, la misma `U` y la misma
    `r` que difieren sólo en `I` y no son equivalentes;
    (c) si `A` no es trivial y `B ≠ ∅`, hay aprendices con el mismo `P`, la misma `U` y la misma
@@ -107,9 +102,9 @@ aprendiz `L = (P, I, U, r) : A → B`, `c_U : P → P^{A×B}` con `c_U(p)(a, b) 
 
 Fuente: «Reporte sobre GAIA», §5.1 (primera construcción: «representa la dinámica de
 actualización, pero no recupera automáticamente las funciones de implementación y
-solicitud»); Fong–Spivak–Tuyéras, *Backprop as Functor*, Obs. II.3. La forma precisa de los
-tres puntos y las hipótesis de no vacuidad y no trivialidad del punto 3 (sin las cuales es
-falso) son reconstrucción propia. -/
+solicitud»). La equivalencia de aprendices se toma de Fong–Spivak–Tuyéras, *Backprop as
+Functor*, §II, p. 4, párrafo inmediatamente anterior a la Prop. II.4. La caracterización
+del punto 3a y los dos testigos de pérdida de información son reconstrucción propia. -/
 def CoalgebraActualizacionPierde : Prop :=
   ∀ A B : Type u,
     -- 1. morfismos de coálgebras de actualización = funciones que conmutan con `U`
@@ -119,8 +114,8 @@ def CoalgebraActualizacionPierde : Prop :=
     -- 2. aprendices equivalentes tienen coálgebras de actualización isomorfas
     (∀ L L' : Aprendiz A B, L.Equivalentes L' →
       Nonempty (coalgebraActualizacion L ≅ coalgebraActualizacion L')) ∧
-    -- 3a. la recíproca es falsa
-    ((Nonempty A ∧ Nontrivial B) ∨ (Nontrivial A ∧ Nonempty B) →
+    -- 3a. condición necesaria y suficiente para que falle la recíproca del punto 2
+    (((Nonempty A ∧ Nontrivial B) ∨ (Nontrivial A ∧ Nonempty B)) ↔
       ∃ L L' : Aprendiz A B,
         Nonempty (coalgebraActualizacion L ≅ coalgebraActualizacion L') ∧ ¬ L.Equivalentes L') ∧
     -- 3b. `c_U` no determina `I`

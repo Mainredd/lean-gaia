@@ -9,18 +9,16 @@ simpliciales en `Coalg(F)` y diagramas `M : (Δ/X)ᵒᵖ → Coalg(F)`). Para co
 construcciones, la coálgebra de un grado se arma sumando las de sus símplices; este paso
 previo dice que esa suma (y cualquier colímite) se calcula en la categoría base.
 
-El informe no enuncia este resultado: lo motiva (§5.3, diagramas sobre los símplices de
-un conjunto simplicial), y el enunciado es reconstrucción propia. Lo que afirma la fuente
-clásica es el caso `C = Set`: Rutten, *Universal coalgebra: a theory of systems*,
-Theoret. Comput. Sci. 249 (2000), Teorema 4.5 (§4.4, p. 29), dice que el olvido de las
-coálgebras de un endofuntor de **Set** crea colímites. La extensión a una categoría base
-`C` cualquiera, con el colímite subyacente dado, es la generalización categórica que pide
-el objetivo; es dual de que el olvido de las álgebras de un endofuntor crea límites.
+El informe motiva el resultado con los diagramas de §5.3. Para cualquier categoría base,
+Adámek, *Introduction to Coalgebra*, Prop. 4.3, y Barr, *Terminal coalgebras for endofunctors
+on sets*, Prop. 1.1, prueban que el olvido crea colímites. Rutten, *Universal coalgebra:
+a theory of systems* (2000), Teorema 4.5 (§4.4, p. 29), da el caso de **Set**.
 
-Mathlib tiene `Endofunctor.Coalgebra F` y su olvido `Coalgebra.forget F`, pero no sus
-colímites. Los análogos que sí están son `Monad.forgetCreatesLimits` (álgebras de una
-mónada) y `Comonad.forgetCreatesColimits` (coálgebras de una comónada, que pide además que
-la comónada preserve el colímite; acá no hace falta ninguna hipótesis sobre `F`).
+Mathlib proporciona `Endofunctor.Coalgebra F` y su olvido `Coalgebra.forget F`. Para
+coálgebras de una comónada, la instancia `CategoryTheory.Comonad.forgetCreatesColimit`
+crea colímites sin hipótesis de preservación. Para límites, `Comonad.forgetCreatesLimit`
+requiere que la comónada preserve el límite subyacente. Aquí se construyen los colímites
+de coálgebras para un endofuntor arbitrario.
 -/
 
 namespace LeanGaia.Coalgebras
@@ -64,11 +62,10 @@ Enunciado informal: sea `F : C ⥤ C` un endofuntor cualquiera y
 
 No hay ninguna hipótesis sobre `F`.
 
-Fuente: el informe (§5.3) motiva el problema con diagramas sobre símplices, sin
-enunciarlo. Rutten (2000), Teorema 4.5 (§4.4, p. 29), lo afirma sólo para coálgebras
-sobre **Set**; la base `C` arbitraria, con el colímite subyacente dado, es generalización
-categórica propia (reconstrucción). La fuente habla de categorías `J` pequeñas; acá `J`
-es de cualquier tamaño (`J : Type w` con morfismos en `Type w'`), lo que es más general.
+El informe (§5.3) motiva el problema con diagramas sobre símplices. Adámek, Prop. 4.3, y
+Barr, Prop. 1.1, enuncian el resultado para una categoría base arbitraria. Rutten (2000),
+Teorema 4.5, lo enuncia sobre **Set**. La formalización explicita los tamaños de `J`
+(`J : Type w` con morfismos en `Type w'`) y expresa la creación en las dos formas anteriores.
 
 Las tres cláusulas hablan de la misma clase de diagramas: en Mathlib,
 `CreatesColimitsOfSize.{v₁, u₁}` recibe primero el universo de los morfismos de `J` y
