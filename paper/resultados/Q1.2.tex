@@ -10,13 +10,14 @@ $c_U \colon P \to P^{A \times B}$ be $c_U(p)(a, b) = U(p, a, b)$. Then:
   \item a function $f \colon P \to P'$ underlies a morphism of coalgebras
     $c_U \to c_{U'}$ if and only if $U'(f p, a, b) = f\bigl(U(p, a, b)\bigr)$
     for all $p$, $a$, $b$;
-  \item if $L$ and $L'$ are equivalent~\cite[Obs.~II.3]{fst}, then $c_U$ and
+  \item if $L$ and $L'$ are equivalent~\cite[\S II, p.~4]{fst}, then $c_U$ and
     $c_{U'}$ are isomorphic in $\mathrm{Coalg}(F_D)$;
-  \item the converse fails, and $c_U$ determines neither $I$ nor $r$:
+  \item the following conditions describe exactly when information is lost.
     \begin{enumerate}
-      \item if $A$ is nonempty and $B$ has two distinct elements, or $A$ has
-        two distinct elements and $B$ is nonempty, there are learners with
-        isomorphic update coalgebras that are not equivalent;
+      \item there exist inequivalent learners with isomorphic update coalgebras
+        if and only if either ($A$ is nonempty and $B$ has at least two elements)
+        or ($A$ has at least two elements and $B$ is nonempty).
+
       \item if $A$ is nonempty and $B$ has two distinct elements, there are
         learners with the same $P$, $U$ and $r$, differing only in $I$, that
         are not equivalent;
@@ -27,12 +28,11 @@ $c_U \colon P \to P^{A \times B}$ be $c_U(p)(a, b) = U(p, a, b)$. Then:
 \end{enumerate}
 \end{theorem}
 
-\noindent\emph{Interpretation.} The coalgebra $c_U$ of the working report's
-first construction (\S5.1) captures the update dynamics exactly but forgets
-implementation and request, in contrast with Theorem~Q1.1. The report says
-this in one sentence; the precise items, and the hypotheses of item~3, are
-our own. Without those hypotheses item~3 is false: if $B$ has at most one
-element, $I$ is determined, and if $A$ has at most one element, so is $r$.
+\noindent\emph{Interpretation.} In the first construction of the working
+report (\S5.1), an isomorphism of update coalgebras preserves precisely the
+training transitions. Item~3(a) gives a necessary and sufficient condition
+on the input and output types for such an isomorphism to lose learner data.
+Items~3(b) and~3(c) distinguish implementation from request.
 
 \begin{proof}
 (1) Since $F_D(f)$ is composition with $f$, the coalgebra morphism equation
@@ -52,8 +52,13 @@ $a_0$, so none exists.
 (c) Given $a_1 \neq a_0$, let $K_r$ be $K$ with request replaced by the
 constant $a_1$. Again the update coalgebras coincide, and an equivalence would
 force $a_1 = a_0$ at $(a_0, b_0)$.
-(a) In the first case take $K$ and $K_I$, in the second $K$ and $K_r$; their
-update coalgebras are equal, hence isomorphic through the identity.
+(a) Either pair witnesses the forward construction. Conversely, consider an
+isomorphism of update coalgebras outside the stated disjunction. Its parameter
+bijection already respects $U$. If $A$ is empty, the equations for $I$ and $r$
+are vacuous. If $B$ is empty, any value of $I$ would give an element of $B$,
+and the request equation has no target input. In the remaining case both
+$A$ and $B$ are nonempty singletons, so implementation and request agree
+pointwise. The bijection is therefore a learner equivalence in each case.
 \end{proof}
 
 \noindent\emph{Formalization.} Statement
@@ -68,8 +73,7 @@ live in \lean{CategoryTheory.Endofunctor.Coalgebra}, as in Theorem~T1.
 \lean{Nonempty}. As in Theorem~Q1.1, a private lemma unfolds the coalgebra
 morphism equation; item~2 builds the isomorphism with \lean{Coalgebra.isoMk}
 and \lean{Equiv.toIso}. In item~3 the learner $K$ has parameter space
-\lean{PUnit}, and the isomorphism of item~(a) is \lean{Iso.refl}. Item~3
-quantifies over all $A$, $B$ satisfying the hypotheses, which is stronger than
-the report's sentence; that the converse of item~2 holds outside those
-hypotheses is not stated.
+\lean{PUnit}, and its update coalgebra is unchanged when $I$ or $r$ is replaced.
+Item~3(a) states the biconditional for every pair of types $A,B$.
+
 \unreviewed

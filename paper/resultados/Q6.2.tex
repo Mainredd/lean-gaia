@@ -20,7 +20,7 @@ in $\mathrm{Coalg}(F)$ to diagrams $\int X \to \mathrm{Coalg}(F)$.
   \item Under the same hypothesis there are a functor $L$ and an adjunction
     $L \dashv \pi^*$ whose unit at each $M$ is a left Kan extension of $M$
     along $\pi$; that is, $L = \mathrm{Lan}_\pi$.
-  \item If every $X_n$ has exactly one element ($X = \Delta^0$), then $\pi^*$
+  \item If every $X_n$ has exactly one element (so $X$ is canonically isomorphic to $\Delta^0$), then $\pi^*$
     is an equivalence of categories, with no hypothesis on $\mathcal C$.
 \end{enumerate}
 \end{theorem}
@@ -93,7 +93,7 @@ proof
 \leanref{LeanGaia.Coalgebras.coalgebraPorGrado}{LeanGaia/Pruebas/Simplicial/CoalgebraPorGrado.lean}.
 The simplicial set is \lean{SSet} and its category of elements is Mathlib's
 \lean{CategoryTheory.Functor.Elements} with the projection from
-\lean{CategoryTheory.CategoryOfElements}; its objects are pairs of an object
+\lean{CategoryTheory.CategoryOfElements} (the functor $\pi$); its objects are pairs of an object
 of \lean{SimplexCategory} (opposite) and an element, so the projection lands
 directly in $\Delta^{\mathrm{op}}$ and the report's $(\Delta/X)^{\mathrm{op}}$
 is not needed. Coalgebras are \lean{CategoryTheory.Endofunctor.Coalgebra}.
@@ -107,7 +107,8 @@ category of each $X_n$; existence of pointwise extensions is
 structure, which is equivalent to $X$ being terminal in simplicial sets.
 Item~1 asserts the coproduct for every left Kan extension, not only for a
 chosen one, and item~2 requires the unit to be a Kan extension, which pins
-the left adjoint down as $\mathrm{Lan}_\pi$. The fibre inclusion, its
-finality and the equivalence of item~3 are private auxiliary declarations of
-the proof file; no new definitions are introduced.
+the left adjoint down as $\mathrm{Lan}_\pi$. The proof constructs the fibre inclusion, proves its finality and uses an
+equivalence for the terminal case. These constructions are local to the
+proof file.
+
 \unreviewed

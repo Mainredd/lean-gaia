@@ -20,13 +20,14 @@ the two projections are morphisms of coalgebras to $c_L$ and $c_{L'}$. Then:
 \end{enumerate}
 \end{theorem}
 
-\noindent\emph{Interpretation.} Two parameter values are bisimilar exactly
-when no finite training run can tell them apart by implementation or request,
-and coalgebra morphisms never change this observable behaviour. The working
-report (\S5.7) only names bisimulation as the equivalence of ``observable
-behaviours''; the definitions and the three items are our own reconstruction,
-the standard ``bisimilarity is behavioural equivalence'' of universal
-coalgebra (Rutten, \emph{Universal coalgebra}, 2000) for this functor.
+\noindent\emph{Interpretation.} The comparison is between \emph{pointed}
+coalgebras $(c_L,p)$ and $(c_{L'},p')$. Their observations agree after every
+finite training word exactly when a bisimulation relates the chosen states.
+The working report (\S5.7) motivates this behavioural comparison. Rutten gives
+the coalgebraic definition of a bisimulation, the graph criterion for a
+homomorphism and the existence of a greatest bisimulation~\cite[\S2, p.~11,
+Thm.~2.5 and Cor.~5.6]{rutten}. Here the training words describe that
+greatest relation explicitly.
 
 \begin{proof}
 By definition, $p_{(a,b) :: w} = \bigl(U(p, a, b)\bigr)_w$, so if
@@ -69,5 +70,5 @@ the subtype of the relation and morphisms of Mathlib's
 projections; Mathlib has no bisimulations for these coalgebras. The proof
 unfolds the morphism equations componentwise and runs the inductions on lists
 directly. The statement does not claim that $\sim$ is strictly coarser than
-isomorphism of coalgebras.
+isomorphism of pointed coalgebras.
 \unreviewed

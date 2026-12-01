@@ -18,10 +18,13 @@ $\operatorname{Block}(P X) = P \operatorname{Block}(X)$ for every permutation
 matrix $P$ of size $n \times n$.
 \end{theorem}
 
-\noindent\emph{Interpretation.} A Transformer block without positional
-encoding, normalization or dropout is permutation equivariant, as asserted
-with a sketch in~\cite[Ch.~6, Def.~26 and p.~61]{catagi}. The statement holds
-for every activation, not only for a specific one such as ReLU.
+\noindent\emph{Interpretation.} Definition~26 gives a deterministic block
+with shared attention weights, residual connections and a row-wise
+feed-forward network~\cite[Ch.~6, Def.~26 and p.~61]{catagi}. The formula
+omits LayerNorm, dropout, positional terms and position-dependent masks
+(including causal masks). The proof works for any pointwise activation and
+extends the formula to empty finite index sets, using empty sums and
+$0^{-1}=0$ for an empty key dimension.
 
 \begin{proof}
 Let $P$ be the permutation matrix of $\tau$, so that left multiplication by

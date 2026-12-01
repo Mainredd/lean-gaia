@@ -1,0 +1,54 @@
+\subsection{Q10.2. The inner horn of two linear layers in coordinates}
+\label{res:Q10.2}
+
+\begin{theorem}[A two-layer filler in fixed coordinates]
+Let $f\colon\mathbb R^n\to\mathbb R^m$ and
+$g\colon\mathbb R^m\to\mathbb R^\ell$ be the delta-rule learners of Q10.1,
+with common step $\varepsilon\in\mathbb R$. In the description of
+$\Lambda^2_1$ on learner representatives, a third edge fills this horn if
+and only if it is equivalent to the following two-layer learner. For
+parameters $W_1,W_2$, input $a$, target $c$ and $\delta=W_2W_1a-c$, its
+implementation, update and request are
+\[
+\begin{aligned}
+ I &= W_2W_1a,\\
+ U &= \bigl(W_1-\varepsilon W_2^\top\delta a^\top,\,
+            W_2-\varepsilon\delta(W_1a)^\top\bigr),\\
+ r &= a-W_1^\top W_2^\top\delta .
+\end{aligned}
+\]
+The composite of $f$ and $g$ has these values at the very same parameter
+pair. Backpropagation for the composite parametrized implementation also
+has these values under the canonical bijection that splits a vector of
+length $mn+\ell m$ into the two row-major matrices. The updated product
+$W'_2 W'_1$ can differ from the single-layer delta step on $W_2W_1$.
+\end{theorem}
+
+\noindent\emph{Interpretation.} The horn specifies composition up to
+learner equivalence. Fixing the parameter coordinates identifies the update
+of each layer, as requested for an explicit learning example in \S5.4 of the
+working report. The simplicial nerve of the quotient category of learners
+is outside the formal statement.
+
+\begin{proof}
+The second layer sends the intermediate target $W_1a-W_2^\top\delta$ to the
+first layer. Substituting it in the first delta rule gives the displayed
+update and request, while the second delta rule supplies the other update.
+Thus the composite agrees pointwise with the two-layer learner and their
+equivalence classes coincide. Differentiating $\tfrac12\|\delta\|^2$
+with respect to $W_1$, $W_2$ and $a$ gives respectively
+$W_2^\top\delta a^\top$, $\delta(W_1a)^\top$ and
+$W_1^\top W_2^\top\delta$. Splitting and reshaping the parameter vector
+therefore intertwines both updates and preserves implementation and
+request. Finally, take scalar layers with $W_1=W_2=0$ and
+$a=c=\varepsilon=1$. The two layer weights stay zero, whereas a delta
+step on their product sends zero to one.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanlink{LeanGaia.HornInternoLineal.HornInternoDosCapasLinealesEnCoordenadas}{LeanGaia/Enunciados/Simplicial/HornInternoLineal.lean}.
+Proof
+\leanlink{LeanGaia.HornInternoLineal.hornInternoDosCapasLinealesEnCoordenadas}{LeanGaia/Pruebas/Simplicial/HornInternoLineal.lean}.
+The bijection uses \lean{partir} and \lean{matrizDeParametros}. Forgetting
+the fixed coordinates gives the corollary \lean{hornInternoDosCapasLineales}.
+\unreviewed

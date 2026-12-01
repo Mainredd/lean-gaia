@@ -1,0 +1,59 @@
+\subsection{Q6.3. Recovering coalgebras from simplex fibres}
+\label{res:Q6.3}
+
+\begin{theorem}[A fibre criterion for reconstruction]
+Let $F$ be an endofunctor of types, $X$ a simplicial set and
+$\pi\colon\int X\to\Delta^{\mathrm{op}}$ its category-of-elements projection.
+Let $S$ be a simplicial $F$-coalgebra, with underlying simplicial set $US$
+and structures $c_n\colon S_n\to F(S_n)$. For a simplicial map
+$q\colon US\to X$, write $B_{n,\sigma}=q_n^{-1}(\sigma)$ and
+$\iota_{n,\sigma}\colon B_{n,\sigma}\hookrightarrow S_n$. Say that the
+fibres are subcoalgebras when $c_n(s)$ lies in the image of
+$F(\iota_{n,\sigma})$ for every $s\in B_{n,\sigma}$. Then
+\begin{enumerate}
+  \item $S$ is a left Kan extension along $\pi$ of some diagram of
+    coalgebras if and only if there exists a simplicial map $q\colon US\to X$
+    whose fibres are subcoalgebras.
+  \item For a \emph{fixed} $q$, its fibres are subcoalgebras if and only if
+    there exist $M\colon\int X\to\mathrm{Coalg}(F)$ and
+    $\alpha\colon M\Rightarrow S\circ\pi$ exhibiting $S$ as the left Kan
+    extension, such that every underlying map $\alpha_{([n],\sigma)}$ is
+    injective with image exactly $B_{n,\sigma}$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Interpretation.} The first criterion answers the existence
+question in \S5.3 of the working report. When the labelling $q$ is supplied,
+the second criterion identifies the summand belonging to each simplex.
+
+\begin{proof}
+Suppose the fibre condition holds. For $s\in B_{n,\sigma}$ choose a preimage
+of $c_n(s)$ under $F(\iota_{n,\sigma})$. A nonempty fibre inclusion has a
+retraction, so its image under $F$ is injective. This makes the choice unique
+wherever a state exists. Naturality of $q$ restricts every simplicial
+operator to the corresponding fibres. The coalgebra equation for this
+restriction follows after applying $F$ to the target inclusion, which is
+split whenever there is a state to check. These restrictions form a diagram
+$M$ with natural inclusion $\alpha$. The partition into fibres is a
+degreewise coproduct of types and hence of coalgebras by Q6.1. The final
+discrete fibre in the pointwise Kan formula of Q6.2 shows that $\alpha$
+exhibits the required extension.
+
+Conversely, an extension as in item~1 is a coproduct in each degree by Q6.2.
+The underlying coproduct of types assigns each state its unique summand
+index. Naturality of the unit makes these indices a simplicial map $q$.
+For item~2 the given images already specify the fibres of the prescribed
+$q$. In either case each unit component factors through its fibre.
+Applying $F$ to that factorization and using the coalgebra morphism equation
+shows that the structure value at every state in its image lies in the image
+of $F(\iota_{n,\sigma})$.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanlink{LeanGaia.Coalgebras.CoalgebraPorGradoDesdeFibras}{LeanGaia/Enunciados/Simplicial/CoalgebraPorGradoDesdeFibras.lean}.
+Proof
+\leanlink{LeanGaia.Coalgebras.coalgebraPorGradoDesdeFibras}{LeanGaia/Pruebas/Simplicial/CoalgebraPorGradoDesdeFibras.lean}.
+The fibre condition is \lean{FibrasSubcoalgebras}. The extension is
+specified by \lean{Functor.IsLeftKanExtension} for the given unit, and its
+underlying legs by \lean{Function.Injective} and \lean{Set.range}.
+\unreviewed

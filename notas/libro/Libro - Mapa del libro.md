@@ -1,6 +1,6 @@
 # Libro — Mapa de *Categories for AGI*
 
-**Fuente:** Sridhar Mahadevan, *Categories for AGI. Volume I of the Categorical AI Research Program*, borrador del 27-08-2026 («First printing, September 2026»), 478 pp. Archivo: `01 Fuentes/Bibliografía adicional/Categories for AGI - Mahadevan 2026 (borrador 2026-08-27).pdf`. Ficha: «Categories for AGI - Mahadevan 2026».
+**Fuente:** Sridhar Mahadevan, *Categories for AGI. Volume I of the Categorical AI Research Program*, borrador del 27-08-2026 («First printing, September 2026»), 478 pp. Archivo: [Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf](../../fuentes/Mahadevan%202026%20-%20Categories%20for%20AGI%20%28borrador%202026-08-27%29.pdf). Ficha: «Categories for AGI - Mahadevan 2026».
 **Estado:** 🟡 extracción asistida del libro completo (2026-11-25), una nota por capítulo. **Sin revisión del tesista**: tener las notas no certifica comprensión ni las admite al manuscrito.
 **Alcance de la tesis:** este libro no cambia el alcance fijado en «Marco rector de la tesis»; es una fuente adicional del mismo autor.
 

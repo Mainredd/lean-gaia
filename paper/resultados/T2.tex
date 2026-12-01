@@ -1,0 +1,46 @@
+\subsection{T2. Simplicial--coalgebraic compatibility}
+\label{res:T2}
+
+\begin{theorem}[Simplicial--coalgebraic compatibility]
+Let $F$ be an endofunctor of a category $\mathcal C$. Sending a simplicial
+object in $\mathrm{Coalg}(F)$ to its underlying simplicial object $S$ together
+with its degreewise structure maps gives an equivalence of categories
+\[
+ [\Delta^{\mathrm{op}},\mathrm{Coalg}(F)]
+ \simeq \mathrm{Coalg}\bigl(S\mapsto F\circ S\bigr).
+\]
+On the right, an object is a pair $(S,c)$ with $c\colon S\Rightarrow F\circ S$,
+and a morphism is a natural transformation commuting with the dynamics.
+For an arbitrary family $c_n\colon S_n\to F(S_n)$, naturality for every
+simplicial operator holds if and only if it holds for every face and every
+degeneracy.
+\end{theorem}
+
+\noindent\emph{Interpretation.} To check that dynamics respect every
+restriction and repetition of a simplex, it suffices to check the elementary
+faces and degeneracies. The working report (\S\S5.2, 7) asks for this
+correspondence. Specifying compatible natural transformations as morphisms
+gives its categorical form.
+
+\begin{proof}
+Given $(S,c)$, put $(S_n,c_n)$ in each degree. The naturality square for
+$c$ says precisely that the corresponding operator of $S$ is a coalgebra
+morphism. The same componentwise construction lifts compatible natural
+transformations. Forgetting these structures recovers the original data,
+and coalgebra morphisms are determined by their underlying arrows. This
+makes the comparison fully faithful and essentially surjective.
+
+The operators $u$ satisfying $c_m\circ S(u)=F(S(u))\circ c_n$ for
+$u\colon[n]\to[m]$ in $\Delta^{\mathrm{op}}$ contain identities and are
+closed under composition. Faces and degeneracies generate
+$\Delta^{\mathrm{op}}$, so compatibility with these generators implies
+compatibility with all operators. The converse follows by evaluation.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanlink{LeanGaia.Simplicial.CompatibilidadSimplicialCoalgebraica}{LeanGaia/Enunciados/Simplicial/CompatibilidadSimplicial.lean}.
+Proof
+\leanlink{LeanGaia.Simplicial.compatibilidadSimplicialCoalgebraica}{LeanGaia/Pruebas/Simplicial/CompatibilidadSimplicial.lean}.
+The comparison is the explicit functor \lean{LeanGaia.Simplicial.comparacion}.
+The generator argument uses \lean{SimplexCategory.morphismProperty_eq_top}.
+\unreviewed

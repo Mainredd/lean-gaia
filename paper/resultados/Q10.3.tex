@@ -8,7 +8,7 @@ $U \colon P \times A \times B \to P$ and $r \colon P \times A \times B \to A$.
 Write $f \cdot g$ for their composite in diagrammatic order (first $f$),
 $\mathrm{id}_A$ for the identity learner of $A$ (one parameter, $I(a) = a$,
 $r(a, a') = a'$), and $\simeq$ for the full equivalence of
-learners~\cite[Obs.~II.3]{fst}: a bijection of parameter spaces compatible
+learners~\cite[\S II, p.~4]{fst}: a bijection of parameter spaces compatible
 with $I$, $U$ and $r$. Say that the outer horn $\Lambda^2_0$ with edges
 $f \colon A \to B$ and $h \colon A \to C$ \emph{is filled} if there is a
 learner $g \colon B \to C$ with $f \cdot g \simeq h$, and that $f$ \emph{has a
@@ -35,21 +35,16 @@ for types $A$, $B$, $C$ in a fixed universe:
 \end{enumerate}
 \end{theorem}
 
-\noindent\emph{Interpretation.} GAIA~\cite[p.~7]{gaia} says that filling
-the outer horn $\Lambda^2_0$ whose edge from $0$ to $1$ is $f$ and whose edge
-from $0$ to $2$ is the identity ``is tantamount to finding the left inverse
-of $f$ up to homotopy'', and (\S4.3, p.~28) places outer horns outside the
-reach of sequential methods such as backpropagation; the working report
-(\S5.4) asks which horns of $\mathbf{Learn}$ can be filled. Since
-$\mathbf{Learn}$ is an ordinary category, a $2$-simplex of its nerve is a
-commuting triangle, and ``up to homotopy'' becomes equivalence of learners.
-The characterization of item~1, item~2, and item~3 (a learner with
-parameters is never left invertible, so learning and filling exclude each
-other) are our own reconstruction; neither GAIA nor Fong--Spivak--Tuyéras
-states them. Item~4 is the ``not a Kan complex'' half of the claim that the
-nerve of $\mathbf{Learn}$ is a quasicategory but not a Kan complex; the
-quasicategory half is the category structure of $\mathbf{Learn}$ (A5) and is
-not restated.
+\noindent\emph{Interpretation.} GAIA displays the outer horn, relates the
+case $h=\mathrm{id}_A$ to a left inverse and asks how sequential learning
+could infer an inverse~\cite[pp.~7--8, 28]{gaia}. The working report (\S5.4)
+asks about existence and uniqueness of fillers. For a backpropagation learner
+with positive parameter dimension, the horn with $h=\mathrm{id}_A$ has no
+filler. Consequently the property of filling \emph{every} outer horn with
+first edge $f$ fails. Some choices of $h$ still admit fillers, for example
+$h=f$ with the identity on $B$ as filler. These statements concern
+representatives modulo learner equivalence. The obstruction in item~4 is a
+witness to failure of the outer horn condition in this description.
 
 \begin{proof}
 (1) Suppose $g = (Q, J, V, s) \colon B \to A$ and

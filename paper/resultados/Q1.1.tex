@@ -25,7 +25,7 @@ Then:
       U'(f p, a, b) = f\bigl(U(p, a, b)\bigr), \quad
       r'(f p, a, b) = r(p, a, b);
     \]
-  \item two learners are equivalent in the sense of~\cite[Obs.~II.3]{fst}
+  \item two learners are equivalent in the sense of~\cite[\S II, p.~4]{fst}
     (there is a bijection of parameter spaces compatible with $I$, $U$ and
     $r$) if and only if $c_L$ and $c_{L'}$ are isomorphic in
     $\mathrm{Coalg}(F_{A,B})$.
@@ -34,10 +34,12 @@ Then:
 
 \noindent\emph{Interpretation.} A learner is exactly an
 $F_{A,B}$-coalgebra, and the notions of morphism and of equivalence on the two
-sides agree. The working report (\S5.1, second construction) proposes this
-functor and says that a coalgebra ``encodes'' implementation, update and
-request together; the three items, as a precise form of that claim, are our
-own reconstruction.
+sides agree. Spivak proves an equivalence between the category of learners
+with fixed endpoints and coalgebras for the polynomial
+$[A y^A,B y^B]$~\cite[Prop.~2.18]{spivak}. Its positions record the
+implementation and request, and its directions index updates by $A\times B$.
+The working report (\S5.1) gives the displayed presentation of this functor.
+Here the correspondence is explicit on each parameter type and on morphisms.
 
 \begin{proof}
 (1) The inverse sends a coalgebra structure $c$ to the triple

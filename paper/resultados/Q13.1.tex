@@ -1,0 +1,44 @@
+\subsection{Q13.1. Uniqueness makes lifts compatible with the dynamics}
+\label{res:Q13.1}
+
+\begin{theorem}[Lifts of coalgebra morphisms]
+Let $F$ be an endofunctor of $\mathcal C$ and $U$ the forgetful functor from
+$\mathrm{Coalg}(F)$. Let $i\colon A\to B$ and $p\colon X\to Y$ be coalgebra
+morphisms. Suppose every square between $Ui$ and $F(Up)$ has at most one
+lift. For each commutative square of coalgebra morphisms
+$p\circ f=g\circ i$, every underlying lift $\ell\colon UB\to UX$ satisfies
+\[
+ F(\ell)\circ c_B=c_X\circ\ell .
+\]
+Thus this square has a coalgebra lift if and only if its underlying square
+has a lift. If $Ui$ also has unique lifts against $Up$ in every square, then
+$i$ has unique lifts against $p$ in coalgebras. For $F=\mathrm{id}$ the
+unique lifting property of $Ui$ against $Up$ alone suffices.
+\end{theorem}
+
+\noindent\emph{Interpretation.} The working report (\S5.5) asks when a
+simplicial filler respects the dynamics. The criterion applies in any
+category. Existence concerns the original square, while the uniqueness
+needed to check compatibility concerns a square with right edge $F(Up)$.
+
+\begin{proof}
+The two sides of the displayed equation are maps $UB\to F(UX)$. After
+precomposition with $Ui$, both become $c_X\circ Uf$ by the coalgebra
+equations for $i,f$ and the first triangle of $\ell$. After postcomposition
+with $F(Up)$, both become $c_Y\circ Ug$ by the equations for $p,g$ and the
+second triangle. They are lifts of the same square between $Ui$ and $F(Up)$,
+so they agree. This supplies the coalgebra structure equation for $\ell$.
+Forgetting a coalgebra lift gives the converse implication on existence.
+If the underlying lift is unique, faithfulness of $U$ gives uniqueness
+in coalgebras. For the identity endofunctor $F(Up)=Up$, so the same
+unique lifting hypothesis supplies both steps.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanlink{LeanGaia.LevantamientosUnicos.UnicidadHaceCompatibleElLevantamiento}{LeanGaia/Enunciados/Lifting/UnicidadLevantamiento.lean}.
+Proof
+\leanlink{LeanGaia.LevantamientosUnicos.unicidadHaceCompatibleElLevantamiento}{LeanGaia/Pruebas/Lifting/UnicidadLevantamiento.lean}.
+The two hypotheses are \lean{ALoSumoUnLevantamiento} and
+\lean{LevantamientoUnico}. The equivalence of existence uses
+\lean{CommSq.HasLift} on the square and its image under the forgetful functor.
+\unreviewed

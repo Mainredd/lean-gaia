@@ -6,7 +6,7 @@ Los archivos de esta carpeta son copias sin modificar. El análisis va en `notas
 
 | Archivo | Referencia | Licencia |
 |---|---|---|
-| `Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf` | S. Mahadevan, *GAIA: Categorical Foundations of Generative AI*, arXiv:2402.18732v1, 1 de marzo de 2024. <https://arxiv.org/abs/2402.18732v1> | CC BY 4.0, según la página de arXiv consultada el 2026-10-30 |
+| `Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf` | S. Mahadevan, *GAIA: Categorical Foundations of Generative AI*, arXiv:2402.18732v1. Enviado a arXiv el 28 de febrero de 2024. La portada y el anuncio están fechados el 1 de marzo de 2024. <https://arxiv.org/abs/2402.18732v1> | CC BY 4.0, según la página de arXiv consultada el 2026-10-30 |
 | `Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf` | S. Mahadevan, *Categories for AGI. Volume I of the Categorical AI Research Program*. Borrador del 27 de agosto de 2026; la portada interior dice «First printing, September 2026». 478 pp. | Apache 2.0, declarada en el libro |
 | `Reporte sobre GAIA (documento de trabajo).pdf` | «GAIA: estado del arte, problemas abiertos y programa de formalización matemática». Documento de trabajo generado con ChatGPT. Propone los objetivos T1–T10. | Documento interno |
 

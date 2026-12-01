@@ -1,0 +1,61 @@
+\subsection{A5. Learn and backpropagation}
+\label{res:A5}
+
+A learner $A\to B$ has a parameter space $P$, an implementation $I(p,a)$,
+an update $U(p,a,b)$ and a request $r(p,a,b)$. Two learners are equivalent
+when a bijection of their parameter spaces preserves all three operations.
+
+\begin{theorem}[Monoidal laws for learners and backpropagation]
+Composition and parallel product of learners satisfy the symmetric monoidal
+category laws up to learner equivalence. Let $\varepsilon>0$ and let
+$e\colon\mathbb R^2\to\mathbb R$ be differentiable with
+$y\mapsto\partial_1 e(x,y)$ bijective for each $x$. For a differentiable
+parametrized implementation $I$ between finite-dimensional Euclidean spaces,
+set $E(p,a,b)=\sum_j e(I_j(p,a),b_j)$ and define
+\[
+ U(p,a,b)=p-\varepsilon\nabla_p E(p,a,b),\qquad
+ r_i(p,a,b)=\bigl(\partial_1 e(a_i,-)\bigr)^{-1}
+               \bigl((\nabla_a E(p,a,b))_i\bigr).
+\]
+This construction respects affine isometric changes of parameters and
+preserves identities, composition, parallel product, symmetry and
+coordinate reindexings up to learner equivalence, with the canonical
+Euclidean product comparisons.
+\end{theorem}
+
+\noindent\emph{Interpretation.} The learner laws are those of
+Fong--Spivak--Tuy\'eras~\cite[Prop.~II.4]{fst}. Their Theorem~III.2 uses a
+quotient by differentiable bijections. Scaling changes the size of a
+Euclidean gradient step. For example, $I(p,a)=p$ and $I'(q,a)=q/2$
+implement the same function under $q=2p$. With squared error, unit step
+and target zero, the update sends $p=1$ to $0$ and $q=2$ to $3/2$.
+Implementation forces any compatible parameter bijection to be this
+scaling, so the two learners are inequivalent.
+
+\begin{proof}
+The associativity, unit and symmetry bijections on products of parameter
+spaces preserve implementation, update and request in the formulas for
+composing and tensoring learners. Their naturality and compatibility with
+products give the monoidal laws. For backpropagation, the derivative of
+an affine isometry has inverse equal to its adjoint. The gradient therefore
+transforms by its orthogonal linear part, and the affine map transports
+the update step. For a composite, the inverse partial derivative in the
+downstream request supplies the intermediate target whose error derivative
+is the downstream input gradient. Applying the chain rule gives the upstream
+parameter update and request. In a parallel product the total error is the
+sum of two errors on disjoint coordinates. Its gradient splits into the two
+gradients, giving the product law and its compatibility with coordinate
+permutations.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanlink{LeanGaia.Retropropagacion.RetropropagacionFuntorial}{LeanGaia/Enunciados/Foundations/Retropropagacion.lean}.
+Proof
+\leanlink{LeanGaia.Retropropagacion.retropropagacionFuntorial}{LeanGaia/Pruebas/Foundations/Retropropagacion.lean}.
+The two parts also have direct proofs \lean{learnMonoidalSimetrica} and
+\lean{retropropagacionFuntor}. The laws are expressed on representatives
+modulo \lean{Aprendiz.Equivalentes}. The scale counterexample has statement
+\leanlink{LeanGaia.ReglaDelta.ReparametrizacionPorEscalaFalla}{LeanGaia/Enunciados/Dynamics/ReglaDelta.lean}
+and proof
+\leanlink{LeanGaia.ReglaDelta.reparametrizacionPorEscalaFalla}{LeanGaia/Pruebas/Dynamics/ReglaDelta.lean}.
+\unreviewed

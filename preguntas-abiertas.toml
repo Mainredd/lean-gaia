@@ -68,7 +68,7 @@ tipo = "construccion"
 estado = "resuelta"
 relacion = ["A5", "T1"]
 issue = 77
-notas = "Resuelta con Q1.1, Q1.2 y Q1.3, probados. Con $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$ (segunda construcción del informe) la correspondencia es exacta: los aprendices con parámetros $P$ son exactamente las coálgebras sobre $P$, los morfismos de coálgebras son las funciones que preservan $I$, $U$ y $r$, y la equivalencia de Fong–Spivak–Tuyéras es el isomorfismo de coálgebras (Q1.1). Con $X^{A \\times B}$ (primera construcción) los morfismos son las funciones que conmutan con $U$, la equivalencia da isomorfismo pero no al revés, y la coálgebra no determina ni $I$ ni $r$ en cuanto $A$ y $B$ no son triviales (Q1.2). La bisimilitud (la mayor bisimulación de Aczel–Mendler) es la igualdad de $I$ y $r$ después de cualquier lista finita de entrenamiento, y los morfismos de coálgebras la preservan (Q1.3)."
+notas = "Resuelta con Q1.1, Q1.2 y Q1.3, probados. Con $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$ (segunda construcción del informe) la correspondencia es exacta: los aprendices con parámetros $P$ son exactamente las coálgebras sobre $P$, los morfismos de coálgebras son las funciones que preservan $I$, $U$ y $r$, y la equivalencia de Fong–Spivak–Tuyéras es el isomorfismo de coálgebras (Q1.1). Q1.2 caracteriza la pérdida al conservar sólo $U$. Hay aprendices inequivalentes con coálgebras de actualización isomorfas si y sólo si ($A$ es no vacío y $B$ no trivial) o ($A$ es no trivial y $B$ no vacío). En el primer caso pueden diferir sólo en $I$ y en el segundo sólo en $r$. Q1.3 identifica la mayor bisimulación con la igualdad de $I$ y $r$ tras toda lista finita de entrenamiento."
 
 [[pregunta]]
 id = "P2"
@@ -91,8 +91,9 @@ origen = "informe"
 aprobada = true
 prioridad = 2
 tipo = "formal"
-estado = "abierta"
-relacion = ["A5"]
+estado = "resuelta"
+relacion = ["A5", "Q1.1", "Q1.2"]
+notas = "Q1.1 da la inversa para $F_{A,B}$ y cada portador $P$. Las proyecciones de $c(p)$ recuperan $I,U,r$. Para el funtor de sola actualización, Q1.2 caracteriza exactamente cuándo dos aprendices inequivalentes pueden inducir coálgebras isomorfas."
 
 [[pregunta]]
 id = "P4"
@@ -103,8 +104,9 @@ origen = "informe"
 aprobada = true
 prioridad = 2
 tipo = "formal"
-estado = "abierta"
-relacion = ["A5"]
+estado = "resuelta"
+relacion = ["A5", "Q1.1", "Q1.2"]
+notas = "Q1.1 recupera los tres campos y su equivalencia por biyecciones compatibles. Con $X^{A\\times B}$ se conserva $U$. Q1.2 distingue la pérdida de $I$ ($A$ no vacío y $B$ no trivial) y de $r$ ($A$ no trivial y $B$ no vacío). La disyunción caracteriza la existencia de contraejemplos a la recíproca sobre isomorfismos."
 
 [[pregunta]]
 id = "P5"
@@ -177,10 +179,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "construccion"
-estado = "en curso"
+estado = "resuelta"
 relacion = ["A5"]
 issue = 96
-notas = "Desarmada en Q10.1–Q10.4, sobre `Learn` de A5 (GAIA, p. 7: los horns internos $\\Lambda^2_1$ son la composición de aprendices de Fong–Spivak–Tuyéras; los externos piden inversas). Q10.1: con error cuadrático, la retropropagación de una capa lineal es la regla delta de Widrow–Hoff. Q10.2: el filler del horn interno de dos capas lineales es la composición, cuya actualización es explícitamente la retropropagación de una red lineal de dos capas, y no es la regla delta del producto. Q10.3: el horn externo $\\Lambda^2_0$ con la identidad se llena sólo si el aprendiz no tiene parámetros que aprender (un único parámetro, implementación inyectiva, pedidos sobreyectivos); con aprendizaje real nunca, así que el nervio de `Learn` no es de Kan. Q10.4: los isomorfismos de `Learn` (que incluyen pedidos exóticos, no sólo biyecciones) son exactamente las aristas con las que todo horn $\\Lambda^2_0$ se llena de forma única, la versión precisa de «si f es invertible, el horn externo se vuelve interno». Con los cuatro probados, P10 queda respondida: el ejemplo explícito es Q10.2."
+notas = "Q10.1–Q10.4 están probados sobre representantes de `Learn` módulo equivalencia. Q10.1 identifica la regla delta de una capa. Q10.2 calcula el filler interno de dos capas y verifica $I,U,r$ en las coordenadas canónicas $(W_1,W_2)$. El producto actualizado puede diferir del paso delta sobre $W_2W_1$. Q10.3 caracteriza el relleno del horn externo con $h=\\mathrm{id}_A$ por la existencia de una inversa a izquierda. Q10.4 caracteriza los isomorfismos por el relleno único para todo $h$. Construir el nervio simplicial de la categoría cociente de `Learn` queda fuera de estos resultados."
 
 [[pregunta]]
 id = "P11"
@@ -209,7 +211,7 @@ relacion = []
 [[pregunta]]
 id = "P13"
 linea = "L4"
-pregunta = "¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que preserve la estructura coalgebraica ($c_B \\circ \\ell = F(\\ell) \\circ c_A$)? Condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad."
+pregunta = "¿Bajo qué condiciones sobre $F$, los morfismos y las coálgebras se puede demostrar la existencia y unicidad de levantamientos que satisfagan $c_B\\circ\\ell=F(\\ell)\\circ c_A$?"
 fuente = "Informe §5.5 y §12 (segunda línea, «la más interesante como investigación original»)"
 origen = "informe"
 aprobada = true
@@ -218,7 +220,7 @@ tipo = "formal"
 estado = "resuelta"
 relacion = ["T9", "T2"]
 issue = 117
-notas = "Resuelta con Q13.1, Q13.2 y Q13.3, probados. Unicidad (Q13.1): si $Ui$ tiene levantamientos a lo sumo únicos contra $F(Up)$, todo levantamiento subyacente es morfismo de coálgebras, así que el problema en $\\mathrm{Coalg}(F)$ tiene solución si y sólo si la tiene el subyacente; para $F = \\mathrm{id}$, la ortogonalidad en $C$ pasa a $\\mathrm{Coalg}(\\mathrm{id})$. Aplicación y computabilidad (Q13.2): con $F = \\mathrm{id}$ sobre $\\mathrm{SSet}$ y conjuntos simpliciales de Segal estrictos (los nervios lo son), todo horn interno con dinámica tiene un único filler de coálgebras, que es el simplicial (la composición); con el horn externo $\\Lambda^2_0$ puede no haberlo, aun entre nervios. Existencia sin unicidad (Q13.3): la coálgebra de trayectorias $R(Z) = (\\prod_{\\mathbb N} Z, \\text{desplazamiento})$ es adjunta a derecha del olvido, así que levantar contra $R(q)$ en coálgebras equivale a levantar contra $q$ en $C$; en $\\mathrm{SSet}$, si $Z$ es de Kan, todo horn de dimensión positiva con dinámica se llena en $R(Z)$. Respuesta: un filler subyacente se levanta a uno de coálgebras siempre que es único (en el sentido de Q13.1) o que el destino es un espacio de trayectorias libre; junto con T9, la dinámica obstruye sólo cuando el filler no es único y la dinámica del destino no es libre. Queda abierto, y la pregunta no lo exige: la existencia sin unicidad para $F \\neq \\mathrm{id}$ (coálgebras colibres de un endofuntor general) y la relación con sistemas de factorización débil y categorías de modelos, cuya parte bibliográfica es P14."
+notas = "Q13.1 da una condición suficiente. Si $Ui$ admite a lo sumo un levantamiento contra $F(Up)$ en cada cuadrado, todo levantamiento subyacente de un cuadrado de coálgebras es compatible. La ortogonalidad adicional de $Ui$ y $Up$ da existencia y unicidad. Para $F=\\mathrm{id}$ basta esa ortogonalidad. En Q13.2 los horns internos tienen relleno único para morfismos entre conjuntos simpliciales de Segal estrictos con endomorfismos. Un horn externo de dimensión dos puede tener rellenos simpliciales y ninguno compatible. Q13.3 usa el adjunto derecho colibre $R$ del olvido para $F=\\mathrm{id}$ y productos numerables. La propiedad de levantamiento contra $R(q)$ equivale a la propiedad subyacente contra $q$. En particular, para $Z$ de Kan, los horns de dimensión positiva con dinámica compatible se extienden a $R(Z)$. La computabilidad planteada en el informe queda abierta."
 
 [[pregunta]]
 id = "P14"
@@ -241,10 +243,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "en curso"
+estado = "resuelta"
 relacion = ["T5"]
 issue = 130
-notas = "Desarmada en Q15.1–Q15.3. El hecho general (T5) ya está probado; lo que falta es aplicarlo a aprendices y ver cuándo valen las hipótesis. Q15.1: $F_{A,B}(X) = (A \\to B) \\times (A \\times B \\to X \\times A)$ preserva pullbacks, así que todo cospan de aprendices se ensambla; no preserva el terminal ni los productos binarios salvo casos triviales, así que la yuxtaposición independiente de dos aprendices no sale de T5 (es el producto monoidal de P2). Q15.2: el ensamblado explícito, que actualiza por componentes; con un solo $F_{A,B}$ los módulos ensamblados implementan la misma función y piden lo mismo sobre los estados compatibles, una limitación que apunta a P8 (endofuntores distintos por símplice). Q15.3: con pares no ordenados ($\\mathrm{Sym}^2$, actualización no determinista sin etiquetas) la estructura compatible existe pero no es única y no da el pullback en coálgebras: la hipótesis de preservación no se puede quitar."
+notas = "Q15.1–Q15.3 están probados. El funtor $F_{A,B}$ preserva todos los pullbacks. Si $A,B$ son no vacíos y alguno no trivial, falla la preservación de $1\\times1$, de modo que T5 no garantiza en general el ensamblaje sobre un producto independiente. Q15.2 construye el aprendiz sobre el pullback de parámetros. En estados compatibles coinciden las implementaciones y los pedidos, y las actualizaciones se hacen por componentes. Q15.3 exhibe un pullback que $\\mathrm{Sym}^2$ no preserva. Admite dos dinámicas compatibles distintas y ninguna estructura compatible satisface la propiedad universal."
 
 [[pregunta]]
 id = "P16"
@@ -255,10 +257,10 @@ origen = "informe"
 aprobada = true
 prioridad = 1
 tipo = "formal"
-estado = "en curso"
+estado = "resuelta"
 relacion = ["T5", "T9"]
 issue = 147
-notas = "Desarmada en Q16.1–Q16.4; la respuesta depende de qué se entienda por compatibilidad. Para una familia de estados, uno por módulo, sí: ser compatible por pares ya es ser un estado global, y las interfaces de dimensión $\\ge 2$ no agregan condiciones (Q16.1: la inclusión del 1-esqueleto en el poset de caras es un funtor inicial). Para la existencia, no: que cada par de módulos tenga estados compatibles, incluso que todo estado de un módulo sea compatible con alguno de cada vecino, no da un estado global. Q16.2 es el contraejemplo pedido: el triángulo torcido de una coálgebra con un automorfismo $s$, cuyos estados globales son los puntos fijos de $s$; con un aprendiz con un bit oculto no hay ninguno. Q16.3 dice cuándo alcanza: exactamente cuando el grafo de módulos e interfaces es un árbol. Para la dinámica, sí: si $F$ preserva pullbacks (la hipótesis para un par) y $C$ tiene objeto terminal, $F$ preserva todo límite conexo finito, así que el espacio de estados global de toda arquitectura conexa finita tiene su dinámica (Q16.4); un ciclo obstruye que haya estados, no la dinámica sobre ellos. Q16.1 y Q16.3 aportan a P17: en el caso estricto cuenta el ciclo del grafo de interfaces, no las caras de dimensión mayor."
+notas = "Q16.1 prueba que las ecuaciones en las aristas bastan para comprobar una familia dada. Para la existencia, Q16.2 identifica por la diagonal los estados globales del triángulo torcido con los puntos fijos del automorfismo $s$. La inversión de un bit oculto carece de puntos fijos. Q16.3 prueba que un grafo simple conexo es un árbol si y sólo si, en todo diagrama compatible por pares, todo estado local se extiende a uno global. En presencia de un ciclo hay un contraejemplo booleano con restricciones biyectivas. Q16.4 trata la dinámica del límite. Si $C$ tiene objeto terminal y pullbacks y $F$ preserva todos los pullbacks de $C$, los límites conexos finitos tienen una única estructura compatible y el olvido los preserva."
 
 [[pregunta]]
 id = "P17"
@@ -414,16 +416,17 @@ aprobada = false
 prioridad = 2
 tipo = "bibliografica"
 estado = "abierta"
-relacion = ["A5"]
+relacion = ["A5", "Q1.1", "Q1.2", "Q1.3"]
+notas = "Spivak, Learners’ Languages, Prop. 2.18, identifica la categoría de aprendices de $A$ a $B$ con coálgebras de un polinomio. Sus morfismos son funciones de parámetros compatibles con $I,U,r$, como en Q1.1. Fong–Johnson, Lenses and Learners, generan su equivalencia con suryecciones compatibles. A5 y Q1.1 usan biyecciones compatibles, que corresponden a isomorfismos de coálgebras."
 
 [[pregunta]]
 id = "P30"
 linea = "L3"
-pregunta = "GAIA dice que llenar el horn externo $\\Lambda^2_0$ con $f$ y la identidad es hallar una inversa a izquierda de $f$ «a menos de homotopía». En `Learn`, una categoría ordinaria, esas inversas casi nunca existen (Q10.3). Si se considera la 2-categoría de aprendices (2-celdas: funciones entre parámetros compatibles con $I$, $U$ y $r$, como en `Para` de Fong–Spivak–Tuyéras) o una versión laxa, ¿qué horns externos se llenan a menos de 2-celda, y corresponden a algún mecanismo de aprendizaje (por ejemplo, aprender una inversa)?"
-fuente = "GAIA (Mahadevan 2024), p. 7 y §4.3, p. 28 («tantamount to finding the left inverse of f up to homotopy»; «does that imply a solution to the problem of inferring an inverse function f⁻¹ : B → A?»)"
+pregunta = "GAIA interpreta el horn externo $\\Lambda^2_0$ con $f$ y $h=\\mathrm{id}_A$ como una inversa a izquierda a menos de homotopía. Q10.3 caracteriza la inversa en la categoría ordinaria de aprendices. Si se usan las 2-celdas de aprendices de Spivak, funciones entre parámetros que respetan $I,U,r$, ¿qué horns externos se llenan a menos de una 2-celda y qué actualización describen?"
+fuente = "GAIA, pp. 7–8 y 28. Spivak, Learners’ Languages, §2 y Prop. 2.18. En el Teor. III.2 de Fong–Spivak–Tuyéras, `Para` es la categoría ordinaria de funciones parametrizadas módulo reparametrización."
 origen = "agente"
 aprobada = false
 prioridad = 2
 tipo = "formal"
 estado = "abierta"
-relacion = ["A5"]
+relacion = ["A5", "Q10.3", "Q10.4"]

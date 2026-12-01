@@ -21,9 +21,10 @@ $U \colon \mathrm{Coalg}(F) \to \mathcal C$ the forgetful functor. Then:
 \noindent\emph{Interpretation.} Colimits of coalgebras, in particular the
 sums used to assemble a coalgebra from those of its simplices, are computed in
 the base category, with no hypothesis on $F$. The working report (\S5.3) needs
-this step but does not state it; the statement is our own reconstruction of
-the standard result (Rutten, \emph{Universal coalgebra}, 2000, \S4), dual to
-the fact that the forgetful functor from algebras creates limits.
+this step for coproducts. The result for arbitrary base categories is
+Ad\'amek's Proposition~4.3~\cite{adamek} and Barr's
+Proposition~1.1~\cite{barr}. Rutten gives the case of
+sets~\cite[Thm.~4.5]{rutten}.
 
 \begin{proof}
 (1) The morphisms $c_j \,;\, F(\iota_j) \colon D(j) \to F(L)$ form a cocone
@@ -48,7 +49,7 @@ suffices to lift each colimit cocone of $U \circ D$ to a colimit cocone of
 $D$ whose image is isomorphic to the original. The cocone of item~1, with the
 structure $c$ built there, maps to the original cocone on the nose.
 (3) This follows from item~2: a functor that creates colimits of shape $J$
-out of a category with such colimits makes them exist in the source and
+into a category with such colimits makes them exist in the source and
 preserves them.
 \end{proof}
 
@@ -66,6 +67,8 @@ identity); item~3 uses
 \lean{hasColimitsOfShape_of_hasColimitsOfShape_createsColimitsOfShape}, and
 preservation is found by instance search. The shape $J$ may have any size,
 which is more general than the small categories of the informal statement.
-Unlike Mathlib's \lean{Comonad.forgetCreatesColimits}, no preservation
-hypothesis on $F$ is needed.
+Mathlib's \lean{Comonad.forgetCreatesColimit} gives creation of colimits
+for coalgebras of a comonad, also without a preservation hypothesis.
+Here $F$ is an arbitrary endofunctor.
+
 \unreviewed

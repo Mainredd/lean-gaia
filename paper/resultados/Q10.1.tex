@@ -8,7 +8,7 @@ and $n, m \in \mathbb N$. Let $F = (\mathbb R^{mn}, I) \colon \mathbb R^n \to
 $p \in \mathbb R^{mn}$ encodes the matrix $W(p) \in \mathbb R^{m \times n}$
 with $W(p)_{ij} = p_{(i,j)}$ (row-major order), and $I(p, a) = W(p)\, a$. Then
 the backpropagation learner $L_{\varepsilon,e}(F)$ of~\cite[Thm.~III.2]{fst}
-is equivalent, as a learner~\cite[Obs.~II.3]{fst}, to the delta-rule learner
+is equivalent, as a learner~\cite[\S II, p.~4]{fst}, to the delta-rule learner
 with parameters $\mathbb R^{m \times n}$, implementation $I(W, a) = W a$,
 update
 \[
@@ -21,12 +21,14 @@ and request $r(W, a, b) = a - W^{\top} (W a - b)$.
 single linear layer is exactly the Widrow--Hoff (LMS) rule, and the request it
 sends upstream is the backpropagated target $a - W^{\top}(W a - b)$.
 
-GAIA~\cite[p.~7]{gaia} fills the inner horns of the nerve of $\mathbf{Learn}$
-with the composition of learners of Fong--Spivak--Tuyéras, and the working
-report (\S5.4) asks for a concrete learning example where the filler can be
-computed explicitly and shown to be a known update. The computation and its
-identification with the delta rule (Widrow and Hoff, 1960) are our own
-reconstruction; neither GAIA nor Fong--Spivak--Tuyéras carries them out.
+Fong--Spivak--Tuy\'eras work out quadratic error and the scalar
+multiplication learner~\cite[Exs.~III.4 and V.3]{fst}. The matrix update
+above is the multi-output form of the Widrow--Hoff rule~\cite{widrowhoff}.
+In the fixed matrix coordinates the same computation determines the input
+request. This supplies the single-layer component of the two-layer example
+asked for in \S5.4 of the working report. The dependence on parameter
+coordinates is quantified by the scaling counterexample in
+the A5 write-up (\S\ref{res:A5}).
 
 \begin{proof}
 Recall that $L_{\varepsilon,e}(F) = (\mathbb R^{mn}, I, U_I, r_I)$ with
