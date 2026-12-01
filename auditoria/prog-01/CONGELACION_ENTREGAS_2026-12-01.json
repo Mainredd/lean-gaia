@@ -1,0 +1,113 @@
+{
+  "generado_utc": "2026-12-01T13:02:17.421071+00:00",
+  "corte_base": "fc473c372cc55d0036e59cafb70fb5153219f151",
+  "commit_recuperacion_publicado": "469dacf4c6b779969fad9581cf53894ab7b843c7",
+  "estado": "entregas_A4_A5_A6_congeladas_antes_de_sintesis",
+  "entregas": [
+    {
+      "archivo": "auditoria/prog-01/A4_COMPROBACION_ADVERSA_2026-12-01.py",
+      "sha256": "e6cef895f31004617d4976226fa7ac60a810ff73cab00ca0a57d09712d1d6256",
+      "bytes": 4576
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_COMPROBACION_ADVERSA_SALIDA_2026-12-01.txt",
+      "sha256": "fcef0007fa86d7b579777a5eb7aed5e75b0fda1412fcc64f6687b42f738f4c8e",
+      "bytes": 650
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_REANUDACION_2026-12-01.md",
+      "sha256": "93e8be6c6bf9d63f6c9d7697512cd03eb1ade126c6a7f7f9464d64e92c1a433f",
+      "bytes": 31473
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_X_SALIDAS_2026-12-01.txt",
+      "sha256": "f2f760ce04e2e1433d8034a16a19b0726c2a07dd4f0b43757bf2e3ddabee0ad6",
+      "bytes": 1304
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_X_c1_cociente_fst.py",
+      "sha256": "bdc320e68ece8878666b504716bde15e5e6bed2bc0b7c29729d7345f8c5e710a",
+      "bytes": 1036
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_X_c2_haz_bipartito.py",
+      "sha256": "f45cc104c43f8ee90adcdd77f0404bdabeee7f6cd1f99529a81c2811deba080d",
+      "bytes": 2733
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_X_c3_clustering_funtorial.py",
+      "sha256": "cfa841e6a70c5175f26be3b2de580aee22e030fd7737dd0c94813deed9601ec9",
+      "bytes": 2962
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_X_c4_simetrizacion_estocastica.py",
+      "sha256": "42bd31d392401336850764e546637832b2d5120c2049691da88c6479a6392362",
+      "bytes": 1646
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_X_c5_derivada_booleana.py",
+      "sha256": "055accb2ba4b84ab3eb5a8b39feb76801153f0cea741705864f80cf0a6e5c83a",
+      "bytes": 1861
+    },
+    {
+      "archivo": "auditoria/prog-01/A4_X_c6_invariancia_optimizadores.py",
+      "sha256": "fe5873518e7d141330e539d45cfb104eeb184052d5a03caeceef3a79098f2db1",
+      "bytes": 2673
+    },
+    {
+      "archivo": "auditoria/prog-01/A5_REANUDACION_2026-12-01.md",
+      "sha256": "f0eb6dc37e28b7988f9cf77cda212616d9b002ad171d9f825cb59784be621754",
+      "bytes": 29231
+    },
+    {
+      "archivo": "auditoria/prog-01/A6_REANUDACION_2026-12-01.md",
+      "sha256": "d089d68a9cb6ca266e285a47045a298e8c56ef71e28684ba2364da1fad9d12fe",
+      "bytes": 40607
+    },
+    {
+      "archivo": "auditoria/prog-01/A6_reanudacion_controles.py",
+      "sha256": "d544c45f9c1190347a89cc15a9c476f14e4d89eccaa9d9500929cdfbf5c7881d",
+      "bytes": 5232
+    },
+    {
+      "archivo": "auditoria/prog-01/A6_reanudacion_controles.salida.txt",
+      "sha256": "032ebf32a2278f385f7d9544111f22777d181011345df418054a80b26a905494",
+      "bytes": 6059
+    }
+  ],
+  "originales_A1_A6_y_auxiliares_sin_cambios": true,
+  "copias_fuente_a4": [
+    {
+      "archivo": "A4_X_c1_cociente_fst.py",
+      "source": "exploracion_categorica/comprobaciones/c1_cociente_fst.py",
+      "identico_byte_a_byte": true
+    },
+    {
+      "archivo": "A4_X_c2_haz_bipartito.py",
+      "source": "exploracion_categorica/comprobaciones/c2_haz_bipartito.py",
+      "identico_byte_a_byte": true
+    },
+    {
+      "archivo": "A4_X_c3_clustering_funtorial.py",
+      "source": "exploracion_categorica/comprobaciones/c3_clustering_funtorial.py",
+      "identico_byte_a_byte": true
+    },
+    {
+      "archivo": "A4_X_c4_simetrizacion_estocastica.py",
+      "source": "exploracion_categorica/comprobaciones/c4_simetrizacion_estocastica.py",
+      "identico_byte_a_byte": true
+    },
+    {
+      "archivo": "A4_X_c5_derivada_booleana.py",
+      "source": "exploracion_categorica/comprobaciones/c5_derivada_booleana.py",
+      "identico_byte_a_byte": true
+    },
+    {
+      "archivo": "A4_X_c6_invariancia_optimizadores.py",
+      "source": "exploracion_categorica/comprobaciones/c6_invariancia_optimizadores.py",
+      "identico_byte_a_byte": true
+    }
+  ],
+  "independencia": "Sesiones nuevas sin historial del coordinador, lectura del propio informe y fuentes congeladas; prohibicion de informes cruzados. No se afirma una barrera de filesystem.",
+  "limites": "La congelacion acredita integridad y trazabilidad de estas entregas; no implica originalidad global, E4 ni verificacion Lean."
+}

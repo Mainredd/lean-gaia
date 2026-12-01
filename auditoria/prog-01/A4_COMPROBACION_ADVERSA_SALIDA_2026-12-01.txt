@@ -1,0 +1,10 @@
+C1 exact: 8/5 != 23/20
+C2 exact projections: 9/20 3/20 ; gauge L_signed = S L S verified
+C3 nonexpanding inclusion; complete linkage 12 < 15 (no ties)
+C4 all 32 group/input pairs: equivariant nonuniform gamma works; delta_e + identity also works
+C5 coefficientwise polynomial chain rule: 256 pairs; evaluation would hide x+x^2
+C6 generic rational rotation: mapped sign direction [Fraction(-7, 5), Fraction(-1, 5)] != [Fraction(-1, 1), Fraction(-1, 1)]
+C6 fixed Euclidean damping: direct 1/2 mapped 4/5
+D2 nonlinear finite GN step: 7/10 != 729/1000
+D3 edge-frame rescaling: same isomorphism class, residual energies 1 and 9
+ALL A4 EXACT CHECKS PASSED

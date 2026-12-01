@@ -1,0 +1,69 @@
+﻿Python 3.11.0rc2 biblioteca estandar; calculos nuevos deterministas
+Rama: audit/codex
+AST OK c6237d4d9c65824610f57ca6c54c71ae4ea654c8:investigacion_explicativa/L2_fundamentos_aprendizaje/scratch/p2_ponderacion.py; lineas=48; imports=[]; sha256=71656c49b7b105167d07b9ed6bd5f35b8fa85161295aba1378e08adb1db78bd1
+AST OK c6237d4d9c65824610f57ca6c54c71ae4ea654c8:investigacion_explicativa/L3_ejemplos_obstrucciones/scratch/confrontacion_f3.py; lineas=71; imports=['math', 'platform', 'random']; sha256=80cf0c09d7adf3015012451079d46f222c1ffc9fb35a628c350c77413fa1dc2e
+AST OK c6237d4d9c65824610f57ca6c54c71ae4ea654c8:investigacion_explicativa/L4_marcos_alternativos/scratch/sesgo_ponderacion.py; lineas=154; imports=['numpy']; sha256=98eb683f5a117e78b2c39a4f2536bf7a686e0980e7825a3d57bb393ca12d295e
+AST OK c6237d4d9c65824610f57ca6c54c71ae4ea654c8:investigacion_explicativa/L5_referee/scratch/verificacion_l5.py; lineas=435; imports=['math', 'numpy', 'platform']; sha256=eb029a105eae931b44295ca1d00ad065e3fd90f6971cb76b0c0b99444e88c737
+AST OK 82d21e897ca16466c0068a2c84b87e0ed24f5c55:exploracion_categorica/comprobaciones/c1_cociente_fst.py; lineas=30; imports=['fractions']; sha256=bdc320e68ece8878666b504716bde15e5e6bed2bc0b7c29729d7345f8c5e710a
+AST OK 82d21e897ca16466c0068a2c84b87e0ed24f5c55:exploracion_categorica/comprobaciones/c2_haz_bipartito.py; lineas=80; imports=['fractions']; sha256=f45cc104c43f8ee90adcdd77f0404bdabeee7f6cd1f99529a81c2811deba080d
+AST OK 82d21e897ca16466c0068a2c84b87e0ed24f5c55:exploracion_categorica/comprobaciones/c3_clustering_funtorial.py; lineas=68; imports=['itertools', 'random']; sha256=cfa841e6a70c5175f26be3b2de580aee22e030fd7737dd0c94813deed9601ec9
+AST OK 82d21e897ca16466c0068a2c84b87e0ed24f5c55:exploracion_categorica/comprobaciones/c4_simetrizacion_estocastica.py; lineas=52; imports=['fractions', 'random']; sha256=42bd31d392401336850764e546637832b2d5120c2049691da88c6479a6392362
+AST OK 82d21e897ca16466c0068a2c84b87e0ed24f5c55:exploracion_categorica/comprobaciones/c5_derivada_booleana.py; lineas=56; imports=['itertools']; sha256=055accb2ba4b84ab3eb5a8b39feb76801153f0cea741705864f80cf0a6e5c83a
+AST OK 82d21e897ca16466c0068a2c84b87e0ed24f5c55:exploracion_categorica/comprobaciones/c6_invariancia_optimizadores.py; lineas=76; imports=['fractions']; sha256=fe5873518e7d141330e539d45cfb104eeb184052d5a03caeceef3a79098f2db1
+Matriz sintesis: filas=20, ids unicos; ninguna fila E4
+  2: L1-P1 | E1
+  3: L1-P2-top | E2
+  4: L1-P2-relu | E2
+  5: L1-P3 | E3
+  6: L2-P1 | E3
+  7: L2-P2 | E2
+  8: L2-P3 | E2
+  9: L2-P4 | E2
+  10: L2-P5 | E3
+  11: L3-P1 | E3
+  12: L3-P2 | E3
+  13: L3-P3 | E1
+  14: L5-C07 | E2
+  15: L4-P1-nucleo | E3
+  16: L4-P1-cota | E1
+  17: L4-P2 | E2
+  18: L4-P3 | E2
+  19: L4-P4 | E2
+  20: L4-P5 | E2
+  21: L4-R13 | E2
+Matriz sintesis_astra: filas=17, ids unicos; ninguna fila E4
+  2: L1-P1 | E1 (en el modelo finito de autómatas L1-R24 delimita un E3 interno sin puente a ML continuo)
+  3: L1-P2 | E2 (E3 sintético en la comparación de bordes calibrados; L3-R12 muestra un obstáculo para garantizar detección muestral al exhibir 6,075% de detección a $L=4$ en el realizador radial $h_L$, frente a $\approx 100\%$ en $h(z)=z$)
+  4: L1-P3 | E3 en flujo continuo local idealizado / E1 (puente pendiente) hacia redes reales (L5-C07 rompe la invariancia continua a paso discreto $h > 0$; sin contraste independiente en redes reales)
+  5: L2-P1 | E3 en suavizadores y modelos linealizados bajo pérdida cuadrática, optimizador y parada fijados (L2-C31) / E2 actual en modelos delimitados (separación empírica NTK/rasgos y puente a ancho finito pendientes; ver L2-C33, L2-C72)
+  6: L2-P2 | E2 *(superada por L1-P3/L2-P5/L5-C04)*
+  7: L2-P3 | E2
+  8: L2-P4 | E2 en modelo espectral lineal / E1 en redes con rasgos
+  9: L2-P5 | E3 en flujo continuo local / E1 (puente pendiente) hacia redes reales (L5-C07 rompe la invariancia en $h>0$; P5.C falla en RazinCohen20)
+  10: L3-P1 | E3 en flujo lineal precondicionado / E1 (puente pendiente) hacia redes reales
+  11: L3-P2 | E3 en recuperación lineal exacta / E1 (puente pendiente) hacia ML profundo
+  12: L3-P3 | E2–E3 en el modelo discreto delimitado de paso efectivo (L5-C07) / E1 en redes generales (aún no separa paso y ponderación relativa normalizada ni cuenta con experimento en redes)
+  13: L4-P1 | E3 en aprendizaje bayesiano asintótico / E1 (puente pendiente) en SGD (Conjetura 1.B abierta en M1)
+  14: L4-P2 | E2 en difeomorfismos $D = d$ con longitud $\ell$ finita / E1 en redes $D \gg d$
+  15: L4-P3 | E2 (estabilidad lineal local a parametrización fija)
+  16: L4-P4 | E2 en el modelo lineal/gaussiano de dos capas / E1 en redes no lineales (L4-C53 en M1)
+  17: L4-P5 | E2 en régimen de campo medio (2 capas / ancho infinito)
+  18: L4-R13 | E2 en flujo continuo local / E1 (puente pendiente) en redes reales
+Original preservado A6.md: sha256=616c6feb5fe41cf09d89e1655252b3e72789a05dfd79aaf2463ff7b4d2a63ae6
+Original preservado A6_controles.py: sha256=71568ee76f92904646507aab8eb4be8bc3ed69b183e5c1ea76e9e785c3ade626
+Original preservado A6_controles.salida.txt: sha256=9f6106e23229bb38a304517d7c855c8ade1dbfb85317ac767d3d7a1132ee60f5
+RLCT disco tangente: u, volumen/u^(3/4), pendiente entre u y u/16
+  1e-02 1.8570762339 0.7458569993; limite=1.8856180832
+  1e-04 1.8827871257 0.7495934067; limite=1.8856180832
+  1e-06 1.8853352152 0.7499594159; limite=1.8856180832
+  1e-08 1.8855897986 0.7499959423; limite=1.8856180832
+Difusion 1D L=x^4, Sigma=1+12x^2, W=[-1,1]: eta, t, masa; exponente t vs t/16
+  1e-04 1e-02 0.3537789939 0.2482571779; limite iterado=0.25
+  1e-04 1e-04 0.1124957661 0.2498851129; limite iterado=0.25
+  1e-08 1e-02 0.3482431983 0.2493142658; limite iterado=0.25
+  1e-08 1e-04 0.1103459882 0.2499921556; limite iterado=0.25
+X-D2: un paso Gauss-Newton en p=q+q^2, p0=q0=0, L=(p-1)^2/2
+  h=1/10, defecto=1/100, defecto/h^2=1
+  h=1/20, defecto=1/400, defecto/h^2=1
+  h=1/40, defecto=1/1600, defecto/h^2=1
+  damping I, p=2q: defecto=3/100; defecto/h=3/10
