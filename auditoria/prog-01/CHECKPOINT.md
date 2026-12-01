@@ -13,13 +13,13 @@ Se descargaron explícitamente ambos SHA como objetos en el clon dedicado a la a
 
 | Auditor | Archivo persistente | Estado y próximo corte |
 |---|---|---|
-| A1 | [A1.md](A1.md) | Primera versión sustancial entregada. Cronología, manifiestos, límites de proveniencia y registro de comandos. Último cotejo en curso. |
-| A2 | [A2.md](A2.md), [script](A2_comprobaciones.py) | Primera versión sustancial entregada. Derivaciones L3-R17, L5-C04 y L5-C07, con ejemplos adversos. Completar cotejo y salida computacional. |
-| A3 | [A3.md](A3.md), [script](A3_calculos.py) | Segunda versión de trabajo entregada. Sonda, rigidez, contraejemplos y RLCT. Último cotejo en curso. |
-| A4 | A4.md | Pendiente de plaza. Borde, ReLU, autómatas, certificados y suficiencia categórica. |
-| A5 | A5.md | Pendiente de plaza. Cotejo de fuentes primarias y originalidad. |
-| A6 | A6.md | Pendiente de plaza. Diseño experimental, síntesis y reproducibilidad. |
+| A1 | [A1.md](A1.md) | Entregado. Cronología, manifiestos, límites de proveniencia y comandos. |
+| A2 | [A2.md](A2.md), [script](A2_comprobaciones.py) | Entregado. Derivaciones L3-R17, L5-C04, L5-C07 y comprobaciones. |
+| A3 | [A3.md](A3.md), [script](A3_calculos.py) | Entregado. Sonda, rigidez, contraejemplos, RLCT y comprobaciones. |
+| A4 | [A4.md](A4.md) | En ejecución. Primer corte de borde y riesgo; siguen ReLU, autómatas, certificados y suficiencia categórica. |
+| A5 | [A5.md](A5.md) | En ejecución. Inventario inicial; sigue cotejo de textos primarios y originalidad. |
+| A6 | [A6.md](A6.md) | En ejecución. Primer corte de escala explicativa; siguen diferencias entre síntesis, controles y reproducción. |
 
-Hay tres plazas disponibles para auditores además de la coordinación. El primer corte `52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19` se publicó en `audit/codex`. La coordinación verificó en paralelo los dos núcleos lineales de L3 y obtuvo cotas nuevas para los problemas de velocidad intermedia y coherencia. El desarrollo está en [COMPROBACIONES_COORDINACION.md](COMPROBACIONES_COORDINACION.md). El próximo paso es congelar A1–A3, lanzar A4–A6 a medida que queden plazas y publicar sus cortes sucesivos. Antes de comparar, congelar los seis informes y sus auxiliares en commits y registrar sus identificadores. Después completar la matriz, las discrepancias, las referencias, el informe consolidado y las preguntas. Los experimentos nuevos son comprobaciones aisladas. Toda formalización requiere decisión humana.
+Hay tres plazas disponibles para auditores además de la coordinación. Se ejecutó la primera tanda en paralelo y se abrió cada plaza de la segunda al terminar un auditor. El primer corte `52cc72eedf3b4f21bb3b7e98128dbb0e4331bc19` y el segundo `0e09b571983820ea43085e1795ca16b4b4570ee1` se publicaron en `audit/codex`. La coordinación verificó en paralelo los núcleos lineales de L3, obtuvo cotas para velocidad intermedia y coherencia y comprobó la agudeza de fibra y el argumento de Codazzi. El desarrollo y los comandos están en [COMPROBACIONES_COORDINACION.md](COMPROBACIONES_COORDINACION.md). El corte que incorpora esta actualización reúne las entregas de A1–A3 y checkpoints de A4–A6. Antes de comparar, congelar los seis informes y sus auxiliares en commits y registrar sus identificadores. Después completar la matriz, las discrepancias, las referencias, el informe consolidado y las preguntas. Toda formalización requiere decisión humana.
 
 Para recuperar el estado, verificar primero `git status --short --branch`, `git branch --show-current` y `git log --oneline -- auditoria/prog-01`. Comprobar cada SHA con `git rev-parse --verify SHA^{commit}` y, si falta, hacer `git fetch --no-tags origin SHA`. Leer este archivo y el último corte de cada informe. Cualquier edición local posterior al último commit puede recuperarse dentro del clon mediante `git status`; la publicación se verifica comparando `git rev-parse HEAD` con `git ls-remote origin refs/heads/audit/codex`. Publicar con el refspec explícito `HEAD:refs/heads/audit/codex`. Evitar que queden en el índice cambios fuera de esta carpeta. El protocolo excluye PR, issues, etiquetas y auto-merge.
