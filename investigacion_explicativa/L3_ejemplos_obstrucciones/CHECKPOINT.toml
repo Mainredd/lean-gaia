@@ -1,0 +1,6 @@
+fase = 3
+estado = "completado"
+bloques_completos = ["B1","B2","B3","B4"]
+bloque_actual = ""
+pendientes = []
+plan = ["B1: fe de erratas y balance propio","B2: contraste de marcos y cuantificadores","B3: tres experimentos y estimación local","B4: antecedentes, problema abierto y evaluación"]

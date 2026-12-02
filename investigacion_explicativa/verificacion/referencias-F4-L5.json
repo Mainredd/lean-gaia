@@ -1,0 +1,245 @@
+{
+  "archivo": "/home/mainred/orca/investigacion/prog-01/F4-L5/investigacion_explicativa/L5_referee/REFERENCIAS.toml",
+  "resumen": {
+    "no_encontrada": 0,
+    "discrepancia": 0,
+    "sin_verificar": 1,
+    "encontrada": 22
+  },
+  "referencias": [
+    {
+      "clave": "Gaia24",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        },
+        "archivo": {
+          "resultado": "encontrada",
+          "nota": "/home/mainred/orca/investigacion/prog-01/F4-L5/fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
+        }
+      }
+    },
+    {
+      "clave": "AGI26",
+      "resultado": "encontrada",
+      "detalle": {
+        "archivo": {
+          "resultado": "encontrada",
+          "nota": "/home/mainred/orca/investigacion/prog-01/F4-L5/fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf"
+        }
+      }
+    },
+    {
+      "clave": "Bushnaq24",
+      "resultado": "sin_verificar",
+      "detalle": {
+        "url": {
+          "resultado": "sin_verificar",
+          "nota": "no se verifica automáticamente"
+        }
+      }
+    },
+    {
+      "clave": "Ferbach24",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "VardiShamir21",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "RazinCohen20",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Li22",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Spivak22",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Xu21",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Gunasekar21",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "DasKempe11",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Lau23",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "ChizatBach18",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Mulayoff20",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "ByrdLipton19",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Bordelon20",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Fong19",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Cruttwell22",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Rystsov97",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "ShamirYomdin88",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Watanabe09",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Shima07",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Gromov78",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    }
+  ]
+}

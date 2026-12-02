@@ -1,0 +1,686 @@
+# Claims de L4 — Fase II.
+# Una entrada [[claim]] por afirmación sustantiva de INFORME_INDEPENDIENTE.md.
+
+[[claim]]
+id = "L4-C01"
+resumen = "Criterio operativo de explicación: invariante, teorema que lo liga a un observable, predicción contrafáctica e invariancia ante cambios de descripción"
+estatus = "hipotesis_de_trabajo"
+madurez = "M0"
+depende_de = []
+seccion = "Mapa del terreno, M0"
+referencias = []
+
+[[claim]]
+id = "L4-C02"
+resumen = "Dinh et al. (§3 def. 5, §4.2 teor. 4): la transformación α-scale no cambia la función de una red ReLU de una capa oculta y, en un mínimo con hessiano no nulo, vuelve arbitrariamente grande la norma espectral del hessiano"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M0"
+referencias = ["dinh2017sharp"]
+
+[[claim]]
+id = "L4-C03"
+resumen = "Hastie et al. (teor. 1, prop. 2, ec. (8)): con entradas de coordenadas i.i.d. centradas, varianza uno y momento 4+η finito, ‖β‖ = r, el riesgo de predicción en exceso del estimador de mínima norma converge c.s. a σ²γ/(1−γ) si γ<1 y a r²(1−1/γ)+σ²/(γ−1) si γ>1"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F1)"
+referencias = ["hastie2019surprises", "belkin2018reconciling"]
+
+[[claim]]
+id = "L4-C04"
+resumen = "Woodworth et al. (teor. 1): con β = u₊² − u₋² e inicialización u±(0) = α1, si el límite del flujo de gradiente interpola, es el minimizador de la hiperentropía Q_α sobre {Xβ = y}, que interpola entre ℓ2 y ℓ1"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F2)"
+referencias = ["woodworth2020kernel"]
+
+[[claim]]
+id = "L4-C05"
+resumen = "Chizat–Bach (teor. 3.3): bajo las hipótesis 3.2 (Φ y V 2-homogéneos, d ≥ 2, pérdida convexa y regular), si el soporte inicial está en B(0, r_b) y separa r_a S^{d−1} de r_b S^{d−1} y el flujo de Wasserstein converge en W_2, el límite es un minimizador global"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F3)"
+referencias = ["chizat2018global"]
+
+[[claim]]
+id = "L4-C06"
+resumen = "El descenso por gradiente con paso η en redes reales suele operar en el borde de estabilidad: la agudeza sube hasta ≈ 2/η y se estaciona ahí (hecho empírico)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F5)"
+referencias = ["cohen2021gradient", "damian2022selfstabilization"]
+
+[[claim]]
+id = "L4-C07"
+resumen = "Energía libre bayesiana en modelos singulares: F_n = nL_n(w0) + λ log n − (m−1) log log n + O_p(1), con λ el RLCT y m su multiplicidad"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F6)"
+referencias = ["watanabe2012wbic"]
+
+[[claim]]
+id = "L4-C08"
+resumen = "El error de generalización bayesiano esperado (β = 1) es λ/n + o(1/n)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F6)"
+referencias = ["watanabe2010asymptotic"]
+
+[[claim]]
+id = "L4-C09"
+resumen = "Cota de Xu–Raginsky: con pérdida σ-subgaussiana, el error de generalización esperado es a lo sumo sqrt(2σ² I(S;W)/n)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M2"
+referencias = ["xu2017information"]
+
+[[claim]]
+id = "L4-C10"
+resumen = "Buena parte de lo que se sabe explicar del aprendizaje profundo es geometría de la aplicación de realización R: Θ → F (fibras, singularidades, métrica empujada, hessiano normal)"
+estatus = "hipotesis_de_trabajo"
+madurez = "M0"
+depende_de = []
+seccion = "Mapa del terreno, M3"
+referencias = []
+
+[[claim]]
+id = "L4-C11"
+resumen = "Interpretación: como Learn identifica aprendices por biyecciones de conjuntos que entrelazan I, U, r, sus morfismos no conservan como invariantes la métrica, el rango de dR, el espectro de la linealización ni la estructura analítica de las fibras, que usan los resultados explicativos del informe"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C10", "L4-C75"]
+seccion = "Mapa del terreno, M3"
+referencias = ["fong2017backprop", "mahadevan2024gaia"]
+
+[[claim]]
+id = "L4-C12"
+resumen = "Redes lineales con capas ocultas más anchas que min(n_1, n_K): todos los conjuntos de subnivel del riesgo cuadrático son conexos"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F4)"
+referencias = ["freeman2016topology"]
+
+[[claim]]
+id = "L4-C13"
+resumen = "Conectividad empírica de modos y conjetura de Entezari et al.: módulo permutaciones no hay barrera lineal entre soluciones de SGD (lo establecido es la formulación y el apoyo empírico)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F4)"
+referencias = ["entezari2021role", "garipov2018loss", "draxler2018essentially"]
+
+[[claim]]
+id = "L4-C14"
+resumen = "Factorización escalar min ½(μ − xyᵀ)²: con paso h grande pero acotado, GD converge para casi toda inicialización a un mínimo global con ‖x‖²+‖y‖² ≤ 2/h"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M1 (F5)"
+referencias = ["wang2021large"]
+
+[[claim]]
+id = "L4-C15"
+resumen = "Lema 1.1: para K no idénticamente nula, λ = sup{s ≥ 0 : ∫K^{-s}φ < ∞} y la integral diverge en s = λ; probada sólo la finitud para s < λ, falta justificar que el cubo de la carta que realiza el mínimo esté en g^{-1}(W)"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C16"]
+seccion = "P1, punto 9, Lema 1.1"
+referencias = []
+
+[[claim]]
+id = "L4-C16"
+resumen = "Watanabe (§3, teor. 1, ecs. (18)–(19)), bajo las condiciones fundamentales (1)–(4) (W compacto semianalítico de interior no vacío, prior φ1φ2, modelo analítico en un abierto que contiene W, ec. (15)): K∘g monomial con algún k_j ≠ 0 y prior·jacobiano = b(u)|u^h| con b > 0; λ y m se leen de los exponentes"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 4"
+referencias = ["watanabe2012wbic"]
+
+[[claim]]
+id = "L4-C17"
+resumen = "Lema 1.2: para gérmenes no nulos en un punto interior, K2 ≤ C K1 ⇒ λ(K2) ≤ λ(K1); funciones comparables y difeomorfismos analíticos conservan (λ, m); parcial porque usa la mitad de divergencia del Lema 1.1"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C15"]
+seccion = "P1, punto 9, Lema 1.2"
+referencias = []
+
+[[claim]]
+id = "L4-C18"
+resumen = "Proposición 1.4(a): K = (w1⋯wk)² en [−1,1]^k con prior uniforme tiene λ = 1/2 y m = k"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 9, Proposición 1.4"
+referencias = []
+
+[[claim]]
+id = "L4-C19"
+resumen = "Proposición 1.4(b): para f = ⟨a,b⟩x con verdad 0 en la bola de R^{2h}, λ = 1/2 para todo h; m = 2 si h = 1 y m = 1 si h ≥ 2"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 9, Proposición 1.4"
+referencias = []
+
+[[claim]]
+id = "L4-C20"
+resumen = "Teorema 1.3: si K no es idénticamente nula y r es el rango de su hessiano en un cero, r/2 ≤ λ ≤ r/2 + (d−r)/4 (para r = 0 la cota inferior es λ ≥ 0), con ambas cotas alcanzadas; parcial porque el paso de comparación usa los Lemas 1.1–1.2"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C15", "L4-C17", "L4-C18"]
+seccion = "P1, punto 9, Teorema 1.3"
+referencias = []
+
+[[claim]]
+id = "L4-C21"
+resumen = "Proposición 1.5(a): en un cero interior con prior positivo donde R es submersión sobre una subvariedad lisa de dimensión d_F que contiene la verdad, (λ, m) = (d_F/2, 1); parcial porque usa el Lema 1.2(b),(c)"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C15", "L4-C16", "L4-C17", "L4-C22"]
+seccion = "P1, punto 9, Proposición 1.5"
+referencias = ["watanabe2009algebraic"]
+
+[[claim]]
+id = "L4-C22"
+resumen = "El RLCT global es el ínfimo de los RLCT locales sobre el conjunto de parámetros óptimos"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 4"
+referencias = ["lau2023local"]
+
+[[claim]]
+id = "L4-C23"
+resumen = "El coeficiente de aprendizaje local es invariante por difeomorfismos locales del espacio de parámetros (y en particular por el reescalado de Dinh et al.)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 7"
+referencias = ["lau2023local", "watanabe2010asymptotic"]
+
+[[claim]]
+id = "L4-C24"
+resumen = "Para redes lineales profundas hay una fórmula cerrada del RLCT (Aoyagi) y λ decrece con la profundidad en los experimentos reportados"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P1, punto 7"
+referencias = ["lau2023local", "aoyagi2024consideration"]
+
+[[claim]]
+id = "L4-C25"
+resumen = "Conjetura 1.B: para la difusión reflejada dθ = −∇L dt + √(2η) Σ^{1/2} dB con Σ ⪰ σ0 I y medida estacionaria única μ_η, el exponente λ'(Σ) = lim_t lim_η log μ_η(L < tη)/log t es el RLCT si Σ = I y difiere de él para algún Σ = σ0² I + ∇²L con W0 singular"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C15"]
+seccion = "P1, punto 6, Conjetura 1.B"
+referencias = []
+
+[[claim]]
+id = "L4-C26"
+resumen = "Corolario 1.6: en f = ⟨a,b⟩x con verdad c ≠ 0 y prior que cumple la Prop. 1.5(b), el error bayesiano esperado es 1/(2n) + o(1/n) para todo ancho h; con verdad 0 y prior uniforme en la bola centrada en el origen sólo cambia la multiplicidad (falta la condición (4) de Watanabe)"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C19", "L4-C76", "L4-C08"]
+seccion = "P1, punto 9, Corolario 1.6"
+referencias = ["watanabe2010asymptotic"]
+
+[[claim]]
+id = "L4-C27"
+resumen = "Proposición 2.1: en el caso cuadrado, conmutante ⇔ simetría de Codazzi de g = (∂G∂Gᵀ)⁻¹ ⇔ g hessiana ⇔ flujo espejo para toda pérdida; el sesgo depende de la inicialización sólo por w0"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 9, Proposición 2.1"
+referencias = ["li2022implicit"]
+
+[[claim]]
+id = "L4-C28"
+resumen = "La teoría singular es asintótica en n con el modelo fijo; el régimen d ≫ n de interés no está cubierto"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = []
+seccion = "P1, punto 10"
+referencias = []
+
+[[claim]]
+id = "L4-C29"
+resumen = "Li et al. (teor. 4.9): una parametrización conmutante y regular que cumple la hipótesis 3.5 convierte el flujo de gradiente, para toda pérdida dependiente del tiempo de la clase L, en flujo espejo con potencial de Legendre que depende sólo de G y de la inicialización"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["li2022implicit"]
+
+[[claim]]
+id = "L4-C30"
+resumen = "Li et al. (cor. 4.13): G regular con subvariedad alcanzable de dimensión d para cada inicialización y flujo espejo para toda pérdida dependiente del tiempo de L ⇒ conmutante; (cor. 4.12) para U ↦ UUᵀ hay inicialización y pérdida dependiente del tiempo sin flujo espejo"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["li2022implicit"]
+
+[[claim]]
+id = "L4-C31"
+resumen = "Li et al. (teor. 3.9): si L(w) = L̃(Zw) y el flujo espejo converge a un interpolador, el límite minimiza D_ψ(w, w0) sobre {Zw = Y}; Gunasekar et al. (teor. 1): versión para descenso espejo discreto con pérdida de predicciones lineales"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["li2022implicit", "gunasekar2018characterizing"]
+
+[[claim]]
+id = "L4-C32"
+resumen = "Amid–Warmuth: condición suficiente H_F⁻¹ = J_q J_qᵀ para reparametrizar descenso espejo como descenso por gradiente; ejemplo EGU con q(u) = u²/4"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 7"
+referencias = ["amid2020reparameterizing"]
+
+[[claim]]
+id = "L4-C33"
+resumen = "Corolario 2.2: un flujo precondicionado es flujo espejo sii P⁻¹ cumple la simetría de Codazzi; en el caso diagonal sii cada p_i depende sólo de w_i; I/|w| no lo es"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C27"]
+seccion = "P2, punto 9, Corolario 2.2"
+referencias = []
+
+[[claim]]
+id = "L4-C34"
+resumen = "Ejemplo 2.3(b): G(u) = (u1, u1u2) no induce métrica hessiana en ningún abierto con w1 ≠ 0: ningún potencial espejo fijo reproduce el flujo para toda pérdida (no se afirma nada sobre límites de una pérdida particular)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C27"]
+seccion = "P2, punto 9, Ejemplo 2.3"
+referencias = []
+
+[[claim]]
+id = "L4-C35"
+resumen = "Conjetura 2.A: en el caso cuadrado con pérdida ½|Zw−Y|², si ε = sup_K(|T|+|∂T|) ≤ c0, hay ψ̃ con ‖∇²ψ̃ − g‖ ≤ Cε y el límite del flujo dista ≤ Cεℓ del minimizador de D_ψ̃, con C que depende sólo de d, Λ y diam K"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C27"]
+seccion = "P2, punto 6, Conjetura 2.A"
+referencias = []
+
+[[claim]]
+id = "L4-C36"
+resumen = "Ejemplo 2.3(a),(c): u⊙u da la divergencia KL generalizada; la red diagonal de profundidad p equilibrada con w0 = δq tiene límites (δ → 0) que minimizan Σ q_i^{2/p−1} w_i si p ≥ 3 y Σ w_i si p = 2 sobre {Zw = Y, w ≥ 0}: ℓ1 con inicialización uniforme"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C33", "L4-C31"]
+seccion = "P2, punto 9, Ejemplo 2.3"
+referencias = ["woodworth2020kernel", "du2018algorithmic"]
+
+[[claim]]
+id = "L4-C37"
+resumen = "Nacson et al. (def. 1, lema 1): estabilidad lineal definida para el sistema linealizado de SGD en esperanza; con lotes uniformes independientes, λ_max(∇²L(θ*)) ≤ 2/η es condición necesaria"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 3"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C38"
+resumen = "Nacson et al. (teor. 1): si f es solución estable para SGD de una red ReLU de una capa oculta y sus nudos no coinciden con datos, ‖f‖_{R,g} ≤ 1/η − 1/2 (cota superior, condición necesaria; no calcula s(f)); el teorema 3 da una condición suficiente para GD con términos adicionales"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 7"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C39"
+resumen = "Mulayoff–Michaeli (§4, teor. 1, ec. (17)): bajo A1 (capacidad para cualquier aplicación lineal) y A2 (covarianza empírica de entrada igual a la identidad), los mínimos más planos de redes lineales de m capas tienen λ_max = 2m σ_max(T)^{2(1−1/m)}"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 7"
+referencias = ["mulayoff2020unique"]
+
+[[claim]]
+id = "L4-C40"
+resumen = "Proposición 3.1: la agudeza de fibra s(f) es invariante por las simetrías de la realización y de la pérdida, y la estabilidad del límite obliga a s(f) ≤ 2/η"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C37"]
+seccion = "P3, punto 9, Proposición 3.1"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C41"
+resumen = "Proposición 3.2: en ⟨a,b⟩x con c ≠ 0, s(cx) = 2|c| y hay mínimos estables sii η ≤ 1/|c|; en la cadena de profundidad p, s = p|c|^{2−2/p}; el desequilibrio cumple D_{t+1} = (1 − η²e_t²) D_t"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 9, Proposición 3.2"
+referencias = ["mulayoff2020unique", "wang2021large"]
+
+[[claim]]
+id = "L4-C42"
+resumen = "Proposición 3.3: en ⟨a,b⟩x con c ≠ 0, si el descenso converge a un mínimo global realiza cx para todo η; el umbral η ≤ 1/|c| decide si existen representantes linealmente estables, no la convergencia"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C41"]
+seccion = "P3, punto 9, Proposición 3.3"
+referencias = []
+
+[[claim]]
+id = "L4-C43"
+resumen = "Conjetura 3.B: para redes ReLU de dos capas, η < 2 e interpoladores con nudos fuera de los datos, ‖f‖ ≤ c(1/η − 1/2) con c universal basta para estabilidad en GD (sin los términos adicionales del teorema 3); la versión con c/η es falsa"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C38"]
+seccion = "P3, punto 6, Conjetura 3.B"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C44"
+resumen = "Proposición 3.4: es falso que el límite del descenso con paso η (si converge) minimice L sobre la región linealmente estable; contraejemplo en ⟨a,b⟩x con 1/η < c < 2/η"
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L4-C41"]
+seccion = "P3, punto 9, Proposición 3.4"
+referencias = []
+
+[[claim]]
+id = "L4-C45"
+resumen = "Las redes lineales de cualquier profundidad y ancho no tienen valles espurios para la pérdida cuadrática"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 7"
+referencias = ["venturi2018spurious"]
+
+[[claim]]
+id = "L4-C46"
+resumen = "Nguyen (hip. 2.1, 2.4; teor. 3.2): activación estrictamente monótona y sobreyectiva, muestras distintas, rango(X) = N y anchos piramidales ⇒ subniveles conexos; (hip. 2.2, teor. 4.2) con una capa de ancho ≥ N seguida de anchos decrecientes, sin valles locales malos"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 7"
+referencias = ["nguyen2019connected"]
+
+[[claim]]
+id = "L4-C47"
+resumen = "Şimşek et al. (§5, ec. (8)): si el mínimo global de la red de anchos mínimos es único salvo permutaciones, agregar al menos una neurona por capa conecta en una variedad de expansión los mínimos que difieren por permutaciones (dos capas: teor. 3.1, cor. 4.1)"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 7"
+referencias = ["simsek2021geometry"]
+
+[[claim]]
+id = "L4-C48"
+resumen = "Proposición 4.1: para (⟨a,b⟩ − c)² y 0 ≤ t < c², S_t ≅ S^{h−1}×R^h×intervalo: conexo sii h ≥ 2; la hipótesis de Freeman–Bruna es justa y hay subniveles disconexos sin valles espurios"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.1"
+referencias = ["freeman2016topology"]
+
+[[claim]]
+id = "L4-C49"
+resumen = "Proposición 4.2: {a_1⋯a_k = c} tiene 2^{k−1} componentes ≅ R^{k−1}, permutadas simple y transitivamente por los cambios de signo de producto 1"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.2"
+referencias = []
+
+[[claim]]
+id = "L4-C50"
+resumen = "Proposición 4.3: el cociente de un subnivel localmente conexo es conexo sii el grupo es transitivo sobre sus componentes conexas; la fibra de ⟨a,b⟩ es una órbita de GL(h), y de GL⁺(h) sii h ≥ 2"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.3"
+referencias = []
+
+[[claim]]
+id = "L4-C51"
+resumen = "En redes ReLU la conexión de mínimos permutados no viene de la transitividad de un grupo continuo de simetrías sino de direcciones nuevas en la fibra que no son simetrías"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C50", "L4-C47"]
+seccion = "P4, punto 9, tras la Proposición 4.3"
+referencias = ["simsek2021geometry"]
+
+[[claim]]
+id = "L4-C52"
+resumen = "Proposición 4.4: entre dos puntos de la fibra de ⟨a,b⟩x la barrera lineal es (S − 2c)²/16 con S = ⟨a,b'⟩ + ⟨a',b⟩; para soluciones equilibradas, (⟨a,a'⟩ − c)²/4"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Proposición 4.4"
+referencias = []
+
+[[claim]]
+id = "L4-C53"
+resumen = "Conjetura 4.A: en redes de dos capas no lineales, la barrera lineal módulo permutaciones entre límites del flujo desde escala chica tiende a 0 con el ancho y es positiva para m = r + 1"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C54"]
+seccion = "P4, punto 6, Conjetura 4.A"
+referencias = ["entezari2021role", "simsek2021geometry"]
+
+[[claim]]
+id = "L4-C54"
+resumen = "Proposición 4.5: en ⟨a,b⟩x con inicialización chica (primeros h términos de sucesiones i.i.d.), la barrera lineal entre dos límites del flujo tiende c.s. a c²/4 sin simetrías y a 0 módulo permutaciones con signo cuando h → ∞"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C52", "L4-C55"]
+seccion = "P4, punto 9, Proposición 4.5"
+referencias = []
+
+[[claim]]
+id = "L4-C55"
+resumen = "Lema 4.6: para los primeros h términos ξ, ξ' de dos sucesiones i.i.d. N(0,1) independientes, (1/h) Σ (|ξ|_(i) − |ξ'|_(i))² → 0 casi seguramente"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P4, punto 9, Lema 4.6"
+referencias = []
+
+[[claim]]
+id = "L4-C56"
+resumen = "Mei–Montanari–Nguyen (teor. 3): bajo A1–A3, inicialización i.i.d. y pasos εξ(kε), para t fijo la medida empírica de SGD con N neuronas converge débilmente c.s. a la solución de la EDP (7) cuando N → ∞ y ε_N → 0 con las relaciones de escala del teorema"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 3"
+referencias = ["mei2018mean"]
+
+[[claim]]
+id = "L4-C57"
+resumen = "Pilanci–Ergen (teor. 1): el entrenamiento de redes ReLU de dos capas con decaimiento de pesos y m ≥ m* neuronas tiene el mismo valor óptimo que un programa cónico convexo finito"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 7"
+referencias = ["pilanci2020neural"]
+
+[[claim]]
+id = "L4-C58"
+resumen = "Proposición 5.1: el riesgo es convexo en la medida de neuronas, y el riesgo de mezclas de cualquier familia paramétrica también: la convexidad por levantamiento lineal es barata"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 9, Proposición 5.1"
+referencias = []
+
+[[claim]]
+id = "L4-C59"
+resumen = "Proposición 5.2: el riesgo de campo medio no es convexo a lo largo de geodésicas de Wasserstein (ejemplo con tanh)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 9, Proposición 5.2"
+referencias = []
+
+[[claim]]
+id = "L4-C60"
+resumen = "Lema 5.3: V ≥ 0 en todo Θ y V = 0 en el soporte implican minimizador global; con 2-homogeneidad, la estacionariedad de Wasserstein da V = 0 en el soporte"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C58"]
+seccion = "P5, punto 9, Lema 5.3"
+referencias = []
+
+[[claim]]
+id = "L4-C61"
+resumen = "En el teorema de Chizat–Bach la hipótesis topológica sobre la inicialización sirve para obtener V ≥ 0 fuera del soporte; falta reproducir el argumento de escape"
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L4-C60", "L4-C05"]
+seccion = "P5, punto 9, tras el Lema 5.3"
+referencias = ["chizat2018global"]
+
+[[claim]]
+id = "L4-C62"
+resumen = "Las redes ReLU (bajo las hipótesis de Zhang–Naitzat–Lim) son mapas racionales tropicales"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Abandonado y negativo, marcos abandonados"
+referencias = ["zhang2018tropical"]
+
+[[claim]]
+id = "L4-C63"
+resumen = "La geometría tropical describe expresividad, no aprendizaje: no se encontró teorema que ligue sus invariantes con entrenamiento o generalización"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C62"]
+seccion = "Abandonado y negativo, marcos abandonados"
+referencias = []
+
+[[claim]]
+id = "L4-C64"
+resumen = "El RLCT no es aditivo bajo composición en serie: con verdad 0 y prior uniforme, y = ax tiene λ = 1/2 y y = b(ax) tiene λ = 1/2, no 1/2 + 1/2 (también con verdad c ≠ 0 vía Prop. 1.5(b), C76)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C18", "L4-C76"]
+seccion = "Abandonado y negativo, resultados negativos"
+referencias = []
+
+[[claim]]
+id = "L4-C65"
+resumen = "Con verdad c ≠ 0, el defecto de aditividad del RLCT en una interfaz es la mitad de la dimensión de la fibra, unión de órbitas de la simetría de interfaz (dos bajo t > 0, una bajo t ∈ ℝ^×); con c = 0 la fibra son dos ejes y el origen es una órbita propia"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C76", "L4-C64"]
+seccion = "Abandonado y negativo, resultados negativos"
+referencias = []
+
+[[claim]]
+id = "L4-C66"
+resumen = "Ningún resultado explicativo del informe usa estructura categórica de dimensión mayor que aplicaciones entre espacios finitos con métrica y simetrías"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L4-C10"]
+seccion = "Lo que las propuestas dicen sobre las preguntas de partida"
+referencias = []
+
+[[claim]]
+id = "L4-C67"
+resumen = "Proposición 2.4: una parametrización cuadrática homogénea es conmutante sii, salvo rotación, es combinación lineal de la parametrización diagonal y ⊙ y"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P2, punto 9, Proposición 2.4"
+referencias = ["li2022implicit"]
+
+[[claim]]
+id = "L4-C68"
+resumen = "Para GD (lote completo) la estabilidad lineal de la definición 1 de Nacson et al. equivale a λ_max(∇²L(θ*)) ≤ 2/η"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C37"]
+seccion = "P3, punto 3"
+referencias = ["nacson2023implicit"]
+
+[[claim]]
+id = "L4-C69"
+resumen = "La agudeza mínima 2mσ^{2−2/m} de Mulayoff–Michaeli es creciente en m exactamente para m ≥ 2 log(1/σ) y crece linealmente cuando m → ∞ con T ≠ 0; no es monótona en general (0,04 en m = 2 y ≈ 0,0129 en m = 3 con σ = 10⁻²)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C39"]
+seccion = "P3, punto 7"
+referencias = []
+
+[[claim]]
+id = "L4-C70"
+resumen = "f(s) = s(1+ηc−ηs)² tiene dos puntos críticos positivos; es unimodal en I = [0, (1+ηc)/η] y f(I) ⊂ I sii ηc ≤ 3√3/2 − 1"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "P3, punto 11"
+referencias = []
+
+[[claim]]
+id = "L4-C71"
+resumen = "Hipótesis de trabajo sin fuente leída: con inicialización chica, la dinámica temprana de redes de dos capas alinea las neuronas con un número finito de direcciones"
+estatus = "hipotesis_de_trabajo"
+madurez = "M0"
+depende_de = []
+seccion = "P4, punto 11"
+referencias = []
+
+[[claim]]
+id = "L4-C72"
+resumen = "Nguyen–Pham (§1, teor. 2, informal, atribuido a Chizat–Bach): en dos capas de campo medio con pérdida convexa, soporte inicial completo y condiciones de regularidad y convergencia, el riesgo tiende al ínfimo sobre las medidas"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "P5, punto 7"
+referencias = ["nguyen2020rigorous"]
+
+[[claim]]
+id = "L4-C73"
+resumen = "Hipótesis de trabajo sin fuente leída: en el caso no degenerado respecto del poliedro de Newton, λ es el inverso de la distancia de Newton"
+estatus = "hipotesis_de_trabajo"
+madurez = "M0"
+depende_de = []
+seccion = "P1, punto 11"
+referencias = []
+
+[[claim]]
+id = "L4-C74"
+resumen = "Es falso que la Prop. 1.5 global valga con ceros en el borde «con los mismos exponentes»: en el disco (x−1)²+y² ≤ 1 con K = x², el único cero está en el borde y el RLCT es 3/4, no 1/2"
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L4-C16"]
+seccion = "P1, punto 9, tras la Proposición 1.5"
+referencias = []
+
+[[claim]]
+id = "L4-C75"
+resumen = "Fong–Spivak–Tuyéras: en Para los morfismos son funciones parametrizadas diferenciables y L_{ε,e} usa el gradiente euclídeo; en Learn los aprendices se identifican por biyecciones de conjuntos de parámetros que entrelazan I, U, r"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Mapa del terreno, M3"
+referencias = ["fong2017backprop"]
+
+[[claim]]
+id = "L4-C76"
+resumen = "Proposición 1.5(b): si W es semianalítico, todo cero de K es liso de dimensión d_F (también en el borde) y algún cero es interior con prior positivo, el RLCT global es d_F/2 con multiplicidad 1; la prueba no usa los Lemas 1.1–1.2"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C16"]
+seccion = "P1, punto 9, Proposición 1.5"
+referencias = ["watanabe2009algebraic"]

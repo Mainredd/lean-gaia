@@ -1,0 +1,375 @@
+{
+  "archivo": "/home/mainred/orca/investigacion/prog-01/L4/investigacion_explicativa/L4_marcos_alternativos/REFERENCIAS.toml",
+  "resumen": {
+    "no_encontrada": 0,
+    "discrepancia": 0,
+    "sin_verificar": 0,
+    "encontrada": 36
+  },
+  "referencias": [
+    {
+      "clave": "dinh2017sharp",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "belkin2018reconciling",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "hastie2019surprises",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "woodworth2020kernel",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "chizat2018global",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "garipov2018loss",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "draxler2018essentially",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "freeman2016topology",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "entezari2021role",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "cohen2021gradient",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "damian2022selfstabilization",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "wang2021large",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "watanabe2012wbic",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "watanabe2010asymptotic",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "xu2017information",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "fong2017backprop",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "mahadevan2024gaia",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        },
+        "archivo": {
+          "resultado": "encontrada",
+          "nota": "/home/mainred/orca/investigacion/prog-01/L4/fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
+        }
+      }
+    },
+    {
+      "clave": "lau2023local",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "aoyagi2024consideration",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "aoyagi2005stochastic",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "watanabe2009algebraic",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "li2022implicit",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "gunasekar2018characterizing",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "amid2020reparameterizing",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "du2018algorithmic",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "shima2007geometry",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "nacson2023implicit",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "mulayoff2020unique",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "venturi2018spurious",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "nguyen2019connected",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "simsek2021geometry",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "villani2009optimal",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "mei2018mean",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "nguyen2020rigorous",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "pilanci2020neural",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "zhang2018tropical",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    }
+  ]
+}

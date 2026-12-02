@@ -1,0 +1,26 @@
+[[referencia]]
+clave = "gunasekar2018"
+autores = ["Gunasekar, Suriya", "Lee, Jason", "Soudry, Daniel", "Srebro, Nathan"]
+titulo = "Characterizing Implicit Bias in Terms of Optimization Geometry"
+anio = 2018
+arxiv = "1802.08246"
+ubicacion = "Versión ICML, §2, teorema 1 y ecuaciones (5)–(6) para el descenso espejo discreto, ecuación (10) para el flujo espejo"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "foucart2024"
+autores = ["Foucart, Simon", "Liao, Chunyang"]
+titulo = "Radius of Information for Two Intersected Centered Hyperellipsoids and Implications in Optimal Recovery from Inaccurate Data"
+anio = 2024
+arxiv = "2401.11112"
+ubicacion = "arXiv v1, lema 2, ecuación (12) y primera parte de la prueba"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "das2011"
+autores = ["Das, Abhimanyu", "Kempe, David"]
+titulo = "Submodular meets Spectral: Greedy Algorithms for Subset Selection, Sparse Approximation and Dictionary Selection"
+anio = 2011
+arxiv = "1102.3975"
+ubicacion = "Versión ICML, §2, nota 2 (invertibilidad de C_S), definición 3.1 y teorema 3.2 (Forward Regression)"
+verificacion = "verificada"

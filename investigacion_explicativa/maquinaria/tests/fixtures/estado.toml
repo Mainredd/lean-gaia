@@ -1,0 +1,202 @@
+# Estado del programa de investigación.
+#
+# Lo escriben sólo la coordinadora o los scripts de maquinaria/ (estado.py,
+# congelar.py). Los investigadores no lo editan. CHECKPOINT.md se genera desde
+# acá con `python3 investigacion_explicativa/maquinaria/checkpoint.py`.
+#
+# Estados de tarea: pendiente | en_curso | entregado | verificando | corregir |
+#                   congelado | cerrado | bloqueado
+#   pendiente   -> en_curso     al lanzar (estado.py marcar ID en_curso)
+#   en_curso    -> entregado    el agente terminó (CHECKPOINT.toml estado = completado)
+#   entregado   -> verificando  pasó verificar_investigacion.py (investigación/revisión/...)
+#   entregado   -> corregir     no pasó, o la verificación cruzada pidió cambios
+#   verificando -> congelado    congelar.py, con la verificación cruzada aprobada
+#   verificación: pendiente -> en_curso -> entregado -> cerrado (veredicto aprobado)
+#                 o vuelve a pendiente si el autor tiene que corregir
+# Una tarea está lista si está pendiente o en corregir, su fase <= fase_actual y
+# todo lo de depende_de está congelado o cerrado. Una verificación está lista si
+# sus entregas pasaron a `verificando`; una secundaria espera al congelamiento.
+# La auditoría consolidada recibe las cuatro revisiones y se cierra al congelar la última.
+
+[programa]
+id = "prog-01"
+rama = "inv/prog-01"
+tag_base = "inv/prog-01-fase1-base"
+commit_base = "52e9c8a"
+repositorio = "https://github.com/Mainredd/lean-gaia.git"
+fase_actual = 2
+compuerta = "H-I0: autorización de Leo para lanzar las Fases II a V (cerrar con `estado.py compuerta --limpiar`)"
+concurrencia_max = 2
+minutos_sin_commit = 45
+max_rondas_correccion = 1
+actualizado = "2026-11-27"
+
+[rutas]
+clones = "~/orca/investigacion/prog-01"
+
+[[tarea]]
+id = "F2-L1"
+fase = 2
+tipo = "investigacion"
+rol = "L1"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+
+[[tarea]]
+id = "V2-L1"
+fase = 2
+tipo = "verificacion"
+rol = "L1"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L1"
+salida = "investigacion_explicativa/verificacion/F2-L1.md"
+
+[[tarea]]
+id = "F2-L2"
+fase = 2
+tipo = "investigacion"
+rol = "L2"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+
+[[tarea]]
+id = "V2-L2"
+fase = 2
+tipo = "verificacion"
+rol = "L2"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L2"
+salida = "investigacion_explicativa/verificacion/F2-L2.md"
+
+[[tarea]]
+id = "F2-L3"
+fase = 2
+tipo = "investigacion"
+rol = "L3"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+
+[[tarea]]
+id = "V2-L3"
+fase = 2
+tipo = "verificacion"
+rol = "L3"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L3"
+salida = "investigacion_explicativa/verificacion/F2-L3.md"
+
+[[tarea]]
+id = "F2-L4"
+fase = 2
+tipo = "investigacion"
+rol = "L4"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+
+[[tarea]]
+id = "V2-L4"
+fase = 2
+tipo = "verificacion"
+rol = "L4"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = []
+verifica = "F2-L4"
+salida = "investigacion_explicativa/verificacion/F2-L4.md"
+
+[[tarea]]
+id = "F3-L1"
+fase = 3
+tipo = "revision"
+rol = "L1"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+
+[[tarea]]
+id = "F3-L2"
+fase = 3
+tipo = "revision"
+rol = "L2"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+
+[[tarea]]
+id = "F3-L3"
+fase = 3
+tipo = "revision"
+rol = "L3"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+
+[[tarea]]
+id = "F3-L4"
+fase = 3
+tipo = "revision"
+rol = "L4"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+
+[[tarea]]
+id = "V3-consolidada"
+fase = 3
+tipo = "verificacion"
+rol = "L1–L4"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "pendiente"
+depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
+verifica = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
+salida = "investigacion_explicativa/verificacion/F3-consolidada.md"
+sin_rondas = true

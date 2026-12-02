@@ -1,0 +1,3 @@
+Veredicto: aprobado (cierre por la coordinadora, autorizado por Leo)
+
+Tras dos rondas de corrección, la re-verificación F2-L2-r2 (GPT-6.2 Astra) dejó resueltas 14 de 15 observaciones; quedaba la 10, de redacción («a primer orden» en el resumen). Leo autorizó (2026-11-27) un ajuste mínimo sin nueva verificación completa. El autor lo aplicó en 47d1547: suprimió «a primer orden y» en el resumen y cambió en la ficha L2-C43 «cálculo a primer orden» por «cálculo a segundo orden en ε», de acuerdo con la observación. La coordinadora revisó el diff (2 archivos, sólo esas frases y la línea «Ronda 3»). Observación 10: resuelta.

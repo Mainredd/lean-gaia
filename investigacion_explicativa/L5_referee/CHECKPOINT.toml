@@ -1,0 +1,16 @@
+# Avance del trabajo por bloques. Se actualiza y se commitea al cerrar cada
+# bloque. La coordinadora lo lee para saber si la entrega terminó.
+# estado: en_progreso | completado | bloqueado (si bloqueado, explicar en pendientes)
+fase = 4
+estado = "completado"
+bloques_completos = ["B1", "B2", "B3", "B4", "B5", "R1"]
+bloque_actual = ""
+pendientes = []
+plan = [
+  "B1: lectura de los ocho informes y del registro de claims",
+  "B2: verificación por muestreo de demostraciones y referencias",
+  "B3: dictamen por informe y por propuesta",
+  "B4: contradicciones, hipótesis ocultas, unificaciones y madurez M0–M3",
+  "B5: revisión interna y verificar_investigacion.py",
+  "R1: única ronda de corrección de los 14 errores de auditoría V4-L5 y registro de las 5 precisiones",
+]

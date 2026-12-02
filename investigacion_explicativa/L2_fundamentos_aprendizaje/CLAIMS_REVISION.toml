@@ -1,0 +1,266 @@
+# Claims de L2 — Fase III.
+# Una entrada [[claim]] por afirmación sustantiva de INFORME_REVISION.md. El id aparece en
+# el informe junto a la etiqueta, p. ej. «[CONJETURA · L2-R07]».
+# Esquema (lo comprueba maquinaria/verificar_investigacion.py):
+#
+# [[claim]]
+# id = "L2-R01"                 # L2-R01, L2-R02, … (dos o tres dígitos)
+# resumen = "<una línea>"
+# estatus = "conjetura"         # establecido | demostrado_aqui | argumento_parcial | conjetura |
+#                               # hipotesis_de_trabajo | intuicion | analogia | refutado
+# madurez = "M1"                # M0 | M1 | M2 | M3
+# depende_de = []               # ids de claims propios o de otros informes (L2-C04, L3-R02, …)
+# seccion = "<§ del informe>"
+# referencias = []              # claves de REFERENCIAS_REVISION.toml o REFERENCIAS.toml; `establecido` exige al menos una
+
+[[claim]]
+id = "L2-R01"
+resumen = "La escalera E0–E4 de L2-C01 no es la del acuerdo; «E4 mecanismo» de la Fase II equivale a lo sumo a E2–E3 del acuerdo"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L2-C01"]
+seccion = "Revisión propia §1.1"
+referencias = []
+
+[[claim]]
+id = "L2-R02"
+resumen = "Con Q arbitraria (dependiente de los datos), sesgo variacional en una familia de pesos ⇔ límite constante en los pesos: el Lema P2.1 es una equivalencia"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C41"]
+seccion = "Revisión propia §1.3"
+referencias = []
+
+[[claim]]
+id = "L2-R03"
+resumen = "Si rango Z = d o rango Z = 1 (con V_1(x0) ≠ 0) la sensibilidad a la ponderación es nula; la prueba sólo detecta algo con 2 ≤ rango Z ≤ d−1, luego d ≥ 3"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-R02"]
+seccion = "Revisión propia §1.3"
+referencias = []
+
+[[claim]]
+id = "L2-R04"
+resumen = "L2-C43 demostrado: en G=(x1,x2,x3+x1x2), datos e1,e3, x0=0, el flujo converge e interpola y w2∞(c)=ε²ab c/(1+c)+O(ε³); w2∞=0 si ab=0; si ab≠0 y c≠c' el límite depende del peso"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-C41", "L2-C42"]
+seccion = "Revisión propia §1.4"
+referencias = []
+
+[[claim]]
+id = "L2-R05"
+resumen = "Toda regla independiente de los pesos dista al menos S/2 de algún límite; en el ejemplo de L2-R04 la distancia es de orden ℓ² (ℓ longitud de la trayectoria)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-R04"]
+seccion = "Revisión propia §1.4"
+referencias = []
+
+[[claim]]
+id = "L2-R06"
+resumen = "Campos de los datos conmutantes y completos, Gram ⪰ κI en la órbita y pérdida cuadrática ⇒ convergencia y límite independiente de los pesos para todo y (corolario del Lema 4.7 de Li et al.)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión propia §1.5"
+referencias = ["li2022mirror"]
+
+[[claim]]
+id = "L2-R07"
+resumen = "Si hay integrales primeras Φ de los campos de los datos y H es inyectiva en la hoja, el límite no depende de los pesos (involutividad sin conmutatividad)"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión propia §1.5"
+referencias = []
+
+[[claim]]
+id = "L2-R08"
+resumen = "Refutación de L2-C44 («sólo si») y de L2-C45: G=(x1,x2+x1²/2,x3) con datos e1,e2 tiene [V1,V2]=e1≠0 en todo punto y límite (y1,y2,x0_3) independiente de los pesos"
+estatus = "refutado"
+madurez = "M3"
+depende_de = ["L2-C44", "L2-C45"]
+seccion = "Revisión propia §1.5"
+referencias = []
+
+[[claim]]
+id = "L2-R09"
+resumen = "Smith et al.: la corrección de segundo orden de una época de SGD depende del orden de los minilotes vía ξ = Σ_{k<j} ∇∇C_j ∇C_k"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión propia §1.7"
+referencias = ["smith2021origin"]
+
+[[claim]]
+id = "L2-R10"
+resumen = "La diferencia entre un orden de minilotes y el inverso en el término de Smith et al. es Σ_{a<b}[∇C_a,∇C_b]"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L2-R09"]
+seccion = "Revisión propia §1.7"
+referencias = ["smith2021origin"]
+
+[[claim]]
+id = "L2-R11"
+resumen = "Xu et al.: con datos separables y pérdida exponencial los pesos no cambian la dirección límite; Vardi–Shamir: no hay R no constante independiente de los datos para una neurona ReLU"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión propia §1.7"
+referencias = ["xu2021importance", "vardi2021relu"]
+
+[[claim]]
+id = "L2-R12"
+resumen = "Ibayashi et al. definen la agudeza mínima (mínimo de la traza del hessiano sobre la clase de transformaciones de escala): antecedente directo de L2-C71"
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión propia §1.8"
+referencias = ["ibayashi2021minimum"]
+
+[[claim]]
+id = "L2-R14"
+resumen = "Borde de Hopf: B(η)=1, riesgo ≥ 1/(6L⁴) para extensiones L-Lipschitz; homología y 2-truncación no distinguen η de la constante y π3 sí"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L1-C17", "L1-C19"]
+seccion = "Revisión de L1"
+referencias = ["hatcher2002algebraic"]
+
+[[claim]]
+id = "L2-R15"
+resumen = "En L1-P2 decide la clase de homotopía del borde en [S³,Y], un hom-set de una categoría ordinaria; la dimensión en juego es homotópica, del espacio de salidas, no la categórica del marco"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-R14", "L1-C18", "L1-C30"]
+seccion = "Revisión de L1"
+referencias = []
+
+[[claim]]
+id = "L2-R16"
+resumen = "En el escenario finito de L1 la entrenabilidad la decide el grafo de transiciones (dimensión 1); las 2-celdas no invertibles sólo dan existencia: respalda L2-C80 y cubre ahí el hueco de L2-C56"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L1-C11", "L1-C12", "L2-C56", "L2-C80"]
+seccion = "Revisión de L1"
+referencias = []
+
+[[claim]]
+id = "L2-R17"
+resumen = "Dos interpolantes de los mismos datos difieren en ker Z: la sensibilidad a la ponderación no se ve en las salidas de entrenamiento en el límite"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Revisión de L3"
+referencias = []
+
+[[claim]]
+id = "L2-R18"
+resumen = "Los criterios de L2 y L4 deciden si hay potencial, no cuál; por L3 ni en la clase variacional se identifica con observables de entrenamiento; la pendiente de P1 usa predicciones de prueba"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L3-C05", "L3-C06", "L2-R17", "L4-C27", "L2-C30"]
+seccion = "Revisión de L3"
+referencias = []
+
+[[claim]]
+id = "L2-R19"
+resumen = "Principio común: la selección deja de ser variacional cuando la familia de campos que mueve el flujo (entre muestras y en el tiempo) no es involutiva o no es autónoma"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L3-C17", "L2-R10", "L2-R08"]
+seccion = "Revisión de L3"
+referencias = []
+
+[[claim]]
+id = "L2-R20"
+resumen = "L3-C14, el Lema 0.1 (L2-C03) y la memorización de la cola de Feldman son instancias de un mismo esquema de dos puntos indistinguibles"
+estatus = "analogia"
+madurez = "M0"
+depende_de = ["L3-C14", "L2-C03"]
+seccion = "Revisión de L3"
+referencias = ["feldman2020memorization"]
+
+[[claim]]
+id = "L2-R21"
+resumen = "La agudeza de fibra de L4-C40 es invariante del par (parametrización, función), no de la función: cambia con θ=2ϑ; responde a Dinh §4, no §5; s(f) ≤ ínfimo sobre la órbita"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C40", "L2-R12"]
+seccion = "Revisión de L4"
+referencias = ["dinh2017sharp"]
+
+[[claim]]
+id = "L2-R22"
+resumen = "G=(x1,x2,x3+x1x2) no conmutante: para datos en span(e1,e2) el límite no depende de los pesos y es proyección de Bregman de un ψ estrictamente convexo en acotados; la noción dinámica de L4-C27 es más fuerte que la estática"
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L4-C27"]
+seccion = "Revisión de L4"
+referencias = []
+
+[[claim]]
+id = "L2-R23"
+resumen = "Refinamiento de L4-C35: para datos fijos la medida pertinente es la parte transversal de los corchetes de los datos y el apartamiento es O(ℓ²) a ℓ chico"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L4-C35", "L2-R05", "L2-R22", "L2-R08"]
+seccion = "Revisión de L4"
+referencias = []
+
+[[claim]]
+id = "L2-R24"
+resumen = "Lipschitz (P3 de L2) y RLCT (L4-C64) son laxos bajo composición con defecto en las interfaces gobernado en parte por fibras de simetrías de interfaz"
+estatus = "intuicion"
+madurez = "M0"
+depende_de = ["L2-C50", "L2-C52", "L4-C64", "L4-C65"]
+seccion = "Revisión de L4"
+referencias = []
+
+[[claim]]
+id = "L2-R25"
+resumen = "Eje A: la estructura homotópica se vuelve indispensable en problemas de extensión con restricciones no contráctiles; discriminante: un observable de entrenamiento que dependa de la clase de obstrucción"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L2-R15", "L2-R16", "L2-C80", "L4-C66", "L1-C17"]
+seccion = "Ejes, A"
+referencias = []
+
+[[claim]]
+id = "L2-R26"
+resumen = "Conjetura P5.A: con D=d y x0 genérico, S=0 para y cerca de Zw0 ⇔ la distribución de los datos es involutiva cerca de x0"
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L2-R04", "L2-R06", "L2-R07", "L2-R08"]
+seccion = "Nuevas preguntas, P5"
+referencias = []
+
+[[claim]]
+id = "L2-R27"
+resumen = "Conjetura P5.B: B(c)−B(c') a orden ε² es corchete proyectado Π DG[V_i,V_j] por diferencia de asimetrías de orden; consistente con tres ejemplos"
+estatus = "conjetura"
+madurez = "M2"
+depende_de = ["L2-R04", "L2-R08", "L2-R22"]
+seccion = "Nuevas preguntas, P5"
+referencias = []
+
+[[claim]]
+id = "L2-R28"
+resumen = "Asignación de niveles explicativos E0–E4 del acuerdo a las propuestas evaluadas (P5, L4-P2, L4-P3, L1-P2, L3-P1, L2-P1, L1-C05)"
+estatus = "hipotesis_de_trabajo"
+madurez = "M1"
+depende_de = ["L2-R01", "L2-R04", "L2-R06", "L2-R08", "L4-C36", "L4-C42", "L1-C19", "L3-C06", "L2-C38"]
+seccion = "Ejes, C"
+referencias = []
+
+[[claim]]
+id = "L2-R29"
+resumen = "L3-C05 es un modelo resoluble de subespecificación y L3-C12 tiene vecinos en garantías voraces bajo coherencia; la comparación queda pendiente"
+estatus = "argumento_parcial"
+madurez = "M1"
+depende_de = ["L3-C05", "L3-C12"]
+seccion = "Revisión de L3"
+referencias = ["damour2020underspecification", "tropp2004greed"]
