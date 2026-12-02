@@ -2,7 +2,7 @@
 
 # Catálogo de resultados
 
-**28 probados y 6 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
+**34 probados y 0 enunciados sin prueba, de 35 objetivos.** Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).
 
 - Paper (inglés, acumulativo): [`paper/paper.pdf`](paper/paper.pdf)
 - Catálogo formal: [`formalization.yaml`](formalization.yaml)
@@ -24,13 +24,14 @@ Dado un endofuntor $F : \mathcal C \to \mathcal C$, las coálgebras de $F$ con l
 - **Mathlib:** Ya está: `CategoryTheory.Endofunctor.Coalgebra`.
 - **Issue:** [#28](https://github.com/Mainredd/lean-gaia/issues/28)
 
-### 📝 T2. Compatibilidad simplicial–coalgebraica
+### ✅ T2. Compatibilidad simplicial–coalgebraica
 
 Los objetos simpliciales en $\mathrm{Coalg}(F)$ corresponden a objetos simpliciales $S$ de $\mathcal C$ con una transformación natural $c : S \Rightarrow F \circ S$; la naturalidad respecto de caras y degeneraciones equivale a la compatibilidad con todos los morfismos de $\Delta$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Simplicial.CompatibilidadSimplicialCoalgebraica`](LeanGaia/Enunciados/Simplicial/CompatibilidadSimplicial.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Simplicial.compatibilidadSimplicialCoalgebraica`](LeanGaia/Pruebas/Simplicial/CompatibilidadSimplicial.lean)
+- **En el paper:** [`paper/resultados/T2.tex`](paper/resultados/T2.tex)
 - **Fuente:** Informe, §7 T2 (prioridad muy alta)
 - **Mathlib:** `SimplicialObject` existe; la correspondencia no.
 - **Depende de:** T1
@@ -44,19 +45,19 @@ Para tipos $A$, $B$ sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times 
 - **Enunciado en Lean:** [`AprendicesCoalgebras.AprendicesComoCoalgebras`](LeanGaia/Enunciados/Foundations/AprendicesCoalgebras.lean)
 - **Prueba en Lean:** [`AprendicesCoalgebras.aprendicesComoCoalgebras`](LeanGaia/Pruebas/Foundations/AprendicesCoalgebras.lean)
 - **En el paper:** [`paper/resultados/Q1.1.tex`](paper/resultados/Q1.1.tex)
-- **Fuente:** Informe §5.1 (segunda construcción y «Primer objetivo en Lean»); Fong–Spivak–Tuyéras, Def. II.1 y Obs. II.3
+- **Fuente:** Informe §5.1, segunda construcción. Fong–Spivak–Tuyéras, Def. II.1 y §II, p. 4. Spivak, Learners’ Languages, Prop. 2.18 (equivalencia con coálgebras polinomiales para entradas y salidas fijas).
 - **Mathlib:** `CategoryTheory.Endofunctor.Coalgebra` (con `Coalgebra.isoMk`). `Aprendiz` y `Aprendiz.Equivalentes` ya están en `LeanGaia.Retropropagacion` (A5): reusarlos.
 - **Issue:** [#78](https://github.com/Mainredd/lean-gaia/issues/78)
 
 ### ✅ Q1.2. La coálgebra de actualización y lo que pierde
 
-Sea $F_D(X) = X^{A \times B}$ y, para un aprendiz $L = (P, I, U, r) : A \to B$, $c_U : P \to P^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$. (1) Una función $f : P \to P'$ es un morfismo de coálgebras $c_U \to c_{U'}$ si y sólo si $U'(f(p), a, b) = f(U(p, a, b))$ para todos $p, a, b$. (2) Si $L$ y $L'$ son equivalentes, $c_U$ y $c_{U'}$ son isomorfas en $\mathrm{Coalg}(F_D)$. (3) La recíproca es falsa, y $c_U$ no determina ni $I$ ni $r$: hay aprendices con el mismo $P$ y la misma $U$ que difieren sólo en $I$ y no son equivalentes, y otros que difieren sólo en $r$ y no son equivalentes.
+Sea $F_D(X) = X^{A \times B}$ y, para un aprendiz $L = (P, I, U, r) : A \to B$, $c_U : P \to P^{A \times B}$ con $c_U(p)(a,b) = U(p,a,b)$. (1) Una función $f : P \to P'$ es un morfismo de coálgebras $c_U \to c_{U'}$ si y sólo si $U'(f(p), a, b) = f(U(p, a, b))$ para todos $p, a, b$. (2) Si $L$ y $L'$ son equivalentes, $c_U$ y $c_{U'}$ son isomorfas en $\mathrm{Coalg}(F_D)$. (3a) Existen aprendices con coálgebras de actualización isomorfas que no son equivalentes si y sólo si ($A$ es no vacío y $B$ tiene al menos dos elementos) o ($A$ tiene al menos dos elementos y $B$ es no vacío). (3b) Bajo la primera condición hay un par que difiere sólo en $I$. (3c) Bajo la segunda hay un par que difiere sólo en $r$. En ambos pares se conservan $P$ y $U$ y los aprendices son inequivalentes.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`CoalgebraActualizacion.CoalgebraActualizacionPierde`](LeanGaia/Enunciados/Foundations/CoalgebraActualizacion.lean)
 - **Prueba en Lean:** [`CoalgebraActualizacion.coalgebraActualizacionPierde`](LeanGaia/Pruebas/Foundations/CoalgebraActualizacion.lean)
 - **En el paper:** [`paper/resultados/Q1.2.tex`](paper/resultados/Q1.2.tex)
-- **Fuente:** Informe §5.1 (primera construcción: «representa la dinámica de actualización, pero no recupera automáticamente las funciones de implementación y solicitud»); Fong–Spivak–Tuyéras, Obs. II.3
+- **Fuente:** Informe §5.1 (primera construcción: «representa la dinámica de actualización, pero no recupera automáticamente las funciones de implementación y solicitud»); Fong–Spivak–Tuyéras, §II, p. 4
 - **Mathlib:** `CategoryTheory.Endofunctor.Coalgebra`; el funtor $X \mapsto X^{A \times B}$ sobre tipos no tiene nombre propio. `Aprendiz` y `Aprendiz.Equivalentes` ya están en `LeanGaia.Retropropagacion` (A5): reusarlos.
 - **Issue:** [#79](https://github.com/Mainredd/lean-gaia/issues/79)
 
@@ -81,30 +82,31 @@ Sea $F : C \to C$ un endofuntor cualquiera y $U : \mathrm{Coalg}(F) \to C$ el fu
 - **Enunciado en Lean:** [`Coalgebras.ColimitesDeCoalgebras`](LeanGaia/Enunciados/Foundations/ColimitesCoalgebras.lean)
 - **Prueba en Lean:** [`Coalgebras.colimitesDeCoalgebras`](LeanGaia/Pruebas/Foundations/ColimitesCoalgebras.lean)
 - **En el paper:** [`paper/resultados/Q6.1.tex`](paper/resultados/Q6.1.tex)
-- **Fuente:** Informe §5.3 (motiva el problema: la coálgebra de un grado se arma sumando las de sus símplices). Rutten, *Universal coalgebra*, 2000, Teorema 4.5 (§4.4, p. 29): el olvido de las coálgebras de un endofuntor de **Set** crea colímites. Reconstrucción propia: la extensión a una categoría base cualquiera, con el colímite subyacente dado; es dual de que el olvido de las álgebras de un endofuntor crea límites
-- **Mathlib:** `Endofunctor.Coalgebra` y `Coalgebra.forget` no tienen colímites en Mathlib. Análogos: `Monad.forgetCreatesLimits` (álgebras de una mónada) y `Comonad.forgetCreatesColimits` (coálgebras de una comónada, con una hipótesis de preservación que acá no hace falta). Usar `CreatesColimitsOfSize` y `hasColimit_of_created`.
+- **Fuente:** Informe §5.3 (coproductos por grado). Adámek, Introduction to Coalgebra (2005), Prop. 4.3, y Barr, Terminal coalgebras in well-founded set theory (1993), Prop. 1.1, dan el resultado en una categoría base arbitraria. Rutten, Universal coalgebra (2000), Teor. 4.5, trata el caso de conjuntos.
+- **Mathlib:** Para una comónada, `Comonad.forgetCreatesColimit` crea colímites sin hipótesis de preservación. Q6.1 trata las coálgebras de un endofuntor arbitrario (`Endofunctor.Coalgebra`, `Coalgebra.forget`) mediante `CreatesColimitsOfSize`.
 - **Issue:** [#90](https://github.com/Mainredd/lean-gaia/issues/90)
 
 ### ✅ Q6.2. De una coálgebra por símplice a una por grado
 
-Sea $X$ un conjunto simplicial, $\pi : \int X \to \Delta^{op}$ la proyección desde su categoría de elementos (objetos: pares $([n], \sigma)$ con $\sigma \in X_n$; es $(\Delta/X)^{op}$, así que los diagramas $M : (\Delta/X)^{op} \to \mathrm{Coalg}(F)$ del informe son funtores $\int X \to \mathrm{Coalg}(F)$), $C$ una categoría con coproductos indexados por los $X_n$ y $F : C \to C$. (1) Todo $M : \int X \to \mathrm{Coalg}(F)$ tiene extensión de Kan izquierda puntual $\mathrm{Lan}_\pi M$ a lo largo de $\pi$ (un objeto simplicial en $\mathrm{Coalg}(F)$), y en cada grado $n$ los morfismos $M([n], \sigma) \to (\mathrm{Lan}_\pi M)_n$ de la unidad, con $\sigma \in X_n$, forman un coproducto en $\mathrm{Coalg}(F)$: $(\mathrm{Lan}_\pi M)_n \cong \coprod_{\sigma \in X_n} M([n], \sigma)$. (2) En consecuencia $\mathrm{Lan}_\pi$ es adjunto a izquierda de la restricción $\pi^* : S \mapsto S \circ \pi$, de objetos simpliciales en $\mathrm{Coalg}(F)$ a diagramas $\int X \to \mathrm{Coalg}(F)$. (3) Si $X$ es terminal (cada $X_n$ tiene un único elemento: es $\Delta^0$), $\pi^*$ es una equivalencia de categorías: una coálgebra por grado es lo mismo que una coálgebra por símplice de $\Delta^0$.
+Sea $X$ un conjunto simplicial, $\pi : \int X \to \Delta^{op}$ la proyección desde su categoría de elementos (objetos: pares $([n], \sigma)$ con $\sigma \in X_n$; es $(\Delta/X)^{op}$, así que los diagramas $M : (\Delta/X)^{op} \to \mathrm{Coalg}(F)$ del informe son funtores $\int X \to \mathrm{Coalg}(F)$), $C$ una categoría con coproductos indexados por los $X_n$ y $F : C \to C$. (1) Todo $M : \int X \to \mathrm{Coalg}(F)$ tiene extensión de Kan izquierda puntual $\mathrm{Lan}_\pi M$ a lo largo de $\pi$ (un objeto simplicial en $\mathrm{Coalg}(F)$), y en cada grado $n$ los morfismos $M([n], \sigma) \to (\mathrm{Lan}_\pi M)_n$ de la unidad, con $\sigma \in X_n$, forman un coproducto en $\mathrm{Coalg}(F)$: $(\mathrm{Lan}_\pi M)_n \cong \coprod_{\sigma \in X_n} M([n], \sigma)$. (2) En consecuencia $\mathrm{Lan}_\pi$ es adjunto a izquierda de la restricción $\pi^* : S \mapsto S \circ \pi$, de objetos simpliciales en $\mathrm{Coalg}(F)$ a diagramas $\int X \to \mathrm{Coalg}(F)$. (3) Si $X$ es terminal (cada $X_n$ tiene un único elemento: $X$ es canónicamente isomorfo a $\Delta^0$), $\pi^*$ es una equivalencia de categorías: una coálgebra por grado es lo mismo que una coálgebra por símplice de $\Delta^0$.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Coalgebras.CoalgebraPorGrado`](LeanGaia/Enunciados/Simplicial/CoalgebraPorGrado.lean)
 - **Prueba en Lean:** [`Coalgebras.coalgebraPorGrado`](LeanGaia/Pruebas/Simplicial/CoalgebraPorGrado.lean)
 - **En el paper:** [`paper/resultados/Q6.2.tex`](paper/resultados/Q6.2.tex)
 - **Fuente:** Informe §5.3 («¿Bajo qué condiciones se relacionan ambas construcciones?» y la tabla «una coalgebra por grado / una coalgebra por símplice»). Reconstrucción propia: $\pi$ es una opfibración discreta, y la extensión de Kan izquierda a lo largo de una opfibración discreta es la suma sobre las fibras (Mac Lane, *Categories for the Working Mathematician*, X.3)
-- **Mathlib:** `CategoryOfElements.π` (`X.Elements` para `X : SSet`, que es `SimplicialObject (Type u)`), `Functor.HasPointwiseLeftKanExtension`, `Functor.lan` y `Functor.lanAdjunction`, `Limits.Cofan.IsColimit`. Los coproductos en `Coalgebra F` salen de Q6.1.
+- **Mathlib:** `CategoryTheory.CategoryOfElements.π` (`X.Elements` para `X : SSet`, que es `SimplicialObject (Type u)`), `Functor.HasPointwiseLeftKanExtension`, `Functor.lan` y `Functor.lanAdjunction`, `Limits.Cofan.IsColimit`. Los coproductos en `Coalgebra F` salen de Q6.1.
 - **Depende de:** Q6.1
 - **Issue:** [#91](https://github.com/Mainredd/lean-gaia/issues/91)
 
-### 📝 Q6.3. Cuándo una coálgebra por grado viene de una por símplice
+### ✅ Q6.3. Cuándo una coálgebra por grado viene de una por símplice
 
-Sea $F : \mathrm{Type} \to \mathrm{Type}$, $X$ un conjunto simplicial, $\pi$ y $\mathrm{Lan}_\pi$ como en Q6.2, y $S$ un objeto simplicial en $\mathrm{Coalg}(F)$ con conjunto simplicial subyacente $US$ y estructuras $c_n : S_n \to F(S_n)$. Son equivalentes: (a) $S \cong \mathrm{Lan}_\pi M$ para algún $M : \int X \to \mathrm{Coalg}(F)$; (b) hay un morfismo de conjuntos simpliciales $q : US \to X$ cuyas fibras son subcoálgebras: para todo $n$, todo $\sigma \in X_n$ y todo $s \in S_n$ con $q_n(s) = \sigma$, $c_n(s)$ está en la imagen de $F(\iota_\sigma) : F(q_n^{-1}(\sigma)) \to F(S_n)$, donde $\iota_\sigma$ es la inclusión de la fibra. Además, si vale (b), se puede tomar como $M$ el diagrama de fibras: $M([n], \sigma) = q_n^{-1}(\sigma)$, con la estructura de coálgebra y los operadores simpliciales de $S$ restringidos.
+Sean $F$ un endofuntor de tipos, $X$ un conjunto simplicial, $\pi:\int X\to\Delta^{op}$ y $S$ un objeto simplicial en $\mathrm{Coalg}(F)$ con subyacente $US$ y estructuras $c_n$. Existe $M$ con $S\cong\mathrm{Lan}_\pi M$ si y sólo si existe $q:US\to X$ cuyas fibras son subcoálgebras. Para un $q$ fijo vale un segundo bicondicional. La condición de fibras ($c_n(s)$ pertenece a la imagen de $F(\iota_{n,\sigma})$ para cada $s\in q_n^{-1}(\sigma)$, con $\iota_{n,\sigma}$ la inclusión) equivale a que existan $M$ y una unidad $\alpha:M\to S\circ\pi$ que exhiba a $S$ como extensión de Kan izquierda y cuyas componentes subyacentes sean inyectivas con imagen exactamente $q_n^{-1}(\sigma)$. El primer criterio sólo exige alguna graduación $q$. El segundo identifica los sumandos para la graduación prescrita.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Coalgebras.CoalgebraPorGradoDesdeFibras`](LeanGaia/Enunciados/Simplicial/CoalgebraPorGradoDesdeFibras.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`Coalgebras.coalgebraPorGradoDesdeFibras`](LeanGaia/Pruebas/Simplicial/CoalgebraPorGradoDesdeFibras.lean)
+- **En el paper:** [`paper/resultados/Q6.3.tex`](paper/resultados/Q6.3.tex)
 - **Fuente:** Informe §5.3 («¿Bajo qué condiciones se relacionan ambas construcciones?» y «¿Puede la segunda reconstruirse a partir de la primera mediante fibras?»). Reconstrucción propia: versión coalgebraica de la equivalencia entre diagramas sobre $\int X$ y conjuntos simpliciales sobre $X$
 - **Mathlib:** `CategoryOfElements.π`, `overEquivPresheafCostructuredArrow` y `CategoryOfElements.costructuredArrowYonedaEquivalence` (diagramas sobre los elementos de $X$ frente a prehaces sobre $X$, sin coálgebras). En `Type`, $F(\iota_\sigma)$ es inyectiva si la fibra no es vacía, porque $\iota_\sigma$ tiene inversa a izquierda.
 - **Depende de:** Q6.2
@@ -138,14 +140,14 @@ Si $r\,T_X = T_Y\,r$ y $T_X(x) = x$, entonces $T_Y(r(x)) = r(x)$.
 
 ### ✅ T6. Actualizaciones cuadráticas
 
-Con $L_\sigma(p) = \tfrac12 p^\top Q_\sigma p - b_\sigma^\top p$ y $T_\sigma(p) = (I - \eta_\sigma Q_\sigma)p + \eta_\sigma b_\sigma$: $r\,T_\sigma = T_\tau\,r$ si y sólo si $\eta_\sigma\, r\, Q_\sigma = \eta_\tau\, Q_\tau\, r$ y $\eta_\sigma\, r\, b_\sigma = \eta_\tau\, b_\tau$.
+En dimensión finita real, si $Q$ es simétrica, $L(p)=\tfrac12 p^\top Qp-b^\top p$ es diferenciable en todo $p$, con $DL(p)[w]=(Qp-b)^\top w$ y paso de gradiente $T(p)=p-\eta(Qp-b)$. Para las actualizaciones afines $T_i(p)=(I-\eta_i Q_i)p+\eta_i b_i$ y una restricción lineal $r$, $r T_\sigma=T_\tau r$ si y sólo si $\eta_\sigma rQ_\sigma=\eta_\tau Q_\tau r$ y $\eta_\sigma rb_\sigma=\eta_\tau b_\tau$. Este criterio vale para matrices arbitrarias.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Cuadraticas.ActualizacionesCuadraticas`](LeanGaia/Enunciados/Dynamics/ActualizacionesCuadraticas.lean)
 - **Prueba en Lean:** [`Cuadraticas.actualizacionesCuadraticas`](LeanGaia/Pruebas/Dynamics/ActualizacionesCuadraticas.lean)
 - **En el paper:** [`paper/resultados/T6.tex`](paper/resultados/T6.tex)
 - **Fuente:** Informe, §6 y §7 T6
-- **Mathlib:** Sin relevar.
+- **Mathlib:** `Matrix.toQuadraticMap'`, `Matrix.mulVec` y `Matrix.ext_of_mulVec_single`.
 - **Depende de:** T3
 - **Issue:** [#29](https://github.com/Mainredd/lean-gaia/issues/29)
 
@@ -157,18 +159,19 @@ Sea $e(x, y) = (x - y)^2/2$ el error cuadrático y $\varepsilon \in \mathbb R$. 
 - **Enunciado en Lean:** [`ReglaDelta.ReglaDeltaEsRetropropagacion`](LeanGaia/Enunciados/Dynamics/ReglaDelta.lean)
 - **Prueba en Lean:** [`ReglaDelta.reglaDeltaEsRetropropagacion`](LeanGaia/Pruebas/Dynamics/ReglaDelta.lean)
 - **En el paper:** [`paper/resultados/Q10.1.tex`](paper/resultados/Q10.1.tex)
-- **Fuente:** GAIA (Mahadevan 2024), p. 7 (los horns internos son la composición de `Learn` de Fong et al.); Fong–Spivak–Tuyéras, Teorema III.2; Informe §5.4 («construir un ejemplo concreto de aprendizaje en el que el filler pueda calcularse explícitamente y demostrar que corresponde a una actualización conocida»). Reconstrucción propia: la regla delta es Widrow y Hoff (1960)
+- **Fuente:** Fong–Spivak–Tuyéras, Teor. III.2, Ej. III.4 (error cuadrático) y Ej. V.3 (multiplicación escalar). Widrow y Hoff, Adaptive Switching Circuits (1960), para la actualización LMS. Informe §5.4 y GAIA, pp. 7–8. La formulación matricial incluye el pedido y la identificación de parámetros.
 - **Mathlib:** `gradient` (`∇`) en `EuclideanSpace`, `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`, `finProdFinEquiv` para codificar $\mathbb R^{m \times n}$ en $\mathbb R^{mn}$. `Aprendiz`, `Aprendiz.Equivalentes`, `ParaMor` y `retropropagacion` están en `LeanGaia.Retropropagacion` (A5): reusarlos.
 - **Depende de:** A5
 - **Issue:** [#99](https://github.com/Mainredd/lean-gaia/issues/99)
 
-### 📝 Q10.2. El horn interno de dos capas lineales
+### ✅ Q10.2. El horn interno de dos capas lineales
 
-En el nervio de `Learn`, el horn interno $\Lambda^2_1$ con aristas $f : \mathbb R^n \to \mathbb R^m$ y $g : \mathbb R^m \to \mathbb R^l$ se llena, de forma única a menos de equivalencia, con la composición $f \cdot g$. Sean $f$ y $g$ los aprendices de la regla delta de Q10.1 con la misma tasa $\varepsilon$. (1) $f \cdot g$ tiene parámetros $(W_1, W_2)$, implementación $W_2 W_1 a$, actualización $U((W_1, W_2), a, c) = (W_1 - \varepsilon\, W_2^{\top} \delta\, a^{\top},\ W_2 - \varepsilon\, \delta\, (W_1 a)^{\top})$ con $\delta = W_2 W_1 a - c$, y pedido $r((W_1, W_2), a, c) = a - W_1^{\top} W_2^{\top} \delta$: es el paso de descenso por gradiente de $\tfrac12 \lVert W_2 W_1 a - c \rVert^2$ en $(W_1, W_2)$, la retropropagación clásica de una red lineal de dos capas. (2) El filler no es la regla delta del producto: hay $\varepsilon$, $W_1$, $W_2$, $a$, $c$ (con $n = m = l = 1$) para los que $W_2' W_1' \neq W_2 W_1 - \varepsilon\, \delta\, a^{\top}$, donde $(W_1', W_2') = U((W_1, W_2), a, c)$.
+En la descripción del nervio de `Learn` por representantes módulo equivalencia, el horn interno $\Lambda^2_1$ con aristas $f : \mathbb R^n \to \mathbb R^m$ y $g : \mathbb R^m \to \mathbb R^l$ se llena, de forma única a menos de equivalencia, con la composición $f \cdot g$. Sean $f$ y $g$ los aprendices de la regla delta de Q10.1 con la misma tasa $\varepsilon$. (1) $f \cdot g$ tiene parámetros $(W_1, W_2)$, implementación $W_2 W_1 a$, actualización $U((W_1, W_2), a, c) = (W_1 - \varepsilon\, W_2^{\top} \delta\, a^{\top},\ W_2 - \varepsilon\, \delta\, (W_1 a)^{\top})$ con $\delta = W_2 W_1 a - c$, y pedido $r((W_1, W_2), a, c) = a - W_1^{\top} W_2^{\top} \delta$: es el paso de descenso por gradiente de $\tfrac12 \lVert W_2 W_1 a - c \rVert^2$ en $(W_1, W_2)$, la retropropagación clásica de una red lineal de dos capas. La identificación canónica que parte las coordenadas euclídeas y las reordena en $(W_1,W_2)$ es biyectiva y respeta $I,U,r$ punto a punto. (2) El filler no es la regla delta del producto: hay $\varepsilon$, $W_1$, $W_2$, $a$, $c$ (con $n = m = l = 1$) para los que $W_2' W_1' \neq W_2 W_1 - \varepsilon\, \delta\, a^{\top}$, donde $(W_1', W_2') = U((W_1, W_2), a, c)$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`HornInternoLineal.HornInternoDosCapasLinealesEnCoordenadas`](LeanGaia/Enunciados/Simplicial/HornInternoLineal.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`HornInternoLineal.hornInternoDosCapasLinealesEnCoordenadas`](LeanGaia/Pruebas/Simplicial/HornInternoLineal.lean)
+- **En el paper:** [`paper/resultados/Q10.2.tex`](paper/resultados/Q10.2.tex)
 - **Fuente:** GAIA (Mahadevan 2024), p. 7 («if f : A → B and g : B → C are two functions to be learned from a database of samples, their framework works out the updates to the composition g ∘ f»); Informe §5.4. Reconstrucción propia: la dinámica de redes lineales profundas (Saxe, McClelland y Ganguli 2014)
 - **Mathlib:** `Matrix.mulVec`, `Matrix.vecMulVec`, `Matrix.transpose`. Nervios: `CategoryTheory.nerve`, `SSet.horn` y `CategoryTheory.Nerve.quasicategory` (los horns internos del nervio de una categoría se llenan), pero `Learn` no es una categoría de Mathlib: el horn se expresa sobre representantes, con `Aprendiz.comp` de A5. El aprendiz de la regla delta sale de Q10.1.
 - **Depende de:** Q10.1
@@ -206,7 +209,7 @@ Si cada $P_\sigma$ es métrico completo no vacío, cada $T_\sigma$ es una contra
 
 ### ✅ T8. Estabilidad ante incompatibilidad aproximada
 
-Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$.
+Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ para todo $x \in X$ y $T_Y$ es contracción de constante $q<1$, entonces $d_Y(r T_X^n x, T_Y^n r x) \le \varepsilon\,\frac{1-q^n}{1-q}$; con puntos fijos, $d_Y(r(x^*), y^*) \le \frac{\varepsilon}{1-q}$.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Estabilidad.EstabilidadAproximada`](LeanGaia/Enunciados/Dynamics/EstabilidadAproximada.lean)
@@ -219,14 +222,14 @@ Si $d_Y(r T_X x, T_Y r x) \le \varepsilon$ y $T_Y$ es contracción de constante 
 
 ### ✅ Q15.1. El funtor de aprendices preserva pullbacks
 
-Sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$ el endofuntor de tipos de Q1.1 (`funtorAprendiz A B`). (1) $F_{A,B}$ preserva pullbacks: para todo cospan $X_1 \to X_{12} \leftarrow X_2$ de tipos, la imagen por $F_{A,B}$ del pullback es un pullback (en Mathlib, `PreservesLimitsOfShape WalkingCospan`). (2) $F_{A,B}$ preserva el objeto terminal si y sólo si $A$ es vacío o $A$ y $B$ tienen exactamente un elemento cada uno. (3) Si $A$ y $B$ no son vacíos y alguno de los dos tiene al menos dos elementos, $F_{A,B}$ tampoco preserva productos binarios (ya falla con dos copias del terminal), así que T5 no da estructura de coálgebra sobre el producto de dos aprendices. Interpretación: los módulos que comparten una interfaz se ensamblan siempre (T5 vale para todo pullback de aprendices), pero la yuxtaposición independiente de dos aprendices no es un límite de coálgebras de $F_{A,B}$; para eso hace falta el producto monoidal de `Learn` (P2).
+Sea $F_{A,B}(X) = (A \to B) \times (A \times B \to X \times A)$ el endofuntor de tipos de Q1.1 (`funtorAprendiz A B`). (1) $F_{A,B}$ preserva pullbacks: para todo cospan $X_1 \to X_{12} \leftarrow X_2$ de tipos, la imagen por $F_{A,B}$ del pullback es un pullback (en Mathlib, `PreservesLimitsOfShape WalkingCospan`). (2) $F_{A,B}$ preserva el objeto terminal si y sólo si $A$ es vacío o $A$ y $B$ tienen exactamente un elemento cada uno. (3) Si $A$ y $B$ no son vacíos y alguno de los dos tiene al menos dos elementos, $F_{A,B}$ tampoco preserva productos binarios (ya falla con dos copias del terminal). (4) Si $A$ o $B$ es vacío, o si ambos tienen un único elemento, $F_{A,B}$ preserva todos los productos binarios. Así, T5 se aplica a todo pullback de aprendices. En el régimen no vacío con algún tipo no trivial, la preservación falla ya para $1\times1$ y T5 no garantiza un producto sobre el producto de parámetros de dos aprendices cualesquiera. El tensor de `Learn` de A5 es otra construcción.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`PreservacionFuntorAprendiz.FuntorAprendizPreservaPullbacks`](LeanGaia/Enunciados/Gluing/PreservacionFuntorAprendiz.lean)
 - **Prueba en Lean:** [`PreservacionFuntorAprendiz.funtorAprendizPreservaPullbacks`](LeanGaia/Pruebas/Gluing/PreservacionFuntorAprendiz.lean)
 - **En el paper:** [`paper/resultados/Q15.1.tex`](paper/resultados/Q15.1.tex)
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «identificar cuándo las hipótesis son razonables») y §5.1 (el endofuntor $F_{A,B}$). Reconstrucción propia: la verificación para $F_{A,B}$ y el criterio para el terminal
-- **Mathlib:** `funtorAprendiz` (Q1.1), `Limits.PreservesLimitsOfShape`, `Limits.WalkingCospan`, `Limits.Types.pullbackLimitCone`, `Limits.Types.PullbackObj`, `Limits.prod_preservesConnectedLimits` (producto por un objeto fijo y límites conexos), `Limits.PreservesLimit`, `Limits.IsTerminal`. No está la preservación para este funtor.
+- **Mathlib:** `funtorAprendiz` (Q1.1), `Limits.PreservesLimitsOfShape`, `Limits.WalkingCospan`, `Limits.Types.pullbackLimitCone`, `Limits.Types.PullbackObj`, `CategoryTheory.prod_preservesConnectedLimits` (producto por un objeto fijo y límites conexos), `Limits.PreservesLimit`, `Limits.IsTerminal`. No está la preservación para este funtor.
 - **Depende de:** Q1.1
 - **Issue:** [#133](https://github.com/Mainredd/lean-gaia/issues/133)
 
@@ -243,9 +246,9 @@ Sean $L_1$, $L_2$, $L_{12}$ aprendices $A \to B$ (A5) y $f_1 : P_1 \to P_{12}$, 
 - **Depende de:** Q1.1, T5
 - **Issue:** [#134](https://github.com/Mainredd/lean-gaia/issues/134)
 
-### ✅ Q15.3. Sin preservar el pullback, el ensamblaje no es único
+### ✅ Q15.3. Sin preservación, el ensamblaje puede perder la unicidad
 
-Sea $F = \mathrm{Sym}^2$ el endofuntor de tipos de pares no ordenados ($X \mapsto \mathrm{Sym2}\,X$, con `Sym2.map` en funciones). Sean $X_1 = X_2 = \mathrm{Bool}$ con la dinámica constante $c(x) = \{\mathrm{false}, \mathrm{true}\}$, $X_{12} = \mathrm{Unit}$ con su única dinámica y $X_i \to X_{12}$ las funciones constantes (morfismos de coálgebras), cuyo pullback en tipos es $P = \mathrm{Bool} \times \mathrm{Bool}$. (1) $F$ no preserva ese pullback. (2) Hay dos estructuras distintas $c, c' : P \to \mathrm{Sym}^2 P$ compatibles con las dos proyecciones: $c(p) = \{(\mathrm{f},\mathrm{f}), (\mathrm{t},\mathrm{t})\}$ y $c'(p) = \{(\mathrm{f},\mathrm{t}), (\mathrm{t},\mathrm{f})\}$. (3) Con ninguna estructura compatible $(P, c)$ es un límite del cospan en $\mathrm{Coalg}(\mathrm{Sym}^2)$ en el sentido del punto 2 de T5: falla la existencia o la unicidad del morfismo inducido. Interpretación: si cada módulo propone un par no etiquetado de estados siguientes (actualización no determinista), el ensamblado no sabe qué candidato de un módulo va con cuál del otro; la hipótesis de preservación de T5 no se puede quitar.
+Sea $F = \mathrm{Sym}^2$ el endofuntor de tipos de pares no ordenados ($X \mapsto \mathrm{Sym2}\,X$, con `Sym2.map` en funciones). Sean $X_1 = X_2 = \mathrm{Bool}$ con la dinámica constante $c(x) = \{\mathrm{false}, \mathrm{true}\}$, $X_{12} = \mathrm{Unit}$ con su única dinámica y $X_i \to X_{12}$ las funciones constantes (morfismos de coálgebras), cuyo pullback en tipos es $P = \mathrm{Bool} \times \mathrm{Bool}$. (1) $F$ no preserva ese pullback. (2) Hay dos estructuras distintas $c, c' : P \to \mathrm{Sym}^2 P$ compatibles con las dos proyecciones: $c(p) = \{(\mathrm{f},\mathrm{f}), (\mathrm{t},\mathrm{t})\}$ y $c'(p) = \{(\mathrm{f},\mathrm{t}), (\mathrm{t},\mathrm{f})\}$. (3) Con ninguna estructura compatible $(P, c)$ es un límite del cospan en $\mathrm{Coalg}(\mathrm{Sym}^2)$ en el sentido del punto 2 de T5: para cada estructura compatible hay un cono sin morfismo mediador. En este ejemplo los dos emparejamientos de sucesores tienen las mismas proyecciones. La falta de preservación puede romper tanto la unicidad de la estructura como la propiedad universal.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`EnsamblajeSym2.EnsamblajeNoUnicoSinPreservacion`](LeanGaia/Enunciados/Gluing/EnsamblajeSym2.lean)
@@ -268,15 +271,16 @@ Sea $K$ un complejo simplicial abstracto con vértices en $V$ (una familia de su
 - **Mathlib:** `PreAbstractSimplicialComplex` y `AbstractSimplicialComplex` (`Mathlib.AlgebraicTopology.SimplicialComplex.Basic`; las caras son `Finset`), `Functor.Initial` (comas `CostructuredArrow` conexas), `Functor.Initial.isLimitWhiskerEquiv`, `Functor.Initial.hasLimit_of_comp`, `Functor.Initial.comp_hasLimit`, `Functor.sections`, `Monotone.functor`, `IsConnected`. No están el poset de caras como categoría ni este resultado.
 - **Issue:** [#149](https://github.com/Mainredd/lean-gaia/issues/149)
 
-### 📝 Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
+### ✅ Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
 
-Sea $C$ una categoría con objeto terminal y pullbacks, y $F : C \to C$ un endofuntor que preserva pullbacks (la hipótesis de T5 para ensamblar un par de módulos $P_1 \to P_{12} \leftarrow P_2$). (1) $F$ preserva el límite de todo diagrama $J \to C$ con $J$ finita y conexa; en particular preserva igualadores y el límite de cualquier ciclo finito de módulos e interfaces. No se pide que $F$ preserve el objeto terminal. (2) En consecuencia, para toda $J$ finita y conexa y todo diagrama $D : J \to \mathrm{Coalg}(F)$, $D$ tiene límite en $\mathrm{Coalg}(F)$ y el olvido $U : \mathrm{Coalg}(F) \to C$ lo preserva: el límite en $C$ de los estados tiene una única estructura de coálgebra compatible con las proyecciones, y con ella es el límite de $D$ (la conclusión de T5, sin suponer que $F$ preserva ese límite). Interpretación: en cuanto a la dinámica, la hipótesis por pares alcanza para el ensamblaje global de toda arquitectura conexa finita, con o sin ciclos; por Q15.1 vale para el funtor de aprendices $F_{A,B}$, que preserva pullbacks y no el terminal. Lo que un ciclo puede obstruir es que haya estados globales (Q16.2, Q16.3), no la dinámica sobre ellos. «Conexa» no se puede quitar: $F_{A,B}$ no preserva productos (Q15.1).
+Sea $C$ una categoría con objeto terminal y pullbacks, y $F : C \to C$ un endofuntor que preserva todos los pullbacks de $C$. (1) $F$ preserva el límite de todo diagrama $J \to C$ con $J$ finita y conexa; en particular preserva igualadores y el límite de cualquier ciclo finito de módulos e interfaces. No se pide que $F$ preserve el objeto terminal. (2) En consecuencia, para toda $J$ finita y conexa y todo diagrama $D : J \to \mathrm{Coalg}(F)$, $D$ tiene límite en $\mathrm{Coalg}(F)$ y el olvido $U : \mathrm{Coalg}(F) \to C$ lo preserva: el límite en $C$ de los estados tiene una única estructura de coálgebra compatible con las proyecciones, y con ella es el límite de $D$ (la conclusión de T5, sin suponer que $F$ preserva ese límite). Por Q15.1 el resultado se aplica a $F_{A,B}$. Aun cuando un ciclo impida la existencia de estados globales, el límite lleva la dinámica descrita. La conexidad importa, porque para $A,B$ no vacíos con alguno no trivial este funtor falla ya en $1\times1$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`LimitesConexos.PullbacksAlcanzanParaLimitesConexosFinitos`](LeanGaia/Enunciados/Gluing/LimitesConexosFinitos.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`LimitesConexos.pullbacksAlcanzanParaLimitesConexosFinitos`](LeanGaia/Pruebas/Gluing/LimitesConexosFinitos.lean)
+- **En el paper:** [`paper/resultados/Q16.4.tex`](paper/resultados/Q16.4.tex)
 - **Fuente:** Informe §5.6 («Si el endofuntor $F$ preserva el pullback correspondiente, se puede construir una estructura coalgebraica sobre $P$ compatible con las proyecciones»; «¿La compatibilidad por pares es suficiente para la compatibilidad global?») y §7 T5. El hecho (1) es conocido (folklore: en una categoría con objeto terminal, preservar pullbacks equivale a preservar límites conexos finitos). Reconstrucción propia: la prueba por la categoría rebanada sobre $F(1)$ y la aplicación a coálgebras. Contexto: Paré, *Simply connected limits* (Canad. J. Math. 42, 1990); Carboni y Johnstone, *Connected limits, familial representability and Artin glueing* (Math. Structures Comput. Sci. 5, 1995)
-- **Mathlib:** `Limits.preservesFiniteLimits_of_preservesTerminal_and_pullbacks` (preservar terminal y pullbacks da todos los límites finitos), `Over.post` (el funtor inducido en las rebanadas), `Over.preservesLimitsOfShape_forget_of_isConnected` y `Over.createsLimitsOfShapeForgetOfIsConnected` (el olvido de una rebanada preserva y crea límites conexos), `IsConnected`, `FinCategory`, `PreservesLimitsOfShape`, `WalkingCospan`. `DinamicasSobreLimites` (T5) da el paso (2). No está el enunciado «preservar pullbacks implica preservar límites conexos finitos».
+- **Mathlib:** `Limits.preservesFiniteLimits_of_preservesTerminal_and_pullbacks` (preservar terminal y pullbacks da todos los límites finitos), `Over.lift` (factorización por la rebanada sobre $F(1)$), `Over.preservesLimitsOfShape_forget_of_isConnected` y `Over.createsLimitsOfShapeForgetOfIsConnected` (el olvido de una rebanada preserva y crea límites conexos), `IsConnected`, `FinCategory`, `PreservesLimitsOfShape`, `WalkingCospan`. `DinamicasSobreLimites` (T5) da el paso (2). No está el enunciado «preservar pullbacks implica preservar límites conexos finitos».
 - **Depende de:** T5
 - **Issue:** [#152](https://github.com/Mainredd/lean-gaia/issues/152)
 
@@ -311,13 +315,13 @@ Definir una equivalencia entre arquitecturas coalgebraicas simpliciales y estudi
 
 ### ✅ Q10.3. Horns externos de `Learn`: inversas a izquierda
 
-Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A \to B$ y $h : A \to C$ es hallar $g : B \to C$ con $f \cdot g \simeq h$. (1) Para un aprendiz $f = (P, I, U, r) : A \to B$, existe $g : B \to A$ con $f \cdot g \simeq \mathrm{id}_A$ (el horn $\Lambda^2_0$ con $h = \mathrm{id}_A$ se llena) si y sólo si $P$ tiene exactamente un elemento $p_0$, $I(p_0, -) : A \to B$ es inyectiva, $r(p_0, a, -) : B \to A$ es sobreyectiva para todo $a$, y $A$ no es vacío o $B$ es vacío. (2) $f$ tiene inversa a izquierda si y sólo si todo horn $\Lambda^2_0$ con primera arista $f$ se llena: para todo $C$ y todo $h : A \to C$ hay $g$ con $f \cdot g \simeq h$. (3) Si hay aprendizaje no hay relleno: para todo $\varepsilon$, todo $e$ y todo $F : \mathbb R^n \to \mathbb R^m$ de `Para` con al menos un parámetro, ningún $g$ cumple $L_{\varepsilon,e}(F) \cdot g \simeq \mathrm{id}$. En particular el nervio de `Learn` es una cuasicategoría que no es un complejo de Kan.
+Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A \to B$ y $h : A \to C$ es hallar $g : B \to C$ con $f \cdot g \simeq h$. (1) Para un aprendiz $f = (P, I, U, r) : A \to B$, existe $g : B \to A$ con $f \cdot g \simeq \mathrm{id}_A$ (el horn $\Lambda^2_0$ con $h = \mathrm{id}_A$ se llena) si y sólo si $P$ tiene exactamente un elemento $p_0$, $I(p_0, -) : A \to B$ es inyectiva, $r(p_0, a, -) : B \to A$ es sobreyectiva para todo $a$, y $A$ no es vacío o $B$ es vacío. (2) $f$ tiene inversa a izquierda si y sólo si todo horn $\Lambda^2_0$ con primera arista $f$ se llena: para todo $C$ y todo $h : A \to C$ hay $g$ con $f \cdot g \simeq h$. (3) El horn con $h=\mathrm{id}_A$ puede quedar obstruido. En particular, para todo $\varepsilon$, todo $e$ y todo $F : \mathbb R^n \to \mathbb R^m$ de `Para` con al menos un parámetro, ningún $g$ cumple $L_{\varepsilon,e}(F) \cdot g \simeq \mathrm{id}$. Por tanto falla el relleno de todos los horns externos con esa primera arista. El enunciado formal expresa la obstrucción sobre representantes.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`HornsExternos.HornsExternosInversasIzquierda`](LeanGaia/Enunciados/Simplicial/HornsExternosInversas.lean)
 - **Prueba en Lean:** [`HornsExternos.hornsExternosInversasIzquierda`](LeanGaia/Pruebas/Simplicial/HornsExternosInversas.lean)
 - **En el paper:** [`paper/resultados/Q10.3.tex`](paper/resultados/Q10.3.tex)
-- **Fuente:** GAIA (Mahadevan 2024), p. 7 y §4.3, p. 28 («filling the outer horn $\Lambda^2_0$ when the morphism between {0} and {1} is f and that between {0} and {2} is the identity 1 is tantamount to finding the left inverse of f up to homotopy»); Informe §5.4 (horns internos y externos). Reconstrucción propia: en `Learn`, una categoría ordinaria, la inversa es estricta, a menos de la equivalencia de aprendices
+- **Fuente:** GAIA (Mahadevan 2024), pp. 7–8 y 28 («filling the outer horn $\Lambda^2_0$ when the morphism between {0} and {1} is f and that between {0} and {2} is the identity 1 is tantamount to finding the left inverse of f up to homotopy»); Informe §5.4 (horns internos y externos). Reconstrucción propia: en `Learn`, una categoría ordinaria, la inversa es estricta, a menos de la equivalencia de aprendices
 - **Mathlib:** `Function.Injective`, `Function.Surjective`, `Function.invFun`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `Aprendiz.Equivalentes`, `retropropagacion` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`; `SSet.KanComplex` y `SSet.horn` dan el vocabulario.
 - **Depende de:** A5
 - **Issue:** [#101](https://github.com/Mainredd/lean-gaia/issues/101)
@@ -330,18 +334,19 @@ Llenar en el nervio de `Learn` el horn externo $\Lambda^2_0$ con aristas $f : A 
 - **Enunciado en Lean:** [`Isomorfismos.IsomorfismosLearn`](LeanGaia/Enunciados/Simplicial/IsomorfismosLearn.lean)
 - **Prueba en Lean:** [`Isomorfismos.isomorfismosLearn`](LeanGaia/Pruebas/Simplicial/IsomorfismosLearn.lean)
 - **En el paper:** [`paper/resultados/Q10.4.tex`](paper/resultados/Q10.4.tex)
-- **Fuente:** GAIA (Mahadevan 2024), p. 8 («we can solve the outer horn problem … by assuming that the morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem»; el diagrama de los horns está en la p. 7); Informe §5.4 (distingue existencia y unicidad de fillers en general, sin mencionar `Learn`). Reconstrucción propia: la especialización al nervio ordinario de `Learn`, la caracterización de sus isomorfismos, el ejemplo y el criterio de relleno único
+- **Fuente:** GAIA (Mahadevan 2024), pp. 7–8 y 28 («we can solve the outer horn problem … by assuming that the morphism f : [0] → [1] has an inverse f⁻¹ : [1] → [0], and hence turn the outer horn into an inner horn problem»; el diagrama de los horns está en la p. 7); Informe §5.4 (distingue existencia y unicidad de fillers en general, sin mencionar `Learn`). Reconstrucción propia: la especialización al nervio ordinario de `Learn`, la caracterización de sus isomorfismos, el ejemplo y el criterio de relleno único
 - **Mathlib:** `Function.Bijective`, `Equiv.ofBijective`. `Aprendiz`, `Aprendiz.comp`, `Aprendiz.id`, `deBiyeccion`, `Aprendiz.Equivalentes` y las leyes de categoría (`LearnMonoidalSimetrica`) están en A5. Mathlib no tiene `Learn`.
 - **Depende de:** A5
 - **Issue:** [#102](https://github.com/Mainredd/lean-gaia/issues/102)
 
-### 📝 Q13.1. La unicidad hace compatible el levantamiento
+### ✅ Q13.1. La unicidad hace compatible el levantamiento
 
 Sean $F : C \to C$ un endofuntor, $U : \mathrm{Coalg}(F) \to C$ el olvido y, en $\mathrm{Coalg}(F)$, morfismos $i : A \to B$, $p : X \to Y$ y un cuadrado conmutativo $u : A \to X$, $v : B \to Y$ con $u \cdot p = i \cdot v$ (composición en orden diagramático, como `≫`). Supongamos que $U i$ tiene levantamientos *a lo sumo únicos* contra $F(U p)$: si $m, m' : UB \to F(UX)$ cumplen $Ui \cdot m = Ui \cdot m'$ y $m \cdot F(Up) = m' \cdot F(Up)$, entonces $m = m'$. (1) Todo levantamiento subyacente $\ell : UB \to UX$ ($Ui \cdot \ell = Uu$, $\ell \cdot Up = Uv$) es un morfismo de coálgebras: $c_B \cdot F(\ell) = \ell \cdot c_X$. En particular el cuadrado tiene levantamiento en $\mathrm{Coalg}(F)$ si y sólo si su imagen por $U$ lo tiene. (2) Si además $Ui$ tiene levantamientos únicos contra $Up$ (existencia y unicidad), entonces todo cuadrado de $i$ contra $p$ en $\mathrm{Coalg}(F)$ tiene un único levantamiento de coálgebras. (3) Para $F = \mathrm{id}_C$ basta que $Ui$ tenga levantamientos únicos contra $Up$: la ortogonalidad en $C$ implica la ortogonalidad en $\mathrm{Coalg}(\mathrm{id}_C)$.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`LevantamientosUnicos.UnicidadHaceCompatibleElLevantamiento`](LeanGaia/Enunciados/Lifting/UnicidadLevantamiento.lean)
-- **Prueba en Lean:** —
+- **Prueba en Lean:** [`LevantamientosUnicos.unicidadHaceCompatibleElLevantamiento`](LeanGaia/Pruebas/Lifting/UnicidadLevantamiento.lean)
+- **En el paper:** [`paper/resultados/Q13.1.tex`](paper/resultados/Q13.1.tex)
 - **Fuente:** Informe §5.5 («¿Cuándo un filler de los conjuntos simpliciales subyacentes se levanta a un filler que también preserve la estructura coalgebraica? […] debe verificarse adicionalmente $c_B \circ \ell = F(\ell) \circ c_A$»; «condiciones sobre $F$, los morfismos y las coalgebras que garanticen existencia, unicidad o computabilidad»). Reconstrucción propia: la condición suficiente por unicidad. T9 muestra que sin unicidad la conclusión falla
 - **Mathlib:** `Endofunctor.Coalgebra`, `Coalgebra.forget`, `Coalgebra.Hom` (campo `h`), `CommSq`, `CommSq.HasLift`, `CommSq.LiftStruct`, `HasLiftingProperty`. No está el resultado de transferencia de levantamientos únicos a coálgebras. T1 da la categoría de coálgebras.
 - **Depende de:** T1
@@ -349,27 +354,27 @@ Sean $F : C \to C$ un endofuntor, $U : \mathrm{Coalg}(F) \to C$ el olvido y, en 
 
 ### ✅ Q13.2. Horns internos de nervios con dinámica
 
-Con $F = \mathrm{id}$ sobre $\mathrm{SSet}$ (un sistema dinámico es un conjunto simplicial con un endomorfismo, como en T9). (1) Sean $X$ e $Y$ conjuntos simpliciales de Segal estrictos (por ejemplo nervios de categorías), con dinámicas $t_X$, $t_Y$, y $p : (X, t_X) \to (Y, t_Y)$ un morfismo de coálgebras. Para todo horn interno $\Lambda^n_k \subseteq \Delta^n$ ($0 < k < n$) con dinámicas $a$, $b$ que hacen de la inclusión $i$ un morfismo de coálgebras, todo cuadrado conmutativo de $i$ contra $p$ en $\mathrm{Coalg}(\mathrm{id})$ tiene un único levantamiento de coálgebras $(\Delta^n, b) \to (X, t_X)$, y es el filler simplicial. (2) La condición «interno» no se puede quitar, aun con nervios: hay una categoría $D$, un endofuntor de $D$ cuyo nervio da la dinámica $t$ de $N(D)$ y dinámicas $a$, $b$ sobre $\Lambda^2_0 \subseteq \Delta^2$ tales que un morfismo de coálgebras $(\Lambda^2_0, a) \to (N(D), t)$ se extiende a $\Delta^2$ como morfismo simplicial pero no como morfismo de coálgebras (con $Y = \Delta^0$). Interpretación (GAIA, p. 7): los horns internos son la composición de aprendices y su filler respeta siempre la dinámica; la obstrucción de T9 vive en los horns externos.
+Con $F = \mathrm{id}$ sobre $\mathrm{SSet}$ (un sistema dinámico es un conjunto simplicial con un endomorfismo, como en T9). (1) Sean $X$ e $Y$ conjuntos simpliciales de Segal estrictos (por ejemplo nervios de categorías), con dinámicas $t_X$, $t_Y$, y $p : (X, t_X) \to (Y, t_Y)$ un morfismo de coálgebras. Para todo horn interno $\Lambda^n_k \subseteq \Delta^n$ ($0 < k < n$) con dinámicas $a$, $b$ que hacen de la inclusión $i$ un morfismo de coálgebras, todo cuadrado conmutativo de $i$ contra $p$ en $\mathrm{Coalg}(\mathrm{id})$ tiene un único levantamiento de coálgebras $(\Delta^n, b) \to (X, t_X)$, y es el filler simplicial. (2) La condición «interno» no se puede quitar, aun con nervios: hay una categoría $D$, un endofuntor de $D$ cuyo nervio da la dinámica $t$ de $N(D)$ y dinámicas $a$, $b$ sobre $\Lambda^2_0 \subseteq \Delta^2$ tales que un morfismo de coálgebras $(\Lambda^2_0, a) \to (N(D), t)$ se extiende a $\Delta^2$ como morfismo simplicial pero no como morfismo de coálgebras (con $Y = \Delta^0$). Para $F=\mathrm{id}$ y bases de Segal estrictas, la obstrucción al relleno compatible puede aparecer en horns externos y queda excluida para los internos.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`HornsInternosNervios.HornsInternosDeNerviosConDinamica`](LeanGaia/Enunciados/Simplicial/HornsInternosNervios.lean)
 - **Prueba en Lean:** [`HornsInternosNervios.hornsInternosDeNerviosConDinamica`](LeanGaia/Pruebas/Simplicial/HornsInternosNervios.lean)
 - **En el paper:** [`paper/resultados/Q13.2.tex`](paper/resultados/Q13.2.tex)
 - **Fuente:** Informe §5.4 («el nervio de una categoría ordinaria tiene fillers únicos para horns internos»; «un contraejemplo en el que exista un filler simplicial, pero no un filler compatible con la dinámica») y §5.5; GAIA (Mahadevan 2024), p. 7. Reconstrucción propia: la aplicación de Q13.1 a los nervios. Testigo posible de (2): $D$ con objetos $0, 1, 2$, flechas $f : 0 \to 1$, $h : 0 \to 2$ y $g_1, g_2 : 1 \to 2$ con $g_1 f = g_2 f = h$; el endofuntor intercambia $g_1$ y $g_2$; $a$ y $b$ son identidades
-- **Mathlib:** `SSet.StrictSegal`, `SSet.IsStrictSegal`, `spine_injective`, `nerve`, `Nerve.strictSegal` (el nervio es de Segal estricto), `SSet.StrictSegal.quasicategory` (existencia de fillers internos; la unicidad sale de `spine_injective`), `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra`. Q13.1 da el paso de unicidad a compatibilidad; T9 es el contraejemplo con un horn de dimensión 1.
+- **Mathlib:** `SSet.StrictSegal`, `SSet.IsStrictSegal`, `spine_injective`, `nerve`, `Nerve.strictSegal` (el nervio es de Segal estricto), `SSet.StrictSegal.quasicategory` (existencia de fillers internos; la unicidad sale de `spine_injective`), `SSet.horn`, `SSet.stdSimplex`, `Endofunctor.Coalgebra`. Q13.1 da el paso de unicidad a compatibilidad; T9 es el contraejemplo con un horn de dimensión 0.
 - **Depende de:** Q13.1
 - **Issue:** [#121](https://github.com/Mainredd/lean-gaia/issues/121)
 
 ### ✅ Q13.3. Coálgebras de trayectorias: levantar sin obstrucción
 
-Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id}_C$. Para $Z$ en $C$, la coálgebra de trayectorias es $R(Z) = (\prod_{n \in \mathbb N} Z, \mathrm{desplazamiento})$, con $(z_0, z_1, \dots) \mapsto (z_1, z_2, \dots)$. (1) $R$ es un funtor $C \to \mathrm{Coalg}(\mathrm{id}_C)$ adjunto a derecha del olvido $U$: un morfismo de coálgebras $(A, a) \to R(Z)$ es lo mismo que un morfismo $A \to Z$ (la trayectoria $n \mapsto a^n \cdot h$, en orden diagramático). (2) Para todo morfismo de coálgebras $i$ y todo $q : Z \to W$ en $C$, $i$ tiene la propiedad de levantamiento a izquierda contra $R(q)$ en $\mathrm{Coalg}(\mathrm{id}_C)$ si y sólo si $Ui$ la tiene contra $q$ en $C$. (3) En $\mathrm{SSet}$: si $Z$ es un complejo de Kan, para todo horn $\Lambda^n_k \subseteq \Delta^n$ (interno o externo) con dinámicas $a$, $b$ compatibles con la inclusión, todo morfismo de coálgebras $(\Lambda^n_k, a) \to R(Z)$ se extiende a un morfismo de coálgebras $(\Delta^n, b) \to R(Z)$. Interpretación: si el destino es un espacio de trayectorias libre, la dinámica no agrega restricciones; las obstrucciones (T9, Q13.2) vienen de una dinámica no libre en el destino.
+Sea $C$ una categoría con productos indexados por $\mathbb N$ y $F = \mathrm{id}_C$. Para $Z$ en $C$, la coálgebra colibre de trayectorias es $R(Z) = (\prod_{n \in \mathbb N} Z, \mathrm{desplazamiento})$, con $(z_0, z_1, \dots) \mapsto (z_1, z_2, \dots)$. (1) $R$ es un funtor $C \to \mathrm{Coalg}(\mathrm{id}_C)$ adjunto a derecha del olvido $U$: un morfismo de coálgebras $(A, a) \to R(Z)$ es lo mismo que un morfismo $A \to Z$ (la trayectoria $n \mapsto a^n \cdot h$, en orden diagramático). (2) Para todo morfismo de coálgebras $i$ y todo $q : Z \to W$ en $C$, $i$ tiene la propiedad de levantamiento a izquierda contra $R(q)$ en $\mathrm{Coalg}(\mathrm{id}_C)$ si y sólo si $Ui$ la tiene contra $q$ en $C$. (3) En $\mathrm{SSet}$: si $Z$ es un complejo de Kan, para todo horn $\Lambda^n_k \subseteq \Delta^n$ con $n\ge 1$ (interno o externo) con dinámicas $a$, $b$ compatibles con la inclusión, todo morfismo de coálgebras $(\Lambda^n_k, a) \to R(Z)$ se extiende a un morfismo de coálgebras $(\Delta^n, b) \to R(Z)$. La adjunción transfiere la propiedad de levantamiento contra las flechas $R(q)$. El caso de extensión del punto (3) corresponde a $q:Z\to *$.
 
 - **Estado:** Probado
-- **Enunciado en Lean:** —
+- **Enunciado en Lean:** [`Trayectorias.CoalgebrasDeTrayectorias`](LeanGaia/Enunciados/Lifting/CoalgebrasDeTrayectorias.lean)
 - **Prueba en Lean:** [`Trayectorias.coalgebrasDeTrayectorias`](LeanGaia/Pruebas/Lifting/CoalgebrasDeTrayectorias.lean)
 - **En el paper:** [`paper/resultados/Q13.3.tex`](paper/resultados/Q13.3.tex)
-- **Fuente:** Informe §5.5 («Aquí aparecen posibles conexiones con sistemas de factorización débil, categorías de modelos y estructuras de fibración»). Reconstrucción propia: la coálgebra cofree de $\mathrm{id}_C$ y el transporte de levantamientos por adjunción
-- **Mathlib:** `CategoryTheory.Adjunction.hasLiftingProperty_iff` (levantamientos y adjunciones), `Limits.HasProductsOfShape`, `Limits.Pi.lift`, `Endofunctor.Coalgebra`, `Coalgebra.forget`, `SSet.KanComplex`, `SSet.horn`. Mathlib no tiene la coálgebra cofree de un endofuntor (sólo cofree para comónadas). T1 da la categoría de coálgebras.
+- **Fuente:** Informe §5.5 («Aquí aparecen posibles conexiones con sistemas de factorización débil, categorías de modelos y estructuras de fibración»). Reconstrucción propia: la coálgebra colibre de $\mathrm{id}_C$ y el transporte de levantamientos por adjunción
+- **Mathlib:** `CategoryTheory.Adjunction.hasLiftingProperty_iff` (levantamientos y adjunciones), `Limits.HasProductsOfShape`, `Limits.Pi.lift`, `Endofunctor.Coalgebra`, `Coalgebra.forget`, `SSet.KanComplex`, `SSet.horn`. Mathlib no tiene la coálgebra colibre de un endofuntor (sólo colibre para comónadas). T1 da la categoría de coálgebras.
 - **Depende de:** T1
 - **Issue:** [#122](https://github.com/Mainredd/lean-gaia/issues/122)
 
@@ -398,9 +403,9 @@ Sea $G$ un grafo simple con vértices $V$. Un *diagrama sobre $G$* da un tipo $P
 - **Mathlib:** `SimpleGraph`, `SimpleGraph.IsTree`, `SimpleGraph.IsAcyclic`, `SimpleGraph.Connected`, `SimpleGraph.isAcyclic_iff_forall_adj_isBridge` (acíclico = toda arista es puente), `SimpleGraph.IsTree.existsUnique_path`, `SimpleGraph.IsAcyclic.path_unique`, `SimpleGraph.Walk`, `SimpleGraph.Reachable`. No hay diagramas sobre un grafo ni este resultado. (1) usa elección; (2) tuerce una arista que no es puente.
 - **Issue:** [#151](https://github.com/Mainredd/lean-gaia/issues/151)
 
-## 6. Aplicación a Transformers
+## 6. Transformers y aprendizaje composicional
 
-Atención y arquitecturas concretas. Objetivos propuestos en este repositorio a partir del libro (no figuran en el informe).
+A1–A4 estudian el bloque Transformer del libro. A5 estudia aprendices parametrizados y retropropagación a partir de Fong–Spivak–Tuyéras. Son objetivos propuestos en este repositorio.
 
 ### ✅ A1. Softmax y permutaciones
 
@@ -429,13 +434,13 @@ $\mathrm{Att}(P X) = P\,\mathrm{Att}(X)$.
 
 ### ✅ A3. Bloque equivariante
 
-El bloque Transformer sin codificación posicional es equivariante por permutaciones.
+El bloque determinista de la Def. 26, sin términos posicionales ni máscara dependiente de posición, es equivariante al permutar tokens. Consta de atención multicabeza, conexiones residuales y una red por filas. La fórmula omite LayerNorm y se extiende a dimensiones finitas vacías.
 
 - **Estado:** Probado
 - **Enunciado en Lean:** [`Transformer.BloqueEquivariante`](LeanGaia/Enunciados/Transformers/BloqueEquivariante.lean)
 - **Prueba en Lean:** [`Transformer.bloqueEquivariante`](LeanGaia/Pruebas/Transformers/BloqueEquivariante.lean)
 - **En el paper:** [`paper/resultados/A3.tex`](paper/resultados/A3.tex)
-- **Fuente:** Propuesta propia (README)
+- **Fuente:** Libro, cap. 6, Def. 26 y p. 61. La extensión a dimensiones vacías es propia.
 - **Mathlib:** —
 - **Depende de:** A2
 - **Issue:** [#36](https://github.com/Mainredd/lean-gaia/issues/36)
@@ -453,13 +458,14 @@ $\mathcal C_T$ (libro, Def. 27) es una categoría y los bloques son morfismos.
 - **Depende de:** A3
 - **Issue:** [#39](https://github.com/Mainredd/lean-gaia/issues/39)
 
-### 📝 A5. Learn y retropropagación
+### ✅ A5. Learn y retropropagación
 
-`Learn` con su relación de equivalencia completa, y las leyes de funtor monoidal simétrico fuerte de la retropropagación de Fong–Spivak–Tuyéras, con derivadas, sobre representantes euclídeos de `Para` módulo isometrías afines. No es el funtor publicado: con el cociente por biyecciones diferenciables la retropropagación no está bien definida. Sin fidelidad (falsa) ni inyectividad en objetos.
+En aprendices módulo biyecciones de parámetros compatibles con $I,U,r$ se cumplen las leyes monoidales simétricas de `Learn`. Para $\varepsilon>0$ y error diferenciable con $y\mapsto\partial_1 e(x,y)$ biyectiva para cada $x$, la retropropagación satisface las leyes de funtor monoidal simétrico fuerte en representantes euclídeos diferenciables de `Para` módulo isometrías afines. El contraejemplo formalizado en `LeanGaia.ReglaDelta.ReparametrizacionPorEscalaFalla` muestra por qué la construcción falla para el cociente publicado por biyecciones diferenciables. La fidelidad falla en general y la inyectividad en objetos queda fuera del enunciado.
 
-- **Estado:** Enunciado aprobado, falta la prueba
+- **Estado:** Probado
 - **Enunciado en Lean:** [`Retropropagacion.RetropropagacionFuntorial`](LeanGaia/Enunciados/Foundations/Retropropagacion.lean)
-- **Prueba en Lean:** —
-- **Fuente:** Fong–Spivak–Tuyéras; libro
+- **Prueba en Lean:** [`Retropropagacion.retropropagacionFuntorial`](LeanGaia/Pruebas/Foundations/Retropropagacion.lean)
+- **En el paper:** [`paper/resultados/A5.tex`](paper/resultados/A5.tex)
+- **Fuente:** Fong–Spivak–Tuyéras, Prop. II.4 y Teor. III.2, con la restricción a isometrías afines. Libro, Defs. 31–32.
 - **Mathlib:** No hay `Learn` ni `Para`.
 - **Issue:** [#37](https://github.com/Mainredd/lean-gaia/issues/37)

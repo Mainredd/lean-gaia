@@ -3,7 +3,7 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# Q10.1. La regla delta es la retropropagación de una capa lineal (enunciado)
+# Q10.1. La regla delta de una capa lineal y el contraejemplo de escala de A5 (enunciados)
 
 Paso de la pregunta abierta P10 (seguimiento en el issue #96). El «Reporte sobre GAIA», §5.4,
 pide «construir un ejemplo concreto de aprendizaje en el que el filler pueda calcularse
@@ -14,14 +14,18 @@ cuadrático, y lo identifica con la regla delta (LMS) de Widrow y Hoff (1960).
 
 ## Lo que dice la fuente y lo que es reconstrucción propia
 
-* **Fuente.** La retropropagación `L_{ε,e} : Para → Learn` es la de Fong–Spivak–Tuyéras,
-  Teorema III.2, formalizada en A5 (`LeanGaia.Retropropagacion.retropropagacion`):
-  `U_I(p, a, b) = p - ε ∇_p E_I(p, a, b)` y `r_I(p, a, b) = f_a(∇_a E_I(p, a, b))`, con
-  `E_I(p, a, b) = ∑ⱼ e(I_j(p, a), b_j)`.
-* **Reconstrucción propia.** Que, para la capa lineal y `e(x, y) = (x - y)²/2`, el aprendiz que
-  resulta es (a menos de la equivalencia completa de `Learn`) el de la regla delta:
-  `U(W, a, b) = W - ε (W a - b) aᵀ` y `r(W, a, b) = a - Wᵀ (W a - b)`. Ni GAIA ni Fong et al.
-  hacen este cálculo; la regla delta es de Widrow y Hoff.
+* **Fuentes.** A5 formaliza las fórmulas del Teorema III.2 de Fong–Spivak–Tuyéras sobre
+  representantes euclídeos de `Para`. En el Ejemplo III.4 los autores calculan la actualización
+  y el pedido para el error cuadrático. En el Ejemplo V.3 dan ambos para la capa escalar
+  `I(w, x) = wx`. La actualización LMS procede de Widrow y Hoff, *Adaptive Switching Circuits*
+  (1960).
+* **Formalización.** Para toda matriz rectangular de pesos, `ReglaDeltaEsRetropropagacion`
+  identifica el aprendiz completo con el de actualización `W - ε (W a - b) aᵀ` y pedido
+  `a - Wᵀ (W a - b)`. La biyección entre parámetros euclídeos y matrices también forma parte
+  de la prueba.
+* **Contraejemplo de escala.** `ReparametrizacionPorEscalaFalla` formaliza el contraejemplo
+  descrito en A5 al cociente de la Def. III.1 de Fong et al. La escala `q = 2p` identifica dos
+  implementaciones diferenciables y cambia el paso de gradiente.
 
 ## Decisiones de formalización
 
@@ -57,8 +61,8 @@ namespace LeanGaia.ReglaDelta
 
 open Matrix LeanGaia.Retropropagacion
 
-/-- **Error cuadrático** `e(x, y) = (x - y)² / 2`, con `x` la salida y `y` el objetivo. Es el
-error que da la regla delta (Widrow–Hoff) en la retropropagación de Fong–Spivak–Tuyéras. -/
+/-- **Error cuadrático** `e(x, y) = (x - y)² / 2`, con `x` la salida e `y` el objetivo
+(Fong–Spivak–Tuyéras, Ejemplo III.4). -/
 noncomputable def errorCuadratico (x y : ℝ) : ℝ := (x - y) ^ 2 / 2
 
 /-- Matriz `W(p) ∈ ℝ^{m × n}` de un vector de parámetros `p ∈ ℝᵐⁿ`: `W(p)ᵢⱼ = p_{(i, j)}`, con la
@@ -74,9 +78,9 @@ def capaLineal (n m : ℕ) : ParaMor n m :=
 
 /-- **Aprendiz de la regla delta** (Widrow y Hoff 1960; regla LMS) `ℝⁿ → ℝᵐ` con tasa `ε`:
 parámetros `W ∈ ℝ^{m × n}`, implementación `I(W, a) = W a`, actualización
-`U(W, a, b) = W - ε (W a - b) aᵀ` y pedido `r(W, a, b) = a - Wᵀ (W a - b)`. El pedido es
-reconstrucción propia: es el objetivo que la retropropagación de Fong et al. le pasa a la capa
-anterior. -/
+`U(W, a, b) = W - ε (W a - b) aᵀ` y pedido `r(W, a, b) = a - Wᵀ (W a - b)`. El pedido
+especializa el Ejemplo III.4 de Fong et al. y extiende a matrices el cálculo escalar de su
+Ejemplo V.3. -/
 noncomputable def reglaDelta (ε : ℝ) (n m : ℕ) : Aprendiz (Rn n) (Rn m) where
   P := Matrix (Fin m) (Fin n) ℝ
   I W a := WithLp.toLp 2 (W *ᵥ WithLp.ofLp a)
@@ -93,9 +97,9 @@ Widrow–Hoff: parámetros `ℝ^{m × n}`, `I(W, a) = W a`, `U(W, a, b) = W - ε
 `r(W, a, b) = a - Wᵀ (W a - b)`. Con error cuadrático, la retropropagación de Fong–Spivak–Tuyéras
 en una capa lineal es exactamente la regla LMS, y su pedido es el objetivo retropropagado.
 
-Fuente: GAIA (Mahadevan 2024), p. 7; Fong–Spivak–Tuyéras, Teorema III.2; «Reporte sobre GAIA»,
-§5.4. Reconstrucción propia: el cálculo y su identificación con la regla delta de Widrow y Hoff
-(1960).
+El «Reporte sobre GAIA», §5.4, y GAIA (Mahadevan 2024), p. 7, motivan el ejemplo.
+La identificación matricial reúne la regla LMS de Widrow y Hoff (1960) y las fórmulas de
+Fong–Spivak–Tuyéras (Teorema III.2, Ejemplos III.4 y V.3) sobre representantes euclídeos.
 
 Formalización: para todo `ε : ℝ` y todos `n m : ℕ`,
 `retropropagacion ε errorCuadratico (capaLineal n m)` es `Aprendiz.Equivalentes` a
@@ -103,5 +107,22 @@ Formalización: para todo `ε : ℝ` y todos `n m : ℕ`,
 def ReglaDeltaEsRetropropagacion : Prop :=
   ∀ (ε : ℝ) (n m : ℕ),
     (retropropagacion ε errorCuadratico (capaLineal n m)).Equivalentes (reglaDelta ε n m)
+
+/-- Representante euclídeo con un parámetro real `p`. La salida `s • p` lee el parámetro
+en la escala `s` y es independiente de la entrada. Se usa en el contraejemplo de A5. -/
+def lecturaEscalada (s : ℝ) : ParaMor 1 1 := ⟨1, fun p _ => s • p⟩
+
+/-- **Contraejemplo de reparametrización de A5.** Las implementaciones `F(p, a) = p` y
+`G(q, a) = q/2` son diferenciables y coinciden bajo la equivalencia lineal continua `q = 2p`.
+Sus aprendices con paso uno y error cuadrático son inequivalentes. La implementación obliga
+a usar esa misma escala y, con objetivo cero, las actualizaciones desde `p = 1` y `q = 2` dan
+cero y `3/2`. Es un contraejemplo propio al descenso de las fórmulas del Teorema III.2 de
+Fong–Spivak–Tuyéras al cociente de su Def. III.1, incluso para cambios lineales invertibles. -/
+def ReparametrizacionPorEscalaFalla : Prop :=
+  let F := lecturaEscalada 1
+  let G := lecturaEscalada (1 / 2)
+  (F.Diferenciable ∧ G.Diferenciable) ∧
+    (∃ φ : Rn 1 ≃L[ℝ] Rn 1, (∀ p, φ p = (2 : ℝ) • p) ∧ ∀ p a, G.I (φ p) a = F.I p a) ∧
+    ¬ (retropropagacion 1 errorCuadratico F).Equivalentes (retropropagacion 1 errorCuadratico G)
 
 end LeanGaia.ReglaDelta

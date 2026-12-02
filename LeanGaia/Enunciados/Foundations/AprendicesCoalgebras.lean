@@ -14,7 +14,10 @@ Fuentes:
   determinados sistemas de aprendizaje y coalgebras de un endofuntor adecuado, identificando qué
   noción de morfismo corresponde a cada lado».
 * Fong, Spivak y Tuyéras, *Backprop as Functor* (LICS 2019, arXiv 1711.10455): Def. II.1
-  (aprendices `(P, I, U, r)`) y Obs. II.3 (equivalencia de aprendices).
+  (aprendices `(P, I, U, r)`) y §II, p. 4, párrafo inmediatamente anterior a la Prop. II.4
+  (equivalencia de aprendices).
+* D. I. Spivak (2021), *Learners' Languages*, Prop. 2.18, identifica la categoría de aprendices
+  de `A` en `B` y sus morfismos con la de coálgebras del polinomio interno `[Ay^A, By^B]`.
 
 Objetivo Q1.1 de `hoja-de-ruta.toml`, primer paso de la pregunta abierta P1.
 
@@ -51,10 +54,9 @@ Lean».
 
 ## En qué difiere de la fuente
 
-Es la lectura literal del informe, hecha precisa: el informe sólo afirma que la coálgebra
-«codifica» al aprendiz. Los tres puntos (biyección, caracterización de morfismos y equivalencia
-= isomorfismo) son la «correspondencia precisa» que pide su «Primer objetivo en Lean»; la
-elección de esos tres puntos es reconstrucción propia.
+Para el endofuntor explícito del informe, las tres cláusulas desarrollan en coordenadas la
+correspondencia de Spivak (Prop. 2.18). La elección de enunciar por separado los datos para
+`P` fijo, la condición sobre una función y la equivalencia por biyección es propia.
 -/
 
 namespace LeanGaia.AprendicesCoalgebras
@@ -97,12 +99,13 @@ factor `X`.
 2. Una función `f : P → P'` es (el subyacente de) un morfismo de coálgebras `c_L → c_{L'}` si y
    sólo si `I'(f p, a) = I(p, a)`, `U'(f p, a, b) = f (U(p, a, b))` y `r'(f p, a, b) = r(p, a, b)`
    para todos `p`, `a`, `b`.
-3. Dos aprendices son equivalentes (biyección compatible con `I`, `U` y `r`; Fong et al.,
-   Obs. II.3) si y sólo si `c_L` y `c_{L'}` son isomorfas en `Coalg(F_{A,B})`.
+3. Dos aprendices son equivalentes por una biyección compatible con `I`, `U` y `r` si y sólo si
+   `c_L` y `c_{L'}` son isomorfas en `Coalg(F_{A,B})`.
 
-Fuente: «Reporte sobre GAIA», §5.1 (segunda construcción y «Primer objetivo en Lean»);
-Fong–Spivak–Tuyéras, *Backprop as Functor*, Def. II.1 y Obs. II.3. Los tres puntos, como forma
-precisa de «la coálgebra codifica al aprendiz», son reconstrucción propia. -/
+El funtor procede del «Reporte sobre GAIA», §5.1. La equivalencia de aprendices es la de
+Fong–Spivak–Tuyéras, §II, p. 4, párrafo inmediatamente anterior a la Prop. II.4. Los tres
+puntos expresan con funciones de tipos la correspondencia coalgebraica de Spivak (2021),
+*Learners' Languages*, Prop. 2.18. -/
 def AprendicesComoCoalgebras : Prop :=
   ∀ A B : Type u,
     -- 1. biyección entre aprendices con parámetros `P` y coálgebras sobre `P`

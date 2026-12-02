@@ -12,8 +12,8 @@ siguen a Mahadevan, *Categories for AGI* (2026), cap. 6, p. 61 («Permutation eq
 El libro afirma la equivariancia del bloque sin probarla; ésta es la parte de la atención.
 
 Mathlib no tiene atención (ver `notas/consultas/02-auditoria-catagi-y-mathlib.md`), así que se
-define acá, sobre `softmaxFilas` de A1 (`LeanGaia/Enunciados/SoftmaxPermutacion.lean`). Lo demás
-es de Mathlib: matrices, `Equiv.Perm.permMatrix`, `Matrix.transpose`, `Real.sqrt`.
+define acá, sobre `softmaxFilas` de A1 (`LeanGaia/Enunciados/Transformers/SoftmaxPermutacion.lean`).
+Lo demás es de Mathlib: matrices, `Equiv.Perm.permMatrix`, `Matrix.transpose`, `Real.sqrt`.
 
 Decisiones de formalización (reconstrucción propia):
 

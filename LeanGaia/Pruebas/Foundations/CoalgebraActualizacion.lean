@@ -12,7 +12,9 @@ import LeanGaia.Enunciados.Foundations.CoalgebraActualizacion
    (b) cambiar `I` por la constante `b₁ ≠ b₀` da un aprendiz con la misma coálgebra de
    actualización (por definición, sólo depende de `P` y `U`) y no equivalente, porque una
    equivalencia obligaría a `b₁ = b₀` en cualquier `a`; (c) igual con `r` y `a₁ ≠ a₀`,
-   evaluando en `a₀` y algún `b`. (a) sale de (b) o de (c), con el isomorfismo identidad.
+   evaluando en `a₀` y algún `b`. Así se obtiene la suficiencia de (a) con el isomorfismo
+   identidad. En la otra dirección, un isomorfismo ya respeta `U`. Una vez dados `a` y `b`,
+   si falla la disyunción ambos tipos son subsingleton y también se preservan `I` y `r`.
 -/
 
 namespace LeanGaia.CoalgebraActualizacion
@@ -42,28 +44,25 @@ private lemma condicion_iff (L L' : Aprendiz A B) (f : L.P → L'.P) :
     funext ab
     exact (h p ab.1 ab.2).symm
 
-/-- Un aprendiz sin parámetros con implementación y pedido constantes. -/
-private def constante (b₀ : B) (a₀ : A) : Aprendiz A B where
-  P := PUnit
-  I _ _ := b₀
-  U p _ _ := p
-  r _ _ _ := a₀
-
-/-- (3b) Cambiar sólo `I` puede romper la equivalencia. -/
-private lemma no_determina_I (a₀ : A) (b₀ b₁ : B) (hb : b₀ ≠ b₁) :
-    ¬ (constante b₀ a₀).Equivalentes { constante b₀ a₀ with I := fun _ _ => b₁ } := by
-  rintro ⟨e, he⟩
-  exact hb ((he PUnit.unit a₀ b₀).1).symm
-
-/-- (3c) Cambiar sólo `r` puede romper la equivalencia. -/
-private lemma no_determina_r (a₀ a₁ : A) (b₀ : B) (ha : a₀ ≠ a₁) :
-    ¬ (constante b₀ a₀).Equivalentes { constante b₀ a₀ with r := fun _ _ _ => a₁ } := by
-  rintro ⟨e, he⟩
-  exact ha ((he PUnit.unit a₀ b₀).2.2).symm
-
 theorem coalgebraActualizacionPierde : CoalgebraActualizacionPierde.{u} := by
   intro A B
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  let constante (b₀ : B) (a₀ : A) : Aprendiz A B :=
+    ⟨PUnit, fun _ _ => b₀, fun p _ _ => p, fun _ _ _ => a₀⟩
+  have pierdeI : Nonempty A → Nontrivial B →
+      ∃ (L : Aprendiz A B) (I' : L.P → A → B), ¬ L.Equivalentes { L with I := I' } := by
+    rintro ⟨a₀⟩ hB
+    obtain ⟨b₀, b₁, hb⟩ := hB.exists_pair_ne
+    refine ⟨constante b₀ a₀, fun _ _ => b₁, ?_⟩
+    rintro ⟨e, he⟩
+    exact hb ((he PUnit.unit a₀ b₀).1).symm
+  have pierdeR : Nontrivial A → Nonempty B →
+      ∃ (L : Aprendiz A B) (r' : L.P → A → B → A), ¬ L.Equivalentes { L with r := r' } := by
+    rintro hA ⟨b₀⟩
+    obtain ⟨a₀, a₁, ha⟩ := hA.exists_pair_ne
+    refine ⟨constante b₀ a₀, fun _ _ _ => a₁, ?_⟩
+    rintro ⟨e, he⟩
+    exact ha ((he PUnit.unit a₀ b₀).2.2).symm
+  refine ⟨?_, ?_, ⟨?_, ?_⟩, pierdeI, pierdeR⟩
   · intro L L' f
     constructor
     · rintro ⟨φ, rfl⟩
@@ -72,18 +71,18 @@ theorem coalgebraActualizacionPierde : CoalgebraActualizacionPierde.{u} := by
       exact ⟨⟨f, (condicion_iff L L' f).2 h⟩, rfl⟩
   · rintro L L' ⟨e, he⟩
     exact ⟨Coalgebra.isoMk (Equiv.toIso e) ((condicion_iff L L' e).2 fun p a b => (he p a b).2.1)⟩
-  · rintro (⟨⟨a₀⟩, hB⟩ | ⟨hA, ⟨b₀⟩⟩)
-    · obtain ⟨b₀, b₁, hb⟩ := hB.exists_pair_ne
-      exact ⟨constante b₀ a₀, { constante b₀ a₀ with I := fun _ _ => b₁ }, ⟨Iso.refl _⟩,
-        no_determina_I a₀ b₀ b₁ hb⟩
-    · obtain ⟨a₀, a₁, ha⟩ := hA.exists_pair_ne
-      exact ⟨constante b₀ a₀, { constante b₀ a₀ with r := fun _ _ _ => a₁ }, ⟨Iso.refl _⟩,
-        no_determina_r a₀ a₁ b₀ ha⟩
-  · rintro ⟨a₀⟩ hB
-    obtain ⟨b₀, b₁, hb⟩ := hB.exists_pair_ne
-    exact ⟨constante b₀ a₀, fun _ _ => b₁, no_determina_I a₀ b₀ b₁ hb⟩
-  · rintro hA ⟨b₀⟩
-    obtain ⟨a₀, a₁, ha⟩ := hA.exists_pair_ne
-    exact ⟨constante b₀ a₀, fun _ _ _ => a₁, no_determina_r a₀ a₁ b₀ ha⟩
+  · rintro (⟨hA, hB⟩ | ⟨hA, hB⟩)
+    · obtain ⟨L, I', h⟩ := pierdeI hA hB
+      exact ⟨L, { L with I := I' }, ⟨Iso.refl _⟩, h⟩
+    · obtain ⟨L, r', h⟩ := pierdeR hA hB
+      exact ⟨L, { L with r := r' }, ⟨Iso.refl _⟩, h⟩
+  · rintro ⟨L, L', ⟨i⟩, hne⟩
+    by_contra h
+    apply hne
+    refine ⟨((Coalgebra.forget _).mapIso i).toEquiv, fun p a b => ?_⟩
+    haveI : Subsingleton B := not_nontrivial_iff_subsingleton.mp fun hB => h (.inl ⟨⟨a⟩, hB⟩)
+    haveI : Subsingleton A := not_nontrivial_iff_subsingleton.mp fun hA => h (.inr ⟨hA, ⟨b⟩⟩)
+    exact ⟨Subsingleton.elim _ _, (condicion_iff L L' i.hom.f).1 i.hom.h p a b,
+      Subsingleton.elim _ _⟩
 
 end LeanGaia.CoalgebraActualizacion

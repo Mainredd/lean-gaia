@@ -2,7 +2,7 @@ import LeanGaia.Enunciados.Lifting.CoalgebrasDeTrayectorias
 import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 
 /-!
-# Q13.3. Coálgebras de trayectorias: levantar sin obstrucción (prueba)
+# Q13.3. Coálgebras de trayectorias y levantamientos por adjunción (prueba)
 
 1. La componente `n`-ésima de `trayectoria A h` es `aⁿ ≫ h`, así que
    `a ≫ trayectoria A h = trayectoria A h ≫ desplazamiento Z` (las dos tienen componente
@@ -14,7 +14,7 @@ import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 2. Es `Adjunction.hasLiftingProperty_iff` aplicada a esa adjunción.
 3. Se rellena el cuerno `f.f ≫ π₀ : Λ[n + 1, k] ⟶ Z` con `SSet.KanComplex.hornFilling`, se
    obtiene `σ : Δ[n + 1] ⟶ Z`, y `g` es el morfismo de coálgebras que le corresponde por la
-   adjunción. Que `i ≫ g = f` sale de la naturalidad de la biyección en la coálgebra.
+   adjunción. Basta comprobar `i ≫ g = f` en la componente cero, que es la ecuación de `σ`.
 
 Sigue el borrador del comentario del issue #122.
 -/
@@ -61,45 +61,47 @@ private lemma hom_π (A : Coalgebra (𝟭 C)) {Z : C} (φ : A ⟶ coalgebraDeTra
     rw [ih, ← Category.assoc, this, Category.assoc]
     simp [coalgebraDeTrayectorias, desplazamiento, Limits.Pi.lift_π]
 
-/-- La adjunción `olvido ⊣ R`, con biyección `h ↦ trayectoria A h`. -/
-private noncomputable def adj : Coalgebra.forget (𝟭 C) ⊣ funtorDeTrayectorias C :=
-  Adjunction.mkOfHomEquiv
-    { homEquiv := fun A Z =>
-        { toFun := fun h => ⟨trayectoria A h, tray_h A h⟩
-          invFun := fun φ => φ.f ≫ Pi.π (fun _ : ℕ => Z) 0
-          left_inv := fun h => by
-            change trayectoria A h ≫ _ = h
-            rw [tray_π]; exact Category.id_comp _
-          right_inv := fun φ => by
-            ext
-            apply Limits.Pi.hom_ext; intro n
-            change trayectoria A _ ≫ _ = _
-            rw [tray_π]; exact hom_π A φ n }
-      homEquiv_naturality_left_symm := by
-        intro A B Z f g
-        exact Category.assoc _ _ _
-      homEquiv_naturality_right := by
-        intro A Z W f g
-        ext
-        apply Limits.Pi.hom_ext; intro n
-        show trayectoria A (f ≫ g) ≫ _ = (trayectoria A f ≫ Limits.Pi.map fun _ => g) ≫ _
-        have h1 := tray_π A f n
-        simp [tray_π]
-        rw [← Category.assoc (trayectoria A f), h1, Category.assoc] }
+private lemma tray_π_cero (A : Coalgebra (𝟭 C)) {Z : C} (h : A.V ⟶ Z) :
+    trayectoria A h ≫ Pi.π (fun _ : ℕ => Z) 0 = h :=
+  (tray_π A h 0).trans (Category.id_comp _)
+
+private lemma hom_ext_π_cero {A : Coalgebra (𝟭 C)} {Z : C} {φ ψ : A ⟶ coalgebraDeTrayectorias Z}
+    (h : φ.f ≫ Pi.π (fun _ : ℕ => Z) 0 = ψ.f ≫ Pi.π _ 0) : φ = ψ := by
+  apply Coalgebra.Hom.ext
+  apply Limits.Pi.hom_ext
+  intro n
+  calc
+    _ = End.asHom (End.of A.str ^ n) ≫ φ.f ≫ Pi.π _ 0 := (hom_π A φ n).symm
+    _ = End.asHom (End.of A.str ^ n) ≫ ψ.f ≫ Pi.π _ 0 := congrArg (_ ≫ ·) h
+    _ = _ := hom_π A ψ n
 
 end
 
 theorem coalgebrasDeTrayectorias : CoalgebrasDeTrayectorias.{w, v, u} := by
-  refine ⟨fun C _ _ => ⟨⟨adj, fun A Z h => by simp [adj]; rfl⟩, fun A B i Z W q => ?_⟩, ?_⟩
-  · exact (Adjunction.hasLiftingProperty_iff adj i q).symm
+  constructor
+  · intro C _ _
+    let adj : Coalgebra.forget (𝟭 C) ⊣ funtorDeTrayectorias C :=
+      Adjunction.mkOfHomEquiv
+        { homEquiv := fun A Z =>
+            { toFun := fun h => ⟨trayectoria A h, tray_h A h⟩
+              invFun := fun φ => φ.f ≫ Pi.π (fun _ : ℕ => Z) 0
+              left_inv := fun h => tray_π_cero A h
+              right_inv := fun _ => hom_ext_π_cero (tray_π_cero A _) }
+          homEquiv_naturality_left_symm := fun f g => Category.assoc f.f g.f _
+          homEquiv_naturality_right := by
+            intro A Z W f g
+            apply hom_ext_π_cero
+            change trayectoria A (f ≫ g) ≫ _ = (trayectoria A f ≫ Limits.Pi.map fun _ => g) ≫ _
+            rw [tray_π_cero, Category.assoc, Limits.Pi.map_π, ← Category.assoc, tray_π_cero] }
+    refine ⟨⟨adj, fun A Z h => by simp [adj]; rfl⟩, ?_⟩
+    intro A B i Z W q
+    exact (Adjunction.hasLiftingProperty_iff adj i q).symm
   · intro Z _ n k a b hab f i
+    let B : Coalgebra (𝟭 SSet.{w}) := ⟨Δ[n + 1], b⟩
     obtain ⟨σ, hσ⟩ := SSet.KanComplex.hornFilling (f.f ≫ Pi.π (fun _ : ℕ => Z) 0)
-    refine ⟨adj.homEquiv _ _ σ, ?_⟩
-    apply (adj.homEquiv _ _).symm.injective
-    have := adj.homEquiv_naturality_left_symm i (adj.homEquiv _ _ σ)
-    rw [Equiv.symm_apply_apply] at this
-    refine this.trans ?_
-    refine Eq.trans ?_ (show f.f ≫ Pi.π (fun _ : ℕ => Z) 0 = _ from by simp [adj]; rfl)
+    refine ⟨⟨trayectoria B σ, tray_h B σ⟩, hom_ext_π_cero ?_⟩
+    change (i.f ≫ trayectoria B σ) ≫ _ = _
+    rw [Category.assoc, tray_π_cero]
     exact hσ.symm
 
 end LeanGaia.Trayectorias

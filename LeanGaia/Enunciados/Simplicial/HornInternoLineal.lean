@@ -15,7 +15,8 @@ composition g ∘ f»). Q10.1 identificó una capa lineal con la regla delta; es
 * **Fuente.** En el nervio de una categoría, el horn `Λ²₁` con aristas `f : A → B` y
   `g : B → C` se llena con un 2-símplice cuya tercera arista es la composición `f · g`, única
   (en `Learn`, a menos de la equivalencia de aprendices). La composición de aprendices es la de
-  Fong et al., Def. II.1 (`Aprendiz.comp` de A5).
+  Fong–Spivak–Tuyéras, Prop. II.4, apartado a) *Composition* (`Aprendiz.comp` de A5).
+  [*Backprop as Functor*, p. 4](https://arxiv.org/pdf/1711.10455#page=4)
 * **Reconstrucción propia.** El cálculo del filler para dos reglas delta: es la retropropagación
   clásica de una red lineal de dos capas (Saxe, McClelland y Ganguli 2014 estudian su
   dinámica), y no es la regla delta del producto `W₂ W₁`. Ni GAIA ni Fong et al. hacen este
@@ -43,7 +44,7 @@ composition g ∘ f»). Q10.1 identificó una capa lineal con la regla delta; es
   de gradiente en los parámetros `(W₁, W₂)` (codificados en `ℝᵐⁿ⁺ˡᵐ`, primero `W₁`) y que el
   pedido es `a - ∇_a`. Con `ε > 0` esto también saldría de Q10.1 y de la ley de composición de
   A5; acá se afirma para todo `ε` y no depende de esas pruebas.
-* **Cláusula 2.** Se enuncia sobre el filler mismo, `reglaDelta ε 1 1 · reglaDelta ε 1 1`, con
+* **Contraejemplo escalar.** Se enuncia sobre el filler `reglaDelta ε 1 1 · reglaDelta ε 1 1`, con
   matrices `1 × 1`: hay `ε`, `W₁`, `W₂`, `a`, `c` con `W₂' W₁' ≠ W₂ W₁ - ε δ aᵀ`, donde
   `(W₁', W₂')` es la actualización del filler. Es la lectura literal del issue (un
   contraejemplo con `n = m = l = 1`). No afirma que el filler no sea equivalente a otro aprendiz
@@ -68,7 +69,7 @@ equivalencia y la cláusula escalar, y agrega:
   `W = matrizDeParametros`: `φ` es biyectiva y lleva `I`, `U` y `r` de la retropropagación de
   `capaLineal n m ⬝ capaLineal m l` a las de `dosCapas`.
 
-La primera versión se conserva (su prueba está integrada); la hoja de ruta apunta a la nueva.
+La primera versión es un corolario del teorema en coordenadas, al que apunta la hoja de ruta.
 
 ## En qué difiere de la fuente
 
@@ -105,10 +106,10 @@ noncomputable def dosCapas (ε : ℝ) (n m l : ℕ) : Aprendiz (Rn n) (Rn l) whe
     (WithLp.ofLp a - W.1ᵀ *ᵥ (W.2ᵀ *ᵥ (W.2 *ᵥ (W.1 *ᵥ WithLp.ofLp a) - WithLp.ofLp c)))
 
 /-- **Q10.2, primera versión (más débil; reemplazada por
-`HornInternoDosCapasLinealesEnCoordenadas`).** Se conserva porque su prueba ya está integrada
-(`LeanGaia/Pruebas/HornInternoLineal.lean`). La auditoría de #100 (issue #111) mostró que las
-cláusulas 1–2 sólo afirman equivalencias de aprendices con alguna biyección de parámetros, que no
-fija las coordenadas: conjugar la actualización por `T(W₁, W₂) = (2W₁, W₂/2)` las deja
+`HornInternoDosCapasLinealesEnCoordenadas`).** Se deduce de la versión en coordenadas en
+`LeanGaia/Pruebas/Simplicial/HornInternoLineal.lean`. La auditoría de #100 (issue #111) mostró
+que las cláusulas 1–2 sólo afirman equivalencias de aprendices con alguna biyección de parámetros,
+que no fija las coordenadas: conjugar la actualización por `T(W₁, W₂) = (2W₁, W₂/2)` las deja
 verdaderas, con las dos correcciones multiplicadas por 4 y por 1/4. Así que esta `Prop` no
 afirma las fórmulas de `dosCapas` en las coordenadas `(W₁, W₂)`.
 

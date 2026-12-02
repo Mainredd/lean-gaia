@@ -25,8 +25,12 @@ módulos), no un hipergrafo.
 `SimpleGraph`, `SimpleGraph.edgeSet` (las aristas, como pares no ordenados `Sym2 V`),
 `SimpleGraph.Walk`, `SimpleGraph.Walk.IsCycle`, `SimpleGraph.IsAcyclic`,
 `SimpleGraph.Connected` y `SimpleGraph.IsTree` (conexo y acíclico; `Connected` incluye que
-haya algún vértice). No hay diagramas de tipos sobre un grafo ni este resultado, así que
-`Diagrama` y sus tres predicados se definen acá.
+haya algún vértice). Para diagramas con dos flechas por interfaz, `MulticospanIndex` designa
+un primer y un segundo extremo, y `Multifork.ofι` construye un cono a partir de las patas
+compatibles hacia los módulos. En tipos, `MulticospanIndex.sectionsEquiv` identifica las
+familias de estados compatibles con las secciones del diagrama. Aquí `Diagrama` indexa cada
+restricción por un extremo de una arista no orientada y permite universos independientes
+para los tipos de módulos e interfaces.
 
 ## Decisiones de formalización
 
@@ -74,9 +78,9 @@ universe u w₁ w₂
 de restricción `r_{v,e} : P_v → Q_e` (`restr e v hv`). Para una sola arista `e = {v, w}` es
 el cospan `P_v → Q_e ← P_w` del informe (§5.6).
 
-Mathlib no tiene diagramas de tipos indexados por un grafo simple (sí funtores desde una
-categoría, pero el poset de vértices y aristas de `G` como categoría tampoco está); por eso
-se define acá, sin empaquetar la categoría índice. Reconstrucción propia. -/
+Esta presentación de `MulticospanIndex` para un grafo simple usa la pertenencia
+`v ∈ e` para especificar los extremos y admite universos distintos para `P_v` y `Q_e`.
+Reconstrucción propia. -/
 structure Diagrama {V : Type u} (G : SimpleGraph V) where
   /-- El módulo `P_v` (espacio de estados) de cada vértice. -/
   modulo : V → Type w₁

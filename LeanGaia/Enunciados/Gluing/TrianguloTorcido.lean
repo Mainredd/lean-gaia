@@ -33,13 +33,14 @@ La compatibilidad de estados queda `x₁ = x₂` en `M₁₂`, `x₂ = x₃` en 
 
 ## Decisiones de formalización
 
-* **El diagrama (`Triangulo`).** Un triángulo de coálgebras se da sin construir la categoría
-  índice: tres módulos, tres interfaces y seis morfismos de `Coalgebra F`. Es un diagrama sobre
-  el poset de caras del borde del 2-símplice (tres vértices, tres aristas, flechas
-  vértice → arista). Mathlib no trae esa categoría índice con nombre; armarla sólo agregaría
-  maquinaria. Las nociones de estado global, cono y límite se definen para un `Triangulo`
-  cualquiera y recién después se especializan al torcido (`torcido V s`): así las ecuaciones
-  `x₁ = x₂`, `x₂ = x₃`, `x₁ = s(x₃)` no se escriben a mano, salen de los seis morfismos.
+* **El diagrama (`Triangulo`).** Mathlib representa diagramas de dos flechas por interfaz
+  mediante `MulticospanIndex`. `Multifork.ofι` construye sus conos a partir de patas compatibles
+  hacia los módulos, y en tipos `MulticospanIndex.sectionsEquiv` identifica las familias
+  compatibles con las secciones del diagrama. Para el borde del 2-símplice, `Triangulo`
+  presenta el esquema finito explícito de tres módulos, tres interfaces y seis morfismos de
+  `Coalgebra F`. Así se nombran las seis flechas y se leen directamente las tres ecuaciones
+  de compatibilidad. Al especializar a `torcido V s` resultan `x₁ = x₂`, `x₂ = x₃` y
+  `x₁ = s(x₃)`.
 * **El automorfismo** es `s : V ≅ V` (`CategoryTheory.Iso` en `Coalgebra F`; `CategoryTheory.Aut V`
   es por definición ese tipo). Su función subyacente es `s.hom.f : V.V → V.V`.
 * **«Cada par es compatible» (`UnoAUno`, `Triangulo.ParesCompatibles`).** Para un cospan
@@ -98,7 +99,7 @@ universe u
 /-- **Triángulo de coálgebras**: tres módulos `M₁`, `M₂`, `M₃`, tres interfaces `M₁₂`, `M₂₃`,
 `M₁₃` y, por cada interfaz `Mᵢⱼ` (`i < j`), los morfismos de coálgebras `iᵢⱼ : Mᵢ ⟶ Mᵢⱼ` y
 `jᵢⱼ : Mⱼ ⟶ Mᵢⱼ`. Es un diagrama en `Coalgebra F` sobre el poset de caras del borde del
-2-símplice, dado sin construir la categoría índice (Mathlib no la trae con nombre).
+2-símplice. La presentación directa del multicospan enumera las flechas de ese esquema finito.
 Reconstrucción propia, a partir de «módulos que comparten interfaces» del informe, §5.6. -/
 structure Triangulo (F : Type u ⥤ Type u) where
   /-- Módulo 1. -/

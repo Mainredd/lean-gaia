@@ -1,0 +1,45 @@
+\subsection{Q16.4. Pullbacks suffice for finite connected limits}
+\label{res:Q16.4}
+
+\begin{theorem}[Finite connected limits of coalgebras]
+Let $\mathcal C$ have a terminal object and pullbacks. Let
+$F\colon\mathcal C\to\mathcal C$ preserve \emph{all} pullbacks of $\mathcal C$.
+Then $F$ preserves limits of every finite connected category shape $J$.
+The category $\mathrm{Coalg}(F)$ has limits of shape $J$ and its forgetful
+functor $U$ preserves them. More explicitly, for each
+$D\colon J\to\mathrm{Coalg}(F)$ and each limiting cone $(L,\pi_j)$ on $UD$,
+there is exactly one structure $c\colon L\to F(L)$ making the projections
+coalgebra morphisms. With this structure the cone is limiting in coalgebras.
+\end{theorem}
+
+\noindent\emph{Interpretation.} A single preservation hypothesis on the
+functor covers every finite connected assembly diagram in \S5.6 of the
+working report, including diagrams with cycles. The assertion supplies
+dynamics on the limit even when its underlying type of states is empty.
+
+\begin{proof}
+Let $1$ be terminal. Factor $F$ through the slice $\mathcal C/F(1)$ by
+sending $X$ to $F(X)\xrightarrow{F(!)}F(1)$. This functor sends $1$ to
+the identity of $F(1)$, terminal in the slice. The slice forgetful functor
+creates pullbacks, so preservation of all pullbacks by $F$ gives the same
+property for the functor into the slice. Terminal objects and pullbacks
+suffice for finite limits, hence the functor into the slice preserves finite
+limits. Forgetting from a slice preserves connected limits. The composite
+$F$ therefore preserves finite connected limits, whether or not $F(1)$ is
+terminal in $\mathcal C$.
+
+The base has finite limits by the same terminal-and-pullback construction.
+Apply T5 (\S\ref{res:T5}) to a limit cone on $UD$. It gives the unique
+structure on its apex and the unique coalgebra morphism from each competing
+cone. This produces a limit in coalgebras whose image is the given limit.
+\end{proof}
+
+\noindent\emph{Formalization.} Statement
+\leanlink{LeanGaia.LimitesConexos.PullbacksAlcanzanParaLimitesConexosFinitos}{LeanGaia/Enunciados/Gluing/LimitesConexosFinitos.lean}.
+Proof
+\leanlink{LeanGaia.LimitesConexos.pullbacksAlcanzanParaLimitesConexosFinitos}{LeanGaia/Pruebas/Gluing/LimitesConexosFinitos.lean}.
+The hypothesis is \lean{PreservesLimitsOfShape WalkingCospan F}. The shape
+$J$ has instances \lean{FinCategory} and \lean{IsConnected}. The slice
+factorization uses \lean{Over.lift}, and the coalgebra construction uses
+\lean{LeanGaia.Limites.dinamicasSobreLimites}.
+\unreviewed

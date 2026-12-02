@@ -5,7 +5,7 @@ import Mathlib.CategoryTheory.Types.Basic
 import Mathlib.Data.Sym.Sym2
 
 /-!
-# Q15.3. Sin preservar el pullback, el ensamblaje no es único (enunciado)
+# Q15.3. Sin preservación del pullback, el ensamblaje puede perder la unicidad (enunciado)
 
 Fuente: «Reporte sobre GAIA» (documento de trabajo), §5.6: «Consideremos un diagrama de
 coalgebras `P₁ → P₁₂ ← P₂`. Un posible espacio de estados global es el pullback
@@ -19,9 +19,10 @@ Objetivo Q15.3 de `hoja-de-ruta.toml`, paso de la pregunta abierta P15.
 
 El informe sólo afirma la implicación (preservación ⟹ estructura compatible, que es T5,
 `LeanGaia.Limites.DinamicasSobreLimites`) y pide estudiar sus hipótesis. **Todo el
-contraejemplo es reconstrucción propia** (no está en el informe): muestra que la hipótesis
-de preservación de T5 no se puede quitar, ni para la unicidad de la estructura (punto 1 de
-T5) ni para la propiedad universal en `Coalg(F)` (punto 2 de T5).
+contraejemplo es reconstrucción propia**. Sin preservación del pullback, el ensamblaje
+puede perder tanto la unicidad de la dinámica (punto 1 de T5) como la propiedad universal
+en `Coalg(F)` sobre el portador dado (punto 2). El ejemplo especifica las dinámicas de los
+módulos para las que fallan ambas conclusiones.
 
 ## El contraejemplo
 
@@ -127,7 +128,7 @@ candidatos de los dos módulos «cruzados»). -/
 def antidiagonal : (Bool × Bool) ⟶ Sym2 (Bool × Bool) :=
   fun _ => s((false, true), (true, false))
 
-/-- **Q15.3. Sin preservar el pullback, el ensamblaje no es único.**
+/-- **Q15.3. Sin preservación del pullback, el ensamblaje puede perder la unicidad.**
 
 Enunciado informal (objetivo Q15.3 de `hoja-de-ruta.toml`): sea `F = Sym²` el endofuntor de
 tipos de pares no ordenados. Sean `X₁ = X₂ = Bool` con la dinámica constante
@@ -149,9 +150,11 @@ tipos de pares no ordenados. Sean `X₁ = X₂ = Bool` con la dinámica constant
    que no existe ningún morfismo de coálgebras `ψ : W ⟶ (P, str)` con `ψ ≫ π₁ = φ₁` y
    `ψ ≫ π₂ = φ₂`.
 
-Interpretación: si cada módulo propone un par no etiquetado de estados siguientes
-(actualización no determinista), el ensamblado no sabe qué candidato de un módulo va con
-cuál del otro; la hipótesis de preservación de T5 no se puede quitar.
+Con la dinámica constante `{false, true}`, las dos maneras de emparejar los estados
+siguientes explican la pérdida de unicidad y de la propiedad universal sobre `P`. El
+resultado depende de la dinámica. Sobre el mismo cospan de tipos, si ambos módulos
+duplican el estado mediante `x ↦ {x, x}`, las proyecciones fuerzan la dinámica
+`p ↦ {p, p}` en `P`, y con ella todo cono compatible se factoriza de manera única.
 
 Fuente: «Reporte sobre GAIA», §5.6 («Si el endofuntor `F` preserva el pullback
 correspondiente […]»; «identificar cuándo las hipótesis son razonables»). El informe sólo

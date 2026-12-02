@@ -14,11 +14,14 @@ hoja-de-ruta.toml). Uso:
     python3 scripts/hoja_de_ruta.py          # reescribe todos los archivos
     python3 scripts/hoja_de_ruta.py --check  # falla si alguno está desactualizado
 """
+import json
+import os
 import re
 import subprocess
 import sys
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -32,6 +35,7 @@ AVISO_TEX = "% Generado por scripts/hoja_de_ruta.py; no editar a mano."
 ESTADOS = {
     # clave: (emoji, texto, estilo mermaid, texto en inglés para el paper)
     "probado": ("✅", "Probado", "fill:#1a7f37,stroke:#1a7f37,color:#ffffff", "Proved"),
+    "refutado": ("❌", "Refutado", "fill:#cf222e,stroke:#cf222e,color:#ffffff", "Disproved"),
     "aprobado": ("📝", "Enunciado aprobado, falta la prueba", "fill:#0969da,stroke:#0969da,color:#ffffff", "Stated"),
     "discusion": ("💬", "Enunciado en discusión", "fill:#bf8700,stroke:#bf8700,color:#ffffff", "Under discussion"),
     "pendiente": ("⬜", "Pendiente", "fill:#f6f8fa,stroke:#8c959f,color:#24292f", "Not started"),
@@ -45,32 +49,39 @@ ESTADOS = {
 class Decl:
     nombre: str  # nombre completo
     archivo: str  # ruta relativa a la raíz
-    objetivo: str = ""  # para teoremas: nombre (posiblemente corto) de la Prop que prueba
+    refutacion: bool = False
 
 
-def recorrer(carpeta: str, patron: str) -> list[Decl]:
-    """Declaraciones que cumplen `patron` (grupo 1: nombre; grupo 2 opcional: tipo)."""
-    salida = []
-    for archivo in sorted((RAIZ / carpeta).rglob("*.lean")):
-        pila: list[str] = []
-        rel = archivo.relative_to(RAIZ).as_posix()
-        for linea in archivo.read_text(encoding="utf-8").splitlines():
-            if m := re.match(r"\s*namespace\s+([\w.]+)", linea):
-                pila.append(m.group(1))
-            elif re.match(r"\s*end\s+([\w.]+)\s*$", linea) and pila:
-                pila.pop()
-            elif m := re.match(patron, linea):
-                ns = ".".join(pila)
-                nombre = f"{ns}.{m.group(1)}" if ns else m.group(1)
-                objetivo = m.group(2) if m.lastindex and m.lastindex >= 2 else ""
-                salida.append(Decl(nombre, rel, objetivo))
-    return salida
+def cargar_inventario() -> dict:
+    fuentes = [p for carpeta in ("Enunciados", "Pruebas")
+               for p in (RAIZ / "LeanGaia" / carpeta).rglob("*.lean")]
+    compilados = RAIZ / ".lake/build/lib/lean"
+    for fuente in [RAIZ / "LeanGaia.lean", *fuentes]:
+        olean = compilados / fuente.relative_to(RAIZ).with_suffix(".olean")
+        if not olean.exists() or fuente.stat().st_mtime_ns > olean.stat().st_mtime_ns:
+            subprocess.run(["lake", "build", "LeanGaia"], cwd=RAIZ, check=True)
+            break
+    lean = subprocess.run(
+        ["lake", "env", "lean", "scripts/Verificar.lean"], cwd=RAIZ,
+        env={**os.environ, "LEAN_GAIA_INVENTARIO": "1"}, stdout=subprocess.PIPE, text=True)
+    if lean.returncode:
+        sys.exit(lean.stdout.strip() or "Falló la verificación de Lean.")
+
+    inventario = json.loads(lean.stdout)
+    disco = {p.relative_to(RAIZ).as_posix() for p in fuentes}
+    importados = {archivo_modulo(m) for m in inventario["modulos"]}
+    errores = []
+    if faltan := sorted(disco - importados):
+        errores.append("Módulos sin importar en LeanGaia: " + ", ".join(faltan))
+    if sobran := sorted(importados - disco):
+        errores.append("Módulos importados sin archivo: " + ", ".join(sobran))
+    if errores:
+        sys.exit("\n".join(errores))
+    return inventario
 
 
-def candidatos(ns_teorema: str, objetivo: str) -> set[str]:
-    """Nombres completos a los que puede referirse `objetivo` desde el espacio de `ns_teorema`."""
-    partes = ns_teorema.split(".")[:-1]  # el espacio de nombres del teorema
-    return {objetivo} | {".".join(partes[:i] + [objetivo]) for i in range(len(partes) + 1)}
+def archivo_modulo(modulo: str) -> str:
+    return modulo.replace(".", "/") + ".lean"
 
 
 @dataclass
@@ -79,7 +90,6 @@ class Objetivo:
     estado: str = "pendiente"
     enunciado: Decl | None = None
     prueba: Decl | None = None
-    extra: dict = field(default_factory=dict)
 
     def __getitem__(self, k):
         return self.datos[k]
@@ -89,22 +99,17 @@ class Objetivo:
 
 
 def analizar(datos: dict) -> list[Objetivo]:
-    enunciados = {d.nombre: d for d in recorrer(
-        "LeanGaia/Enunciados", r"\s*def\s+([\w']+)(?:\.\{[^}]*\})?\s*:\s*Prop\b")}
-    pruebas = recorrer(
-        "LeanGaia/Pruebas", r"\s*theorem\s+([\w'.]+)\s*:\s*([\w'.]+?)(?:\.\{[^}]*\})?\s*:=")
+    inventario = cargar_inventario()
+    enunciados = {n: Decl(n, archivo_modulo(m)) for n, m in inventario["enunciados"]}
+    pruebas = {}
+    for t in inventario["pruebas"]:
+        pruebas.setdefault(t["enunciado"], Decl(t["nombre"], archivo_modulo(t["modulo"]), t["refutacion"]))
     objetivos = []
     for o in datos["objetivo"]:
-        obj = Objetivo(o)
-        lean = o.get("lean", "")
-        if lean:
-            obj.enunciado = enunciados.get(lean)
-            for t in pruebas:
-                if lean in candidatos(t.nombre, t.objetivo):
-                    obj.prueba = t
-                    break
+        lean = o.get("lean")
+        obj = Objetivo(o, enunciado=enunciados.get(lean), prueba=pruebas.get(lean))
         if obj.prueba:
-            obj.estado = "probado"
+            obj.estado = "refutado" if obj.prueba.refutacion else "probado"
         elif obj.enunciado:
             obj.estado = "aprobado"
         elif o.get("issue"):
@@ -156,11 +161,15 @@ def generar_readme(datos: dict, objs: list[Objetivo]) -> str:
     l.append(
         "Los objetivos T1–T10 son los del informe «GAIA: estado del arte, problemas abiertos y "
         "programa de formalización» (`fuentes/`), agrupados por su orden de prioridades (§10). "
-        "Los A1–A5 son propuestas de este repositorio a partir del libro. El estado se calcula "
+        "Los A1–A5 estudian el Transformer y los aprendices de Fong–Spivak–Tuyéras. El estado se calcula "
         "solo a partir del código Lean; los datos están en [`hoja-de-ruta.toml`](hoja-de-ruta.toml). "
         "Resultados en detalle: [`CONTENTS.md`](CONTENTS.md); paper: [`paper/paper.pdf`](paper/paper.pdf)."
     )
-    l += ["", f"**Progreso: {probados} de {total} objetivos probados** `{barra(probados, total, 20)}`", ""]
+    refutados = sum(o.estado == "refutado" for o in objs)
+    progreso = f"{probados} de {total} objetivos probados"
+    if refutados:
+        progreso += f" · {refutados} refutados"
+    l += ["", f"**Progreso: {progreso}** `{barra(probados + refutados, total, 20)}`", ""]
     l.append(" · ".join(f"{e[0]} {e[1]}" for e in ESTADOS.values()))
     l += ["", "```mermaid", "flowchart LR"]
     for et in etapas:
@@ -183,7 +192,7 @@ def generar_readme(datos: dict, objs: list[Objetivo]) -> str:
     l += ["```", ""]
     for et in etapas:
         de_etapa = [o for o in objs if o["etapa"] == et["id"]]
-        hechos = sum(1 for o in de_etapa if o.estado == "probado")
+        hechos = sum(1 for o in de_etapa if o.prueba)
         if et.get("hecha"):
             cab = f"### {et['id'][1:]}. {et['titulo']} ✅"
         else:
@@ -207,9 +216,11 @@ def generar_readme(datos: dict, objs: list[Objetivo]) -> str:
 
 def generar_contents(datos: dict, objs: list[Objetivo]) -> str:
     probados = sum(1 for o in objs if o.estado == "probado")
-    con_enunciado = sum(1 for o in objs if o.estado in ("probado", "aprobado"))
+    refutados = sum(o.estado == "refutado" for o in objs)
+    aprobados = sum(o.estado == "aprobado" for o in objs)
+    resueltos = f"{probados} probados" + (f", {refutados} refutados" if refutados else "")
     l = [AVISO_MD, "", "# Catálogo de resultados", ""]
-    l.append(f"**{probados} probados y {con_enunciado - probados} enunciados sin prueba, de {len(objs)} objetivos.** "
+    l.append(f"**{resueltos} y {aprobados} enunciados sin prueba, de {len(objs)} objetivos.** "
              "Para cada objetivo: el enunciado informal, su enunciado y su prueba en Lean, la fuente y el issue. "
              "Lo probado está verificado por Lean (ver `scripts/Verificar.lean`); que el enunciado diga lo que "
              "se quiere lo deciden personas (los marcados *sin revisar* se integraron en modo noche).")
@@ -248,7 +259,12 @@ def comillas(s: str) -> str:
 
 
 def generar_yaml(datos: dict, objs: list[Objetivo]) -> str:
-    probados = [o for o in objs if o.prueba]
+    resueltos = [o for o in objs if o.prueba]
+    probados = sum(o.estado == "probado" for o in resueltos)
+    refutados = len(resueltos) - probados
+    alcance = f"Partial progress: {probados} of {len(objs)} targets proved"
+    if refutados:
+        alcance += f", {refutados} disproved"
     l = [
         "# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json",
         "# Generado por scripts/hoja_de_ruta.py; no editar a mano.",
@@ -256,6 +272,8 @@ def generar_yaml(datos: dict, objs: list[Objetivo]) -> str:
         "",
         "project:",
         '  name: "lean-gaia"',
+        '  authors: ["The lean-gaia project"]',
+        '  license: "NOASSERTION"',
         '  description: "Lean 4 formalization of results on GAIA (Mahadevan 2024), Categories for AGI (Mahadevan 2026) and the Transformer."',
         "  repository: " + comillas(REPO),
         "",
@@ -272,13 +290,14 @@ def generar_yaml(datos: dict, objs: list[Objetivo]) -> str:
           "  - id: https://github.com/leanprover/lean4",
           "    relationship: builds-on", "",
           "status:",
-          f"  scope: {comillas(f'Partial progress: {len(probados)} of {len(objs)} targets proved.')}",
+          f"  scope: {comillas(alcance + '.')}",
           "  main_results:"]
-    if not probados:
+    if not resueltos:
         l[-1] += " []"
-    for o in probados:
+    for o in resueltos:
         l += [f"    - declaration: {o.prueba.nombre}",
               f"      statement: {o['lean']}",
+              f"      status: {'DISPROVED' if o.prueba.refutacion else 'PROVED'}",
               f"      file: {o.prueba.archivo}",
               f"      target: {o['id']}", ""]
     l += ["automation:", "  methods:", "    - method: agent", "",
@@ -292,17 +311,16 @@ def generar_yaml(datos: dict, objs: list[Objetivo]) -> str:
 def generar_history() -> str:
     try:
         salida = subprocess.run(
-            ["git", "log", "--merges", "--first-parent", "--date=short", "--format=%ad%x09%b", "HEAD"],
+            ["git", "log", "--merges", "--first-parent", "--diff-merges=first-parent", "--no-patch",
+             "--format=%as%x00%s%x00%b", "-z", "HEAD", "--", "LeanGaia/Enunciados", "LeanGaia/Pruebas"],
             cwd=RAIZ, capture_output=True, text=True, check=True).stdout
     except (subprocess.CalledProcessError, FileNotFoundError):
         salida = ""
     por_fecha: dict[str, list[str]] = {}
-    for linea in salida.splitlines():
-        if "\t" not in linea:
-            continue
-        fecha, titulo = linea.split("\t", 1)
-        if re.match(r"(Enunciado|Prueba)\b", titulo):
-            por_fecha.setdefault(fecha, []).append(titulo)
+    campos = iter(salida.split("\0"))
+    for fecha, asunto, cuerpo in zip(campos, campos, campos):
+        titulo = cuerpo.strip().splitlines()[0] if cuerpo.strip() and asunto.startswith("Merge pull request") else asunto
+        por_fecha.setdefault(fecha, []).append(titulo)
     l = [AVISO_MD, "", "# Historial", "",
          "Enunciados y pruebas integrados en `main`, del más reciente al más viejo "
          "(sale de los merges de los pull requests).", ""]
@@ -329,13 +347,13 @@ def generar_paper(datos: dict, objs: list[Objetivo]) -> dict[str, str]:
         resultados.append(f"\\label{{sec:{et['id']}}}")
         resultados += [f"\\input{{resultados/{o['id']}}}" for o in con_texto] + [""]
     if faltan:
-        resultados += ["\\section*{Proved results awaiting a write-up}", "\\begin{itemize}"]
+        resultados += ["\\section*{Verified results awaiting a write-up}", "\\begin{itemize}"]
         resultados += [f"  \\item {o['id']}: \\leanref{{{o.prueba.nombre}}}{{{o.prueba.archivo}}}" for o in faltan]
         resultados += ["\\end{itemize}", ""]
     estado = [AVISO_TEX, "", "{\\small", "\\begin{longtable}{@{}lp{4.6cm}lp{5.4cm}@{}}", "\\toprule",
               "Id & Target & Status & Lean statement \\\\", "\\midrule", "\\endhead"]
     for o in objs:
-        lean = (f"\\leanref{{{o.enunciado.nombre.removeprefix('LeanGaia.')}}}{{{o.enunciado.archivo}}}"
+        lean = (f"\\leanlink{{{o.enunciado.nombre.removeprefix('LeanGaia.')}}}{{{o.enunciado.archivo}}}"
                 if o.enunciado else "---")
         titulo = o.get("titulo_en", o["titulo"])
         estado.append(f"{o['id']} & {titulo if '$' in titulo else tex(titulo)} & {ESTADOS[o.estado][3]} & {lean} \\\\")
@@ -410,43 +428,66 @@ def resumen_preguntas_readme(preg: dict) -> str:
 # ---------------------------------------------------------------- main
 
 
+def validar_catalogos(datos: dict, preg: dict) -> None:
+    ids = set()
+    for tabla in (datos.get("fuente", []), datos["etapa"], datos["objetivo"], preg["linea"], preg["pregunta"]):
+        for fila in tabla:
+            if fila["id"] in ids:
+                sys.exit(f"ID duplicado: {fila['id']}")
+            ids.add(fila["id"])
+    etapas = {e["id"] for e in datos["etapa"]}
+    preguntas = {p["id"] for p in preg["pregunta"]}
+    lineas = {linea["id"] for linea in preg["linea"]}
+    grafo = {o["id"]: o.get("depende", []) for o in datos["objetivo"]}
+    for o in datos["objetivo"]:
+        if o.get("etapa") not in etapas:
+            sys.exit(f"{o['id']}: etapa inexistente: {o.get('etapa')}")
+        if "pregunta" in o and o["pregunta"] not in preguntas:
+            sys.exit(f"{o['id']}: pregunta inexistente: {o['pregunta']}")
+        for d in grafo[o["id"]]:
+            if d not in grafo:
+                sys.exit(f"{o['id']} depende de {d}, que no existe")
+    try:
+        TopologicalSorter(grafo).prepare()
+    except CycleError as e:
+        sys.exit("Ciclo en depende: " + " → ".join(e.args[1]))
+    for p in preg["pregunta"]:
+        if p["linea"] not in lineas:
+            sys.exit(f"{p['id']}: línea inexistente: {p['linea']}")
+        for r in p.get("relacion", []):
+            if r not in grafo:
+                sys.exit(f"{p['id']} se relaciona con {r}, que no existe")
+
+
 def main() -> int:
     datos = tomllib.loads((RAIZ / "hoja-de-ruta.toml").read_text(encoding="utf-8"))
-    ids = {o["id"] for o in datos["objetivo"]}
-    for o in datos["objetivo"]:
-        for d in o.get("depende", []):
-            if d not in ids:
-                sys.exit(f"{o['id']} depende de {d}, que no existe")
+    preg = cargar_preguntas()
+    validar_catalogos(datos, preg)
     objs = analizar(datos)
 
     archivos: dict[str, str] = {}
-    readme = (RAIZ / "README.md").read_text(encoding="utf-8")
-    if INICIO not in readme or FIN not in readme:
-        sys.exit("El README no tiene los marcadores de la hoja de ruta.")
-    antes, resto = readme.split(INICIO, 1)
-    _, despues = resto.split(FIN, 1)
-    archivos["README.md"] = antes + generar_readme(datos, objs) + despues
+    readme = (RAIZ / "README.md").read_bytes().decode("utf-8")
+    if readme.count(INICIO) != 1 or readme.count(FIN) != 1 or readme.index(INICIO) > readme.index(FIN):
+        sys.exit("El README debe tener un par de marcadores ordenados de la hoja de ruta.")
+    antes, resto = readme.split(INICIO)
+    _, despues = resto.split(FIN)
+    bloque = generar_readme(datos, objs).removesuffix(FIN) + resumen_preguntas_readme(preg) + FIN
+    archivos["README.md"] = antes + bloque + despues
     archivos["CONTENTS.md"] = generar_contents(datos, objs)
     archivos["formalization.yaml"] = generar_yaml(datos, objs)
     archivos["history.md"] = generar_history()
     archivos.update(generar_paper(datos, objs))
-    preg = cargar_preguntas()
-    ids_obj = {o["id"] for o in datos["objetivo"]}
-    for p in preg["pregunta"]:
-        for r in p.get("relacion", []):
-            if r not in ids_obj:
-                sys.exit(f"{p['id']} se relaciona con {r}, que no existe")
     archivos["PREGUNTAS.md"] = generar_preguntas(preg, objs)
-    archivos["README.md"] = archivos["README.md"].replace(FIN, resumen_preguntas_readme(preg) + FIN, 1)
 
     desactualizados = []
     for ruta, contenido in archivos.items():
         p = RAIZ / ruta
-        if not p.exists() or p.read_text(encoding="utf-8") != contenido:
+        nuevo = contenido.encode("utf-8")
+        if not p.exists() or p.read_bytes() != nuevo:
             desactualizados.append(ruta)
             if "--check" not in sys.argv:
                 p.parent.mkdir(parents=True, exist_ok=True)
-                p.write_text(contenido, encoding="utf-8")
+                p.write_bytes(nuevo)
     if "--check" in sys.argv:
         if desactualizados:
             print("Desactualizados: " + ", ".join(desactualizados) + ". Correr `python3 scripts/hoja_de_ruta.py`.")

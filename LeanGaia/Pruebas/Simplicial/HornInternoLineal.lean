@@ -8,12 +8,12 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 /-!
 # Q10.2. El horn interno de dos capas lineales (prueba)
 
-**Cláusula 1 (el filler).** `reglaDelta ε n m · reglaDelta ε m l` y `dosCapas ε n m l` tienen el
-mismo espacio de parámetros y son equivalentes con la identidad: el pedido de la segunda capa es
+**Cláusulas 1 y 2 (el filler y sus coordenadas).** La composición de las dos reglas delta y
+`dosCapas ε n m l` tienen iguales `I`, `U` y `r` en cada par de matrices. El pedido de la segunda capa es
 `W₁ a - W₂ᵀ δ`, así que la primera recibe el error `W₁ a - (W₁ a - W₂ᵀ δ) = W₂ᵀ δ`. Como
 `Aprendiz.Equivalentes` es simétrica y transitiva, `h ≈ f · g ↔ h ≈ dosCapas`.
 
-**Cláusula 2 (es descenso por gradiente).** La biyección `ℝᵐⁿ⁺ˡᵐ ≃ ℝ^{m × n} × ℝ^{l × m}` parte
+**Cláusula 3 (es descenso por gradiente).** La biyección `ℝᵐⁿ⁺ˡᵐ ≃ ℝ^{m × n} × ℝ^{l × m}` parte
 el vector de parámetros con `partir` y arma cada matriz con `matrizDeParametros`. El error total
 de la composición es `∑ⱼ ((∑ᵢ W₂ⱼᵢ ∑ₖ W₁ᵢₖ aₖ) - cⱼ)²/2` en coordenadas; se deriva término a
 término (`HasFDerivAt.fun_sum`, `HasFDerivAt.mul`) y el gradiente sale de
@@ -21,7 +21,7 @@ término (`HasFDerivAt.fun_sum`, `HasFDerivAt.mul`) y el gradiente sale de
 `finProdFinEquiv`). Igual para el gradiente en la entrada. El pedido usa que la inversa de
 `y ↦ ∂e/∂x (x₀, y) = x₀ - y` es `z ↦ x₀ - z`.
 
-**Cláusula 3.** Con `ε = 1`, `W₁ = W₂ = 0` y `a = c = 1`: la actualización del filler deja las
+**Cláusula 4.** Con `ε = 1`, `W₁ = W₂ = 0` y `a = c = 1`, la actualización del filler deja las
 dos matrices en `0` (cada una se mueve por un múltiplo de la otra), y `0 ≠ 0 - 1 · (0 - 1) · 1`.
 -/
 
@@ -206,15 +206,15 @@ private lemma equiv_trans {A B : Type} {L M N : Aprendiz A B} (h : L.Equivalente
   obtain ⟨g1, g2, g3⟩ := hg (f p) a b
   exact ⟨g1.trans h1, by simp [g2, h2], g3.trans h3⟩
 
-private lemma filler (ε : ℝ) (n m l : ℕ) :
-    ((reglaDelta ε n m).comp (reglaDelta ε m l)).Equivalentes (dosCapas ε n m l) := by
-  refine ⟨Equiv.refl _, fun ⟨W₁, W₂⟩ a c => ⟨rfl, ?_, ?_⟩⟩
-  · show (dosCapas ε n m l).U (W₁, W₂) a c =
-      ((reglaDelta ε n m).comp (reglaDelta ε m l)).U (W₁, W₂) a c
-    rw [rd_U, dc_U, sub_sub_cancel]
-  · show (dosCapas ε n m l).r (W₁, W₂) a c =
-      ((reglaDelta ε n m).comp (reglaDelta ε m l)).r (W₁, W₂) a c
-    rw [rd_r, dc_r, sub_sub_cancel]
+private lemma formulas_comp (ε : ℝ) {n m l : ℕ} (W₁ : Matrix (Fin m) (Fin n) ℝ)
+    (W₂ : Matrix (Fin l) (Fin m) ℝ) (a : Rn n) (c : Rn l) :
+    let L := (reglaDelta ε n m).comp (reglaDelta ε m l)
+    let D := dosCapas ε n m l
+    L.I (W₁, W₂) a = D.I (W₁, W₂) a ∧ L.U (W₁, W₂) a c = D.U (W₁, W₂) a c ∧
+      L.r (W₁, W₂) a c = D.r (W₁, W₂) a c := by
+  refine ⟨rfl, ?_, ?_⟩
+  · rw [rd_U, dc_U, sub_sub_cancel]
+  · rw [rd_r, dc_r, sub_sub_cancel]
 
 private lemma noDelta : ∃ (ε : ℝ) (W₁ W₂ : Matrix (Fin 1) (Fin 1) ℝ) (a c : Rn 1),
     let W' : Matrix (Fin 1) (Fin 1) ℝ × Matrix (Fin 1) (Fin 1) ℝ :=
@@ -226,9 +226,13 @@ private lemma noDelta : ∃ (ε : ℝ) (W₁ W₂ : Matrix (Fin 1) (Fin 1) ℝ) 
   have := congrFun (congrFun h 0) 0
   simp [W', rd_U, vecMulVec, Matrix.mul_apply] at this
 
-private lemma gradiente (ε : ℝ) (n m l : ℕ) :
-    (retropropagacion ε errorCuadratico
-      ((capaLineal n m).comp (capaLineal m l))).Equivalentes (dosCapas ε n m l) := by
+private lemma gradiente_en_coordenadas (ε : ℝ) (n m l : ℕ) :
+    let φ (p : Rn (m * n + l * m)) :=
+      (matrizDeParametros (partir p).1, matrizDeParametros (partir p).2)
+    let R := retropropagacion ε errorCuadratico ((capaLineal n m).comp (capaLineal m l))
+    let D := dosCapas ε n m l
+    Function.Bijective φ ∧ ∀ p a c,
+      D.I (φ p) a = R.I p a ∧ D.U (φ p) a c = φ (R.U p a c) ∧ D.r (φ p) a c = R.r p a c := by
   let e : Rn (m * n + l * m) ≃ Matrix (Fin m) (Fin n) ℝ × Matrix (Fin l) (Fin m) ℝ :=
     { toFun := fun p => (matrizDeParametros (partir p).1, matrizDeParametros (partir p).2)
       invFun := fun W => WithLp.toLp 2 (Fin.append
@@ -241,10 +245,7 @@ private lemma gradiente (ε : ℝ) (n m l : ℕ) :
         · simp [mdp, partir, -finProdFinEquiv_symm_apply]
       right_inv := fun W => by
         ext i j <;> simp [mdp, partir, -finProdFinEquiv_symm_apply] }
-  refine ⟨e, fun (p : Rn (m * n + l * m)) a c => ⟨?_, ?_, ?_⟩⟩
-  · show WithLp.toLp 2 (matrizDeParametros (partir p).2 *ᵥ
-        (matrizDeParametros (partir p).1 *ᵥ WithLp.ofLp a)) = _
-    rfl
+  refine ⟨e.bijective, fun p a c => ⟨rfl, ?_, ?_⟩⟩
   · have hg := grad_p p a c
     rw [← funext fun p' => errorTotal_F p' a c] at hg
     show (matrizDeParametros (partir p).1 - ε • vecMulVec ((matrizDeParametros (partir p).2)ᵀ *ᵥ
@@ -272,8 +273,18 @@ private lemma gradiente (ε : ℝ) (n m l : ℕ) :
     simp only [inv_err]
     congr 1
 
-theorem hornInternoDosCapasLineales : HornInternoDosCapasLineales :=
-  ⟨fun ε n m l => ⟨fun _ => ⟨fun h => equiv_trans h (filler ε n m l),
-      fun h => equiv_trans h (equiv_symm (filler ε n m l))⟩, gradiente ε n m l⟩, noDelta⟩
+theorem hornInternoDosCapasLinealesEnCoordenadas : HornInternoDosCapasLinealesEnCoordenadas := by
+  refine ⟨fun ε n m l => ⟨?_, formulas_comp ε, gradiente_en_coordenadas ε n m l⟩, noDelta⟩
+  have h : ((reglaDelta ε n m).comp (reglaDelta ε m l)).Equivalentes (dosCapas ε n m l) := by
+    refine ⟨Equiv.refl _, fun ⟨W₁, W₂⟩ a c => ?_⟩
+    obtain ⟨hI, hU, hr⟩ := formulas_comp ε W₁ W₂ a c
+    exact ⟨hI.symm, hU.symm, hr.symm⟩
+  exact fun _ => ⟨fun h' => equiv_trans h' h, fun h' => equiv_trans h' (equiv_symm h)⟩
+
+theorem hornInternoDosCapasLineales : HornInternoDosCapasLineales := by
+  obtain ⟨coordenadas, escalar⟩ := hornInternoDosCapasLinealesEnCoordenadas
+  refine ⟨fun ε n m l => ?_, escalar⟩
+  obtain ⟨horn, _, hφ, formulas⟩ := coordenadas ε n m l
+  exact ⟨horn, Equiv.ofBijective _ hφ, formulas⟩
 
 end LeanGaia.HornInternoLineal

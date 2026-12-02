@@ -51,12 +51,15 @@ Decisiones de formalización (reconstrucción propia, no del informe):
   las dos condiciones de forma explícita, en vez de con `CommSq`, para que se lean sin
   desplegar definiciones.
 
-Es un enunciado existencial: la explicitud del contraejemplo la da la prueba, que tiene
-que construir los datos. Un testigo posible (no forma parte del enunciado): `n = 1`,
-`k = 0`, `b` la constante en el vértice `0`, `X = Δ[1] ⊗ Δ[1]` con `(s, t) ↦ (0, t)`,
-`Y = Δ[1]` con la constante en `0`, `p = min`, `g = 𝟙`; la diagonal levanta en `SSet`, pero
-un levantamiento compatible tendría que mandar el vértice `1` a `(1, 1)` y la dinámica lo
-obliga a ir a `(0, 0)`.
+La prueba da un testigo de dimensión cero. En dimensión uno se puede tomar `Λ[1, 0] = {0}`
+con la identidad, `b` constante en `0`, y `X` el nervio del poset `[1]²` con dinámica
+`T_X(s, t) = (0, t)`. En `Y = Δ[1]` se toma la dinámica constante en `0`. Con `p = min`,
+`g = 𝟙` y `f(0) = (0, 0)`, el cuadrado tiene una única diagonal subyacente. El cuerno fija
+`ℓ(0) = (0, 0)` y `min(ℓ(1)) = 1` fuerza `ℓ(1) = (1, 1)`. Esos extremos determinan una
+única arista en el nervio del poset. La compatibilidad falla en el vértice `1`, donde
+`T_X(ℓ(1)) = (0, 1) ≠ (0, 0) = ℓ(b(1))`. Q13.1 exige que cada cuadrado entre `i.f`
+y `F.map p.f` tenga a lo sumo una diagonal. Al sustituir `g` por la constante en `0`,
+`T_X ∘ ℓ` y `ℓ ∘ b` son dos diagonales distintas de ese otro cuadrado.
 -/
 
 namespace LeanGaia.Levantamiento

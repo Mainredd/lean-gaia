@@ -19,7 +19,8 @@ equivalencia completa valen por definición.
 * `∇ H_s y = (∂e/∂x (y_j, s_j))_j` para `H_s(y) = ∑ⱼ e(y_j, s_j)`, de modo que el error total es
   `E_I(p, a, b) = H_b(I(p, a))`;
 * regla de la cadena: si `∇ g₁` y `∇ g₂` coinciden en `Ψ x`, coinciden `∇ (g₁ ∘ Ψ)` y
-  `∇ (g₂ ∘ Ψ)` en `x`; y `∇ (g ∘ T) x = T⁻¹ (∇ g (T x))` para `T` isometría (afín o lineal);
+  `∇ (g₂ ∘ Ψ)` en `x`. Para una isometría afín `T(x) = Ax + v` con parte lineal `A`,
+  se tiene `∇ (g ∘ T) x = A⁻¹ (∇ g (T x))`.
 * gradiente en `ℝᵏ⁺ˡ` partido en `ℝᵏ × ℝˡ`: cada mitad es el gradiente parcial.
 
 Composición (la regla de la cadena de Fong et al.): el pedido `s = r_G(q, I(p, a), c)` está hecho
@@ -193,8 +194,8 @@ private lemma grad_partir_snd {k l : ℕ} (Φ : Rn (k + l) → ℝ) (p : Rn k) (
   rw [inner_partir_snd, inner_grad, inner_grad, h.fderiv]
   rfl
 
-/-- `H_s(y) = ∑ⱼ e(y_j, s_j)`: el error total visto como función de la salida. -/
-private def H (e : ℝ → ℝ → ℝ) {m : ℕ} (s y : Rn m) : ℝ := ∑ j, e (y j) (s j)
+-- Notación local para el error total como función de la salida.
+local notation "H" => (fun (e : ℝ → ℝ → ℝ) {m : ℕ} (s y : Rn m) => ∑ j, e (y j) (s j))
 
 private lemma derivable {e : ℝ → ℝ → ℝ} (he : Differentiable ℝ (Function.uncurry e)) (y : ℝ) :
     Differentiable ℝ fun x => e x y :=
@@ -220,7 +221,7 @@ private lemma grad_H {e : ℝ → ℝ → ℝ} (he : Differentiable ℝ (Functio
 
 private lemma H_juntar (e : ℝ → ℝ → ℝ) {m m' : ℕ} (y : Rn (m + m')) (u : Rn m) (v : Rn m') :
     H e y (juntar u v) = H e (partir y).1 u + H e (partir y).2 v := by
-  simp [H, Fin.sum_univ_add]
+  simp [Fin.sum_univ_add]
 
 private lemma difP {n m : ℕ} {F : ParaMor n m} (hF : F.Diferenciable) (p : Rn F.k) (a : Rn n) :
     DifferentiableAt ℝ (fun p => F.I p a) p :=
@@ -479,8 +480,8 @@ private lemma producto (he : Differentiable ℝ (Function.uncurry e)) {n m n' m'
     · rw [← h₁]; simp [↓grad_eq_gr]
     · rw [← h₂]; simp [↓grad_eq_gr]
 
-/-- **A5.** `Learn` es monoidal simétrica y la retropropagación es un funtor monoidal simétrico
-fuerte `Para → Learn`, en los términos de `RetropropagacionFuntorial`. -/
+/-- **A5.** `Learn` es monoidal simétrica y la retropropagación satisface las leyes de funtor
+monoidal simétrico fuerte sobre representantes euclídeos módulo isometrías afines. -/
 theorem retropropagacionFuntorial : RetropropagacionFuntorial.{u} := by
   refine ⟨learn, ?_⟩
   intro ε e _ he hbij
@@ -488,5 +489,11 @@ theorem retropropagacionFuntorial : RetropropagacionFuntorial.{u} := by
     fun _ _ _ F G hF hG => composicion he hbij F G hF hG,
     fun _ _ _ _ F G hF hG => producto he F G hF hG, simetria he hbij,
     fun _ _ π => reindexacion he hbij π⟩
+
+/-- Las leyes monoidales simétricas de `Learn`, primera parte de A5. -/
+theorem learnMonoidalSimetrica : LearnMonoidalSimetrica.{u} := retropropagacionFuntorial.1
+
+/-- Las leyes de retropropagación sobre representantes euclídeos, segunda parte de A5. -/
+theorem retropropagacionFuntor : RetropropagacionFuntor := retropropagacionFuntorial.{0}.2
 
 end LeanGaia.Retropropagacion

@@ -1,3 +1,15 @@
+% Break long Lean identifiers at the beginnings of their component words.
+\ExplSyntaxOn
+\NewDocumentCommand \leanlink {mm} {
+  \group_begin:
+  \tl_map_inline:nn {ABCDEFGHIJKLMNOPQRSTUVWXYZ} {
+    \tl_put_right:Nn \UrlSpecials { \do ##1 { \penalty\UrlBreakPenalty \mathchar `##1 \relax } }
+  }
+  \leanref{#1}{#2}
+  \group_end:
+}
+\ExplSyntaxOff
+
 \section{Introduction}
 
 GAIA proposes categorical foundations for generative AI: learning modules are
@@ -8,7 +20,9 @@ project singles out ten targets for formalization (T1--T10), ordered from
 infrastructure (dynamical systems as coalgebras, compatibility of iterates and
 fixed points) to the genuinely new questions (simplicial--coalgebraic
 compatibility, approximate incompatibility, obstructions to lifting). We add
-five targets about the Transformer (A1--A5).
+four targets on Transformer attention, blocks and their category (A1--A4).
+A fifth target (A5) studies parametrized learners and the functorial laws
+of backpropagation.
 
 \paragraph{Method.} Each target is first \emph{stated} in Lean as a
 proposition, and the statement is fixed before any proof is attempted. Proofs

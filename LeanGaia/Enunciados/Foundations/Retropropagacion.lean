@@ -12,9 +12,10 @@ Fuentes:
 * Mahadevan, *Categories for AGI* (borrador 2026-08-27), cap. «Categorical Deep Learning»,
   Def. 31 (`Learn`, p. 65), Def. 32 (`Para`, p. 66) y el teorema de las pp. 66–67
   («Backpropagation as a Functor»), que cita a
-* Fong, Spivak y Tuyéras, *Backprop as Functor* (LICS 2019, arXiv 1711.10455): Def. II.1 y
-  Obs. II.3 (aprendices y su equivalencia), Prop. II.4 (`Learn` es monoidal simétrica),
-  Def. III.1 (`Para`) y Teorema III.2 (`L_{ε,e} : Para → Learn`).
+* Fong, Spivak y Tuyéras, *Backprop as Functor* (LICS 2019, arXiv 1711.10455), Def. II.1
+  (aprendices), §II, p. 4, párrafo inmediatamente anterior a la Prop. II.4 (equivalencia),
+  Prop. II.4 (`Learn` es monoidal simétrica), Def. III.1 (`Para`) y Teorema III.2
+  (`L_{ε,e} : Para → Learn`).
 
 Objetivo A5 de `hoja-de-ruta.toml`: `Learn` con su relación de equivalencia completa, y las
 leyes de funtor monoidal simétrico fuerte de la retropropagación de Fong–Spivak–Tuyéras, con
@@ -81,7 +82,8 @@ definida (ver «Reparametrización» abajo). Mathlib no tiene `Learn`,
   relación más fina que la de la fuente: se prueba que `L` respeta esta reparametrización, no la
   de la fuente (que es falso). Por eso A5 enuncia leyes sobre representantes euclídeos módulo
   isometrías afines y **no** el funtor `Para → Learn` del Teorema III.2 tal como está publicado.
-  El contraejemplo al cociente publicado no forma parte de esta `Prop`.
+  El contraejemplo de escala está formalizado por separado en
+  `LeanGaia.ReglaDelta.ReparametrizacionPorEscalaFalla`.
 * **Fidelidad: no se enuncia porque es falsa.** Con `k = 1`, `k' = 2` e `I(p, a) = I'(p', a) = a`
   (implementación que no depende de los parámetros), las imágenes por `L` son equivalentes en
   `Learn` (`U = id`, misma `r`, y `ℝ` y `ℝ²` están en biyección como conjuntos), pero los pares no
@@ -145,8 +147,9 @@ namespace Aprendiz
 
 variable {A B C D A' B' C' D' : Type u}
 
-/-- **Equivalencia completa de aprendices** (Fong–Spivak–Tuyéras, Obs. II.3; *Categories for
-AGI*, Def. 31): hay una biyección `f : P → P'` con `I'(f p, a) = I(p, a)`,
+/-- **Equivalencia completa de aprendices** (Fong–Spivak–Tuyéras, §II, p. 4, párrafo
+inmediatamente anterior a la Prop. II.4, y *Categories for AGI*, Def. 31).
+Hay una biyección `f : P → P'` con `I'(f p, a) = I(p, a)`,
 `U'(f p, a, b) = f (U(p, a, b))` y `r'(f p, a, b) = r(p, a, b)`. Compara las tres funciones,
 no sólo la implementación. -/
 def Equivalentes (L L' : Aprendiz A B) : Prop :=
@@ -167,8 +170,9 @@ def deBiyeccion (e : A ≃ B) : Aprendiz A B where
 espacio de parámetros de un punto. -/
 def id (A : Type u) : Aprendiz A A := deBiyeccion (Equiv.refl A)
 
-/-- **Composición** de aprendices (Fong et al., Def. II.1; *Categories for AGI*, pp. 65–66):
-para `(P, I, U, r) : A → B` y `(Q, J, V, s) : B → C`, el aprendiz `(P × Q, I·J, U·V, r·s)` con
+/-- **Composición** de aprendices según Fong et al., Prop. II.4, apartado a), y
+*Categories for AGI*, pp. 65–66. Para `(P, I, U, r) : A → B` y `(Q, J, V, s) : B → C`,
+el aprendiz compuesto es `(P × Q, I·J, U·V, r·s)` con
 `(I·J)(p, q, a) = J(q, I(p, a))`,
 `(U·V)(p, q, a, c) = (U(p, a, s(q, I(p, a), c)), V(q, I(p, a), c))` y
 `(r·s)(p, q, a, c) = r(p, a, s(q, I(p, a), c))`. -/
@@ -399,9 +403,9 @@ Fuente: Fong–Spivak–Tuyéras, Prop. II.4 y Teorema III.2; Mahadevan, *Catego
 Defs. 31–32 y pp. 66–67. La primera mitad es la Prop. II.4. La segunda **no** es el Teorema III.2
 tal como está publicado: éste afirma un funtor desde `Para` cociente por biyecciones
 diferenciables (o difeomorfismos, en el libro), y con esa reparametrización `L` no está bien
-definido (contraejemplo en el docstring del módulo). Además se omiten la fidelidad (es falsa) y
-la inyectividad en objetos (expresable como `Function.Injective (fun n : ℕ => Rn n)`, pero se
-deja fuera).
+definido (véase `LeanGaia.ReglaDelta.ReparametrizacionPorEscalaFalla`). Además se omiten
+la fidelidad (es falsa) y la inyectividad en objetos (expresable como
+`Function.Injective (fun n : ℕ => Rn n)`, pero se deja fuera).
 
 Formalización: `LearnMonoidalSimetrica ∧ RetropropagacionFuntor`. -/
 def RetropropagacionFuntorial : Prop :=

@@ -12,7 +12,7 @@ $(p, q, a, c) \mapsto r\bigl(p, a, s(q, I(p, a), c)\bigr)$. Two learners
 $A \to B$ are \emph{equivalent}, $L \simeq L'$, if there is a bijection
 $\varphi$ between their parameter types with $I'(\varphi p, a) = I(p, a)$,
 $U'(\varphi p, a, b) = \varphi(U(p, a, b))$ and
-$r'(\varphi p, a, b) = r(p, a, b)$~\cite[Obs.~II.3]{fst}. For a bijection
+$r'(\varphi p, a, b) = r(p, a, b)$~\cite[\S II, p.~4]{fst}. For a bijection
 $e \colon A \to B$, the learner $\mathrm{lrn}(e)$ has a single parameter,
 implementation $e$, trivial update and request $(a, b) \mapsto e^{-1}(b)$; the
 identity of $\mathrm{Learn}$ is $\mathrm{id}_A = \mathrm{lrn}(\mathrm{id})$.
@@ -40,19 +40,15 @@ $g \cdot f \simeq \mathrm{id}_B$.
 \end{enumerate}
 \end{theorem}
 
-\noindent\emph{Interpretation.} GAIA~\cite[p.~7]{gaia} says that the outer
-horn problem can be solved ``by assuming that the morphism
-$f \colon [0] \to [1]$ has an inverse $f^{-1} \colon [1] \to [0]$, and hence
-turn the outer horn into an inner horn problem''; the working report
-(\S5.4) asks which horns of $\mathrm{Learn}$ can be filled. Item~3 is a
-precise version of that sentence: $f$ is invertible exactly when every horn
-$\Lambda^2_0$ with first edge $f$ has a filler, unique up to equivalence.
-Item~1 shows that the isomorphisms of $\mathrm{Learn}$ are the learners
-without effective parameters whose implementation and requests are
-bijections, and item~2 shows that they are not only the learners of
-bijections, since the request need not be the inverse of the
-implementation. The three items are our own reconstruction: neither GAIA
-nor~\cite{fst} states them.
+\noindent\emph{Interpretation.} GAIA draws the horns on p.~7, describes
+using an inverse to solve the outer horn problem on p.~8, and returns to
+inverse learning on p.~28~\cite{gaia}. The working report (\S5.4) separates
+existence, uniqueness and selection of fillers for a general lifting
+problem. We specialize these questions to learner representatives. Item~3
+identifies invertibility of $f$ with unique filling for every second edge
+$h$ of $\Lambda^2_0$. Item~1 describes the invertible learners through their
+parameters, implementation and requests. Item~2 shows how the requests can
+vary even when the implementation is the identity.
 
 \begin{proof}
 (1) Let $g = (Q, J, V, s)$ satisfy $f \cdot g \simeq \mathrm{id}_A$ and

@@ -5,9 +5,10 @@ As in T9~(\S\ref{res:T9}), a dynamical system is a coalgebra of the identity
 endofunctor of simplicial sets: a simplicial set $V$ with a simplicial
 endomorphism $c \colon V \to V$, and a morphism $(V, c) \to (W, d)$ is a
 simplicial map $h$ with $d \circ h = h \circ c$. A simplicial set $X$ is
-\emph{strict Segal} if every simplex of $X$ is determined by its spine, the
-chain of edges $0 \to 1 \to \dots \to n$; nerves of categories are strict
-Segal. A map $i$ has \emph{unique lifts} against $p$ if every commutative
+\emph{strict Segal} if for every $n$ the spine map
+$X_n\to\mathrm{Path}_n(X)$ is bijective. Each chain of $n$ composable
+edges is the spine of exactly one $n$-simplex. Nerves of categories are
+strict Segal. A map $i$ has \emph{unique lifts} against $p$ if every commutative
 square $p \circ f = g \circ i$ has exactly one diagonal $L$ with
 $L \circ i = f$ and $p \circ L = g$.
 
@@ -39,10 +40,11 @@ $L \circ i = f$ and $p \circ L = g$.
 \end{enumerate}
 \end{theorem}
 
-\noindent\emph{Interpretation.} Inner horns, which GAIA~\cite[p.~7]{gaia}
-reads as composition of learners, have fillers that always respect the
-dynamics; the obstruction of T9 lives in outer horns. This reading, like both
-items, is our own reconstruction (see below).
+\noindent\emph{Interpretation.} For $F=\mathrm{id}$ and a map between
+strict Segal simplicial sets with dynamics, inner horn fillers exist uniquely
+and respect the dynamics. An obstruction can occur for an outer horn even
+with a nerve as target. The dimension-two example here complements the
+dimension-zero example in T9 (\S\ref{res:T9}).
 
 \begin{proof}
 (1) \emph{Inner horns detect equality.} Let $X$ be strict Segal, $0 < k < n$

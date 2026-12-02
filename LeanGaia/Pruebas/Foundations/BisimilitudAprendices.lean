@@ -36,22 +36,18 @@ private lemma bisimilares_U {L L' : Aprendiz A B} {p : L.P} {p' : L'.P}
     Bisimilares L L' (L.U p a b) (L'.U p' a b) :=
   fun w => h ((a, b) :: w)
 
-/-- Estructura de coálgebra sobre el gráfico de la bisimilitud. -/
-private def estructuraBisim (L L' : Aprendiz A B) :
-    {x : L.P × L'.P // Bisimilares L L' x.1 x.2} →
-      (funtorAprendiz A B).obj {x : L.P × L'.P // Bisimilares L L' x.1 x.2} :=
-  fun x => (L.I x.1.1, fun ab =>
-    (⟨(L.U x.1.1 ab.1 ab.2, L'.U x.1.2 ab.1 ab.2), bisimilares_U x.2 ab.1 ab.2⟩,
-      L.r x.1.1 ab.1 ab.2))
-
 private lemma punto1 (L L' : Aprendiz A B) : EsBisimulacion L L' (Bisimilares L L') := by
-  refine ⟨estructuraBisim L L', ⟨⟨fun x => x.1.1, ?_⟩, rfl⟩, ⟨⟨fun x => x.1.2, ?_⟩, rfl⟩⟩
-  · rfl
-  · funext x
-    have h0 := x.2 []
-    change (L.I x.1.1, fun ab : A × B => (L'.U x.1.2 ab.1 ab.2, L.r x.1.1 ab.1 ab.2)) =
-      (L'.I x.1.2, fun ab : A × B => (L'.U x.1.2 ab.1 ab.2, L'.r x.1.2 ab.1 ab.2))
-    refine Prod.ext (funext fun a => h0.1 a) (funext fun ab => Prod.ext rfl (h0.2 ab.1 ab.2))
+  let grafico := {x : L.P × L'.P // Bisimilares L L' x.1 x.2}
+  let str : grafico → (funtorAprendiz A B).obj grafico := fun x =>
+    (L.I x.1.1, fun ab =>
+      (⟨(L.U x.1.1 ab.1 ab.2, L'.U x.1.2 ab.1 ab.2), bisimilares_U x.2 ab.1 ab.2⟩,
+        L.r x.1.1 ab.1 ab.2))
+  refine ⟨str, ⟨⟨fun x => x.1.1, rfl⟩, rfl⟩, ⟨⟨fun x => x.1.2, ?_⟩, rfl⟩⟩
+  funext x
+  have h0 := x.2 []
+  change (L.I x.1.1, fun ab : A × B => (L'.U x.1.2 ab.1 ab.2, L.r x.1.1 ab.1 ab.2)) =
+    (L'.I x.1.2, fun ab : A × B => (L'.U x.1.2 ab.1 ab.2, L'.r x.1.2 ab.1 ab.2))
+  exact Prod.ext (funext fun a => h0.1 a) (funext fun ab => Prod.ext rfl (h0.2 ab.1 ab.2))
 
 private lemma punto2 (L L' : Aprendiz A B) (R : L.P → L'.P → Prop)
     (hR : EsBisimulacion L L' R) (p : L.P) (p' : L'.P) (h : R p p') :

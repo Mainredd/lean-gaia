@@ -28,76 +28,49 @@ open CategoryTheory CategoryTheory.Endofunctor CategoryTheory.Limits
 
 universe w v u
 
-variable (X : SSet.{w}) (n : SimplexCategoryᵒᵖ)
-
-/-- La fibra de `π` sobre `n`, como subcategoría discreta de `CostructuredArrow π n`. -/
-private noncomputable def incl :
-    Discrete (X.obj n) ⥤ CostructuredArrow (CategoryOfElements.π X) n :=
-  Discrete.functor fun σ =>
-    CostructuredArrow.mk (Y := X.elementsMk n σ)
-      (𝟙 n : (CategoryOfElements.π X).obj (X.elementsMk n σ) ⟶ n)
-
-variable {X n}
-
-private lemma hom_incl_subsingleton (d : CostructuredArrow (CategoryOfElements.π X) n)
-    (σ : X.obj n) : Subsingleton (d ⟶ (incl X n).obj ⟨σ⟩) := by
-  constructor
-  intro f g
-  apply CostructuredArrow.hom_ext
-  apply CategoryOfElements.ext
-  have hf := CostructuredArrow.w f
-  have hg := CostructuredArrow.w g
-  simp [incl] at hf hg
-  exact hf.trans hg.symm
-
-private lemma right_eq (d : CostructuredArrow (CategoryOfElements.π X) n)
-    (y : StructuredArrow d (incl X n)) : y.right.as = X.map d.hom d.left.2 := by
-  have h1 := y.hom.left.2
-  have h2 := CostructuredArrow.w y.hom
-  simp [incl] at h2
-  rw [← h2]
-  exact h1.symm
-
-private instance : (incl X n).Final := by
-  constructor
-  intro d
-  let x : StructuredArrow d (incl X n) :=
-    StructuredArrow.mk (Y := ⟨X.map d.hom d.left.2⟩)
-      (CostructuredArrow.homMk (CategoryOfElements.homMk _ _ d.hom rfl) (by simp [incl]))
-  have ht : IsTerminal x := IsTerminal.ofUniqueHom
-    (fun y => StructuredArrow.homMk (Discrete.eqToHom (right_eq d y))
-      (by exact (hom_incl_subsingleton d x.right.as).elim _ _))
-    (fun y m => by
-      apply StructuredArrow.ext
-      exact Subsingleton.elim _ _)
-  exact isConnected_of_isTerminal _ ht
-
 variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 
-/-- Los coproductos de `C` dan coproductos en `Coalgebra F` (Q6.1). -/
-private lemma hasCoprod (X : SSet.{w})
-    (hX : ∀ n : SimplexCategoryᵒᵖ, HasColimitsOfShape (Discrete (X.obj n)) C)
-    (n : SimplexCategoryᵒᵖ) : HasColimitsOfShape (Discrete (X.obj n)) (Coalgebra F) :=
-  ((colimitesDeCoalgebras.{w, w, v, u} C F).2.2 _ (hX n)).1
-
-private lemma hasLan (X : SSet.{w})
+/-- En cada grado, la fibra discreta es final. Esto da la existencia de la extensión
+puntual y calcula su cocono como el coproducto de las coálgebras de la fibra. -/
+private lemma kan_y_coproductos {X : SSet.{w}}
     (hX : ∀ n : SimplexCategoryᵒᵖ, HasColimitsOfShape (Discrete (X.obj n)) C)
     (M : X.Elements ⥤ Coalgebra F) :
-    (CategoryOfElements.π X).HasPointwiseLeftKanExtension M := fun n => by
-  haveI := hasCoprod (F := F) X hX n
-  exact Functor.Final.hasColimit_of_comp (incl X n)
-
-/-- En cada grado, una extensión de Kan izquierda puntual es la suma de la fibra. -/
-private noncomputable def cofanEsColimite {X : SSet.{w}} {M : X.Elements ⥤ Coalgebra F}
-    {G : SimplexCategoryᵒᵖ ⥤ Coalgebra F} {α : M ⟶ CategoryOfElements.π X ⋙ G}
-    (h : (Functor.LeftExtension.mk G α).IsPointwiseLeftKanExtension) (n : SimplexCategoryᵒᵖ) :
-    IsColimit (Cofan.mk (G.obj n) fun σ : X.obj n => α.app (X.elementsMk n σ)) := by
-  let c := ((Functor.LeftExtension.mk G α).coconeAt n).whisker (incl X n)
-  have hc : IsColimit c := (Functor.Final.isColimitWhiskerEquiv (incl X n) _).symm (h n)
+    (CategoryOfElements.π X).HasPointwiseLeftKanExtension M ∧
+    ∀ (G : SimplexCategoryᵒᵖ ⥤ Coalgebra F) (α : M ⟶ CategoryOfElements.π X ⋙ G),
+      G.IsLeftKanExtension α → ∀ n : SimplexCategoryᵒᵖ,
+        Nonempty (IsColimit (Cofan.mk (G.obj n) fun σ : X.obj n => α.app ⟨n, σ⟩)) := by
+  let incl (n : SimplexCategoryᵒᵖ) :
+      Discrete (X.obj n) ⥤ CostructuredArrow (CategoryOfElements.π X) n :=
+    Discrete.functor fun σ => CostructuredArrow.mk (Y := X.elementsMk n σ)
+      (𝟙 n : (CategoryOfElements.π X).obj (X.elementsMk n σ) ⟶ n)
+  have final (n : SimplexCategoryᵒᵖ) : (incl n).Final := by
+    constructor
+    intro d
+    let x : StructuredArrow d (incl n) :=
+      StructuredArrow.mk (Y := ⟨X.map d.hom d.left.2⟩)
+        (CostructuredArrow.homMk (CategoryOfElements.homMk _ _ d.hom rfl) (by simp [incl]))
+    have ht : IsTerminal x := by
+      refine IsTerminal.ofUniqueHom (fun y => ?_) (fun y m => ?_)
+      · have hy : y.hom.left.1 = d.hom := by simpa [incl] using CostructuredArrow.w y.hom
+        have hσ : y.right.as = X.map d.hom d.left.2 := by rw [← hy]; exact y.hom.left.2.symm
+        refine StructuredArrow.homMk (Discrete.eqToHom hσ) ?_
+        apply CostructuredArrow.hom_ext
+        apply CategoryOfElements.ext
+        simpa [incl, x] using CostructuredArrow.w (y.hom ≫ (incl n).map (Discrete.eqToHom hσ))
+      · apply StructuredArrow.ext
+        exact Subsingleton.elim _ _
+    exact isConnected_of_isTerminal _ ht
+  have hLan : (CategoryOfElements.π X).HasPointwiseLeftKanExtension M := fun n => by
+    haveI := ((colimitesDeCoalgebras.{w, w, v, u} C F).2.2 _ (hX n)).1
+    exact Functor.Final.hasColimit_of_comp (incl n)
+  refine ⟨hLan, fun G α hG n => ?_⟩
+  let c := ((Functor.LeftExtension.mk G α).coconeAt n).whisker (incl n)
+  have hc : IsColimit c := (Functor.Final.isColimitWhiskerEquiv (incl n) _).symm
+    (Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension G α n)
   let e : Discrete.functor (fun σ : X.obj n => M.obj (X.elementsMk n σ)) ≅
-      incl X n ⋙ CostructuredArrow.proj (CategoryOfElements.π X) n ⋙ M :=
+      incl n ⋙ CostructuredArrow.proj (CategoryOfElements.π X) n ⋙ M :=
     Discrete.natIso fun _ => Iso.refl _
-  refine IsColimit.ofIsoColimit ((IsColimit.precomposeHomEquiv e c).symm hc) ?_
+  refine ⟨IsColimit.ofIsoColimit ((IsColimit.precomposeHomEquiv e c).symm hc) ?_⟩
   refine Cocone.ext (Iso.refl _) ?_
   rintro ⟨σ⟩
   simp [c, e, incl]
@@ -113,10 +86,9 @@ private lemma piEquivalencia (X : SSet.{w}) (hX : ∀ n : SimplexCategoryᵒᵖ,
 
 theorem coalgebraPorGrado : CoalgebraPorGrado.{w, v, u} := by
   intro C _ F
-  refine ⟨fun X hX => ⟨fun M => ⟨hasLan X hX M, fun G α hG n => ?_⟩, ?_⟩, fun X hX => ?_⟩
-  · haveI := hasLan X hX M
-    exact ⟨cofanEsColimite (Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension G α) n⟩
-  · haveI := hasLan (F := F) X hX
+  refine ⟨fun X hX => ⟨kan_y_coproductos hX, ?_⟩, fun X hX => ?_⟩
+  · haveI (M : X.Elements ⥤ Coalgebra F) : (CategoryOfElements.π X).HasPointwiseLeftKanExtension M :=
+      (kan_y_coproductos hX M).1
     refine ⟨(CategoryOfElements.π X).lan, (CategoryOfElements.π X).lanAdjunction _,
       fun M => ?_⟩
     rw [Functor.lanAdjunction_unit]

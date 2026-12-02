@@ -4,7 +4,7 @@ import Mathlib.CategoryTheory.LiftingProperties.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
 /-!
-# Q13.3. Coálgebras de trayectorias: levantar sin obstrucción (enunciado)
+# Q13.3. Coálgebras de trayectorias y levantamientos por adjunción (enunciado)
 
 Paso de la pregunta abierta P13 (`preguntas-abiertas.toml`): «¿Cuándo un filler de los
 conjuntos simpliciales subyacentes se levanta a un filler que preserve la estructura
@@ -19,13 +19,14 @@ aparecen posibles conexiones con sistemas de factorización débil, categorías 
 estructuras de fibración. El agente debe investigar si estos resultados ya existen en la
 teoría de coalgebras o en estructuras homotópicas sobre categorías de diagramas.»
 
-El informe plantea el programa y no da ninguna condición. **Todo el enunciado es
-reconstrucción propia**: la coálgebra *cofree* (colibre) del endofuntor identidad, que es el
-objeto de trayectorias con el desplazamiento, y el transporte de propiedades de levantamiento
-por la adjunción «olvido ⊣ trayectorias». Es una condición suficiente *sobre el destino*:
-complementa a Q13.1 (condición de unicidad sobre los morfismos) y a T9
-(`LeanGaia.Levantamiento.ObstruccionAlLevantamiento`, donde la obstrucción aparece con una
-dinámica no libre en el destino).
+El informe plantea el programa y deja abiertas las condiciones. Esta reconstrucción propia
+usa la coálgebra colibre (*cofree*) de trayectorias del endofuntor identidad. La adjunción
+`U ⊣ R` entre el olvido y las trayectorias transpone los cuadrados contra la flecha derecha
+`R.map q` en cuadrados contra `q`, y pone sus diagonales en biyección. Para extender
+`f : A ⟶ R(Z)` a lo largo de `i : A ⟶ B`, se toma como `q` la flecha `Z ⟶ 1` cuando
+`C` tiene terminal.
+Es una condición sobre la flecha derecha que complementa el criterio de unicidad de Q13.1
+y el ejemplo de obstrucción de T9.
 
 ## Qué hay en Mathlib
 
@@ -37,9 +38,11 @@ dinámica no libre en el destino).
   transporta la propiedad de levantamiento; es el paso de (1) a (2)).
 * `SSet.KanComplex`, `SSet.KanComplex.hornFilling`, los cuernos `Λ[n, k]` (`SSet.horn`) con su
   inclusión `Λ[n, k].ι` y `Δ[n]` (`SSet.stdSimplex`).
-* **No está** la coálgebra cofree de un endofuntor (Mathlib tiene `Comonad.cofree` para
-  comónadas y `Endofunctor.Coalgebra` sin adjuntos a derecha del olvido); se define acá el
-  caso `F = 𝟭 C`, que es el único que hace falta.
+* Una coálgebra de `𝟭 C` equivale a dar un funtor `Bℕ ⥤ C`, donde `Bℕ` tiene un solo
+  objeto y monoide de endomorfismos `(ℕ, +)`. El olvido es la evaluación en ese objeto.
+  `CategoryTheory.evaluationAdjunctionLeft` da la adjunción en esa presentación. Aquí se
+  construye directamente en `Endofunctor.Coalgebra` para expresar los levantamientos con
+  los mismos morfismos de coálgebras de T9 y Q13.1.
 
 ## Decisiones de formalización
 
@@ -99,8 +102,9 @@ noncomputable def desplazamiento (Z : C) : (∏ᶜ fun _ : ℕ => Z) ⟶ ∏ᶜ 
 identidad: el sistema dinámico cuyos estados son las sucesiones en `Z` y cuya dinámica olvida
 el primer término.
 
-Definición propia: es la coálgebra cofree de `𝟭 C` sobre `Z`, que Mathlib no tiene (la parte
-(1) de `CoalgebrasDeTrayectorias` es su propiedad universal). -/
+Es la coálgebra colibre de `𝟭 C` sobre `Z`, presentada directamente en
+`Endofunctor.Coalgebra`. La parte (1) de `CoalgebrasDeTrayectorias` es su propiedad
+universal. -/
 noncomputable def coalgebraDeTrayectorias (Z : C) : Coalgebra (𝟭 C) where
   V := ∏ᶜ fun _ : ℕ => Z
   str := desplazamiento Z
@@ -120,9 +124,8 @@ variable (C) in
 `q : Z ⟶ W` al morfismo de coálgebras con subyacente `∏ q` (`Limits.Pi.map`, aplicar `q`
 término a término), que conmuta con el desplazamiento.
 
-Definición propia (Mathlib no tiene el adjunto a derecha de `Coalgebra.forget`). Las tres
-obligaciones de `Functor` se verifican acá porque son parte de la definición; que `R` sea
-adjunto a derecha del olvido es el contenido de `CoalgebrasDeTrayectorias`. -/
+La definición da el funtor directamente en `Endofunctor.Coalgebra`.
+`CoalgebrasDeTrayectorias` prueba que es adjunto a derecha del olvido. -/
 noncomputable def funtorDeTrayectorias : C ⥤ Coalgebra (𝟭 C) where
   obj Z := coalgebraDeTrayectorias Z
   map q :=
@@ -141,13 +144,13 @@ noncomputable def funtorDeTrayectorias : C ⥤ Coalgebra (𝟭 C) where
 
 end Definiciones
 
-/-- **Q13.3. Coálgebras de trayectorias: levantar sin obstrucción.**
+/-- **Q13.3. Coálgebras de trayectorias y levantamientos por adjunción.**
 
 Enunciado informal (reconstrucción propia a partir del programa del informe, §5.5: condiciones
 que garanticen fillers compatibles con la dinámica; conexión con sistemas de factorización).
 Sea `C` una categoría con productos indexados por `ℕ` y `F = 𝟭 C`, de modo que una coálgebra
 `(A, a)` es un objeto con un endomorfismo. Sea `R(Z) = (∏_{n : ℕ} Z, desplazamiento)` la
-coálgebra de trayectorias (`coalgebraDeTrayectorias`) y `R` el funtor de trayectorias
+coálgebra colibre de trayectorias (`coalgebraDeTrayectorias`) y `R` el funtor de trayectorias
 (`funtorDeTrayectorias`).
 
 1. **Adjunción.** `R` es adjunto a derecha del olvido `U = Coalgebra.forget (𝟭 C)`: hay una
@@ -164,14 +167,18 @@ coálgebra de trayectorias (`coalgebraDeTrayectorias`) y `R` el funtor de trayec
    de coálgebras `f : (Λ[n + 1, k], a) ⟶ R(Z)` se extiende a un morfismo de coálgebras
    `g : (Δ[n + 1], b) ⟶ R(Z)`, `i ≫ g = f`.
 
-Interpretación: si el destino es un espacio de trayectorias libre, la dinámica no agrega
-restricciones al problema de levantamiento; las obstrucciones (T9, Q13.2) vienen de una
-dinámica no libre en el destino.
+En (2) la flecha derecha `R.map q` aplica `q` término a término. En (3) la flecha
+`R(Z) ⟶ R(1)` proviene de `Z ⟶ 1`, y en el cuadrado transpuesto la condición de Kan da la
+extensión. Incluso entre dos objetos colibres puede haber una obstrucción. Para
+`Z = ℤ/2ℤ` en conjuntos, `p : R(Z) ⟶ R(Z)` dado por `p(x)ⱼ = xⱼ + xⱼ₊₁` conmuta con el
+desplazamiento, pero depende de dos coordenadas y por tanto queda fuera de la forma
+`R.map q`. En el cuadrado contra `p` con flecha izquierda `∅ ⟶ 1` y flecha inferior la
+sucesión constante en `1`, una sucesión alternante da una diagonal subyacente. Una diagonal
+de coálgebras tendría que ser constante, y `p` envía toda constante a la sucesión cero.
 
-Diferencias con el enunciado informal del issue: en (3) los cuernos son los de dimensión
-positiva (`Λ[n + 1, k]`); para `Λ[0, 0]`, que en Mathlib es vacío, la afirmación es falsa con
-`Z` vacío. El resto es literal. Nada de esto está afirmado en el informe, que sólo plantea el
-programa. -/
+En (3) se consideran los cuernos de dimensión positiva (`Λ[n + 1, k]`). Para `Λ[0, 0]`,
+que en Mathlib es vacío, la afirmación falla con `Z` vacío. El informe sólo plantea el
+programa de levantamientos compatibles. -/
 def CoalgebrasDeTrayectorias : Prop :=
   (∀ (C : Type u) [Category.{v} C] [HasProductsOfShape ℕ C],
     (∃ adj : Coalgebra.forget (𝟭 C) ⊣ funtorDeTrayectorias C,

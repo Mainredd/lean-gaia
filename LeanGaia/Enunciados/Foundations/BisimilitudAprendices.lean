@@ -13,9 +13,9 @@ Fuentes:
   de nociones de equivalencia, «Bisimulación — Comportamientos observables», distinta de
   «Isomorfismo coalgebraico — Estados y estructura dinámica». El cuadro de estado del informe
   marca «Coinducción y bisimulación» como «Establecido».
-* J. J. M. M. Rutten, *Universal coalgebra: a theory of systems* (TCS 249, 2000): bisimulación
-  de Aczel–Mendler (Def. 2.1), bisimilitud como la mayor bisimulación y los morfismos como
-  bisimulaciones funcionales (Thm. 2.5).
+* J. J. M. M. Rutten, *Universal coalgebra: a theory of systems* (TCS 249, 2000), define la
+  bisimulación de Aczel–Mendler en §2, p. 11 (sin numerar). El Teorema 2.5 caracteriza los
+  morfismos por sus gráficos y el Corolario 5.6 da la existencia de la mayor bisimulación.
 
 Objetivo Q1.3 de `hoja-de-ruta.toml`, tercer paso de la pregunta abierta P1. Usa el funtor
 `funtorAprendiz A B` y la coálgebra `coalgebraDe L` de Q1.1 (`LeanGaia.AprendicesCoalgebras`).
@@ -43,8 +43,8 @@ universal, para este funtor.
   bisimulación si su gráfico `{(p, p') // R p p'}` admite una estructura de
   `funtorAprendiz A B`-coálgebra para la que las dos proyecciones son (los subyacentes de)
   morfismos de `CategoryTheory.Endofunctor.Coalgebra` hacia `coalgebraDe L` y `coalgebraDe L'`.
-  Es la definición de Rutten (Def. 2.1) con la categoría de coálgebras de Mathlib. Mathlib no
-  tiene bisimulaciones para `Endofunctor.Coalgebra` (sólo `PFunctor.M.bisim` para la coálgebra
+  Es la definición de Rutten (§2, p. 11, sin numerar) con la categoría de coálgebras de Mathlib.
+  Mathlib no tiene bisimulaciones para `Endofunctor.Coalgebra` (sólo `PFunctor.M.bisim` para la coálgebra
   final de un funtor polinomial, que no se usa: el funtor de Q1.1 no está escrito como
   `PFunctor`).
 * **Los tres puntos.** (1) `Bisimilares L L'` es bisimulación; (2) toda bisimulación está
@@ -86,8 +86,8 @@ def Bisimilares (L L' : Aprendiz A B) (p : L.P) (p' : L'.P) : Prop :=
       ∀ a b, L.r (entrenar L p w) a b = L'.r (entrenar L' p' w) a b
 
 /-- **Bisimulación de Aczel–Mendler** entre las coálgebras de dos aprendices (Rutten,
-*Universal coalgebra*, Def. 2.1): el gráfico `{(p, p') // R p p'}` tiene una estructura de
-`funtorAprendiz A B`-coálgebra que hace de las dos proyecciones morfismos de coálgebras hacia
+*Universal coalgebra*, §2, p. 11, definición sin numerar). El gráfico `{(p, p') // R p p'}` tiene
+una estructura de `funtorAprendiz A B`-coálgebra que hace de las proyecciones morfismos hacia
 `coalgebraDe L` y `coalgebraDe L'`. Mathlib no tiene bisimulaciones para
 `Endofunctor.Coalgebra`. -/
 def EsBisimulacion (L L' : Aprendiz A B) (R : L.P → L'.P → Prop) : Prop :=
@@ -115,7 +115,7 @@ que resultan de actualizar en orden con `w` cumplen `I(p_w, a) = I'(p'_w, a)` y
 
 Fuente: «Reporte sobre GAIA», §5.1 (contrastar con máquinas de Mealy y coálgebras) y §5.7
 (bisimulación). Reconstrucción propia: es «bisimilitud = equivalencia de comportamiento» de la
-coálgebra universal (Rutten, *Universal coalgebra*, 2000) para este funtor. -/
+coálgebra universal para este funtor (Rutten, 2000, §2, p. 11, Teorema 2.5 y Corolario 5.6). -/
 def BisimilitudAprendices : Prop :=
   ∀ (A B : Type u) (L L' : Aprendiz A B),
     -- 1. la bisimilitud es una bisimulación

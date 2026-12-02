@@ -27,10 +27,12 @@ For all types $A$ and $B$:
 \end{enumerate}
 \end{theorem}
 
-\noindent\emph{Interpretation.} The hypothesis of Theorem~T5 holds for every
-pullback of learners, so modules that share an interface can always be
-assembled, but it fails for products, so the independent juxtaposition of two
-learners does not come from Theorem~T5.
+\noindent\emph{Interpretation.} By Theorem~T5 every cospan of learners
+has a compatible assembly over its pullback of parameters. For nonempty
+$A,B$ with at least one nontrivial, preservation fails already for
+$1\times1$. T5 therefore gives no general product construction on the
+cartesian product of parameters in this regime. The parallel tensor of A5
+has product input and output interfaces and is a separate operation.
 
 \begin{proof}
 Write $K_{A,B} = (A \to B) \times (A \times B \to A)$; an element
@@ -129,11 +131,8 @@ unique element of $F_{A,B}(1)$ comes from
 in item~3 the image limit from \lean{isLimitOfPreserves} applied to
 \lean{limit.isLimit}. The working report only formulates the hypothesis and
 asks when it is reasonable; it does not state any of the four items for
-$F_{A,B}$, which are our own reconstruction. Compared with the informal
-target, item~3 is stronger (it fails already on $1 \times 1$) and item~4, the
-converse, is added, so that items~3 and~4 together characterize preservation
-of binary products. The sentence of the target that therefore Theorem~T5
-gives no coalgebra structure on the product of two learners is not
-formalized: it is the reading of item~3, and the statement does not claim
-that no compatible structure exists on the product of two given learners.
+$F_{A,B}$, which are our own reconstruction. The roadmap records the same four assertions. Failure of preservation is a
+statement about the functor on a diagram. A particular pair of learners may
+still admit compatible dynamics on the product of its parameter spaces.
+
 \unreviewed

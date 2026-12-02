@@ -6,6 +6,9 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 
 ## 2026-11-26
 
+- Limpiar puentes temporales y actualizar referencias (§9 del informe, paso 3/3)
+- Reorganizar Pruebas en subcarpetas (§9 del informe, paso 2/3)
+- Reorganizar Enunciados en subcarpetas (§9 del informe, paso 1/3)
 - Prueba #151: Q16.3 Sobre un árbol la compatibilidad por pares alcanza; con un ciclo, no
 - Prueba #152: Q16.4 Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
 - Prueba #149: Q16.1 Una familia compatible por pares es un estado global
@@ -15,10 +18,15 @@ Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale
 - Enunciado #150: Q16.2. El triángulo torcido: compatibles por pares, sin estado global
 - Enunciado #151: Q16.3 Sobre un árbol la compatibilidad por pares alcanza; con un ciclo, no
 - Enunciado #152: Q16.4. Preservar pullbacks alcanza para ensamblar diagramas conexos finitos
+- Q15.3: prueba de EnsamblajeNoUnicoSinPreservacion
+- Q15.1: prueba de que el funtor de aprendices preserva pullbacks
 - Enunciado #134: Q15.2. Ensamblaje de aprendices por pullback
 - Enunciado #142: Corregir enunciado de Q10.4
+- Q13.2: prueba de horns internos de nervios con dinámica
+- Q13.3: prueba de las coálgebras de trayectorias
 - Enunciado #135: Q15.3. Sin preservar el pullback, el ensamblaje no es único
 - Enunciado #133: Q15.1. El funtor de aprendices preserva pullbacks
+- Q13.1: prueba de que la unicidad hace compatible el levantamiento
 - Enunciado #121: Q13.2. Horns internos de nervios con dinámica
 - Enunciado #122: Q13.3. Coálgebras de trayectorias: levantar sin obstrucción
 - Enunciado #125: Corregir enunciado de Q10.4
