@@ -36,12 +36,17 @@ related_formalizations:
     relationship: builds-on
 
 status:
-  scope: "Partial progress: 28 of 35 targets proved."
+  scope: "Partial progress: 33 of 35 targets proved."
   main_results:
     - declaration: LeanGaia.Coalgebras.categoriaDeCoalgebras
       statement: LeanGaia.Coalgebras.CategoriaDeCoalgebras
       file: LeanGaia/Pruebas/Foundations/CategoriaCoalgebras.lean
       target: T1
+
+    - declaration: LeanGaia.Simplicial.compatibilidadSimplicialCoalgebraica
+      statement: LeanGaia.Simplicial.CompatibilidadSimplicialCoalgebraica
+      file: LeanGaia/Pruebas/Simplicial/CompatibilidadSimplicial.lean
+      target: T2
 
     - declaration: LeanGaia.Control.semiconjIterado
       statement: LeanGaia.Control.SemiconjIterado
@@ -98,6 +103,11 @@ status:
       file: LeanGaia/Pruebas/Transformers/CategoriaTransformer.lean
       target: A4
 
+    - declaration: LeanGaia.Retropropagacion.retropropagacionFuntorial
+      statement: LeanGaia.Retropropagacion.RetropropagacionFuntorial
+      file: LeanGaia/Pruebas/Foundations/Retropropagacion.lean
+      target: A5
+
     - declaration: LeanGaia.AprendicesCoalgebras.aprendicesComoCoalgebras
       statement: LeanGaia.AprendicesCoalgebras.AprendicesComoCoalgebras
       file: LeanGaia/Pruebas/Foundations/AprendicesCoalgebras.lean
@@ -123,6 +133,11 @@ status:
       file: LeanGaia/Pruebas/Simplicial/CoalgebraPorGrado.lean
       target: Q6.2
 
+    - declaration: LeanGaia.Coalgebras.coalgebraPorGradoDesdeFibras
+      statement: LeanGaia.Coalgebras.CoalgebraPorGradoDesdeFibras
+      file: LeanGaia/Pruebas/Simplicial/CoalgebraPorGradoDesdeFibras.lean
+      target: Q6.3
+
     - declaration: LeanGaia.ReglaDelta.reglaDeltaEsRetropropagacion
       statement: LeanGaia.ReglaDelta.ReglaDeltaEsRetropropagacion
       file: LeanGaia/Pruebas/Dynamics/ReglaDelta.lean
@@ -137,6 +152,11 @@ status:
       statement: LeanGaia.Isomorfismos.IsomorfismosLearn
       file: LeanGaia/Pruebas/Simplicial/IsomorfismosLearn.lean
       target: Q10.4
+
+    - declaration: LeanGaia.LevantamientosUnicos.unicidadHaceCompatibleElLevantamiento
+      statement: LeanGaia.LevantamientosUnicos.UnicidadHaceCompatibleElLevantamiento
+      file: LeanGaia/Pruebas/Lifting/UnicidadLevantamiento.lean
+      target: Q13.1
 
     - declaration: LeanGaia.HornsInternosNervios.hornsInternosDeNerviosConDinamica
       statement: LeanGaia.HornsInternosNervios.HornsInternosDeNerviosConDinamica
@@ -177,6 +197,11 @@ status:
       statement: LeanGaia.ArbolCompatibilidadPares.ParesAlcanzanSiYSoloSiArbol
       file: LeanGaia/Pruebas/Gluing/ArbolCompatibilidadPares.lean
       target: Q16.3
+
+    - declaration: LeanGaia.LimitesConexos.pullbacksAlcanzanParaLimitesConexosFinitos
+      statement: LeanGaia.LimitesConexos.PullbacksAlcanzanParaLimitesConexosFinitos
+      file: LeanGaia/Pruebas/Gluing/LimitesConexosFinitos.lean
+      target: Q16.4
 
 automation:
   methods:

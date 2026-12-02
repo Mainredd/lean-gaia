@@ -1,0 +1,43 @@
+name: Ramas de investigación
+
+on:
+  push:
+    branches: ['inv/**']
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  archivos:
+    if: >-
+      (github.event_name == 'push' && !github.event.deleted) ||
+      startsWith(github.head_ref, 'inv/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Comprobar los archivos de la rama
+        env:
+          RAMA: ${{ github.head_ref || github.ref_name }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          ANTES: ${{ github.event.before }}
+          PRINCIPAL: ${{ github.event.repository.default_branch }}
+        run: |
+          [[ "$RAMA" == inv/* ]] || exit 0
+          if [[ -n "$BASE_PR" ]]; then
+            base=$(git merge-base "$BASE_PR" HEAD)
+          elif [[ "$ANTES" == 0000000000000000000000000000000000000000 ]]; then
+            # En el primer push no hay punta anterior de la rama.
+            base=$(git merge-base "origin/$PRINCIPAL" HEAD)
+          else
+            # Tras un push forzado, la punta anterior puede no estar en el clon.
+            git cat-file -e "$ANTES^{commit}" || git fetch --no-tags origin "$ANTES"
+            base=$ANTES
+          fi
+          # Sin detectar renombres, cada traslado comprueba tanto origen como destino.
+          git diff --exit-code --name-status --no-renames "$base" HEAD -- LeanGaia/
+          git diff --exit-code --name-status --no-renames --diff-filter=AMT "$base" HEAD -- '*.lean'
