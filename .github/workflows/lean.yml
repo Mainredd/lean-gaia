@@ -14,17 +14,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Guardia anti-sorry, anti-axiom y anti-native_decide (ignorando comentarios y strings)
+      - name: Guardias estructurales (pureza Lean 4, Enunciados sin partial/opaque y AGENTS.md <= 50 líneas)
         run: |
           python3 - <<'PY'
           import pathlib, re, sys
 
-          FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide)\b|^\s*axiom\b", re.MULTILINE)
+          FORBIDDEN_ALL = re.compile(
+              r"\b(sorry|admit|native_decide|unsafe)\b|^\s*axiom\b|@\[[^\]]*\b(implemented_by|extern|csimp)\b",
+              re.MULTILINE,
+          )
+          FORBIDDEN_ENUNCIADOS = re.compile(
+              r"^\s*(?:(?:private|protected|noncomputable)\s+)*(partial|opaque)\b",
+              re.MULTILINE,
+          )
           TARGETS = [pathlib.Path("LeanGaia"), pathlib.Path("LeanGaia.lean")]
 
           def strip_comments_and_strings(src: str) -> str:
-              out, i, n, depth = [], 0, len(src), 0
-              in_str = False
+              out, i, n, depth, in_str = [], 0, len(src), 0, False
               while i < n:
                   ch = src[i]
                   nxt = src[i + 1] if i + 1 < n else ""
@@ -56,6 +62,16 @@ jobs:
                           out.append(ch); i += 1
               return "".join(out)
 
+          hits = []
+
+          agents = pathlib.Path("AGENTS.md")
+          if agents.is_file():
+              agent_lines = len(agents.read_text("utf-8").splitlines())
+              if agent_lines > 50:
+                  hits.append(
+                      f"AGENTS.md tiene {agent_lines} líneas (máximo 50; bajá reglas a CI/Verificar.lean o podá prosa)"
+                  )
+
           files = []
           for t in TARGETS:
               if t.is_dir():
@@ -63,18 +79,25 @@ jobs:
               elif t.is_file():
                   files.append(t)
 
-          hits = []
           for f in files:
               clean = strip_comments_and_strings(f.read_text("utf-8"))
+              in_enunciados = f.parts[:2] == ("LeanGaia", "Enunciados")
               for lineno, line in enumerate(clean.splitlines(), 1):
-                  m = FORBIDDEN.search(line)
+                  m = FORBIDDEN_ALL.search(line)
                   if m:
-                      hits.append(f"{f}:{lineno}: token prohibido `{m.group(0).strip()}`")
+                      hits.append(f"{f}:{lineno}: token prohibido `{m.group(0).strip()}` (usar prueba/táctica pura)")
+                  if in_enunciados:
+                      m2 = FORBIDDEN_ENUNCIADOS.search(line)
+                      if m2:
+                          hits.append(
+                              f"{f}:{lineno}: `{m2.group(1)}` prohibido en LeanGaia/Enunciados/ (definir en forma total)"
+                          )
+
           if hits:
               for h in hits:
                   print(f"::error::{h}")
               sys.exit(1)
-          print(f"OK: {len(files)} archivos Lean sin sorry/admit/axiom/native_decide fuera de comentarios.")
+          print(f"OK: {len(files)} archivos Lean + AGENTS.md verificados sin violaciones.")
           PY
 
       - uses: leanprover/lean-action@v1
