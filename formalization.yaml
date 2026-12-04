@@ -11,7 +11,7 @@ project:
 
 sources:
   - title: "GAIA: estado del arte, problemas abiertos y programa de formalización matemática (documento de trabajo)"
-    authors: ["Documento interno del proyecto"]
+    authors: ["Documento de trabajo del proyecto"]
     id: "fuentes/Reporte sobre GAIA (documento de trabajo).pdf"
     type: report
 

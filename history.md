@@ -4,6 +4,10 @@
 
 Enunciados y pruebas integrados en `main`, del más reciente al más viejo (sale de los merges de los pull requests).
 
+## 2026-12-02
+
+- Auditoría integral, correcciones de enunciados/pruebas, verificación formal y saneamiento del catálogo y paper
+
 ## 2026-11-26
 
 - Limpiar puentes temporales y actualizar referencias (§9 del informe, paso 3/3)
