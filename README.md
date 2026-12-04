@@ -1,5 +1,11 @@
 # lean-gaia
 
+Lean GAIA is a Lean 4 formalization of results related to *GAIA* (Mahadevan 2024), *Categories for AGI* (Mahadevan 2026), and the Transformer.
+
+In this repository, a result counts as *proved* when it compiles in the Lean kernel without `sorry`. Continuous integration forbids `admit`, `axiom`, and `native_decide` (and other escapes) in the formalization.
+
+The library is built by an automated factory that combines Lean kernel checking, adversarial review, and CI. Project rules are in [AGENTS.md](AGENTS.md).
+
 Formalización en Lean 4 de resultados vinculados a *GAIA* (Mahadevan 2024), al
 libro *Categories for AGI* (Mahadevan 2026) y al Transformer, trabajando con
 agentes. Las reglas, para personas y agentes, están en [AGENTS.md](AGENTS.md).
