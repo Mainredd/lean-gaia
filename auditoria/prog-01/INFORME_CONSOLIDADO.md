@@ -21,6 +21,18 @@ La [matriz consolidada](MATRIZ_CONSOLIDADA.csv) agrupa las familias prioritarias
 
 La indicación histórica «en ejecución» no se usó para afirmar actividad presente. Se relanzaron únicamente A4–A6 en sesiones nuevas sin historial del coordinador, leyendo cada cual su informe y las fuentes fijadas. Esta separación es procedimental; no se afirma una barrera de filesystem. Las entregas se congelaron antes de compararlas.
 
+## Qué cambió entre las líneas de investigación
+
+Los dos trabajos comparten el ancestro `52e9c8a` y tienen historias Git separadas. El contraste entre exploración categórica y programa explicativo es conceptual. El primer commit propio de la exploración (`a063aa9`, 20:29:31 del 27 de noviembre de 2026) es posterior a la integración de la síntesis Astra del programa. El historial fecha las entregas, con incertidumbre sobre cuándo se concibió, inició o comunicó cada trabajo. La base compartida y el corpus común de ambas síntesis delimitan el alcance de la separación documentada. [A1, cronología y genealogía](A1.md).
+
+La **exploración categórica** dedica su relevamiento a estructuras como `Para`, lentes y composiciones, haces y categorías de Markov. Sus primeros cálculos ya usan núcleos y distribuciones finitas en la simetrización C4. El relevamiento F5 explicita el vínculo con teoría de la medida. Las direcciones D1–D3 plantean ablaciones, invariancia de optimizadores y residuos de diagramas. Son intervenciones verificables, con comparaciones de estructura todavía abiertas. La consigna efectiva de esa sesión sólo se conoce de manera parcial. [A1, P03–P04](A1.md), [A4, C1–C6 y D1–D3](A4_REANUDACION_2026-12-01.md).
+
+El **programa explicativo** formula en su protocolo preguntas sobre generalización, dinámica y necesidad categórica, asigna a L1 un foco categórico e invita a reexaminar P30. Las misiones de L2–L4 abren otros caminos. Probabilidad y medida aparecen desde los primeros borradores como instrumentos para resolver problemas específicos. En L1-C13 la ley i.i.d. permite acotar el tiempo de sincronización y en L1-C19 la medida de volumen convierte la obstrucción de borde en riesgo medio. Los otros informes usan leyes de prueba para el riesgo condicional, corchetes y métricas para la selección del interpolante, y la geometría singular para distinguir complejidad bayesiana de dinámica. Esas elecciones concretas exceden las instrucciones explícitas registradas. Su aparición en el historial acredita selección dentro del encargo. Para identificar un efecto causal del prompt harían falta los mensajes efectivos, materiales de contexto y una comparación controlada. [A1, P01–P06](A1.md).
+
+## De una descripción matemática a una explicación
+
+Un formalismo puede representar correctamente la composición de capas o la actualización del optimizador. El paso explicativo exige una consecuencia que distinga dos mecanismos en condiciones definidas. El contraste de reponderación identifica cambios de interpolante en los modelos analizados si se fija el paso y se controla la estabilidad. El riesgo de prueba exige además una ley y una verdad o clase de verdades. De modo análogo, el resultado topológico acota lo que cualquier predictor admisible puede lograr con un borde dado. Una explicación del entrenamiento además tendría que predecir qué mapas realiza el algoritmo y bajo qué distribución esa diferencia se observa. La sonda de etiquetas caracteriza un aspecto de la regla de actualización, mientras la adquisición útil de rasgos exige un observable adicional. Estas distinciones mantienen la evidencia del programa en los regímenes concretos en que se obtuvo.
+
 ## Hallazgos sólidos y límites explicativos
 
 ### Dinámica, geometría y pesos
