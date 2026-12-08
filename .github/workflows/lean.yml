@@ -3,8 +3,26 @@ name: Lean
 on:
   push:
     branches: [main]
+    paths:
+      - '**.lean'
+      - 'lakefile.*'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'AGENTS.md'
+      - '.github/workflows/lean.yml'
   pull_request:
+    paths:
+      - '**.lean'
+      - 'lakefile.*'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'AGENTS.md'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
+
+concurrency:
+  group: lean-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
