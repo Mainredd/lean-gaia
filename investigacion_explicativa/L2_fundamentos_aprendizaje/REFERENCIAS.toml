@@ -1,0 +1,556 @@
+# Referencias de L2 — Fase II.
+# Una entrada [[referencia]] por referencia citada. Vista legible: FUENTES.md.
+# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
+# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
+# existencia la comprueba maquinaria/verificar_referencias.py):
+#
+# [[referencia]]
+# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
+# autores = ["Apellido, Nombre"]
+# titulo = "<título exacto>"
+# anio = 2024
+# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
+# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
+# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
+# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
+# verificacion = "pendiente"          # verificada | pendiente
+
+[[referencia]]
+clave = "zhang2017rethinking"
+autores = ["Zhang, Chiyuan", "Bengio, Samy", "Hardt, Moritz", "Recht, Benjamin", "Vinyals, Oriol"]
+titulo = "Understanding deep learning requires rethinking generalization"
+anio = 2016
+arxiv = "1611.03530"
+ubicacion = "§1 (hallazgo central; «Finite sample expressivity»); §2, Fig. 1 y Tabla 1 (ajuste de etiquetas de clase aleatorizadas); Teorema 1 (red ReLU de dos capas con 2n+d pesos que realiza cualquier etiquetado de n puntos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "nagarajan2019uniform"
+autores = ["Nagarajan, Vaishnavh", "Kolter, J. Zico"]
+titulo = "Uniform convergence may be unable to explain generalization in deep learning"
+anio = 2019
+arxiv = "1902.04742"
+ubicacion = "§3, Teorema 3.1 (la cota de convergencia uniforme bilateral dependiente del algoritmo es casi vacía aunque el error de generalización sea ≤ ε); Observación 3.1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "dziugaite2017nonvacuous"
+autores = ["Dziugaite, Gintare Karolina", "Roy, Daniel M."]
+titulo = "Computing Nonvacuous Generalization Bounds for Deep (Stochastic) Neural Networks with Many More Parameters than Training Data"
+anio = 2017
+arxiv = "1703.11008"
+ubicacion = "Resumen e Introducción (cota PAC-Bayes numérica no vacía para una red estocástica en una variante binaria de MNIST, obtenida optimizando la cota)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "hardt2016train"
+autores = ["Hardt, Moritz", "Recht, Benjamin", "Singer, Yoram"]
+titulo = "Train faster, generalize better: Stability of stochastic gradient descent"
+anio = 2015
+arxiv = "1509.01240"
+ubicacion = "Def. 2.1 y Teorema 2.2 (estabilidad uniforme implica generalización en esperanza); Teorema 3.8 (caso convexo, β-suave, L-Lipschitz, pasos α_t ≤ 2/β); Teorema 3.12 (caso no convexo: pérdida en [0,1], pasos no crecientes α_t ≤ c/t; cota superior que crece con T)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "bartlett2020benign"
+autores = ["Bartlett, Peter L.", "Long, Philip M.", "Lugosi, Gábor", "Tsigler, Alexander"]
+titulo = "Benign Overfitting in Linear Regression"
+anio = 2019
+arxiv = "1906.11300"
+ubicacion = "Def. 3 (rangos efectivos r_k y R_k); Teorema 4 (k* con mínimo vacío = ∞; si k* ≥ n/c1, sólo E R ≥ σ²/c; si k* < n/c1, cota superior del riesgo del interpolador de norma mínima con término de sesgo y de ruido, con la hipótesis sobre δ, y cota inferior del término de ruido; peor caso sobre la señal en el modelo gaussiano especificado al final del teorema); §3.1 (definición de sucesión benigna de covarianzas por tres límites); Teorema 6 (ejemplos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "belkin2019reconciling"
+autores = ["Belkin, Mikhail", "Hsu, Daniel", "Ma, Siyuan", "Mandal, Soumik"]
+titulo = "Reconciling modern machine learning practice and the bias-variance trade-off"
+anio = 2018
+arxiv = "1812.11118"
+ubicacion = "Resumen y Fig. 1 (curva de «doble descenso»; umbral de interpolación)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "hastie2022surprises"
+autores = ["Hastie, Trevor", "Montanari, Andrea", "Rosset, Saharon", "Tibshirani, Ryan J."]
+titulo = "Surprises in High-Dimensional Ridgeless Least Squares Interpolation"
+anio = 2019
+arxiv = "1903.08560"
+ubicacion = "Teorema 1 (riesgo límite del interpolador de norma mínima con rasgos isotrópicos); Teoremas 2 y 3 (covarianza general); Teorema 8 (modelo no lineal)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "nakkiran2020deep"
+autores = ["Nakkiran, Preetum", "Kaplun, Gal", "Bansal, Yamini", "Yang, Tristan", "Barak, Boaz", "Sutskever, Ilya"]
+titulo = "Deep Double Descent: Where Bigger Models and More Data Hurt"
+anio = 2019
+arxiv = "1912.02292"
+ubicacion = "Introducción («Main contributions») y definición de effective model complexity (§2)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "jacot2018ntk"
+autores = ["Jacot, Arthur", "Gabriel, Franck", "Hongler, Clément"]
+titulo = "Neural Tangent Kernel: Convergence and Generalization in Neural Networks"
+anio = 2018
+arxiv = "1806.07572"
+ubicacion = "Teorema 1 (convergencia del NTK a la inicialización en el límite de ancho infinito); Teorema 2 (el NTK permanece constante y la red sigue un descenso de gradiente por núcleo, para costo general); §5 (costo de mínimos cuadrados: solución explícita f_t = f* + e^{-tΠ}(f_0 − f*))"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "chizat2019lazy"
+autores = ["Chizat, Lenaic", "Oyallon, Edouard", "Bach, Francis"]
+titulo = "On Lazy Training in Differentiable Programming"
+anio = 2018
+arxiv = "1812.07956"
+ubicacion = "Resumen e Introducción (el entrenamiento perezoso se debe a una elección de escala; redes convolucionales entrenadas en régimen perezoso rinden peor)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "lee2019wide"
+autores = ["Lee, Jaehoon", "Xiao, Lechao", "Schoenholz, Samuel S.", "Bahri, Yasaman", "Novak, Roman", "Sohl-Dickstein, Jascha", "Pennington, Jeffrey"]
+titulo = "Wide Neural Networks of Any Depth Evolve as Linear Models Under Gradient Descent"
+anio = 2019
+arxiv = "1902.06720"
+ubicacion = "Introducción y Teorema 2.1 (enunciado informal: con λ_min(Θ) > 0 y tasa menor que η_critical, con probabilidad arbitrariamente cercana a 1 sobre la inicialización, las trayectorias quedan a distancia O(n^{-1/2}) de la red linealizada, con n el ancho)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "mei2018meanfield"
+autores = ["Mei, Song", "Montanari, Andrea", "Nguyen, Phan-Minh"]
+titulo = "A Mean Field View of the Landscape of Two-Layers Neural Networks"
+anio = 2018
+arxiv = "1804.06561"
+ubicacion = "Resumen (dinámica distribucional como EDP); Teorema 3 (convergencia de SGD a la EDP)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "chizat2018global"
+autores = ["Chizat, Lenaic", "Bach, Francis"]
+titulo = "On the Global Convergence of Gradient Descent for Over-parameterized Models using Optimal Transport"
+anio = 2018
+arxiv = "1805.09545"
+ubicacion = "Teorema 2.6 (límite de muchas partículas como flujo gradiente de Wasserstein); Teorema 3.3 (si el flujo converge y el soporte inicial separa dos esferas, el límite es un minimizador global)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "yang2021feature"
+autores = ["Yang, Greg", "Hu, Edward J."]
+titulo = "Feature Learning in Infinite-Width Neural Networks"
+anio = 2020
+arxiv = "2011.14522"
+ubicacion = "Resumen (parametrización con aprendizaje de rasgos en ancho infinito; dicotomía rasgos / límite de núcleo)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "ghorbani2021linearized"
+autores = ["Ghorbani, Behrooz", "Mei, Song", "Misiakiewicz, Theodor", "Montanari, Andrea"]
+titulo = "Linearized two-layers neural networks in high dimension"
+anio = 2019
+arxiv = "1904.12191"
+ubicacion = "Teorema 1 (riesgo del modelo de rasgos aleatorios: con N ≤ d^{ℓ+1−δ} neuronas sólo ajusta la parte de grado ≤ ℓ); Teorema 2 (riesgo del modelo de núcleo tangente: con N = o(d^{ℓ+1}), grado ≤ ℓ+1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "damian2022representations"
+autores = ["Damian, Alex", "Lee, Jason D.", "Soltanolkotabi, Mahdi"]
+titulo = "Neural Networks can Learn Representations with Gradient Descent"
+anio = 2022
+arxiv = "2206.15144"
+ubicacion = "Supuesto 2 (rank(E∇²f*) = r) y Teorema 1 (cota superior para su Algoritmo 1: polinomios de grado p en r direcciones con n ≳ d²r + dr^p muestras, salvo factores logarítmicos y con dependencia del condicionamiento de ese Hessiano) y discusión inmediata y contribuciones (comparación con la cota inferior d^p para rasgos aleatorios y NTK)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "soudry2018implicit"
+autores = ["Soudry, Daniel", "Hoffer, Elad", "Nacson, Mor Shpigel", "Gunasekar, Suriya", "Srebro, Nathan"]
+titulo = "The Implicit Bias of Gradient Descent on Separable Data"
+anio = 2017
+arxiv = "1710.10345"
+ubicacion = "Teorema 3 (datos separables, pérdida de cola exponencial: w(t) = ŵ log t + ρ(t), con ŵ la solución de margen máximo)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "lyu2020margin"
+autores = ["Lyu, Kaifeng", "Li, Jian"]
+titulo = "Gradient Descent Maximizes the Margin of Homogeneous Neural Networks"
+anio = 2019
+arxiv = "1906.05890"
+ubicacion = "Teorema 4.4 (redes homogéneas, flujo gradiente bajo (A1)–(A4) o descenso de gradiente bajo (S1), (A2)–(A4), (S5): los puntos límite de θ/‖θ‖ están en la dirección de un punto KKT del problema de margen máximo); el Teorema 4.1 trata el margen normalizado"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "gunasekar2017implicit"
+autores = ["Gunasekar, Suriya", "Woodworth, Blake", "Bhojanapalli, Srinadh", "Neyshabur, Behnam", "Srebro, Nathan"]
+titulo = "Implicit Regularization in Matrix Factorization"
+anio = 2017
+arxiv = "1705.09280"
+ubicacion = "§3, «Main Conjecture» (con pasos chicos e inicialización que tiende a cero, el flujo gradiente sobre una factorización converge a la solución de norma nuclear mínima)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "arora2019deepmf"
+autores = ["Arora, Sanjeev", "Cohen, Nadav", "Hu, Wei", "Luo, Yuping"]
+titulo = "Implicit Regularization in Deep Matrix Factorization"
+anio = 2019
+arxiv = "1905.13655"
+ubicacion = "Introducción (evidencia teórica y empírica de que la regularización implícita de factorizaciones profundas no coincide con la norma nuclear)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "razin2020norms"
+autores = ["Razin, Noam", "Cohen, Nadav"]
+titulo = "Implicit Regularization in Deep Learning May Not Be Explainable by Norms"
+anio = 2020
+arxiv = "2005.06398"
+ubicacion = "Resumen; §4, Teorema 1 (problemas de completamiento donde la regularización implícita lleva todas las normas y casi-normas a infinito); Teorema 2"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "woodworth2020kernel"
+autores = ["Woodworth, Blake", "Gunasekar, Suriya", "Lee, Jason D.", "Moroshko, Edward", "Savarese, Pedro", "Golan, Itay", "Soudry, Daniel", "Srebro, Nathan"]
+titulo = "Kernel and Rich Regimes in Overparametrized Models"
+anio = 2020
+arxiv = "2002.09277"
+ubicacion = "Teorema 1, caso especial w0 = 1 (β∞ = argmin Q_α s.a. Xβ = y, con Q_α(β) = α² Σ q(β_i/α²), q(z) = 2 − √(4+z²) + z arcsinh(z/2)); Teorema 2; Teorema 1 caso general"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "li2022mirror"
+autores = ["Li, Zhiyuan", "Wang, Tianhao", "Lee, Jason D.", "Arora, Sanjeev"]
+titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
+anio = 2022
+arxiv = "2207.04036"
+ubicacion = "Def. 3.4 (parametrización regular); Supuesto 3.5; Def. 4.1 (parametrización conmutativa: corchetes de Lie [∇G_i, ∇G_j] nulos); Teorema 4.2; Teorema 4.9 (condición suficiente: G regular, conmutativa y con el Supuesto 3.5 ⇒ el flujo es un flujo espejo para toda pérdida dependiente del tiempo); Teorema 4.10 (condición necesaria)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "kunin2021mechanics"
+autores = ["Kunin, Daniel", "Sagastuy-Brena, Javier", "Ganguli, Surya", "Yamins, Daniel L. K.", "Tanaka, Hidenori"]
+titulo = "Neural Mechanics: Symmetry and Broken Conservation Laws in Deep Learning Dynamics"
+anio = 2020
+arxiv = "2012.04728"
+ubicacion = "§4, Teorema 1 (cada simetría diferenciable de la pérdida que cumple una condición sobre la derivada de su generador da una ley de conservación del flujo gradiente; aplicación a traslación, escala y reescalamiento); Resumen e Introducción (tasas finitas la rompen)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "du2018balanced"
+autores = ["Du, Simon S.", "Hu, Wei", "Lee, Jason D."]
+titulo = "Algorithmic Regularization in Learning Deep Homogeneous Models: Layers are Automatically Balanced"
+anio = 2018
+arxiv = "1806.00900"
+ubicacion = "Teorema 2.1 (balance entre pesos entrantes y salientes en cada neurona bajo flujo gradiente); Teorema 2.2 (activación lineal)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "marcotte2023conservation"
+autores = ["Marcotte, Sibylle", "Gribonval, Rémi", "Peyré, Gabriel"]
+titulo = "Abide by the Law and Follow the Flow: Conservation Laws for Gradient Flows"
+anio = 2023
+arxiv = "2307.00144"
+ubicacion = "Resumen (definición de leyes de conservación y cálculo del número máximo de leyes independientes)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "dinh2017sharp"
+autores = ["Dinh, Laurent", "Pascanu, Razvan", "Bengio, Samy", "Bengio, Yoshua"]
+titulo = "Sharp Minima Can Generalize For Deep Nets"
+anio = 2017
+arxiv = "1703.04933"
+ubicacion = "Teoremas 2–5 (reparametrizaciones de redes rectificadas que hacen los mínimos arbitrariamente agudos sin cambiar la función)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "keskar2017large"
+autores = ["Keskar, Nitish Shirish", "Mudigere, Dheevatsa", "Nocedal, Jorge", "Smelyanskiy, Mikhail", "Tang, Ping Tak Peter"]
+titulo = "On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima"
+anio = 2016
+arxiv = "1609.04836"
+ubicacion = "Resumen (métodos de lote grande convergen a minimizadores agudos y generalizan peor, evidencia empírica)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "cohen2021eos"
+autores = ["Cohen, Jeremy M.", "Kaur, Simran", "Li, Yuanzhi", "Kolter, J. Zico", "Talwalkar, Ameet"]
+titulo = "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability"
+anio = 2021
+arxiv = "2103.00065"
+ubicacion = "Resumen e Introducción; §3.1 (afilado progresivo); §3.2 (la agudeza se estabiliza en torno a 2/η: borde de estabilidad)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "damian2023selfstab"
+autores = ["Damian, Alex", "Nichani, Eshaan", "Lee, Jason D."]
+titulo = "Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability"
+anio = 2022
+arxiv = "2209.15594"
+ubicacion = "Resumen e Introducción (autoestabilización como mecanismo del borde de estabilidad)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "shalev2017failures"
+autores = ["Shalev-Shwartz, Shai", "Shamir, Ohad", "Shammah, Shaked"]
+titulo = "Failures of Gradient-Based Deep Learning"
+anio = 2017
+arxiv = "1703.07950"
+ubicacion = "Teorema 1 (para familias H de funciones ortogonales y normalizadas, con las pérdidas allí consideradas, la varianza del gradiente respecto del objetivo es ≤ G(w)²/|H|); §2 (paridades: argumento y experimentos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "abbe2020universality"
+autores = ["Abbe, Emmanuel", "Sandon, Colin"]
+titulo = "Poly-time universality and limitations of deep learning"
+anio = 2020
+arxiv = "2001.02992"
+ubicacion = "Resumen, resultados (1)–(2): SGD con red de tamaño polinomial e inicialización construida en tiempo polinomial, pasos y tasa polinomiales y posible ruido polinomial es universal; GD con gradientes completos o lotes grandes, recursos polinomiales y al menos ruido polinomial no aprende distribuciones cuya predictibilidad cruzada decrece más rápido que cualquier potencia inversa (§2.3.1); separación con SQ"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "benarous2021online"
+autores = ["Ben Arous, Gérard", "Gheissari, Reza", "Jagannath, Aukosh"]
+titulo = "Online stochastic gradient descent on non-convex losses from high-dimensional inference"
+anio = 2020
+arxiv = "2003.10409"
+ubicacion = "§1 y Teorema 1.3 (umbrales de muestras de SGD en línea según el exponente de información 1, 2 o ≥ 3); Teorema 1.4 (cotas inferiores)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "abbe2022staircase"
+autores = ["Abbe, Emmanuel", "Boix-Adsera, Enric", "Misiakiewicz, Theodor"]
+titulo = "The merged-staircase property: a necessary and nearly sufficient condition for SGD learning of sparse functions on two-layer neural networks"
+anio = 2022
+arxiv = "2202.08658"
+ubicacion = "Resumen e Introducción (propiedad de escalera fusionada: necesaria y casi suficiente para aprender funciones dispersas con SGD en el régimen de campo medio)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "abbe2023leap"
+autores = ["Abbe, Emmanuel", "Boix-Adsera, Enric", "Misiakiewicz, Theodor"]
+titulo = "SGD learning on neural networks: leap complexity and saddle-to-saddle dynamics"
+anio = 2023
+arxiv = "2302.11055"
+ubicacion = "Conjetura 1 (si y sólo si general para SGD en línea: Θ̃(d^{max(Leap−1,1)}) pasos; tiempo total Θ̃(d^{max(Leap,2)})); §§3.2–3.3, Teoremas 1–2 y Corolarios 1–2 (Algoritmo 1 con datos gaussianos isotrópicos: T. 1, alineación de la primera capa; Cor. 1, riesgo final para z1⋯zD o He_D(z1), D ≥ 2; T. 2 y Cor. 2, sumas multilineales anidadas de (12) con activación adecuada); Proposiciones 1–2 y Observación 2 (cotas inferiores para métodos lineales, CSQ y GD poblacional con ruido, no para SGD en línea); §4 (conjetura Θ̃(d^{max(Leap/2,1)}) para ERM)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "telgarsky2016depth"
+autores = ["Telgarsky, Matus"]
+titulo = "Benefits of depth in neural networks"
+anio = 2016
+arxiv = "1602.04485"
+ubicacion = "Teorema 1.1 (funciones realizables con profundidad Θ(k³) que requieren ancho exponencial con profundidad O(k))"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "bartlett2017spectral"
+autores = ["Bartlett, Peter", "Foster, Dylan J.", "Telgarsky, Matus"]
+titulo = "Spectrally-normalized margin bounds for neural networks"
+anio = 2017
+arxiv = "1706.08498"
+ubicacion = "Teorema 1.1 (cota de generalización por márgenes normalizada por el producto de normas espectrales)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "neyshabur2015norm"
+autores = ["Neyshabur, Behnam", "Tomioka, Ryota", "Srebro, Nathan"]
+titulo = "Norm-Based Capacity Control in Neural Networks"
+anio = 2015
+arxiv = "1503.00036"
+ubicacion = "§4 «Per-Unit and Path Regularization», Teorema 5 (en grafos por capas el regularizador por caminos inducido coincide con el producto por capas de normas por unidad inducido) y su prueba en Ap. C.1 (balanceo por reescalamiento)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "arora2018compression"
+autores = ["Arora, Sanjeev", "Ge, Rong", "Neyshabur, Behnam", "Zhang, Yi"]
+titulo = "Stronger generalization bounds for deep nets via a compression approach"
+anio = 2018
+arxiv = "1802.05296"
+ubicacion = "Resumen y §6 (cotas por compresión de la red comprimida; la comparación numérica con cotas previas ignora factores de profundidad y logarítmicos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "jiang2020fantastic"
+autores = ["Jiang, Yiding", "Neyshabur, Behnam", "Mobahi, Hossein", "Krishnan, Dilip", "Bengio, Samy"]
+titulo = "Fantastic Generalization Measures and Where to Find Them"
+anio = 2019
+arxiv = "1912.02178"
+ubicacion = "Resumen e Introducción (estudio empírico a gran escala de medidas de complejidad; medidas basadas en agudeza y PAC-Bayes)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "dziugaite2020robust"
+autores = ["Dziugaite, Gintare Karolina", "Drouin, Alexandre", "Neal, Brady", "Rajkumar, Nitarshan", "Caballero, Ethan", "Wang, Linbo", "Mitliagkas, Ioannis", "Roy, Daniel M."]
+titulo = "In Search of Robust Measures of Generalization"
+anio = 2020
+arxiv = "2010.11924"
+ubicacion = "Resumen e Introducción (evaluación de medidas de generalización por robustez distribucional sobre familias de entornos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "feldman2020memorization"
+autores = ["Feldman, Vitaly"]
+titulo = "Does Learning Require Memorization? A Short Tale about a Long Tail"
+anio = 2019
+arxiv = "1906.05271"
+ubicacion = "Introducción (distribuciones de cola larga: la memorización de ejemplos raros, incluso mal etiquetados, es necesaria para error casi óptimo)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "saxe2014exact"
+autores = ["Saxe, Andrew M.", "McClelland, James L.", "Ganguli, Surya"]
+titulo = "Exact solutions to the nonlinear dynamics of learning in deep linear neural networks"
+anio = 2013
+arxiv = "1312.6120"
+ubicacion = "Resumen y §§1–2 (soluciones exactas de la dinámica en redes lineales profundas con entradas blanqueadas Σ11 = I y condiciones iniciales desacopladas; mesetas seguidas de transiciones rápidas)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "papyan2020collapse"
+autores = ["Papyan, Vardan", "Han, X. Y.", "Donoho, David L."]
+titulo = "Prevalence of Neural Collapse during the terminal phase of deep learning training"
+anio = 2020
+arxiv = "2008.08186"
+ubicacion = "Resumen (colapso neuronal NC1–NC4 en la fase terminal del entrenamiento)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "kaplan2020scaling"
+autores = ["Kaplan, Jared", "McCandlish, Sam", "Henighan, Tom", "Brown, Tom B.", "Chess, Benjamin", "Child, Rewon", "Gray, Scott", "Radford, Alec", "Wu, Jeffrey", "Amodei, Dario"]
+titulo = "Scaling Laws for Neural Language Models"
+anio = 2020
+arxiv = "2001.08361"
+ubicacion = "Resumen y Apéndice A «Summary of Power Laws» (leyes de potencia de la pérdida en tamaño de modelo, datos y cómputo)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "bahri2021explaining"
+autores = ["Bahri, Yasaman", "Dyer, Ethan", "Kaplan, Jared", "Lee, Jaehoon", "Sharma, Utkarsh"]
+titulo = "Explaining Neural Scaling Laws"
+anio = 2021
+arxiv = "2102.06701"
+ubicacion = "Resumen (regímenes limitados por varianza y por resolución; exponentes ligados al espectro de núcleos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "maloney2022solvable"
+autores = ["Maloney, Alexander", "Roberts, Daniel A.", "Sully, James"]
+titulo = "A Solvable Model of Neural Scaling Laws"
+anio = 2022
+arxiv = "2210.16859"
+ubicacion = "Resumen e Introducción (modelo resoluble: leyes de escala heredadas de la ley de potencia espectral de los datos)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "michaud2023quantization"
+autores = ["Michaud, Eric J.", "Liu, Ziming", "Girit, Uzay", "Tegmark, Max"]
+titulo = "The Quantization Model of Neural Scaling"
+anio = 2023
+arxiv = "2303.13506"
+ubicacion = "§2 (hipótesis de cuantización: p_k ∝ k^{-(α+1)}, α_N = α, umbral τ por cuanto y α_D = α/(α+1)); §3 (multitask sparse parity); apéndice, párrafo «Scaling for varying α» y Fig. 10 (las relaciones medidas entre α_N, α_S, α_D y α no son exactamente las predichas)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "power2022grokking"
+autores = ["Power, Alethea", "Burda, Yuri", "Edwards, Harri", "Babuschkin, Igor", "Misra, Vedant"]
+titulo = "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets"
+anio = 2022
+arxiv = "2201.02177"
+ubicacion = "Resumen y Fig. 1 (grokking en conjuntos algorítmicos pequeños)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "kumar2023grokking"
+autores = ["Kumar, Tanishq", "Bordelon, Blake", "Gershman, Samuel J.", "Pehlevan, Cengiz"]
+titulo = "Grokking as the Transition from Lazy to Rich Training Dynamics"
+anio = 2023
+arxiv = "2310.06110"
+ubicacion = "Resumen (grokking como transición de dinámica perezosa a rica)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "garg2022incontext"
+autores = ["Garg, Shivam", "Tsipras, Dimitris", "Liang, Percy", "Valiant, Gregory"]
+titulo = "What Can Transformers Learn In-Context? A Case Study of Simple Function Classes"
+anio = 2022
+arxiv = "2208.01066"
+ubicacion = "Resumen (transformers entrenados para aprender en contexto clases simples de funciones)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "fong2019backprop"
+autores = ["Fong, Brendan", "Spivak, David I.", "Tuyéras, Rémy"]
+titulo = "Backprop as Functor: A compositional perspective on supervised learning"
+anio = 2017
+arxiv = "1711.10455"
+ubicacion = "§II (definición de la categoría Learn de aprendices); §III, Teorema III.2 (funtor monoidal simétrico Para → Learn dado por el descenso de gradiente)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "cruttwell2022categorical"
+autores = ["Cruttwell, G. S. H.", "Gavranović, Bruno", "Ghani, Neil", "Wilson, Paul", "Zanasi, Fabio"]
+titulo = "Categorical Foundations of Gradient-Based Learning"
+anio = 2021
+arxiv = "2103.01931"
+ubicacion = "Def. 2.3 (reparametrización de un morfismo (P, f) de Para(C) por α : Q → P); Observación 2.1 (las reparametrizaciones como 2-celdas); §6 (una 2-celda de (P, f) a (Q, g) tiene componente α : Q → P); §3.4 (optimizadores como reparametrizaciones)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "shalev2014understanding"
+autores = ["Shalev-Shwartz, Shai", "Ben-David, Shai"]
+titulo = "Understanding Machine Learning: From Theory to Algorithms"
+anio = 2014
+isbn = "9781107057135"
+ubicacion = "Teorema 5.1 (No-Free-Lunch): no se leyó la edición; el enunciado usado se demuestra en el informe"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "stein1981estimation"
+autores = ["Stein, Charles M."]
+titulo = "Estimation of the Mean of a Multivariate Normal Distribution"
+anio = 1981
+doi = "10.1214/aos/1176345632"
+ubicacion = "lema de Stein (integración por partes gaussiana) y SURE; no se leyó el artículo, el informe demuestra lo que usa"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "efron2004estimation"
+autores = ["Efron, Bradley"]
+titulo = "The Estimation of Prediction Error"
+anio = 2004
+doi = "10.1198/016214504000000692"
+ubicacion = "§2, ecs. (2.8), (2.10) y (2.12) (grados de libertad df = Σ_i cov(μ̂_i, y_i)/σ², con cov(μ̂_i, y_i) = σ² E ∂μ̂_i/∂y_i bajo ruido gaussiano; df = tr(M) para una regla lineal μ̂ = My)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "bendavid2010domains"
+autores = ["Ben-David, Shai", "Blitzer, John", "Crammer, Koby", "Kulesza, Alex", "Pereira, Fernando", "Vaughan, Jennifer Wortman"]
+titulo = "A theory of learning from different domains"
+anio = 2010
+doi = "10.1007/s10994-009-5152-4"
+ubicacion = "cota de adaptación de dominio con la divergencia HΔH; no se leyó"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "barron1993universal"
+autores = ["Barron, Andrew R."]
+titulo = "Universal approximation bounds for superpositions of a sigmoidal function"
+anio = 1993
+doi = "10.1109/18.256500"
+ubicacion = "§III, Teorema 1 (para f con primer momento de Fourier C_f finito en una bola B_r y toda medida de probabilidad μ en B_r, hay una combinación de n sigmoides con error cuadrático integrado ∫_{B_r}(f − f_n)² dμ ≤ (2rC_f)²/n)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "bousquet2002stability"
+autores = ["Bousquet, Olivier", "Elisseeff, André"]
+titulo = "Stability and Generalization"
+anio = 2002
+url = "https://www.jmlr.org/papers/v2/bousquet02a.html"
+ubicacion = "cotas de generalización por estabilidad uniforme; no se leyó"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "kearns1998sq"
+autores = ["Kearns, Michael"]
+titulo = "Efficient noise-tolerant learning from statistical queries"
+anio = 1998
+doi = "10.1145/293347.293351"
+ubicacion = "§7, Teorema 5 (la clase de paridades no es eficientemente aprendible por consultas estadísticas, incluso bajo la distribución uniforme)"
+verificacion = "verificada"

@@ -1,0 +1,478 @@
+# Estado del programa de investigación.
+#
+# Lo escriben sólo la coordinadora o los scripts de maquinaria/ (estado.py,
+# congelar.py). Los investigadores no lo editan. CHECKPOINT.md se genera desde
+# acá con `python3 investigacion_explicativa/maquinaria/checkpoint.py`.
+#
+# Estados de tarea: pendiente | en_curso | entregado | verificando | corregir |
+#                   congelado | cerrado | bloqueado
+#   pendiente   -> en_curso     al lanzar (estado.py marcar ID en_curso)
+#   en_curso    -> entregado    el agente terminó (CHECKPOINT.toml estado = completado)
+#   entregado   -> verificando  pasó verificar_investigacion.py (investigación/revisión/...)
+#   entregado   -> corregir     no pasó, o la verificación cruzada pidió cambios
+#   verificando -> congelado    congelar.py, con la verificación cruzada aprobada
+#   verificación: pendiente -> en_curso -> entregado -> cerrado (veredicto aprobado)
+#                 o vuelve a pendiente si el autor tiene que corregir
+# Una tarea está lista si está pendiente o en corregir, su fase <= fase_actual y
+# todo lo de depende_de está congelado o cerrado. Una verificación está lista si
+# sus entregas pasaron a `verificando`; una secundaria espera al congelamiento.
+# La auditoría consolidada recibe las cuatro revisiones y se cierra al congelar la última.
+
+[programa]
+id = "prog-01"
+rama = "inv/prog-01"
+tag_base = "inv/prog-01-fase1-base"
+commit_base = "52e9c8a"
+repositorio = "https://github.com/Mainredd/lean-gaia.git"
+fase_actual = 5
+compuerta = ""
+concurrencia_max = 2
+minutos_sin_commit = 45
+max_rondas_correccion = 1
+actualizado = "2026-11-27T18:13:17-03:00"
+
+[rutas]
+clones = "~/orca/investigacion/prog-01"
+
+[[tarea]]
+id = "F2-L1"
+fase = 2
+tipo = "investigacion"
+rol = "L1"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "congelado"
+depende_de = []
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/L1"
+rama = "inv/prog-01/fase2-L1"
+intentos = 2
+inicio = "2026-11-27T13:29:13-03:00"
+ultimo_commit = "e34f0c10e1d375fb39155c3265263db47af3bb1b"
+tag = "inv/prog-01/L1-independiente"
+veredicto = ""
+salida = ""
+nota = "corrección 1, dispatch ctx_c2f93f249916"
+
+[[tarea]]
+id = "V2-L1"
+fase = 2
+tipo = "verificacion"
+rol = "L1"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L1"
+clon = "/home/mainred/orca/investigacion/prog-01/V2-L1"
+rama = ""
+intentos = 2
+inicio = "2026-11-27T13:31:56-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "aprobado"
+salida = "investigacion_explicativa/verificacion/F2-L1.md"
+nota = "re-verificación ronda 1, dispatch ctx_e172a69ac625"
+
+[[tarea]]
+id = "F2-L2"
+fase = 2
+tipo = "investigacion"
+rol = "L2"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "congelado"
+depende_de = []
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/L2"
+rama = "inv/prog-01/fase2-L2"
+intentos = 4
+inicio = "2026-11-27T14:34:41-03:00"
+ultimo_commit = "47d1547134140960681f6043c91085108888a4fc"
+tag = "inv/prog-01/L2-independiente"
+veredicto = ""
+salida = ""
+nota = "ajuste obs. 10, dispatch ctx_e4b2916a7255"
+
+[[tarea]]
+id = "V2-L2"
+fase = 2
+tipo = "verificacion"
+rol = "L2"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L2"
+clon = "/home/mainred/orca/investigacion/prog-01/V2-L2"
+rama = ""
+intentos = 3
+inicio = "2026-11-27T14:20:24-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F2-L2.md"
+nota = "re-verificación ronda 2, dispatch ctx_1631a566ce72"
+
+[[tarea]]
+id = "F2-L3"
+fase = 2
+tipo = "investigacion"
+rol = "L3"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "congelado"
+depende_de = []
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/L3"
+rama = "inv/prog-01/fase2-L3"
+intentos = 2
+inicio = "2026-11-27T13:46:18-03:00"
+ultimo_commit = "69b32363e85a274336d0cc76e8f2c21bda66da62"
+tag = "inv/prog-01/L3-independiente"
+veredicto = ""
+salida = ""
+nota = "corrección 1, dispatch ctx_6ea3e058ca7e"
+
+[[tarea]]
+id = "V2-L3"
+fase = 2
+tipo = "verificacion"
+rol = "L3"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L3"
+clon = "/home/mainred/orca/investigacion/prog-01/V2-L3"
+rama = ""
+intentos = 2
+inicio = "2026-11-27T13:49:27-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "aprobado"
+salida = "investigacion_explicativa/verificacion/F2-L3.md"
+nota = "re-verificación ronda 1, dispatch ctx_1027585ddedb"
+
+[[tarea]]
+id = "F2-L4"
+fase = 2
+tipo = "investigacion"
+rol = "L4"
+lote = 2
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "congelado"
+depende_de = []
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/L4"
+rama = "inv/prog-01/fase2-L4"
+intentos = 3
+inicio = "2026-11-27T14:55:23-03:00"
+ultimo_commit = "80f6c359133b2dfaf7183746b3f8230ec3d712b3"
+tag = "inv/prog-01/L4-independiente"
+veredicto = ""
+salida = ""
+nota = "cierre/degradación, dispatch ctx_2037aad7511e"
+
+[[tarea]]
+id = "V2-L4"
+fase = 2
+tipo = "verificacion"
+rol = "L4"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L4"
+clon = "/home/mainred/orca/investigacion/prog-01/V2-L4"
+rama = ""
+intentos = 3
+inicio = "2026-11-27T15:01:24-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "aprobado"
+salida = "investigacion_explicativa/verificacion/F2-L4.md"
+nota = "verificación puntual del cierre, dispatch ctx_64b1d286e983"
+
+[[tarea]]
+id = "V2b-L1"
+fase = 2
+tipo = "verificacion_secundaria"
+rol = "L1"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L1"
+clon = "/home/mainred/orca/investigacion/prog-01/V2b-L1"
+rama = ""
+intentos = 1
+inicio = "2026-11-27T14:36:56-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F2-L1-astra.md"
+nota = "Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III."
+dispatch = "ctx_5477d677d8f4"
+base_lanzamiento = "e34f0c10e1d375fb39155c3265263db47af3bb1b"
+
+[[tarea]]
+id = "V2b-L3"
+fase = 2
+tipo = "verificacion_secundaria"
+rol = "L3"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = []
+verifica = "F2-L3"
+clon = "/home/mainred/orca/investigacion/prog-01/V2b-L3"
+rama = ""
+intentos = 1
+inicio = "2026-11-27T14:36:59-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F2-L3-astra.md"
+nota = "Auditoría a ciegas de Astra. Fe de erratas para la revisión de Fase III."
+dispatch = "ctx_04201489ea0f"
+base_lanzamiento = "69b32363e85a274336d0cc76e8f2c21bda66da62"
+
+[[tarea]]
+id = "F3-L1"
+fase = 3
+tipo = "revision"
+rol = "L1"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "congelado"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F3-L1"
+rama = "inv/prog-01/fase3-L1"
+intentos = 1
+inicio = "2026-11-27T15:22:40-03:00"
+ultimo_commit = "8d78f897b275b2ac83634198bb4ad694b1e3ad6a"
+tag = "inv/prog-01/L1-revision"
+veredicto = ""
+salida = ""
+nota = "dispatch ctx_54dec83341dc"
+dispatch = "ctx_54dec83341dc"
+base_lanzamiento = "7b184f1e4cc4a6db22b12466324992f5f79a34a9"
+
+[[tarea]]
+id = "F3-L2"
+fase = 3
+tipo = "revision"
+rol = "L2"
+lote = 1
+agente = "claude"
+modelo = "claude-opus-5-5"
+esfuerzo = "high"
+estado = "congelado"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F3-L2"
+rama = "inv/prog-01/fase3-L2"
+intentos = 1
+inicio = "2026-11-27T15:22:43-03:00"
+ultimo_commit = "17494cc7e320c1ec337f169137ae686ffb98588c"
+tag = "inv/prog-01/L2-revision"
+veredicto = ""
+salida = ""
+nota = "autorrefutación L2-R08 a auditar en V3"
+dispatch = "ctx_556048bba061"
+base_lanzamiento = "7b184f1e4cc4a6db22b12466324992f5f79a34a9"
+
+[[tarea]]
+id = "F3-L3"
+fase = 3
+tipo = "revision"
+rol = "L3"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "congelado"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F3-L3"
+rama = "inv/prog-01/fase3-L3"
+intentos = 1
+inicio = "2026-11-27T15:32:02-03:00"
+ultimo_commit = "81c14ca6a12bdecd576998326595152c8c02fe99"
+tag = "inv/prog-01/L3-revision"
+veredicto = ""
+salida = ""
+nota = "dispatch ctx_b35ea3d2c054"
+dispatch = "ctx_b35ea3d2c054"
+base_lanzamiento = "7b184f1e4cc4a6db22b12466324992f5f79a34a9"
+
+[[tarea]]
+id = "F3-L4"
+fase = 3
+tipo = "revision"
+rol = "L4"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "medium"
+estado = "congelado"
+depende_de = ["F2-L1", "F2-L2", "F2-L3", "F2-L4"]
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F3-L4"
+rama = "inv/prog-01/fase3-L4"
+intentos = 2
+inicio = "2026-11-27T16:05:50-03:00"
+ultimo_commit = "c05c2420defec853f9bb1bc35dc3529cf8bb2b7b"
+tag = "inv/prog-01/L4-revision"
+veredicto = ""
+salida = ""
+nota = "retomado con Astra medio desde b3b6430 (B1 por Opus high, detenido por cuota; autorizado por Leo); dispatch ctx_a31efb386418 (retry de ctx_9d7f174def40)"
+dispatch = "ctx_a31efb386418"
+base_lanzamiento = "b3b6430f2034d28956aedf8f77bd062123facfe2"
+
+[[tarea]]
+id = "V3-consolidada"
+fase = 3
+tipo = "verificacion"
+rol = "L1–L4"
+lote = 2
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "high"
+estado = "cerrado"
+depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
+verifica = ["F3-L1", "F3-L2", "F3-L3", "F3-L4"]
+clon = "/home/mainred/orca/investigacion/prog-01/V3"
+rama = ""
+intentos = 1
+inicio = "2026-11-27T16:09:37-03:00"
+ultimo_commit = ""
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F3-consolidada.md"
+nota = "dispatch ctx_2a6886977c3e"
+sin_rondas = true
+dispatch = "ctx_2a6886977c3e"
+base_lanzamiento = "8d78f897b275b2ac83634198bb4ad694b1e3ad6a"
+
+[[tarea]]
+id = "F4-L5"
+fase = 4
+tipo = "referee"
+rol = "L5"
+lote = 1
+agente = "antigravity"
+modelo = "gemini-4-neon-xhigh"
+esfuerzo = ""
+estado = "congelado"
+depende_de = ["F3-L1", "F3-L2", "F3-L3", "F3-L4", "V3-consolidada"]
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F4-L5"
+rama = "inv/prog-01/fase4-L5"
+intentos = 2
+inicio = "2026-11-27T17:21:20-03:00"
+ultimo_commit = "4a03c0bedc7b4264806344d548d4bc14afffe3ca"
+tag = "inv/prog-01/L5-dictamen"
+veredicto = ""
+salida = ""
+nota = "Cierre de coordinación tras la ronda única: se excluye la igualdad general con S/2 por compacidad o finitud (E2); antecedente global de L4-C76 parcial, con M3 para la prueba delimitada (E14). Ver F4-L5-r1.md."
+dispatch = "ctx_d809e800cea6"
+base_lanzamiento = "ea070b98428350b38196ef34dc04f88e49cc2a5f"
+rondas_correccion = 1
+
+[[tarea]]
+id = "V4-L5"
+fase = 4
+tipo = "verificacion"
+rol = "L5"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "xhigh"
+estado = "cerrado"
+depende_de = []
+verifica = "F4-L5"
+clon = "/home/mainred/orca/investigacion/prog-01/V4-L5"
+rama = ""
+intentos = 2
+inicio = "2026-11-27T17:44:11-03:00"
+ultimo_commit = "ff49b992237f798fe9c548033c9aeb6a7b195af7"
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F4-L5.md"
+nota = "12 resueltos y 2 parciales. Ver alcance para síntesis en verificacion/F4-L5-r1.md"
+dispatch = "ctx_4bdfde75ec4a"
+base_lanzamiento = "226c8f42d2aed33b9fd629aa75cce54020a6d730"
+
+[[tarea]]
+id = "F5-S"
+fase = 5
+tipo = "sintesis"
+rol = "sintesis"
+lote = 1
+agente = "antigravity"
+modelo = "gemini-4-neon-high"
+esfuerzo = ""
+estado = "congelado"
+depende_de = ["F4-L5"]
+verifica = ""
+clon = "/home/mainred/orca/investigacion/prog-01/F5-S"
+rama = "inv/prog-01/fase5-sintesis"
+intentos = 2
+inicio = "2026-11-27T18:06:09-03:00"
+ultimo_commit = "c2588ca2290260b4d813957536143dce964d0c86"
+tag = "inv/prog-01/sintesis-final"
+veredicto = ""
+salida = ""
+nota = "Cierre de coordinación de la ronda única con las tres salvedades vinculantes de verificacion/F5-S-cierre.md."
+dispatch = "ctx_484f3c24e9f5"
+base_lanzamiento = "00fdbbaeb07957f059f369b06a4cb68b8809d1cb"
+rondas_correccion = 1
+
+[[tarea]]
+id = "V5-S"
+fase = 5
+tipo = "verificacion"
+rol = "sintesis"
+lote = 1
+agente = "codex"
+modelo = "gpt-6.2-astra"
+esfuerzo = "medium"
+estado = "cerrado"
+depende_de = []
+verifica = "F5-S"
+clon = "/home/mainred/orca/investigacion/prog-01/V5-S"
+rama = ""
+intentos = 2
+inicio = "2026-11-27T18:11:49-03:00"
+ultimo_commit = "cca3c4366036895a1e0574b394f10f25b48d9abc"
+tag = ""
+veredicto = "observaciones"
+salida = "investigacion_explicativa/verificacion/F5-S.md"
+nota = "7 puntos resueltos, 2 precisiones incorporadas, 3 salvedades localizadas. Ver F5-S-r1.md."
+dispatch = "ctx_98cc1bcdd76c"
+base_lanzamiento = "c4f37192af7eb0a63c6ce09f2df4d84ee6f252f6"

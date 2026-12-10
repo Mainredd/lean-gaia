@@ -1,0 +1,109 @@
+{
+  "archivo": "/home/mainred/orca/investigacion/prog-01/L1/investigacion_explicativa/L1_fundamentos_categoricos/REFERENCIAS.toml",
+  "resumen": {
+    "no_encontrada": 0,
+    "discrepancia": 0,
+    "sin_verificar": 1,
+    "encontrada": 8
+  },
+  "referencias": [
+    {
+      "clave": "Gaia24",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        },
+        "archivo": {
+          "resultado": "encontrada",
+          "nota": "/home/mainred/orca/investigacion/prog-01/L1/fuentes/Mahadevan 2024 - GAIA (arXiv 2402.18732v1).pdf"
+        }
+      }
+    },
+    {
+      "clave": "AGI26",
+      "resultado": "encontrada",
+      "detalle": {
+        "archivo": {
+          "resultado": "encontrada",
+          "nota": "/home/mainred/orca/investigacion/prog-01/L1/fuentes/Mahadevan 2026 - Categories for AGI (borrador 2026-08-27).pdf"
+        }
+      }
+    },
+    {
+      "clave": "Ruta",
+      "resultado": "encontrada",
+      "detalle": {
+        "archivo": {
+          "resultado": "encontrada",
+          "nota": "/home/mainred/orca/investigacion/prog-01/L1/README.md"
+        }
+      }
+    },
+    {
+      "clave": "P30",
+      "resultado": "encontrada",
+      "detalle": {
+        "archivo": {
+          "resultado": "encontrada",
+          "nota": "/home/mainred/orca/investigacion/prog-01/L1/PREGUNTAS.md"
+        }
+      }
+    },
+    {
+      "clave": "FST19",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "CDL24",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Leinster03",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "Hatcher02",
+      "resultado": "sin_verificar",
+      "detalle": {
+        "isbn": {
+          "resultado": "sin_verificar",
+          "nota": "no se verifica automáticamente"
+        },
+        "url": {
+          "resultado": "sin_verificar",
+          "nota": "no se verifica automáticamente"
+        }
+      }
+    },
+    {
+      "clave": "Batson21",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    }
+  ]
+}

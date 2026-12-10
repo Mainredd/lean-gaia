@@ -1,0 +1,89 @@
+[[referencia]]
+clave = "li2022"
+autores = ["Zhiyuan Li","Tianhao Wang","Jason D. Lee","Sanjeev Arora"]
+titulo = "Implicit Bias of Gradient Descent on Reparametrized Models: On Equivalence to Mirror Descent"
+anio = 2022
+arxiv = "2207.04036"
+ubicacion = "Versión NeurIPS, ecs. (2)–(3), supuesto 3.5, teoremas 4.8 y 4.9 y corolario 4.12"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "zhai2023"
+autores = ["Runtian Zhai","Chen Dan","Zico Kolter","Pradeep Ravikumar"]
+titulo = "Understanding Why Generalized Reweighting Does Not Improve Over ERM"
+anio = 2023
+arxiv = "2201.12293"
+ubicacion = "Versión ICLR, §4.1 teorema 1 y apéndice D.2.1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "batson2021"
+autores = ["Joshua Batson","C. Grace Haaf","Yonatan Kahn","Daniel A. Roberts"]
+titulo = "Topological Obstructions to Autoencoding"
+anio = 2021
+arxiv = "2102.08380"
+ubicacion = "§6, figura 10"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "neyshabur2015"
+autores = ["Behnam Neyshabur","Ruslan Salakhutdinov","Nathan Srebro"]
+titulo = "Path-SGD: Path-Normalized Optimization in Deep Neural Networks"
+anio = 2015
+arxiv = "1506.02617"
+ubicacion = "Versión NeurIPS, §3, ec. (5) y lema 3.1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "suzuki2026"
+autores = ["T. Suzuki"]
+titulo = "An explicit formula for Hessian potentials on warped product manifolds"
+anio = 2026
+doi = "10.1007/s41884-025-00173-4"
+ubicacion = "§2, definición 2.1 y proposición 2.2 (primera publicación 2025, volumen 2026)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "costabel2008"
+autores = ["Martin Costabel","Alan McIntosh"]
+titulo = "On Bogovskiĭ and regularized Poincaré integral operators for de Rham complexes on Lipschitz domains"
+anio = 2008
+arxiv = "0808.2614"
+ubicacion = "Preprint, §3.2, ecs. (3.11)–(3.12)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "davis1982"
+autores = ["Chandler Davis","W. M. Kahan","H. F. Weinberger"]
+titulo = "Norm-Preserving Dilations and Their Applications to Optimal Error Bounds"
+anio = 1982
+doi = "10.1137/0719029"
+ubicacion = "Resumen editorial consultado. Pendiente cotejar el teorema completo con la familia autocoadjunta de L3-C06"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "herzet2012"
+autores = ["Cédric Herzet","Charles Soussen","Jérôme Idier","Rémi Gribonval"]
+titulo = "Coherence-based Partial Exact Recovery Condition for OMP/OLS"
+anio = 2012
+arxiv = "1211.7283"
+ubicacion = "Preprint v1, §IV, teoremas 2 y 3"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "even2023"
+autores = ["Mathieu Even","Scott Pesme","Suriya Gunasekar","Nicolas Flammarion"]
+titulo = "(S)GD over Diagonal Linear Networks: Implicit bias, Large Stepsizes and Edge of Stability"
+anio = 2023
+arxiv = "2302.08982"
+ubicacion = "Versión NeurIPS, §3, teorema 1, ec. (5) y discusión posterior"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "shamir1988"
+autores = ["T. Shamir","Y. Yomdin"]
+titulo = "Repeatability of redundant manipulators: mathematical solution of the problem"
+anio = 1988
+doi = "10.1109/9.14412"
+ubicacion = "Resumen IEEE. Pendiente cotejar el criterio completo para la clase restringida de caminos de pérdida"
+verificacion = "pendiente"

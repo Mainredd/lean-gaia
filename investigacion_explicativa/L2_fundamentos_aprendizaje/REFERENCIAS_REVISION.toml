@@ -1,0 +1,127 @@
+# Referencias de L2 — Fase III.
+# Una entrada [[referencia]] por referencia citada. Vista legible: sección «Fuentes» de INFORME_REVISION.md.
+# Nunca inventar una referencia: si no se pudo leer la fuente primaria, va como
+# `pendiente`. Esquema (lo comprueba maquinaria/verificar_investigacion.py; la
+# existencia la comprueba maquinaria/verificar_referencias.py):
+#
+# [[referencia]]
+# clave = "apellido2024palabra"       # letras, dígitos, _ . : -
+# autores = ["Apellido, Nombre"]
+# titulo = "<título exacto>"
+# anio = 2024
+# arxiv = "2402.18732"                # al menos uno de arxiv, doi o archivo;
+# doi = "10.xxxx/xxxxx"               #   archivo = ruta relativa a la raíz del repo (fuentes/…)
+# archivo = "fuentes/<archivo>.pdf"   #   si no hay ninguno: isbn o url (no verificables)
+# ubicacion = "<sección, teorema o página>"   # obligatoria si está verificada
+# verificacion = "pendiente"          # verificada | pendiente
+
+[[referencia]]
+clave = "vardi2021relu"
+autores = ["Vardi, Gal", "Shamir, Ohad"]
+titulo = "Implicit Regularization in ReLU Networks with the Square Loss"
+anio = 2021
+arxiv = "2012.05156"
+ubicacion = "§4, Teorema 4.1, Teorema 4.2 y Observación 4.2 (toda R que describa el sesgo implícito de una neurona ReLU para todos los datos es constante en R^d∖{0}); §5, Teorema 5.1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "xu2021importance"
+autores = ["Xu, Da", "Ye, Yuting", "Ruan, Chuanwei"]
+titulo = "Understanding the role of importance weighting for deep learning"
+anio = 2021
+arxiv = "2103.15209"
+ubicacion = "§3, Proposición 1 (la ponderación no cambia la dirección límite de margen máximo con datos separables y pérdida exponencial, sólo la velocidad); §4, Proposición 3"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "byrd2019importance"
+autores = ["Byrd, Jonathon", "Lipton, Zachary C."]
+titulo = "What is the Effect of Importance Weighting in Deep Learning?"
+anio = 2019
+arxiv = "1812.03372"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "azulay2021initialization"
+autores = ["Azulay, Shahar", "Moroshko, Edward", "Nacson, Mor Shpigel", "Woodworth, Blake", "Srebro, Nathan", "Globerson, Amir", "Soudry, Daniel"]
+titulo = "On the Implicit Bias of Initialization Shape: Beyond Infinitesimal Mirror Descent"
+anio = 2021
+arxiv = "2102.09769"
+ubicacion = "§1 (contribuciones: la reescritura como descenso espejo infinitesimal es imposible incluso para redes lineales totalmente conectadas); Teorema 2; Proposición 1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "ibayashi2021minimum"
+autores = ["Ibayashi, Hikaru", "Hamaguchi, Takuo", "Imaizumi, Masaaki"]
+titulo = "Minimum sharpness: Scale-invariant parameter-robustness of neural networks"
+anio = 2021
+arxiv = "2106.12612"
+ubicacion = "Definición 1, ec. (1) (mínimo de la traza del hessiano sobre las transformaciones α-scale); Teorema 1"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "smith2021origin"
+autores = ["Smith, Samuel L.", "Dherin, Benoit", "Barrett, David G. T.", "De, Soham"]
+titulo = "On the Origin of Implicit Regularization in Stochastic Gradient Descent"
+anio = 2021
+arxiv = "2101.12176"
+ubicacion = "§2, ecs. (14)–(15) (corrección de segundo orden ξ dependiente del orden de los minilotes); ec. (1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "hatcher2002algebraic"
+autores = ["Hatcher, Allen"]
+titulo = "Algebraic Topology"
+anio = 2002
+isbn = "0-521-79540-0"
+url = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+ubicacion = "Ejemplo 4.51, p. 380 (π3(S²) cíclico infinito generado por la aplicación de Hopf); §4.A, p. 421 (clases basadas y libres vía la acción de π1)"
+verificacion = "verificada"
+
+[[referencia]]
+clave = "lee2012smooth"
+autores = ["Lee, John M."]
+titulo = "Introduction to Smooth Manifolds"
+anio = 2012
+doi = "10.1007/978-1-4419-9982-5"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "shiebler2021category"
+autores = ["Shiebler, Dan", "Gavranović, Bruno", "Wilson, Paul"]
+titulo = "Category Theory in Machine Learning"
+anio = 2021
+arxiv = "2106.07032"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "damour2020underspecification"
+autores = ["D'Amour, Alexander", "Heller, Katherine", "Moldovan, Dan", "Adlam, Ben", "Alipanahi, Babak", "otros"]
+titulo = "Underspecification Presents Challenges for Credibility in Modern Machine Learning"
+anio = 2020
+arxiv = "2011.03395"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "tropp2004greed"
+autores = ["Tropp, Joel A."]
+titulo = "Greed is Good: Algorithmic Results for Sparse Approximation"
+anio = 2004
+doi = "10.1109/TIT.2004.834793"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "dehaan2018topological"
+autores = ["de Haan, Pim", "Falorsi, Luca"]
+titulo = "Topological Constraints on Homeomorphic Auto-Encoding"
+anio = 2018
+arxiv = "1812.10783"
+verificacion = "pendiente"
+
+[[referencia]]
+clave = "esmaeili2023topological"
+autores = ["Esmaeili, Babak", "Walters, Robin", "Zimmermann, Heiko", "van de Meent, Jan-Willem"]
+titulo = "Topological Obstructions and How to Avoid Them"
+anio = 2023
+arxiv = "2312.07529"
+verificacion = "pendiente"

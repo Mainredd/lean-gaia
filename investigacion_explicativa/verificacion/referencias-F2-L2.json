@@ -1,0 +1,611 @@
+{
+  "archivo": "/home/mainred/orca/investigacion/prog-01/L2/investigacion_explicativa/L2_fundamentos_aprendizaje/REFERENCIAS.toml",
+  "resumen": {
+    "no_encontrada": 0,
+    "discrepancia": 0,
+    "sin_verificar": 2,
+    "encontrada": 58
+  },
+  "referencias": [
+    {
+      "clave": "zhang2017rethinking",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "nagarajan2019uniform",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "dziugaite2017nonvacuous",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "hardt2016train",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "bartlett2020benign",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "belkin2019reconciling",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "hastie2022surprises",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "nakkiran2020deep",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "jacot2018ntk",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "chizat2019lazy",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "lee2019wide",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "mei2018meanfield",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "chizat2018global",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "yang2021feature",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "ghorbani2021linearized",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "damian2022representations",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "soudry2018implicit",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "lyu2020margin",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "gunasekar2017implicit",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "arora2019deepmf",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "razin2020norms",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "woodworth2020kernel",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "li2022mirror",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "kunin2021mechanics",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "du2018balanced",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "marcotte2023conservation",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "dinh2017sharp",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "keskar2017large",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "cohen2021eos",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "damian2023selfstab",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "shalev2017failures",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "abbe2020universality",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "benarous2021online",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "abbe2022staircase",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "abbe2023leap",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "telgarsky2016depth",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "bartlett2017spectral",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "neyshabur2015norm",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "arora2018compression",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "jiang2020fantastic",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "dziugaite2020robust",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "feldman2020memorization",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "saxe2014exact",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "papyan2020collapse",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "kaplan2020scaling",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "bahri2021explaining",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "maloney2022solvable",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "michaud2023quantization",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "power2022grokking",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "kumar2023grokking",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "garg2022incontext",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "fong2019backprop",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "cruttwell2022categorical",
+      "resultado": "encontrada",
+      "detalle": {
+        "arxiv": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "shalev2014understanding",
+      "resultado": "sin_verificar",
+      "detalle": {
+        "isbn": {
+          "resultado": "sin_verificar",
+          "nota": "no se verifica automáticamente"
+        }
+      }
+    },
+    {
+      "clave": "stein1981estimation",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "efron2004estimation",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "bendavid2010domains",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "barron1993universal",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    },
+    {
+      "clave": "bousquet2002stability",
+      "resultado": "sin_verificar",
+      "detalle": {
+        "url": {
+          "resultado": "sin_verificar",
+          "nota": "no se verifica automáticamente"
+        }
+      }
+    },
+    {
+      "clave": "kearns1998sq",
+      "resultado": "encontrada",
+      "detalle": {
+        "doi": {
+          "resultado": "encontrada",
+          "nota": "título y año coinciden (similitud 1.00)"
+        }
+      }
+    }
+  ]
+}

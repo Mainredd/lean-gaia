@@ -1,0 +1,18 @@
+# Preguntas que siguen abiertas
+
+## Matemática pura y expresividad
+
+- ¿Cuál es el crecimiento del máximo de la longitud mínima de sincronización para dos aprendices de k estados, cuatro letras y transición factorizada? El antecedente para alfabeto arbitrario aporta una cota superior. La atribución a Rystsov es indirecta a través de Ananichev (L1-C14, L1-R18, L5-C09).
+- Con borde identidad, para cada profundidad fija de al menos tres mapas afines, ¿tiende el ínfimo ReLU a 1/(6L⁴) al crecer la anchura, para L≥1? Una capa oculta tiene una rigidez adicional. En la variante topológica de Hopf, el requisito L≥2 corresponde al bloque Lipschitz (b) (L1-C19, L1-C21, L1-C27, L1-C29, L2-R14, L5-C08).
+- En un dominio acotado del plano, ¿pueden una sola función biarmónica no afín y su cuadrado ser ambos biarmónicos? Los dos modos angulares deciden el problema integrado, pero sus cuadrados por separado no satisfacen automáticamente la misma identidad (L5-C05, verificacion/F4-L5-r1.md, E4).
+- ¿Se puede controlar globalmente la selección de un interpolante al pasar a un cociente con direcciones de parámetros invisibles? La identidad de proyección local no proporciona ese cociente. El ejemplo con potencial explícito requiere etiquetas factibles, convexidad certificada en el conjunto acotado y puntos admisibles. El rango fila completo basta para factibilidad (L4-R13, L2-R22, L5-C03–L5-C04).
+- ¿Qué extremo se alcanza para un precondicionador cuya velocidad es intermedia? ¿Qué exceso de riesgo permite la coherencia de un diccionario? Al usar Das–Kempe deben normalizarse las correlaciones, con bloques invertibles y orden 2k≤n. La unicidad del extremo tiene sus propias condiciones de no degeneración (L3-C12, L3-C19, L3-R01–L3-R03).
+- ¿Qué desigualdades conserva el RLCT al componer realizaciones con verdades y priors compatibles? El ejemplo escalar sólo descarta la aditividad universal. También queda pendiente cotejar la precedencia del resultado global para soporte con borde y polo simple, cuya demostración propia conserva M3 (L4-C64, L4-C76, verificacion/F4-L5-r1.md, E14).
+
+## Aprendizaje y diseño de contrastes
+
+- ¿Sobrevive el coeficiente de reponderación al pasar de flujo continuo a descenso discreto? La pregunta informativa varía pesos relativos con paso fijo en dimensión al menos dos. La sensibilidad a un paso efectivo escalar ya tiene respuesta (L3-R17–L3-R18, L5-C07).
+- ¿Predicen la curvatura y la pendiente del riesgo el alejamiento de la linealización en un régimen declarado? Harían falta una referencia linealizada, varias verdades, una medición independiente del cambio de rasgos y una comparación en ancho (L2-C31, L2-C37–L2-C38, L5-C18–L5-C20).
+- ¿Qué rasgos de redes entrenadas quedan fuera de un certificado por capas? Una prueba podría comparar el aumento de cancelaciones con profundidad y su relación con sensibilidad fuera de muestra. Para una prohibición universal falta definir reglas composicionales admisibles (L2-C53, L2-C57–L2-C58).
+- ¿Qué predice el RLCT para un algoritmo con ruido dependiente del estado? ¿Qué predice la agudeza entre interpolantes estables? Son preguntas distintas, una de masa estacionaria y otra de selección. También queda abierta la comparación de barreras a tiempo infinito y ancho r+1 (L4-C25, L4-C40–L4-C44, L4-C53, L5-C17).
+- ¿Una estructura categórica superior permite predecir una diferencia de aprendizaje que dos modelos de menor dimensión identifican? Se necesita especificar el olvido, construir el par y nombrar el observable. El ejemplo de Hopf ya distingue información topológica bajo supervisión de borde. Queda por ligar esa distinción con datos y entrenamiento (L1-R06–L1-R07, L2-R14, L5-C17).

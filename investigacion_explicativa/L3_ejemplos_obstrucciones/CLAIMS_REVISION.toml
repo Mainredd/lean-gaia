@@ -1,0 +1,161 @@
+[[claim]]
+id = "L3-R01"
+resumen = "Garantía de Das y Kempe con correlaciones, bloques inversibles y orden exactamente 2k ≤ n."
+estatus = "establecido"
+madurez = "M3"
+depende_de = []
+seccion = "Fe de erratas 1–2"
+referencias = ["das2011"]
+
+[[claim]]
+id = "L3-R02"
+resumen = "La completación del extremo superior es única para T>0 y Dy≠0; el intervalo estricto requiere dos tasas interiores activas."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C06","L3-C17"]
+seccion = "Fe de erratas 3"
+referencias = []
+
+[[claim]]
+id = "L3-R03"
+resumen = "Con X vacío, rango uno y R=‖q‖=1, la proyección identifica el riesgo del diseño con 1−R² aun con dependencia."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C10","L3-C18"]
+seccion = "Fe de erratas 4"
+referencias = []
+
+[[claim]]
+id = "L3-R04"
+resumen = "Balance de las dos clases de incertidumbre y de las afirmaciones que se mantienen tras V2 y V2b."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L3-C03","L3-C05","L3-C09","L3-C14","L3-C15","L3-C16","L3-R01","L3-R02","L3-R03"]
+seccion = "Balance"
+referencias = ["gunasekar2018","foucart2024","das2011"]
+
+[[claim]]
+id = "L3-R05"
+resumen = "L1 separa un olvido marcado, L2 composición de cotas y L4 invariantes de fibras; sus afirmaciones de suficiencia tienen objetos distintos."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L1-C01","L1-C12","L1-C18","L2-C53","L2-C56","L2-C80","L2-C81","L4-C64","L4-C65","L4-C66"]
+seccion = "Eje A"
+referencias = []
+
+[[claim]]
+id = "L3-R06"
+resumen = "Dos calibraciones de borde permiten comparar el 2-tipo con el grado bajo un mismo control Lipschitz y distinguir ínfimo de riesgo observado."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L1-C13","L1-C17","L1-C18","L1-C19","L1-C20"]
+seccion = "Experimento discriminante"
+referencias = []
+
+[[claim]]
+id = "L3-R07"
+resumen = "El test de un selector común a varios pesos fija datos e inicialización; una métrica espejo común a todas las pérdidas exige más información."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L2-C30","L2-C41","L2-C44","L4-C27","L4-C31","L4-C34","L3-C05"]
+seccion = "Eje B"
+referencias = []
+
+[[claim]]
+id = "L3-R08"
+resumen = "Una cizalla analítica con fibra libre refuta la necesidad de conmutación en P2.A y el corchete sin proyectar de P2.B."
+estatus = "refutado"
+madurez = "M3"
+depende_de = []
+seccion = "Eje B, contraejemplo"
+referencias = []
+
+[[claim]]
+id = "L3-R09"
+resumen = "Para una métrica constante los pesos cambian el transitorio pero el límite de prueba es independiente de ellos; variar la métrica admite el diámetro de L3-C06."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = ["L3-C04","L3-C06"]
+seccion = "Eje B, modelo lineal"
+referencias = []
+
+[[claim]]
+id = "L3-R10"
+resumen = "Con filas ortonormales de DH inicialmente, el contraste de pesos a segundo orden contiene DG P[V_i,V_j] con resto cúbico uniforme en pesos positivos e interpolación local."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Selección local al reponderar"
+referencias = []
+
+[[claim]]
+id = "L3-R11"
+resumen = "Dos integraciones radiales dan una métrica hessiana aproximante y la distancia de L4-C35 bajo sus hipótesis de convergencia."
+estatus = "demostrado_aqui"
+madurez = "M3"
+depende_de = []
+seccion = "Control por la geometría de L4"
+referencias = []
+
+[[claim]]
+id = "L3-R12"
+resumen = "En el realizador radial de L1 la prueba aleatoria de 256 entradas detecta el umbral 9/16 en el 6.075% de los lotes con L=4."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L1-C19","L1-C20"]
+seccion = "Contraste 1"
+referencias = []
+
+[[claim]]
+id = "L3-R13"
+resumen = "El ensayo RK4 sobre el ejemplo de L2-C43 a dos pesos se aproxima a los coeficientes previstos en la coordenada libre."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C43","L3-R10"]
+seccion = "Contraste 2"
+referencias = []
+
+[[claim]]
+id = "L3-R14"
+resumen = "Agregar una cizalla medida al ejemplo separa numéricamente el corchete crudo del proyectado."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L2-C45","L3-R08","L3-R10"]
+seccion = "Contraste 3"
+referencias = []
+
+[[claim]]
+id = "L3-R15"
+resumen = "Evaluación M × E de cada mecanismo y discrepancias sobre observabilidad, distancia, necesidad y error de prueba."
+estatus = "hipotesis_de_trabajo"
+madurez = "M2"
+depende_de = ["L3-R04","L3-R06","L3-R08","L3-R09","L3-R10","L3-R11","L3-R12","L3-R13","L3-R14","L3-R16","L3-R17","L3-R18"]
+seccion = "Eje C, abandonado y evaluación"
+referencias = []
+
+[[claim]]
+id = "L3-R16"
+resumen = "Búsqueda comparada por hipótesis y observable; antecedentes directos para subcasos y cotejos pendientes para las extensiones."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = []
+seccion = "Eje D"
+referencias = ["li2022","zhai2023","batson2021","neyshabur2015","suzuki2026","costabel2008","davis1982","herzet2012","even2023","shamir1988","das2011","gunasekar2018","foucart2024"]
+
+[[claim]]
+id = "L3-R17"
+resumen = "Pregunta por convergencia y expansión discreta del contraste uniformes en los pesos positivos y pasos alejados del umbral dos."
+estatus = "conjetura"
+madurez = "M1"
+depende_de = ["L3-R10","L3-R16","L3-R18"]
+seccion = "P3"
+referencias = ["even2023","zhai2023"]
+
+[[claim]]
+id = "L3-R18"
+resumen = "La suma geométrica de los residuos linealizados da A_ij; falta controlar los términos no lineales hasta el límite."
+estatus = "argumento_parcial"
+madurez = "M2"
+depende_de = ["L3-R10"]
+seccion = "P3, punto 9"
+referencias = []
